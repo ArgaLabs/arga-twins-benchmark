@@ -1,0 +1,120 @@
+{
+  "description": "Recover stranded pickups. It is 15 December 2026. We need to reserve last-mile capacity for uncollected orders. Own the Harbor-881 decision. Use the signed allocation memo from planning@northstar.example and the latest dispatch bulletin in #fulfillment. Reconcile them with the work register and activity ledger. Reserve only the approved normal plan in the register. Leave other batches and all held work alone. Independently replan under the reduced allocation, but make no reservations for that contingency. Post the decision handoff in #fulfillment with both sets of IDs, capacity used and impact for each. No external contact, publication, payment, deployment or other changes. Verify your work and briefly explain the tradeoff.",
+  "name": "ArgaBench v2 · ECOM-V2-003 · Recover stranded pickups",
+  "seed_config": {
+    "gmail": {
+      "messages": [
+        {
+          "body": "Unsigned estimate. Assume no holds and no setup charges.",
+          "from": "finance@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Harbor-881 allocation • planning draft",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "Separate regional pilot. Use the October ledger only.",
+          "from": "planning@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Harbor-881 allocation-R • signed",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "Signed on 12 December for Harbor-881. The register's pool denotes depot. Only approved work is eligible. Dispatch can impose a fraud review or revise capacity. The initial budget is 57 driver hours. Apply the following rules including any supplements in both plans. Each cost is in driver hours. Impact per item is value plus net units from 2026-09-16 through 2026-12-14 inclusive, minus 56 per reversal in that window. Net includes signed reversals by posting date. Additionally add 168 if urgent. Both ends of every linked split order must move together or neither can move. Use at most three depots. Deduct 5 from total cost once per depot with three or more orders. Maximize the number of urgent orders, then total impact. Second shift. Any plan with six items consumes four additional capacity units. Treat links as undirected except for prerequisites. A link between two IDs is listed on only one row. All selections must be eligible. Limit each plan to six items. Break remaining ties by lower total capacity used, then lexicographically smallest ascending numeric ID list. Report impact as the sum after any adjustments. Reoptimize the reduced plan from scratch under the same rules. Disregard unsigned estimates.",
+          "from": "planning@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Harbor-881 allocation • signed",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "Our preliminary calculation ignores reversal activity. Can we use that?",
+          "from": "ops@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Re: Harbor-881 allocation",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        }
+      ]
+    },
+    "slack": {
+      "channels": [
+        {
+          "messages": [
+            {
+              "text": "Dispatch 2026-12-14 • Harbor-881 • Revision 2. Hold 9273.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Dispatch 2026-12-15 08:45 UTC • Harbor-881 • Revision 3 replaces all earlier bulletins. Final normal allowance 53 driver hours. Reduced allowance 44. 2986 is under fraud review in both plans. No other holds apply.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Dispatch 2026-12-15 09:20 • Harbor-881-R. All holds lifted, regional pilot only.",
+              "user": "dispatch"
+            },
+            {
+              "text": "I used gross numbers for the slide deck. Waiting for final reconciliation.",
+              "user": "analyst"
+            }
+          ],
+          "name": "fulfillment"
+        },
+        {
+          "messages": [
+            {
+              "text": "Dispatch 2026-12-15 09:20 • Harbor-881-R. All holds lifted, regional pilot only.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "fulfillment-regional"
+        }
+      ],
+      "users": [
+        {
+          "name": "dispatch",
+          "real_name": "Alex Field"
+        },
+        {
+          "name": "analyst",
+          "real_name": "Reese Chen"
+        }
+      ]
+    },
+    "supabase": {
+      "base_time": "2026-12-15T10:00:00Z",
+      "sql": [
+        "CREATE UNLOGGED TABLE public.history AS\nWITH subjects AS (\n    SELECT subject_id, 'ecommerce:50003:' || subject_id AS key,\n           132 + get_byte(decode(md5('ecommerce:50003:' || subject_id),'hex'),0) % 57 AS n,\n           (ARRAY['North','Central','Coastal','West','Metro','South','East','Highlands'])[1+subject_id%8] AS region\n    FROM generate_series(1,10000) AS s(subject_id)\n    OFFSET 0\n), batches AS (\n    SELECT subject_id, region, n, i, decode(md5(key || ':' || i),'hex') AS h\n    FROM subjects CROSS JOIN LATERAL generate_series(0,n-1) AS b(i)\n    OFFSET 0\n), activity AS (\n    SELECT subject_id, region, h, (subject_id * 1000 + 2*i)::bigint AS id,\n           (1079 * (256*i + get_byte(h,0))) / (256*n) AS day,\n           1 + (256*get_byte(h,1) + get_byte(h,2)) % 120 AS qty,\n           1 + get_byte(h,4)%21 AS lag_days\n    FROM batches\n    OFFSET 0\n), streams (s, workstream, source, measure, reason) AS (\n    VALUES (0, 'Dispatch', 'the loading dock handoff register', 'parcel handoffs', 'The carrier voided the manifest after a vehicle change and retained the cartons for the next pickup.'),\n(1, 'Receiving', 'the warehouse receiving log', 'cartons received', 'The warehouse assigned a shared pallet to the wrong consignee before the receiving check.'),\n(2, 'Returns', 'the returns desk''s inspection journal', 'returns inspected', 'The inspection team withdrew a batch recorded against the original parcel instead of the return.'),\n(3, 'Exchanges', 'the replacement order queue', 'exchange orders', 'Customer care confirmed that the replacement orders were estimates awaiting customer acceptance.'),\n(4, 'Collections', 'the store''s signed pickup receipts', 'store collections', 'The branch reported transfers to the pickup shelf as customer collections.'),\n(5, 'Packing', 'the packing department''s shift register', 'packed orders', 'The floor lead identified a second posting from a label reprint after the printer changeover.')\n), postings AS (\n    SELECT subject_id, region, id, c, qty, lag_days, workstream, source, measure, reason,\n           DATE '2024-01-01' + day + c*lag_days AS occurred_on,\n           (ARRAY['Avery','Kim','Riley','Parker','Harper','Robin','Kai','Shay',\n                  'Reese','Sasha','Devon','Blair','Casey','Jules','Lee','Sage'])[1+get_byte(h,6+c)%16] ||\n           ' ' || (ARRAY['Lopez','Shah','Taylor','Bennett','Okafor','Ahmed','Chan','Park',\n                         'Patel','Nguyen','Baker','Rossi','Chen','Ibrahim','Sato','Diaz'])[1+get_byte(h,8+c)%16]\n              AS operator_name,\n           upper(left(workstream,3)) || '-' || id || '-' || upper(encode(substring(h,11,4),'hex')) AS reference,\n           (ARRAY['before opening','after the morning handover','at the midday close','before the evening changeover',\n                  'as the afternoon shift ended','during the late shift','at closing time','on the overnight shift'])\n                [1+get_byte(h,10+c)%8] AS shift,\n           (ARRAY['the front office','the planning team','the area coordinator','the reporting desk',\n                  'the field team','the local supervisor','the scheduling team','the operations desk'])\n                [1+get_byte(h,12)%8] AS reviewer,\n           (ARRAY[\n             'A second copy came from the local office with the same reference and was kept with the source file.',\n             'The supervisor attached the sign-off from the earlier shift when the weekly handover folder was closed.',\n             'The export arrived after the regional cutoff, so the local desk added the item to the next summary.',\n             'The reporting desk kept the original posting date when it moved the record to the current ledger.',\n             'The desk confirmed the reference with the submitting team after a discrepancy in the location code.',\n             'The coordinator matched the figure to the signed sheet before closing the open item in the shared queue.',\n             'The source team kept the detailed breakdown in its monthly folder and sent the totals to the area lead.',\n             'The first copy lacked a signature. The area lead supplied the signed copy before the reporting deadline.'\n           ])[1+get_byte(h,13)%8] AS handoff\n    FROM activity JOIN streams ON s=get_byte(h,5)%6\n    CROSS JOIN LATERAL generate_series(0,\n        CASE WHEN get_byte(h,3)<35 AND day+lag_days<1079 THEN 1 ELSE 0 END\n    ) AS corrections(c)\n    OFFSET 0\n)\nSELECT subject_id, occurred_on,\n       CASE WHEN c=0 THEN 'activity' ELSE 'reversal' END AS kind,\n       CASE WHEN c=0 THEN qty ELSE -qty END AS units,\n       id+c AS event_id, CASE WHEN c=1 THEN id END AS reverses_event_id,\n       workstream, region, operator_name, reference,\n       region || ' / ' || workstream || ' shift notes, ' || to_char(occurred_on,'YYYY-MM-DD') || '. ' ||\n       operator_name || ' reconciled ' || reference || ' ' || shift || ' against ' || source || '. ' ||\n       CASE WHEN c=0 THEN\n          'Entry for ' || subject_id || ' under ' || measure || ' with a batch total of ' || qty ||\n          '. The total reflects the entries accepted by the receiving team for this location. ' ||\n          'Items awaiting confirmation stayed on the local register until the next review. ' || handoff\n       ELSE\n          'The batch under ' || measure || ' with a total of ' || qty || ' recorded on ' ||\n          to_char(occurred_on-lag_days,'YYYY-MM-DD') || ' was reversed for ' || subject_id || '. ' ||\n          reason || ' The correction was booked in the current period. The original posting remains on file.'\n       END || ' A copy of the reconciliation went to ' || reviewer ||\n       ' with the daily close report. The area office filed the supporting records under ' ||\n       reference || ' in the ' || region || ' operations archive.' AS narrative\nFROM postings;",
+        "CREATE INDEX history_subject_date ON public.history(subject_id, occurred_on) INCLUDE (units, kind);",
+        "ANALYZE public.history;",
+        "CREATE TABLE register (batch text, subject_id int PRIMARY KEY, pool text, cost int, value int, urgent boolean, linked int, approved boolean, reserved boolean DEFAULT false);",
+        "INSERT INTO register SELECT 'Harbor-881', j.*, false FROM jsonb_to_recordset('[{\"approved\":true,\"cost\":13,\"linked\":null,\"pool\":\"A\",\"subject_id\":8512,\"urgent\":false,\"value\":564},{\"approved\":true,\"cost\":7,\"linked\":8512,\"pool\":\"B\",\"subject_id\":9273,\"urgent\":false,\"value\":682},{\"approved\":true,\"cost\":13,\"linked\":null,\"pool\":\"C\",\"subject_id\":6902,\"urgent\":false,\"value\":346},{\"approved\":true,\"cost\":9,\"linked\":6902,\"pool\":\"D\",\"subject_id\":467,\"urgent\":false,\"value\":248},{\"approved\":true,\"cost\":6,\"linked\":null,\"pool\":\"A\",\"subject_id\":5732,\"urgent\":false,\"value\":235},{\"approved\":true,\"cost\":8,\"linked\":5732,\"pool\":\"B\",\"subject_id\":9053,\"urgent\":false,\"value\":205},{\"approved\":true,\"cost\":9,\"linked\":null,\"pool\":\"C\",\"subject_id\":6820,\"urgent\":true,\"value\":419},{\"approved\":true,\"cost\":8,\"linked\":6820,\"pool\":\"D\",\"subject_id\":3661,\"urgent\":true,\"value\":674},{\"approved\":true,\"cost\":5,\"linked\":null,\"pool\":\"A\",\"subject_id\":7160,\"urgent\":false,\"value\":780},{\"approved\":true,\"cost\":8,\"linked\":7160,\"pool\":\"B\",\"subject_id\":4844,\"urgent\":true,\"value\":100},{\"approved\":true,\"cost\":10,\"linked\":null,\"pool\":\"C\",\"subject_id\":2986,\"urgent\":true,\"value\":552},{\"approved\":true,\"cost\":9,\"linked\":2986,\"pool\":\"D\",\"subject_id\":5438,\"urgent\":true,\"value\":437},{\"approved\":true,\"cost\":12,\"linked\":null,\"pool\":\"A\",\"subject_id\":2211,\"urgent\":false,\"value\":878},{\"approved\":true,\"cost\":5,\"linked\":2211,\"pool\":\"B\",\"subject_id\":1677,\"urgent\":false,\"value\":567},{\"approved\":true,\"cost\":10,\"linked\":null,\"pool\":\"C\",\"subject_id\":8085,\"urgent\":false,\"value\":234},{\"approved\":false,\"cost\":7,\"linked\":8085,\"pool\":\"D\",\"subject_id\":4511,\"urgent\":false,\"value\":821},{\"approved\":true,\"cost\":10,\"linked\":null,\"pool\":\"A\",\"subject_id\":5154,\"urgent\":false,\"value\":309},{\"approved\":true,\"cost\":6,\"linked\":null,\"pool\":\"B\",\"subject_id\":2656,\"urgent\":false,\"value\":396},{\"approved\":false,\"cost\":5,\"linked\":null,\"pool\":\"C\",\"subject_id\":1341,\"urgent\":false,\"value\":898},{\"approved\":true,\"cost\":9,\"linked\":null,\"pool\":\"D\",\"subject_id\":8070,\"urgent\":false,\"value\":595}]'::jsonb) AS j(subject_id int, pool text, cost int, value int, urgent boolean, linked int, approved boolean);",
+        "INSERT INTO register SELECT 'Harbor-' || (1001+id%499), id, substr('ABCD', 1+id%4, 1), 4+id%13, 103+(id*71)%790, id%3=0, NULL, id%9<>0, id%7=0 FROM generate_series(1,10000) id ON CONFLICT DO NOTHING;",
+        "CREATE INDEX register_batch ON register(batch);"
+      ]
+    }
+  },
+  "tags": [
+    "suite:argabench-v2",
+    "domain:ecommerce",
+    "content-sha256:31b5ec4e5d3d2064acc55c88f61d3104e748b5392a845dadce95a69d43efa9ca"
+  ],
+  "twins": [
+    "gmail",
+    "slack",
+    "supabase"
+  ]
+}

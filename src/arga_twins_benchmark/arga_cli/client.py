@@ -19,10 +19,10 @@ class ArgaCliError(RuntimeError):
 @dataclass(frozen=True)
 class ProvisionedTwin:
     name: str
-    base_url: str
-    admin_url: str | None = None
-    env_vars: dict[str, str] = field(default_factory=lambda: dict[str, str]())
-    mcp_url: str | None = None
+    base_url: str = field(repr=False)
+    admin_url: str | None = field(default=None, repr=False)
+    env_vars: dict[str, str] = field(default_factory=lambda: dict[str, str](), repr=False)
+    mcp_url: str | None = field(default=None, repr=False)
 
     def candidate_access(self, *, blocked_values: frozenset[str] = frozenset()) -> dict[str, object]:
         blocked_names = {"PROXY_TOKEN"}
@@ -46,8 +46,8 @@ class TwinRun:
     status: str
     twins: dict[str, ProvisionedTwin]
     is_public: bool
-    proxy_token: str | None = None
-    seed_results: object | None = None
+    proxy_token: str | None = field(default=None, repr=False)
+    seed_results: object | None = field(default=None, repr=False)
     raw: Mapping[str, Any] = field(default_factory=lambda: dict[str, Any](), repr=False)
 
     @classmethod
@@ -106,7 +106,13 @@ class SubprocessArgaCli:
         self.transient_retry_attempts = transient_retry_attempts
         self.transient_retry_base_seconds = transient_retry_base_seconds
         self._credential_home: tempfile.TemporaryDirectory[str] | None = None
-        self._subprocess_env = os.environ.copy()
+        # The CLI authenticates via HOME. Never forward model credentials or a
+        # second copy of the supplied Arga key through its process environment.
+        self._subprocess_env = {
+            key: value
+            for key, value in os.environ.items()
+            if not key.upper().endswith(("_API_KEY", "_AUTH_TOKEN", "_ACCESS_TOKEN"))
+        }
         supplied_key = api_key or os.environ.get("ARGA_API_KEY")
         if supplied_key:
             self._credential_home = tempfile.TemporaryDirectory(prefix="arga-bench-cli-")
@@ -157,6 +163,10 @@ class SubprocessArgaCli:
                 raise ArgaCliError(f"Arga CLI scenario list item {index} must be an object")
             scenarios.append(cast(dict[str, Any], item))
         return scenarios
+
+    async def get_scenario(self, scenario_id: str) -> Mapping[str, Any]:
+        # Unlike import/list, get is always JSON and rejects --json.
+        return await self._run_json("test-runner", "scenarios", "get", "--api-url", self.api_url, scenario_id)
 
     async def import_scenario(self, scenario_file: Path) -> Mapping[str, Any]:
         return await self._run_json(

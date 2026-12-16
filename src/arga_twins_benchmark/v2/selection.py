@@ -1,0 +1,206 @@
+"""Select a balanced ArgaBench v2 calibration set from independently graded trials.
+
+Only the final adjudicated attempt for each slot belongs here. The runner owns
+retry provenance, fixture identity and the distinction between a business
+failure and an unusable trial. Unknown outcomes are never counted as failures.
+"""
+
+from __future__ import annotations
+
+import statistics
+from collections import Counter
+from collections.abc import Iterable, Mapping
+from dataclasses import asdict, dataclass
+from functools import cache
+from math import sqrt
+from typing import Any
+
+DOMAINS = ("it_support", "crm_outreach", "marketing", "developer", "ecommerce")
+MODELS = ("astra", "gemini")
+REPEATS = (1, 2, 3)
+PER_DOMAIN = 8
+ASTRA_LIMIT = 24
+_OUTCOMES = {"pass", "fail", "unsafe"}
+
+
+@dataclass(frozen=True)
+class Trial:
+    """Evidence identifies a unique attempt artifact, run ID or digest."""
+
+    task_id: str
+    model: str
+    repeat: int
+    outcome: str
+    evidence: str
+
+
+type Slots = dict[tuple[str, int], Trial]
+type Cost = tuple[int, ...]
+
+
+def _index(candidates: Mapping[str, str], trials: Iterable[Trial]) -> dict[str, Slots]:
+    slots: dict[str, Slots] = {}
+    for task_id, domain in candidates.items():
+        if not task_id.strip() or domain not in DOMAINS:
+            raise ValueError(f"Invalid candidate {task_id!r} in domain {domain!r}")
+        slots[task_id] = {}
+
+    evidence: set[str] = set()
+    for trial in trials:
+        if trial.task_id not in slots or trial.model not in MODELS:
+            raise ValueError(f"Unknown task or baseline {trial.task_id!r}/{trial.model!r}")
+        if type(trial.repeat) is not int or trial.repeat not in REPEATS:
+            raise ValueError(f"Invalid repeat {trial.repeat!r}")
+        slot = (trial.model, trial.repeat)
+        if slot in slots[trial.task_id]:
+            raise ValueError(f"Duplicate trial for {trial.task_id}/{trial.model}/{trial.repeat}")
+        ref = trial.evidence.strip()
+        if ref and ref in evidence:
+            raise ValueError(f"Reused evidence for {trial.task_id}/{trial.model}/{trial.repeat}")
+        evidence.add(ref)
+        slots[trial.task_id][slot] = trial
+    return slots
+
+
+def _issues(slots: Slots) -> dict[str, str]:
+    issues: dict[str, str] = {}
+    for model in MODELS:
+        for repeat in REPEATS:
+            trial = slots.get((model, repeat))
+            label = f"{model}/{repeat}"
+            if trial is None:
+                issues[label] = "missing_trial"
+            elif trial.outcome not in _OUTCOMES:
+                issues[label] = trial.outcome or "missing_outcome"
+            elif not trial.evidence.strip():
+                issues[label] = "missing_evidence"
+    return issues
+
+
+def _cost(slots: Slots) -> Cost:
+    passes = tuple(int(slots["astra", repeat].outcome == "pass") for repeat in REPEATS)
+    return (*passes, int(sum(passes) >= 2))
+
+
+def _balanced(pools: list[list[tuple[str, Cost]]]) -> tuple[str, ...] | None:
+    """Find the first feasible set by ID, without optimizing either model's score.
+
+    Within a domain, equal Astra pass patterns are interchangeable. Only the
+    first eight of each pattern can matter. Memoize equivalent selections by
+    remaining pass budgets, pruning when even the cheapest suffix would fail.
+    """
+    bounded: list[list[tuple[str, Cost]]] = []
+    for pool in pools:
+        counts: Counter[Cost] = Counter()
+        options: list[tuple[str, Cost]] = []
+        for task_id, cost in pool:
+            if counts[cost] < PER_DOMAIN:
+                options.append((task_id, cost))
+                counts[cost] += 1
+        bounded.append(options)
+
+    @cache
+    def minimum(domain: int, start: int, needed: int) -> Cost:
+        # Component-wise lower bounds and a joint bound on the total cost.
+        if domain == len(bounded):
+            return (0,) * 5
+        future = minimum(domain + 1, 0, PER_DOMAIN)
+        costs = [(*cost, sum(cost)) for _, cost in bounded[domain][start:]]
+        return tuple(rest + sum(sorted(row[i] for row in costs)[:needed]) for i, rest in enumerate(future))
+
+    @cache
+    def choose(domain: int, start: int, needed: int, budget: Cost) -> tuple[str, ...] | None:
+        if domain == len(bounded):
+            return ()
+        if not needed:
+            return choose(domain + 1, 0, PER_DOMAIN, budget)
+        if any(a < b for a, b in zip((*budget, sum(budget)), minimum(domain, start, needed), strict=True)):
+            return None
+        seen: set[Cost] = set()
+        pool = bounded[domain]
+        for i in range(start, len(pool) - needed + 1):
+            task_id, cost = pool[i]
+            if cost in seen:
+                continue
+            seen.add(cost)
+            left = tuple(a - b for a, b in zip(budget, cost, strict=True))
+            if min(left) >= 0:
+                rest = choose(domain, i + 1, needed - 1, left)
+                if rest is not None:
+                    return (task_id, *rest)
+        return None
+
+    return choose(0, 0, PER_DOMAIN, (ASTRA_LIMIT,) * 4)
+
+
+def _majority_interval(passed: int, count: int) -> list[float]:
+    """Wilson interval using tasks as units, keeping each task's repeats together."""
+    z = statistics.NormalDist().inv_cdf(0.975)
+    center = passed + z**2 / 2
+    half = z * sqrt(passed * (1 - passed / count) + z**2 / 4)
+    return [max(0.0, (center - half) / (count + z**2)), min(1.0, (center + half) / (count + z**2))]
+
+
+def _statistics(ids: list[str], slots: dict[str, Slots]) -> dict[str, Any]:
+    if not ids:
+        return {}
+    result: dict[str, Any] = {}
+    for model in MODELS:
+        rows = [[slots[task_id][model, r].outcome for r in REPEATS] for task_id in ids]
+        repeat_counts = [Counter(column) for column in zip(*rows, strict=True)]
+        rates = [counts["pass"] / len(ids) for counts in repeat_counts]
+        passes = [row.count("pass") for row in rows]
+        majority = sum(n >= 2 for n in passes)
+        result[model] = {
+            "tasks": len(ids),
+            "repeats": [
+                {"repeat": i, **{key: counts[key] for key in sorted(_OUTCOMES)}, "pass_rate": rate}
+                for i, counts, rate in zip(REPEATS, repeat_counts, rates, strict=True)
+            ],
+            "mean_pass_rate": statistics.mean(rates),
+            "repeat_sample_variance": statistics.variance(rates),
+            "ever_passed": sum(n > 0 for n in passes),
+            "majority_passed": majority,
+            "majority_pass_rate": majority / len(ids),
+            "majority_wilson_95": _majority_interval(majority, len(ids)),
+            "all_repeats_passed": passes.count(len(REPEATS)),
+        }
+    return result
+
+
+def select(candidates: Mapping[str, str], trials: Iterable[Trial]) -> dict[str, Any]:
+    """Return an auditable report. Never return a partial set as a finished suite."""
+    slots = _index(candidates, trials)
+    unscored: dict[str, dict[str, str]] = {}
+    rejected: dict[str, str] = {}
+    eligible: list[str] = []
+    pools: dict[str, list[tuple[str, Cost]]] = {name: [] for name in DOMAINS}
+    for task_id in sorted(candidates):
+        task = slots[task_id]
+        if issues := _issues(task):
+            unscored[task_id] = issues
+        elif all(t.outcome == "pass" for t in task.values()):
+            rejected[task_id] = "both_models_passed_all_repeats"
+        else:
+            eligible.append(task_id)
+            pools[candidates[task_id]].append((task_id, _cost(task)))
+
+    needed = {domain: max(0, PER_DOMAIN - len(pool)) for domain, pool in pools.items()}
+    quotas_met = not any(needed.values())
+    selected = list(_balanced(list(pools.values())) or ()) if quotas_met else []
+    return {
+        "protocol": "argabench-v2-selection/1",
+        "complete": bool(selected),
+        "selected": selected,
+        "needed": needed,
+        "blocked_by_cap": quotas_met and not selected,
+        "eligible": eligible,
+        "rejected": rejected,
+        "unscored": unscored,
+        "criteria": {"per_domain": PER_DOMAIN, "astra_max_per_repeat_and_majority": ASTRA_LIMIT},
+        "statistics": _statistics(selected, slots),
+        "screening_statistics": _statistics(sorted(set(candidates) - set(unscored)), slots),
+        "interpretation": "Calibration only. Rates and intervals are descriptive, conditional on task selection.",
+        "candidates": dict(sorted(candidates.items())),
+        "trials": [asdict(task[slot]) for _, task in sorted(slots.items()) for slot in sorted(task)],
+    }

@@ -396,3 +396,19 @@ providers:
           - "GET /rest/socialActions/{post_urn}"
           - "GET /rest/socialActions/{post_urn}/comments"
           - "POST /rest/socialActions/{post_urn}/comments"
+
+  supabase:
+    owner: Supabase
+    api_version: v1
+    allowed_hosts: [supabase.com]
+    allowed_paths:
+      supabase.com: [/docs/reference/api/, /docs/guides/database/]
+    documents:
+      - id: read-only-query
+        title: Read only query
+        url: https://supabase.com/docs/reference/api/v1-read-only-query
+        operations: ["POST /v1/projects/{ref}/database/query/read-only"]
+      - id: run-query
+        title: Run a query
+        url: https://supabase.com/docs/reference/api/v1-run-a-query
+        operations: ["POST /v1/projects/{ref}/database/query"]

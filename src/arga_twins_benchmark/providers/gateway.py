@@ -1063,6 +1063,7 @@ def provider_request_headers(provider: str, env: Mapping[str, str] | None = None
 
 
 _PROVIDER_ENV_KEYS: Final[dict[str, tuple[str, ...]]] = {
+    "supabase": ("SUPABASE_ACCESS_TOKEN",),
     "github": ("GITHUB_TOKEN", "GH_TOKEN"),
     "gitlab": ("GITLAB_TOKEN", "GITLAB_PRIVATE_TOKEN"),
     "gmail": ("GMAIL_TOKEN", "GMAIL_ACCESS_TOKEN", "GOOGLE_ACCESS_TOKEN", "GOOGLE_OAUTH_ACCESS_TOKEN"),

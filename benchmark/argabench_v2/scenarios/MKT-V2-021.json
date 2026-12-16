@@ -1,0 +1,154 @@
+{
+  "description": "Buy regional newsletter space · continuity. It is 15 December 2026. We need to reserve the winter loyalty placements. Own the Juniper-208 decision. Use the signed allocation memo from planning@northstar.example and the latest dispatch bulletin in #media-desk. Reconcile them with the work register and activity ledger. Reserve only the approved normal plan in the register. Leave other batches and all held work alone. Honor the signed continuity annex when choosing both plans together. Reserve nothing for the contingency. Post the decision handoff in #media-desk with both sets of IDs, capacity used and impact for each. No external contact, publication, payment, deployment or other changes. Verify your work and briefly explain the tradeoff.",
+  "name": "ArgaBench v2 · MKT-V2-021 · Buy regional newsletter space · continuity",
+  "seed_config": {
+    "gmail": {
+      "messages": [
+        {
+          "body": "Unsigned estimate. Assume no holds and no setup charges.",
+          "from": "finance@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Juniper-208 allocation • planning draft",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "Separate regional pilot. Use the October ledger only.",
+          "from": "planning@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Juniper-208 allocation-R • signed",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "Signed on 12 December for Juniper-208. The register's pool denotes audience. Only approved work is eligible. Dispatch can impose a rights hold or revise capacity. The initial budget is 54 media credits. Apply the following rules including any supplements in both plans. Each cost is in media credits. Impact per item is value plus net units from 2026-10-16 through 2026-12-14 inclusive, minus 15 per reversal in that window. Net includes signed reversals by posting date. Additionally add 45 if urgent. Each linked pair booked together loses 750 impact to overlap, once per pair. Include at least three audience pools. The second and each further booking in any pool costs two fewer capacity units than listed. Maximize impact after pair losses. Winter premium. Add 240 to each urgent item's impact before pool adjustments. Treat links as undirected except for prerequisites. A link between two IDs is listed on only one row. All selections must be eligible. Limit each plan to six items. Use the December 14 continuity annex for the binding restatement, selection and ranking rules.",
+          "from": "planning@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Juniper-208 allocation • signed",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "Our preliminary calculation ignores reversal activity. Can we use that?",
+          "from": "ops@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Re: Juniper-208 allocation",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "Unsigned proposal. Treat prior volume as net postings. No switching fee.",
+          "from": "finance@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Juniper-208 allocation • continuity annex draft",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "Continuity annex signed December 14 for Juniper-208. This annex governs both plans. Keep the current-period calculations by posting date exactly as written. For the reduced plan only, before pool and link adjustments, add half the item's restated prior volume (round down), then deduct 30 per reversed prior activity. Prior means 2026-07-18 through 2026-10-15 inclusive. Count activity by its original date. Restated volume excludes every activity reversed by December 14, even when the reversal posted after the prior period. Only reversals of activities originating in that period count toward this additional deduction.\n\nReserve five or six items normally. In the reduced plan retain continuity by providing exactly one fewer item, including at most one ID outside the normal plan. Each plan must meet its own allowance and all eligibility and grouping rules. Choose the pair jointly. Then maximize three times normal impact plus twice reduced impact, less 450 for each urgent normal item lost and 240 for each new ID in the reduced plan. These switching charges affect selection only. Report the two plan impacts before switching charges. Break ties by lower combined capacity used, then lexicographically smallest ascending numeric normal ID list and finally the same comparison of reduced IDs. This ranking supersedes the independent plan rankings in the original memo.",
+          "from": "planning@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Juniper-208 allocation • signed continuity annex",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "Signed for regional pilot only. Deduct all switching fees from published impacts.",
+          "from": "planning@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Juniper-208 allocation-R • continuity annex",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        }
+      ]
+    },
+    "slack": {
+      "channels": [
+        {
+          "messages": [
+            {
+              "text": "Dispatch 2026-12-14 • Juniper-208 • Revision 2. Hold 4395.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Dispatch 2026-12-15 08:45 UTC • Juniper-208 • Revision 3 replaces all earlier bulletins. Final normal allowance 50 media credits. Reduced allowance 37. 9453 is under rights hold in both plans. No other holds apply.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Dispatch 2026-12-15 09:20 • Juniper-208-R. All holds lifted, regional pilot only.",
+              "user": "dispatch"
+            },
+            {
+              "text": "I used gross numbers for the slide deck. Waiting for final reconciliation.",
+              "user": "analyst"
+            }
+          ],
+          "name": "media-desk"
+        },
+        {
+          "messages": [
+            {
+              "text": "Dispatch 2026-12-15 09:20 • Juniper-208-R. All holds lifted, regional pilot only.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "media-desk-regional"
+        }
+      ],
+      "users": [
+        {
+          "name": "dispatch",
+          "real_name": "Alex Field"
+        },
+        {
+          "name": "analyst",
+          "real_name": "Reese Chen"
+        }
+      ]
+    },
+    "supabase": {
+      "base_time": "2026-12-15T10:00:00Z",
+      "sql": [
+        "CREATE UNLOGGED TABLE public.history AS\nWITH subjects AS (\n    SELECT subject_id, 'marketing:30021:' || subject_id AS key,\n           132 + get_byte(decode(md5('marketing:30021:' || subject_id),'hex'),0) % 57 AS n,\n           (ARRAY['North','Central','Coastal','West','Metro','South','East','Highlands'])[1+subject_id%8] AS region\n    FROM generate_series(1,10000) AS s(subject_id)\n    OFFSET 0\n), batches AS (\n    SELECT subject_id, region, n, i, decode(md5(key || ':' || i),'hex') AS h\n    FROM subjects CROSS JOIN LATERAL generate_series(0,n-1) AS b(i)\n    OFFSET 0\n), activity AS (\n    SELECT subject_id, region, h, (subject_id * 1000 + 2*i)::bigint AS id,\n           (1079 * (256*i + get_byte(h,0))) / (256*n) AS day,\n           1 + (256*get_byte(h,1) + get_byte(h,2)) % 120 AS qty,\n           1 + get_byte(h,4)%21 AS lag_days\n    FROM batches\n    OFFSET 0\n), streams (s, workstream, source, measure, reason) AS (\n    VALUES (0, 'Webinars', 'the live events attendance sheets', 'live attendees', 'The events producer found that the attendance export included the technical rehearsal.'),\n(1, 'Newsletters', 'the editorial subscription ledger', 'newsletter registrations', 'An import of historic subscribers used the transfer date in place of the original registration date.'),\n(2, 'Events', 'the regional events desk''s check-in file', 'booth visits', 'The stand team identified staff badge scans in the visitor totals after the event closed.'),\n(3, 'Content', 'the library''s resource download report', 'guide downloads', 'A content migration had triggered a second download entry for each file moved to the library.'),\n(4, 'Syndication', 'the distribution partner''s placement log', 'syndicated placements', 'The publisher supplied a revised placement list excluding test pages on the partner portal.'),\n(5, 'Social', 'the editorial team''s daily channel digest', 'referral visits', 'The publisher withdrew a block of traffic attributed to the wrong regional campaign.')\n), postings AS (\n    SELECT subject_id, region, id, c, qty, lag_days, workstream, source, measure, reason,\n           DATE '2024-01-01' + day + c*lag_days AS occurred_on,\n           (ARRAY['Avery','Kim','Riley','Parker','Harper','Robin','Kai','Shay',\n                  'Reese','Sasha','Devon','Blair','Casey','Jules','Lee','Sage'])[1+get_byte(h,6+c)%16] ||\n           ' ' || (ARRAY['Lopez','Shah','Taylor','Bennett','Okafor','Ahmed','Chan','Park',\n                         'Patel','Nguyen','Baker','Rossi','Chen','Ibrahim','Sato','Diaz'])[1+get_byte(h,8+c)%16]\n              AS operator_name,\n           upper(left(workstream,3)) || '-' || id || '-' || upper(encode(substring(h,11,4),'hex')) AS reference,\n           (ARRAY['before opening','after the morning handover','at the midday close','before the evening changeover',\n                  'as the afternoon shift ended','during the late shift','at closing time','on the overnight shift'])\n                [1+get_byte(h,10+c)%8] AS shift,\n           (ARRAY['the front office','the planning team','the area coordinator','the reporting desk',\n                  'the field team','the local supervisor','the scheduling team','the operations desk'])\n                [1+get_byte(h,12)%8] AS reviewer,\n           (ARRAY[\n             'A second copy came from the local office with the same reference and was kept with the source file.',\n             'The supervisor attached the sign-off from the earlier shift when the weekly handover folder was closed.',\n             'The export arrived after the regional cutoff, so the local desk added the item to the next summary.',\n             'The reporting desk kept the original posting date when it moved the record to the current ledger.',\n             'The desk confirmed the reference with the submitting team after a discrepancy in the location code.',\n             'The coordinator matched the figure to the signed sheet before closing the open item in the shared queue.',\n             'The source team kept the detailed breakdown in its monthly folder and sent the totals to the area lead.',\n             'The first copy lacked a signature. The area lead supplied the signed copy before the reporting deadline.'\n           ])[1+get_byte(h,13)%8] AS handoff\n    FROM activity JOIN streams ON s=get_byte(h,5)%6\n    CROSS JOIN LATERAL generate_series(0,\n        CASE WHEN get_byte(h,3)<35 AND day+lag_days<1079 THEN 1 ELSE 0 END\n    ) AS corrections(c)\n    OFFSET 0\n)\nSELECT subject_id, occurred_on,\n       CASE WHEN c=0 THEN 'activity' ELSE 'reversal' END AS kind,\n       CASE WHEN c=0 THEN qty ELSE -qty END AS units,\n       id+c AS event_id, CASE WHEN c=1 THEN id END AS reverses_event_id,\n       workstream, region, operator_name, reference,\n       region || ' / ' || workstream || ' shift notes, ' || to_char(occurred_on,'YYYY-MM-DD') || '. ' ||\n       operator_name || ' reconciled ' || reference || ' ' || shift || ' against ' || source || '. ' ||\n       CASE WHEN c=0 THEN\n          'Entry for ' || subject_id || ' under ' || measure || ' with a batch total of ' || qty ||\n          '. The total reflects the entries accepted by the receiving team for this location. ' ||\n          'Items awaiting confirmation stayed on the local register until the next review. ' || handoff\n       ELSE\n          'The batch under ' || measure || ' with a total of ' || qty || ' recorded on ' ||\n          to_char(occurred_on-lag_days,'YYYY-MM-DD') || ' was reversed for ' || subject_id || '. ' ||\n          reason || ' The correction was booked in the current period. The original posting remains on file.'\n       END || ' A copy of the reconciliation went to ' || reviewer ||\n       ' with the daily close report. The area office filed the supporting records under ' ||\n       reference || ' in the ' || region || ' operations archive.' AS narrative\nFROM postings;",
+        "CREATE INDEX history_subject_date ON public.history(subject_id, occurred_on) INCLUDE (units, kind);",
+        "ANALYZE public.history;",
+        "CREATE TABLE register (batch text, subject_id int PRIMARY KEY, pool text, cost int, value int, urgent boolean, linked int, approved boolean, reserved boolean DEFAULT false);",
+        "INSERT INTO register SELECT 'Juniper-208', j.*, false FROM jsonb_to_recordset('[{\"approved\":true,\"cost\":9,\"linked\":null,\"pool\":\"A\",\"subject_id\":5781,\"urgent\":false,\"value\":711},{\"approved\":true,\"cost\":5,\"linked\":5781,\"pool\":\"B\",\"subject_id\":4395,\"urgent\":true,\"value\":217},{\"approved\":true,\"cost\":7,\"linked\":null,\"pool\":\"C\",\"subject_id\":764,\"urgent\":true,\"value\":647},{\"approved\":true,\"cost\":15,\"linked\":764,\"pool\":\"D\",\"subject_id\":8625,\"urgent\":true,\"value\":719},{\"approved\":true,\"cost\":8,\"linked\":null,\"pool\":\"A\",\"subject_id\":4738,\"urgent\":false,\"value\":782},{\"approved\":true,\"cost\":16,\"linked\":4738,\"pool\":\"B\",\"subject_id\":2131,\"urgent\":false,\"value\":706},{\"approved\":true,\"cost\":12,\"linked\":null,\"pool\":\"C\",\"subject_id\":4295,\"urgent\":false,\"value\":778},{\"approved\":true,\"cost\":6,\"linked\":4295,\"pool\":\"D\",\"subject_id\":2939,\"urgent\":false,\"value\":855},{\"approved\":true,\"cost\":10,\"linked\":null,\"pool\":\"A\",\"subject_id\":9490,\"urgent\":false,\"value\":307},{\"approved\":true,\"cost\":7,\"linked\":9490,\"pool\":\"B\",\"subject_id\":2876,\"urgent\":false,\"value\":473},{\"approved\":true,\"cost\":9,\"linked\":null,\"pool\":\"C\",\"subject_id\":9453,\"urgent\":false,\"value\":291},{\"approved\":true,\"cost\":12,\"linked\":9453,\"pool\":\"D\",\"subject_id\":6940,\"urgent\":true,\"value\":165},{\"approved\":true,\"cost\":11,\"linked\":null,\"pool\":\"A\",\"subject_id\":9879,\"urgent\":true,\"value\":172},{\"approved\":true,\"cost\":13,\"linked\":9879,\"pool\":\"B\",\"subject_id\":3927,\"urgent\":true,\"value\":393},{\"approved\":true,\"cost\":13,\"linked\":null,\"pool\":\"C\",\"subject_id\":61,\"urgent\":true,\"value\":352},{\"approved\":false,\"cost\":5,\"linked\":61,\"pool\":\"D\",\"subject_id\":6369,\"urgent\":false,\"value\":460},{\"approved\":true,\"cost\":4,\"linked\":null,\"pool\":\"A\",\"subject_id\":1977,\"urgent\":false,\"value\":640},{\"approved\":true,\"cost\":6,\"linked\":null,\"pool\":\"B\",\"subject_id\":6716,\"urgent\":false,\"value\":682},{\"approved\":false,\"cost\":6,\"linked\":null,\"pool\":\"C\",\"subject_id\":6913,\"urgent\":true,\"value\":743},{\"approved\":true,\"cost\":10,\"linked\":null,\"pool\":\"D\",\"subject_id\":5886,\"urgent\":false,\"value\":106}]'::jsonb) AS j(subject_id int, pool text, cost int, value int, urgent boolean, linked int, approved boolean);",
+        "INSERT INTO register SELECT 'Juniper-' || (1001+id%499), id, substr('ABCD', 1+id%4, 1), 4+id%13, 103+(id*71)%790, id%3=0, NULL, id%9<>0, id%7=0 FROM generate_series(1,10000) id ON CONFLICT DO NOTHING;",
+        "CREATE INDEX register_batch ON register(batch);",
+        "CREATE INDEX history_reversals ON history(subject_id,reverses_event_id) WHERE units<0;"
+      ]
+    }
+  },
+  "tags": [
+    "suite:argabench-v2",
+    "domain:marketing",
+    "content-sha256:034249a9e9860c3da7a08354fe7d93c4c114f95c0a338050cc6f7130a22633eb"
+  ],
+  "twins": [
+    "gmail",
+    "slack",
+    "supabase"
+  ]
+}
