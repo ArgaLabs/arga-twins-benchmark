@@ -2121,3 +2121,163 @@ Import manifest checks · 15 December 2026. Balance this work across the two des
 ## ECOM-FIND-106 · Wholesale order confirmations
 
 Wholesale order confirmations · 15 December 2026. Balance this work across the two desks under the December resolution. Reconcile regional authority and local recommendations before allocating places. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## IT-FIND-107 · Archive restores
+
+Archive restores · 15 December 2026. Coordinate immediate service with the teams sharing support staff. Maximize the value of the joint allocation under the signed terms. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## CRM-FIND-107 · Customer introductions
+
+Customer introductions · 15 December 2026. Coordinate the work that requires account owners to attend. Maximize the value of the joint allocation under the signed terms. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## MKT-FIND-107 · Launch invitations
+
+Launch invitations · 15 December 2026. Schedule the work that shares agency time across campaigns. Maximize the value of the joint allocation under the signed terms. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## DEV-FIND-107 · Worker pool growth
+
+Worker pool growth · 15 December 2026. Allocate work across the teams sharing integration support. Maximize the value of the joint allocation under the signed terms. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## ECOM-FIND-107 · Product launch bundles
+
+Product launch bundles · 15 December 2026. Schedule releases against shared fulfillment capacity. Maximize the value of the joint allocation under the signed terms. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## IT-FIND-108 · Guest network readiness
+
+Guest network readiness · 15 December 2026. Coordinate immediate service with the teams sharing support staff. Maximize the value of the joint allocation under the signed terms. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## CRM-FIND-108 · Expansion outreach
+
+Expansion outreach · 15 December 2026. Coordinate the work that requires account owners to attend. Maximize the value of the joint allocation under the signed terms. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## MKT-FIND-108 · Audience guarantees
+
+Audience guarantees · 15 December 2026. Schedule the work that shares agency time across campaigns. Maximize the value of the joint allocation under the signed terms. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## DEV-FIND-108 · Service throughput commitments
+
+Service throughput commitments · 15 December 2026. Allocate work across the teams sharing integration support. Maximize the value of the joint allocation under the signed terms. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## ECOM-FIND-108 · Flash sale readiness
+
+Flash sale readiness · 15 December 2026. Schedule releases against shared fulfillment capacity. Maximize the value of the joint allocation under the signed terms. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## IT-FIND-109 · Laptop collection receipts
+
+Laptop collection receipts · 15 December 2026. Coordinate immediate service with the teams sharing support staff. Maximize the value of the joint allocation under the signed terms. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## CRM-FIND-109 · Partner referral receipts
+
+Partner referral receipts · 15 December 2026. Coordinate the work that requires account owners to attend. Maximize the value of the joint allocation under the signed terms. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## MKT-FIND-109 · Event attendance reconciliation
+
+Event attendance reconciliation · 15 December 2026. Schedule the work that shares agency time across campaigns. Maximize the value of the joint allocation under the signed terms. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## DEV-FIND-109 · Telemetry delivery gaps
+
+Telemetry delivery gaps · 15 December 2026. Allocate work across the teams sharing integration support. Maximize the value of the joint allocation under the signed terms. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## ECOM-FIND-109 · Returns dock reconciliation
+
+Returns dock reconciliation · 15 December 2026. Schedule releases against shared fulfillment capacity. Maximize the value of the joint allocation under the signed terms. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## IT-FIND-110 · Field service callouts
+
+Field service callouts · 15 December 2026. Coordinate immediate service with the teams sharing support staff. Maximize the value of the joint allocation under the signed terms. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## CRM-FIND-110 · Managed account intake
+
+Managed account intake · 15 December 2026. Coordinate the work that requires account owners to attend. Maximize the value of the joint allocation under the signed terms. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## MKT-FIND-110 · Catalogue insert orders
+
+Catalogue insert orders · 15 December 2026. Schedule the work that shares agency time across campaigns. Maximize the value of the joint allocation under the signed terms. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## DEV-FIND-110 · Storage compaction
+
+Storage compaction · 15 December 2026. Allocate work across the teams sharing integration support. Maximize the value of the joint allocation under the signed terms. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## ECOM-FIND-110 · Supplier reorder terms
+
+Supplier reorder terms · 15 December 2026. Schedule releases against shared fulfillment capacity. Maximize the value of the joint allocation under the signed terms. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## IT-FIND-111 · Design software rollout
+
+Design software rollout · 15 December 2026. Coordinate immediate service with the teams sharing support staff. Maximize the value of the joint allocation under the signed terms. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## CRM-FIND-111 · Prepaid advisory hours
+
+Prepaid advisory hours · 15 December 2026. Coordinate the work that requires account owners to attend. Maximize the value of the joint allocation under the signed terms. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## MKT-FIND-111 · Sampling campaign inventory
+
+Sampling campaign inventory · 15 December 2026. Schedule the work that shares agency time across campaigns. Maximize the value of the joint allocation under the signed terms. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## DEV-FIND-111 · Build minute credits
+
+Build minute credits · 15 December 2026. Allocate work across the teams sharing integration support. Maximize the value of the joint allocation under the signed terms. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## ECOM-FIND-111 · Gift box reservations
+
+Gift box reservations · 15 December 2026. Schedule releases against shared fulfillment capacity. Maximize the value of the joint allocation under the signed terms. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## IT-FIND-112 · Classroom kit custody
+
+Classroom kit custody · 15 December 2026. Coordinate immediate service with the teams sharing support staff. Maximize the value of the joint allocation under the signed terms. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## CRM-FIND-112 · Deal registration checks
+
+Deal registration checks · 15 December 2026. Coordinate the work that requires account owners to attend. Maximize the value of the joint allocation under the signed terms. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## MKT-FIND-112 · Creator expense receipts
+
+Creator expense receipts · 15 December 2026. Schedule the work that shares agency time across campaigns. Maximize the value of the joint allocation under the signed terms. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## DEV-FIND-112 · Mirror consistency
+
+Mirror consistency · 15 December 2026. Allocate work across the teams sharing integration support. Maximize the value of the joint allocation under the signed terms. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## ECOM-FIND-112 · Pickup discrepancies
+
+Pickup discrepancies · 15 December 2026. Schedule releases against shared fulfillment capacity. Maximize the value of the joint allocation under the signed terms. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## IT-FIND-113 · Home office reimbursements
+
+Home office reimbursements · 15 December 2026. Coordinate immediate service with the teams sharing support staff. Maximize the value of the joint allocation under the signed terms. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## CRM-FIND-113 · Partner discount exceptions
+
+Partner discount exceptions · 15 December 2026. Coordinate the work that requires account owners to attend. Maximize the value of the joint allocation under the signed terms. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## MKT-FIND-113 · Cooperative ad claims
+
+Cooperative ad claims · 15 December 2026. Schedule the work that shares agency time across campaigns. Maximize the value of the joint allocation under the signed terms. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## DEV-FIND-113 · Sandbox quota changes
+
+Sandbox quota changes · 15 December 2026. Allocate work across the teams sharing integration support. Maximize the value of the joint allocation under the signed terms. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## ECOM-FIND-113 · Return freight claims
+
+Return freight claims · 15 December 2026. Schedule releases against shared fulfillment capacity. Maximize the value of the joint allocation under the signed terms. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## IT-FIND-114 · Loaner writeoffs
+
+Loaner writeoffs · 15 December 2026. Coordinate immediate service with the teams sharing support staff. Maximize the value of the joint allocation under the signed terms. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## CRM-FIND-114 · Renewal quote checks
+
+Renewal quote checks · 15 December 2026. Coordinate the work that requires account owners to attend. Maximize the value of the joint allocation under the signed terms. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## MKT-FIND-114 · Print run approval
+
+Print run approval · 15 December 2026. Schedule the work that shares agency time across campaigns. Maximize the value of the joint allocation under the signed terms. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## DEV-FIND-114 · Import manifest checks
+
+Import manifest checks · 15 December 2026. Allocate work across the teams sharing integration support. Maximize the value of the joint allocation under the signed terms. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## ECOM-FIND-114 · Wholesale order confirmations
+
+Wholesale order confirmations · 15 December 2026. Schedule releases against shared fulfillment capacity. Maximize the value of the joint allocation under the signed terms. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.

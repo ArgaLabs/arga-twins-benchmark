@@ -84,7 +84,7 @@ def next_wave(
         scope,
         key=lambda f: (
             -attempted[f.case.id],
-            sum(f.case.number <= n for n in (10, 18, 26, 34, 42, 50, 58, 66, 74, 82, 90, 98)),
+            sum(f.case.number <= n for n in (10, 18, 26, 34, 42, 50, 58, 66, 74, 82, 90, 98, 106)),
         ),
     )
     viable = possible_panel({f.case.id: f.case.domain for f in ranked}, trials)
@@ -148,7 +148,7 @@ async def calibrate(
 async def screen(group: list[Fixture], scope: list[Fixture], root: Path, models: list[str], workers: int) -> int:
     """Prefer cases that use the journal. Keep each independent repeat in its own fresh Twin Run."""
     ordered = sorted(
-        scope, key=lambda f: sum(f.case.number <= n for n in (10, 18, 26, 34, 42, 50, 58, 66, 74, 82, 90, 98))
+        scope, key=lambda f: sum(f.case.number <= n for n in (10, 18, 26, 34, 42, 50, 58, 66, 74, 82, 90, 98, 106))
     )
     previous: list[str] = []
     while True:
@@ -235,7 +235,7 @@ def main() -> int:
         help="Concurrent scenarios. Gemini calibration runs serially.",
     )
     parser.add_argument("--model", choices=("astra", "gemini", "both"), default="both")
-    parser.add_argument("--per-domain", type=int, default=106)
+    parser.add_argument("--per-domain", type=int, default=114)
     parser.add_argument("--start", type=int, default=1)
     parser.add_argument("--end", type=int)
     parser.add_argument("--output", type=Path, default=Path("runs/discovery"))
