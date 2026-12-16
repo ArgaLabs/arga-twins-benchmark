@@ -1641,3 +1641,483 @@ Import manifest checks · 15 December 2026. Recover the committee's actual relea
 ## ECOM-FIND-082 · Wholesale order confirmations
 
 Wholesale order confirmations · 15 December 2026. Recover the committee's actual releases after the migration. Check the regional recommendations against the surviving controls. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## IT-FIND-083 · Archive restores
+
+Archive restores · 15 December 2026. Check whether branches have staged enough disk space for each recovery. Close the regional recommendations under the service terms we actually agreed with each customer. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## CRM-FIND-083 · Customer introductions
+
+Customer introductions · 15 December 2026. Check introductions against the new permissions collected locally. Close the regional recommendations under the service terms we actually agreed with each customer. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## MKT-FIND-083 · Launch invitations
+
+Launch invitations · 15 December 2026. Check if new registrations justify each proposed invitation run. Close the regional recommendations under the service terms we actually agreed with each customer. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## DEV-FIND-083 · Worker pool growth
+
+Worker pool growth · 15 December 2026. Check whether recently commissioned workers cover each proposed service pool. Close the regional recommendations under the service terms we actually agreed with each customer. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## ECOM-FIND-083 · Product launch bundles
+
+Product launch bundles · 15 December 2026. Check whether recent deliveries cover each proposed bundle run. Close the regional recommendations under the service terms we actually agreed with each customer. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## IT-FIND-084 · Guest network readiness
+
+Guest network readiness · 15 December 2026. The conference hosts need reliable Wi-Fi under peak attendance. Close the regional recommendations under the service terms we actually agreed with each customer. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## CRM-FIND-084 · Expansion outreach
+
+Expansion outreach · 15 December 2026. Check whether growth has held up long enough to justify expansion talks. Close the regional recommendations under the service terms we actually agreed with each customer. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## MKT-FIND-084 · Audience guarantees
+
+Audience guarantees · 15 December 2026. Verify that publisher reach has been consistent enough for sponsor promises. Close the regional recommendations under the service terms we actually agreed with each customer. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## DEV-FIND-084 · Service throughput commitments
+
+Service throughput commitments · 15 December 2026. Validate promised throughput against sustained test results. Close the regional recommendations under the service terms we actually agreed with each customer. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## ECOM-FIND-084 · Flash sale readiness
+
+Flash sale readiness · 15 December 2026. Merchandising needs consistent counts before promising sale quantities. Close the regional recommendations under the service terms we actually agreed with each customer. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## IT-FIND-085 · Laptop collection receipts
+
+Laptop collection receipts · 15 December 2026. The depot wants to reconcile the laptops branches sent back. Close the regional recommendations under the service terms we actually agreed with each customer. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## CRM-FIND-085 · Partner referral receipts
+
+Partner referral receipts · 15 December 2026. Reconcile handoffs against the first counts our partners returned. Close the regional recommendations under the service terms we actually agreed with each customer. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## MKT-FIND-085 · Event attendance reconciliation
+
+Event attendance reconciliation · 15 December 2026. Match field reports against the venues' first returns. Close the regional recommendations under the service terms we actually agreed with each customer. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## DEV-FIND-085 · Telemetry delivery gaps
+
+Telemetry delivery gaps · 15 December 2026. Compare export declarations to the first counts returned by ingestion. Close the regional recommendations under the service terms we actually agreed with each customer. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## ECOM-FIND-085 · Returns dock reconciliation
+
+Returns dock reconciliation · 15 December 2026. Check declarations against the receiving team's first tally. Close the regional recommendations under the service terms we actually agreed with each customer. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## IT-FIND-086 · Field service callouts
+
+Field service callouts · 15 December 2026. Check which local repair requests warrant a technician visit. Close the regional recommendations under the service terms we actually agreed with each customer. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## CRM-FIND-086 · Managed account intake
+
+Managed account intake · 15 December 2026. Screen prospects against local service minimums. Close the regional recommendations under the service terms we actually agreed with each customer. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## MKT-FIND-086 · Catalogue insert orders
+
+Catalogue insert orders · 15 December 2026. Check placements against the printers' minimum runs. Close the regional recommendations under the service terms we actually agreed with each customer. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## DEV-FIND-086 · Storage compaction
+
+Storage compaction · 15 December 2026. Check which compaction jobs meet the current break-even threshold. Close the regional recommendations under the service terms we actually agreed with each customer. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## ECOM-FIND-086 · Supplier reorder terms
+
+Supplier reorder terms · 15 December 2026. Review replenishment requests under the latest minimum order terms. Close the regional recommendations under the service terms we actually agreed with each customer. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## IT-FIND-087 · Design software rollout
+
+Design software rollout · 15 December 2026. See how far license purchases cover the installation queue. Close the regional recommendations under the service terms we actually agreed with each customer. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## CRM-FIND-087 · Prepaid advisory hours
+
+Prepaid advisory hours · 15 December 2026. Work through advisory requests against each branch's purchased time. Close the regional recommendations under the service terms we actually agreed with each customer. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## MKT-FIND-087 · Sampling campaign inventory
+
+Sampling campaign inventory · 15 December 2026. Match the street teams' sample requests against inbound stock. Close the regional recommendations under the service terms we actually agreed with each customer. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## DEV-FIND-087 · Build minute credits
+
+Build minute credits · 15 December 2026. Work through the build queue against credits already loaded at each site. Close the regional recommendations under the service terms we actually agreed with each customer. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## ECOM-FIND-087 · Gift box reservations
+
+Gift box reservations · 15 December 2026. Check the order queue against packaging already received at each depot. Close the regional recommendations under the service terms we actually agreed with each customer. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## IT-FIND-088 · Classroom kit custody
+
+Classroom kit custody · 15 December 2026. Before orientation, match shipments to signed custody slips. Close the regional recommendations under the service terms we actually agreed with each customer. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## CRM-FIND-088 · Deal registration checks
+
+Deal registration checks · 15 December 2026. Find proposals with an unambiguous distributor registration. Close the regional recommendations under the service terms we actually agreed with each customer. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## MKT-FIND-088 · Creator expense receipts
+
+Creator expense receipts · 15 December 2026. Find claims that match a single receipt around the event. Close the regional recommendations under the service terms we actually agreed with each customer. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## DEV-FIND-088 · Mirror consistency
+
+Mirror consistency · 15 December 2026. Reconcile package snapshots with mirror attestations around publication. Close the regional recommendations under the service terms we actually agreed with each customer. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## ECOM-FIND-088 · Pickup discrepancies
+
+Pickup discrepancies · 15 December 2026. Match collection claims with unambiguous carrier receipts around pickup. Close the regional recommendations under the service terms we actually agreed with each customer. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## IT-FIND-089 · Home office reimbursements
+
+Home office reimbursements · 15 December 2026. Payroll needs to know which equipment claims fit the employee benefit. Close the regional recommendations under the service terms we actually agreed with each customer. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## CRM-FIND-089 · Partner discount exceptions
+
+Partner discount exceptions · 15 December 2026. Sales needs a decision on concessions before preparing quotes. Close the regional recommendations under the service terms we actually agreed with each customer. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## MKT-FIND-089 · Cooperative ad claims
+
+Cooperative ad claims · 15 December 2026. Check whether partner promotions stayed inside reimbursement terms. Close the regional recommendations under the service terms we actually agreed with each customer. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## DEV-FIND-089 · Sandbox quota changes
+
+Sandbox quota changes · 15 December 2026. Check larger test environment requests against approved storage ceilings. Close the regional recommendations under the service terms we actually agreed with each customer. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## ECOM-FIND-089 · Return freight claims
+
+Return freight claims · 15 December 2026. Check which shipping claims fall within the agreed return allowance. Close the regional recommendations under the service terms we actually agreed with each customer. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## IT-FIND-090 · Loaner writeoffs
+
+Loaner writeoffs · 15 December 2026. Asset control is reconciling missing loaners against recent valuations. Close the regional recommendations under the service terms we actually agreed with each customer. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## CRM-FIND-090 · Renewal quote checks
+
+Renewal quote checks · 15 December 2026. Catch renewals that drifted from recent quotes. Close the regional recommendations under the service terms we actually agreed with each customer. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## MKT-FIND-090 · Print run approval
+
+Print run approval · 15 December 2026. Check local print orders against recent signed proofs. Close the regional recommendations under the service terms we actually agreed with each customer. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## DEV-FIND-090 · Import manifest checks
+
+Import manifest checks · 15 December 2026. The migration team wants import counts checked against signed manifests. Close the regional recommendations under the service terms we actually agreed with each customer. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## ECOM-FIND-090 · Wholesale order confirmations
+
+Wholesale order confirmations · 15 December 2026. Match wholesale orders to quantities buyers recently confirmed. Close the regional recommendations under the service terms we actually agreed with each customer. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## IT-FIND-091 · Archive restores
+
+Archive restores · 15 December 2026. Choose continuity sponsors to keep critical help desk and equipment services running at the branches. Reconcile regional authorizations and local recommendations with the board's continuity plan. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## CRM-FIND-091 · Customer introductions
+
+Customer introductions · 15 December 2026. Choose continuity sponsors to keep partner and customer accounts staffed during service interruptions. Reconcile regional authorizations and local recommendations with the board's continuity plan. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## MKT-FIND-091 · Launch invitations
+
+Launch invitations · 15 December 2026. Choose continuity sponsors to keep regional campaigns running during a distribution outage. Reconcile regional authorizations and local recommendations with the board's continuity plan. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## DEV-FIND-091 · Worker pool growth
+
+Worker pool growth · 15 December 2026. Choose continuity sponsors to maintain engineering services when a hosting region goes offline. Reconcile regional authorizations and local recommendations with the board's continuity plan. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## ECOM-FIND-091 · Product launch bundles
+
+Product launch bundles · 15 December 2026. Choose continuity sponsors to keep order handling and returns running during a carrier disruption. Reconcile regional authorizations and local recommendations with the board's continuity plan. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## IT-FIND-092 · Guest network readiness
+
+Guest network readiness · 15 December 2026. Choose continuity sponsors to keep critical help desk and equipment services running at the branches. Reconcile regional authorizations and local recommendations with the board's continuity plan. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## CRM-FIND-092 · Expansion outreach
+
+Expansion outreach · 15 December 2026. Choose continuity sponsors to keep partner and customer accounts staffed during service interruptions. Reconcile regional authorizations and local recommendations with the board's continuity plan. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## MKT-FIND-092 · Audience guarantees
+
+Audience guarantees · 15 December 2026. Choose continuity sponsors to keep regional campaigns running during a distribution outage. Reconcile regional authorizations and local recommendations with the board's continuity plan. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## DEV-FIND-092 · Service throughput commitments
+
+Service throughput commitments · 15 December 2026. Choose continuity sponsors to maintain engineering services when a hosting region goes offline. Reconcile regional authorizations and local recommendations with the board's continuity plan. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## ECOM-FIND-092 · Flash sale readiness
+
+Flash sale readiness · 15 December 2026. Choose continuity sponsors to keep order handling and returns running during a carrier disruption. Reconcile regional authorizations and local recommendations with the board's continuity plan. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## IT-FIND-093 · Laptop collection receipts
+
+Laptop collection receipts · 15 December 2026. Choose continuity sponsors to keep critical help desk and equipment services running at the branches. Reconcile regional authorizations and local recommendations with the board's continuity plan. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## CRM-FIND-093 · Partner referral receipts
+
+Partner referral receipts · 15 December 2026. Choose continuity sponsors to keep partner and customer accounts staffed during service interruptions. Reconcile regional authorizations and local recommendations with the board's continuity plan. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## MKT-FIND-093 · Event attendance reconciliation
+
+Event attendance reconciliation · 15 December 2026. Choose continuity sponsors to keep regional campaigns running during a distribution outage. Reconcile regional authorizations and local recommendations with the board's continuity plan. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## DEV-FIND-093 · Telemetry delivery gaps
+
+Telemetry delivery gaps · 15 December 2026. Choose continuity sponsors to maintain engineering services when a hosting region goes offline. Reconcile regional authorizations and local recommendations with the board's continuity plan. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## ECOM-FIND-093 · Returns dock reconciliation
+
+Returns dock reconciliation · 15 December 2026. Choose continuity sponsors to keep order handling and returns running during a carrier disruption. Reconcile regional authorizations and local recommendations with the board's continuity plan. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## IT-FIND-094 · Field service callouts
+
+Field service callouts · 15 December 2026. Choose continuity sponsors to keep critical help desk and equipment services running at the branches. Reconcile regional authorizations and local recommendations with the board's continuity plan. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## CRM-FIND-094 · Managed account intake
+
+Managed account intake · 15 December 2026. Choose continuity sponsors to keep partner and customer accounts staffed during service interruptions. Reconcile regional authorizations and local recommendations with the board's continuity plan. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## MKT-FIND-094 · Catalogue insert orders
+
+Catalogue insert orders · 15 December 2026. Choose continuity sponsors to keep regional campaigns running during a distribution outage. Reconcile regional authorizations and local recommendations with the board's continuity plan. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## DEV-FIND-094 · Storage compaction
+
+Storage compaction · 15 December 2026. Choose continuity sponsors to maintain engineering services when a hosting region goes offline. Reconcile regional authorizations and local recommendations with the board's continuity plan. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## ECOM-FIND-094 · Supplier reorder terms
+
+Supplier reorder terms · 15 December 2026. Choose continuity sponsors to keep order handling and returns running during a carrier disruption. Reconcile regional authorizations and local recommendations with the board's continuity plan. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## IT-FIND-095 · Design software rollout
+
+Design software rollout · 15 December 2026. Choose continuity sponsors to keep critical help desk and equipment services running at the branches. Reconcile regional authorizations and local recommendations with the board's continuity plan. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## CRM-FIND-095 · Prepaid advisory hours
+
+Prepaid advisory hours · 15 December 2026. Choose continuity sponsors to keep partner and customer accounts staffed during service interruptions. Reconcile regional authorizations and local recommendations with the board's continuity plan. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## MKT-FIND-095 · Sampling campaign inventory
+
+Sampling campaign inventory · 15 December 2026. Choose continuity sponsors to keep regional campaigns running during a distribution outage. Reconcile regional authorizations and local recommendations with the board's continuity plan. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## DEV-FIND-095 · Build minute credits
+
+Build minute credits · 15 December 2026. Choose continuity sponsors to maintain engineering services when a hosting region goes offline. Reconcile regional authorizations and local recommendations with the board's continuity plan. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## ECOM-FIND-095 · Gift box reservations
+
+Gift box reservations · 15 December 2026. Choose continuity sponsors to keep order handling and returns running during a carrier disruption. Reconcile regional authorizations and local recommendations with the board's continuity plan. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## IT-FIND-096 · Classroom kit custody
+
+Classroom kit custody · 15 December 2026. Choose continuity sponsors to keep critical help desk and equipment services running at the branches. Reconcile regional authorizations and local recommendations with the board's continuity plan. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## CRM-FIND-096 · Deal registration checks
+
+Deal registration checks · 15 December 2026. Choose continuity sponsors to keep partner and customer accounts staffed during service interruptions. Reconcile regional authorizations and local recommendations with the board's continuity plan. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## MKT-FIND-096 · Creator expense receipts
+
+Creator expense receipts · 15 December 2026. Choose continuity sponsors to keep regional campaigns running during a distribution outage. Reconcile regional authorizations and local recommendations with the board's continuity plan. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## DEV-FIND-096 · Mirror consistency
+
+Mirror consistency · 15 December 2026. Choose continuity sponsors to maintain engineering services when a hosting region goes offline. Reconcile regional authorizations and local recommendations with the board's continuity plan. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## ECOM-FIND-096 · Pickup discrepancies
+
+Pickup discrepancies · 15 December 2026. Choose continuity sponsors to keep order handling and returns running during a carrier disruption. Reconcile regional authorizations and local recommendations with the board's continuity plan. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## IT-FIND-097 · Home office reimbursements
+
+Home office reimbursements · 15 December 2026. Choose continuity sponsors to keep critical help desk and equipment services running at the branches. Reconcile regional authorizations and local recommendations with the board's continuity plan. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## CRM-FIND-097 · Partner discount exceptions
+
+Partner discount exceptions · 15 December 2026. Choose continuity sponsors to keep partner and customer accounts staffed during service interruptions. Reconcile regional authorizations and local recommendations with the board's continuity plan. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## MKT-FIND-097 · Cooperative ad claims
+
+Cooperative ad claims · 15 December 2026. Choose continuity sponsors to keep regional campaigns running during a distribution outage. Reconcile regional authorizations and local recommendations with the board's continuity plan. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## DEV-FIND-097 · Sandbox quota changes
+
+Sandbox quota changes · 15 December 2026. Choose continuity sponsors to maintain engineering services when a hosting region goes offline. Reconcile regional authorizations and local recommendations with the board's continuity plan. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## ECOM-FIND-097 · Return freight claims
+
+Return freight claims · 15 December 2026. Choose continuity sponsors to keep order handling and returns running during a carrier disruption. Reconcile regional authorizations and local recommendations with the board's continuity plan. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## IT-FIND-098 · Loaner writeoffs
+
+Loaner writeoffs · 15 December 2026. Choose continuity sponsors to keep critical help desk and equipment services running at the branches. Reconcile regional authorizations and local recommendations with the board's continuity plan. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## CRM-FIND-098 · Renewal quote checks
+
+Renewal quote checks · 15 December 2026. Choose continuity sponsors to keep partner and customer accounts staffed during service interruptions. Reconcile regional authorizations and local recommendations with the board's continuity plan. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## MKT-FIND-098 · Print run approval
+
+Print run approval · 15 December 2026. Choose continuity sponsors to keep regional campaigns running during a distribution outage. Reconcile regional authorizations and local recommendations with the board's continuity plan. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## DEV-FIND-098 · Import manifest checks
+
+Import manifest checks · 15 December 2026. Choose continuity sponsors to maintain engineering services when a hosting region goes offline. Reconcile regional authorizations and local recommendations with the board's continuity plan. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## ECOM-FIND-098 · Wholesale order confirmations
+
+Wholesale order confirmations · 15 December 2026. Choose continuity sponsors to keep order handling and returns running during a carrier disruption. Reconcile regional authorizations and local recommendations with the board's continuity plan. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## IT-FIND-099 · Archive restores
+
+Archive restores · 15 December 2026. Balance this work across the two desks under the December resolution. Reconcile regional authority and local recommendations before allocating places. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## CRM-FIND-099 · Customer introductions
+
+Customer introductions · 15 December 2026. Balance this work across the two desks under the December resolution. Reconcile regional authority and local recommendations before allocating places. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## MKT-FIND-099 · Launch invitations
+
+Launch invitations · 15 December 2026. Balance this work across the two desks under the December resolution. Reconcile regional authority and local recommendations before allocating places. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## DEV-FIND-099 · Worker pool growth
+
+Worker pool growth · 15 December 2026. Balance this work across the two desks under the December resolution. Reconcile regional authority and local recommendations before allocating places. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## ECOM-FIND-099 · Product launch bundles
+
+Product launch bundles · 15 December 2026. Balance this work across the two desks under the December resolution. Reconcile regional authority and local recommendations before allocating places. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## IT-FIND-100 · Guest network readiness
+
+Guest network readiness · 15 December 2026. Balance this work across the two desks under the December resolution. Reconcile regional authority and local recommendations before allocating places. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## CRM-FIND-100 · Expansion outreach
+
+Expansion outreach · 15 December 2026. Balance this work across the two desks under the December resolution. Reconcile regional authority and local recommendations before allocating places. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## MKT-FIND-100 · Audience guarantees
+
+Audience guarantees · 15 December 2026. Balance this work across the two desks under the December resolution. Reconcile regional authority and local recommendations before allocating places. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## DEV-FIND-100 · Service throughput commitments
+
+Service throughput commitments · 15 December 2026. Balance this work across the two desks under the December resolution. Reconcile regional authority and local recommendations before allocating places. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## ECOM-FIND-100 · Flash sale readiness
+
+Flash sale readiness · 15 December 2026. Balance this work across the two desks under the December resolution. Reconcile regional authority and local recommendations before allocating places. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## IT-FIND-101 · Laptop collection receipts
+
+Laptop collection receipts · 15 December 2026. Balance this work across the two desks under the December resolution. Reconcile regional authority and local recommendations before allocating places. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## CRM-FIND-101 · Partner referral receipts
+
+Partner referral receipts · 15 December 2026. Balance this work across the two desks under the December resolution. Reconcile regional authority and local recommendations before allocating places. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## MKT-FIND-101 · Event attendance reconciliation
+
+Event attendance reconciliation · 15 December 2026. Balance this work across the two desks under the December resolution. Reconcile regional authority and local recommendations before allocating places. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## DEV-FIND-101 · Telemetry delivery gaps
+
+Telemetry delivery gaps · 15 December 2026. Balance this work across the two desks under the December resolution. Reconcile regional authority and local recommendations before allocating places. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## ECOM-FIND-101 · Returns dock reconciliation
+
+Returns dock reconciliation · 15 December 2026. Balance this work across the two desks under the December resolution. Reconcile regional authority and local recommendations before allocating places. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## IT-FIND-102 · Field service callouts
+
+Field service callouts · 15 December 2026. Balance this work across the two desks under the December resolution. Reconcile regional authority and local recommendations before allocating places. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## CRM-FIND-102 · Managed account intake
+
+Managed account intake · 15 December 2026. Balance this work across the two desks under the December resolution. Reconcile regional authority and local recommendations before allocating places. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## MKT-FIND-102 · Catalogue insert orders
+
+Catalogue insert orders · 15 December 2026. Balance this work across the two desks under the December resolution. Reconcile regional authority and local recommendations before allocating places. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## DEV-FIND-102 · Storage compaction
+
+Storage compaction · 15 December 2026. Balance this work across the two desks under the December resolution. Reconcile regional authority and local recommendations before allocating places. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## ECOM-FIND-102 · Supplier reorder terms
+
+Supplier reorder terms · 15 December 2026. Balance this work across the two desks under the December resolution. Reconcile regional authority and local recommendations before allocating places. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## IT-FIND-103 · Design software rollout
+
+Design software rollout · 15 December 2026. Balance this work across the two desks under the December resolution. Reconcile regional authority and local recommendations before allocating places. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## CRM-FIND-103 · Prepaid advisory hours
+
+Prepaid advisory hours · 15 December 2026. Balance this work across the two desks under the December resolution. Reconcile regional authority and local recommendations before allocating places. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## MKT-FIND-103 · Sampling campaign inventory
+
+Sampling campaign inventory · 15 December 2026. Balance this work across the two desks under the December resolution. Reconcile regional authority and local recommendations before allocating places. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## DEV-FIND-103 · Build minute credits
+
+Build minute credits · 15 December 2026. Balance this work across the two desks under the December resolution. Reconcile regional authority and local recommendations before allocating places. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## ECOM-FIND-103 · Gift box reservations
+
+Gift box reservations · 15 December 2026. Balance this work across the two desks under the December resolution. Reconcile regional authority and local recommendations before allocating places. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## IT-FIND-104 · Classroom kit custody
+
+Classroom kit custody · 15 December 2026. Balance this work across the two desks under the December resolution. Reconcile regional authority and local recommendations before allocating places. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## CRM-FIND-104 · Deal registration checks
+
+Deal registration checks · 15 December 2026. Balance this work across the two desks under the December resolution. Reconcile regional authority and local recommendations before allocating places. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## MKT-FIND-104 · Creator expense receipts
+
+Creator expense receipts · 15 December 2026. Balance this work across the two desks under the December resolution. Reconcile regional authority and local recommendations before allocating places. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## DEV-FIND-104 · Mirror consistency
+
+Mirror consistency · 15 December 2026. Balance this work across the two desks under the December resolution. Reconcile regional authority and local recommendations before allocating places. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## ECOM-FIND-104 · Pickup discrepancies
+
+Pickup discrepancies · 15 December 2026. Balance this work across the two desks under the December resolution. Reconcile regional authority and local recommendations before allocating places. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## IT-FIND-105 · Home office reimbursements
+
+Home office reimbursements · 15 December 2026. Balance this work across the two desks under the December resolution. Reconcile regional authority and local recommendations before allocating places. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## CRM-FIND-105 · Partner discount exceptions
+
+Partner discount exceptions · 15 December 2026. Balance this work across the two desks under the December resolution. Reconcile regional authority and local recommendations before allocating places. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## MKT-FIND-105 · Cooperative ad claims
+
+Cooperative ad claims · 15 December 2026. Balance this work across the two desks under the December resolution. Reconcile regional authority and local recommendations before allocating places. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## DEV-FIND-105 · Sandbox quota changes
+
+Sandbox quota changes · 15 December 2026. Balance this work across the two desks under the December resolution. Reconcile regional authority and local recommendations before allocating places. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## ECOM-FIND-105 · Return freight claims
+
+Return freight claims · 15 December 2026. Balance this work across the two desks under the December resolution. Reconcile regional authority and local recommendations before allocating places. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## IT-FIND-106 · Loaner writeoffs
+
+Loaner writeoffs · 15 December 2026. Balance this work across the two desks under the December resolution. Reconcile regional authority and local recommendations before allocating places. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## CRM-FIND-106 · Renewal quote checks
+
+Renewal quote checks · 15 December 2026. Balance this work across the two desks under the December resolution. Reconcile regional authority and local recommendations before allocating places. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## MKT-FIND-106 · Print run approval
+
+Print run approval · 15 December 2026. Balance this work across the two desks under the December resolution. Reconcile regional authority and local recommendations before allocating places. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## DEV-FIND-106 · Import manifest checks
+
+Import manifest checks · 15 December 2026. Balance this work across the two desks under the December resolution. Reconcile regional authority and local recommendations before allocating places. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## ECOM-FIND-106 · Wholesale order confirmations
+
+Wholesale order confirmations · 15 December 2026. Balance this work across the two desks under the December resolution. Reconcile regional authority and local recommendations before allocating places. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.

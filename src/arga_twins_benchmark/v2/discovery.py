@@ -24,8 +24,20 @@ from .selection import DOMAINS
 from .surface import InvalidEnvironment, Surface
 
 
-@lru_cache(maxsize=512)
+@lru_cache(maxsize=1024)
 def _build(domain: str, number: int) -> World:
+    if number > 98:
+        from . import discovery_balance
+
+        return discovery_balance.build(domain, number)
+    if number > 90:
+        from . import discovery_continuity
+
+        return discovery_continuity.build(domain, number)
+    if number > 82:
+        from . import discovery_letters
+
+        return discovery_letters.build(domain, number)
     if number > 74:
         return discovery_reconciliation.build(domain, number)
     if number > 66:

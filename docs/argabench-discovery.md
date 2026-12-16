@@ -23,7 +23,12 @@ Each frozen world contains a mailbox and channels with competing policy versions
 | 51–58 | Resolve competing independent reviews across workstreams and regions. Protect the approved plan through later petitions and transfers. |
 | 59–66 | Find the primary records and companion requests, resolve local filing exceptions, and reconcile the final handover without a named policy contact. |
 | 67–74 | Reconstruct who had custody on each posting date and apply the appropriate reviewer's findings to the actual filing notes after reversals. |
-| 75 onward | Reconstruct lost links to an approved release from the number of requests, two signed amounts split by provisional decision, and weekly signed activity. The generator counts exact solutions and requires a unique match. |
+| 75–82 | Reconstruct lost links to an approved release from the number of requests, two signed amounts split by provisional decision, and weekly signed activity. The generator counts exact solutions and requires a unique match. |
+| 83–90 | Resolve conflicting correspondence against the signed scopes and journal. |
+| 91–98 | Plan for continued coverage during disruptions. |
+| 99 onward | Balance both local recommendation queues and three weeks of signed volume across the two desks, subject to firm entitlements. Break ties on the second worst imbalance and so on, using exact ratios. |
+
+Starting at case 83, agents receive short session handles for mail in the search results. They can read history over the prior four weeks by default or supply a specific date range. This limits transcription errors. The audit binds the correct tool description and instructions to every historical attempt.
 
 Eight distinct clearance tests recur within each domain with different evidence. The historical variants use each eligible record's November and December postings. The reference checks that all required facts are reachable via the agent's own tools. Independent implementations in the discovery tests reconstruct the eligibility and decisions. Every staffing case uses an exact allocation solver.
 
