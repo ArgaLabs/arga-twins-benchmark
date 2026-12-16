@@ -23,7 +23,7 @@ from .selection import DOMAINS
 from .surface import InvalidEnvironment, Surface
 
 
-@lru_cache(maxsize=128)
+@lru_cache(maxsize=512)
 def _build(domain: str, number: int) -> World:
     if number > 34:
         return build_revisions(domain, number)

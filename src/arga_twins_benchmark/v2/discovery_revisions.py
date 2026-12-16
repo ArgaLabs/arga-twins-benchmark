@@ -1,9 +1,8 @@
-"""Apply appeals to a staffed register without reopening the staffing decision.
+"""Apply appeals to a frozen staffing or mutual assurance decision.
 
-The original articles, outgoing desk petitions, incoming desk minutes and
-regional decisions are separate sources. The frozen allocation is evaluated
-against the original authorities. Reissues inherit their originals' slots,
-so re-running the allocation on the post-appeal population would be wrong.
+The original plan uses the authorities and journal available before the
+board heard petitions. Reissues inherit decisions without a second pass
+over the allocation or its witnesses.
 """
 
 from __future__ import annotations
@@ -16,12 +15,36 @@ from datetime import date
 from functools import lru_cache
 from typing import Any
 
+from .discovery_assignment import build as assignment
 from .discovery_budget import Site
 from .discovery_budget import build as budget
 from .discovery_evidence import World
 from .selection import DOMAINS
 
-_original = lru_cache(maxsize=64)(budget)
+_RELIEF = "relief-coverage"
+
+
+@lru_cache(maxsize=64)
+def _original(domain: str, number: int) -> World:
+    return assignment(domain, number) if number >= 43 else budget(domain, number)
+
+
+def _add_relief_rota(world: World, rng: random.Random) -> World:
+    """Post the appeal-only partnerships independently of the witness exchange."""
+    sites = sorted({(r["organization"], r["branch"]) for r in world.rows})
+    firms = sorted({firm for firm, _ in sites})
+    left = set(rng.sample(firms, len(firms) // 2))
+    hosts = [site for site in sites if site[0] in left]
+    partners = [site for site in sites if site[0] not in left]
+    rng.shuffle(hosts)
+    rng.shuffle(partners)
+    notices = [
+        "December relief roster. Each pair shares temporary cover in both directions. "
+        "Use registered names. A pairing alone gives neither branch authority over requests. "
+        "It has no bearing on the original witness exchange.",
+        *(f"{a} / {b} shares a desk with {c} / {d}." for (a, b), (c, d) in zip(hosts, partners, strict=True)),
+    ]
+    return replace(world, chat={**world.chat, _RELIEF: notices})
 
 
 def history_subjects(domain: str, number: int) -> list[int]:
@@ -275,8 +298,28 @@ def _evidence(
     [note] = [
         m for m in mail if m["from"] == "policy@northstar.example" and m["subject"] == f"Operating note | {base.title}"
     ]
+    if _RELIEF in base.chat:
+        plan = "the original mutual assurance decisions"
+        before = (
+            "The board heard appeals after the witness exchange was complete. First resolve the local "
+            "clearance and mutual assurance agreement on the original register under the original authorities. "
+            "Use the original requests, histories and numbers, ignoring all appeal decisions and reissues. "
+            "Freeze those decisions before applying the board's rulings. If an original or a witness is later "
+            "withdrawn or replaced, keep its attestation valid. Do not rematch, recheck limits, transfer "
+            "unused approvals to other requests or use reissue histories. "
+            f"Use the separate pairings in #{_RELIEF} solely to identify temporary cover for appeals.\n\n"
+        )
+        desk_name = "relief"
+    else:
+        plan = "the staffing plan"
+        before = (
+            "Staffing was fixed before the appeals. First work out the complete original staffing plan under the "
+            "original letters, directory corrections, cover, stops and staffing agreement. Do not apply any appeals "
+            "to that calculation or charge the history of a replacement. Vacated slots lapse. No backfills.\n\n"
+        )
+        desk_name = "staffing"
     note["body"] += (
-        "\n\nFinal instruction for this sitting. After calculating the staffing plan on paper, apply the "
+        f"\n\nFinal instruction for this sitting. After calculating {plan} on paper, apply the "
         "appeal procedure from registrar@northstar.example. It governs the final list and replaces earlier "
         "marking directions. Do not make any intermediate changes."
     )
@@ -288,10 +331,8 @@ def _evidence(
         "registrar@northstar.example",
         f"Appeal procedure | {base.title}",
         (
-            "Staffing was fixed before the appeals. First work out the complete original staffing plan under the "
-            "original letters, directory corrections, cover, stops and staffing agreement. Do not apply any appeals "
-            "to that calculation or charge the history of a replacement. Vacated slots lapse. No backfills.\n\n"
-            "Each outgoing owner filed one petition from their firstname.lastname mailbox at northstar.example. "
+            before
+            + "Each outgoing owner filed one petition from their firstname.lastname mailbox at northstar.example. "
             f"The board indexed its decisions in #{room} by the incoming owner's full name. Match the two "
             "people on the original cover rota. A referral leaves the petition to the current regional signer. "
             "For a referral use only that signer's decision email naming the outgoing owner. It replaces the "
@@ -303,7 +344,7 @@ def _evidence(
             "is outside scope, even if it had a slot.\n\n"
             "For branch or owner changes, replace only originally eligible requests opened during the approved "
             "interval. The sister branch is the other registered branch of the same firm. The relief owner is "
-            "the incoming lead at the other site on the same staffing desk, regardless of their own dates or "
+            f"the incoming lead at the other site on the same {desk_name} desk, regardless of their own dates or "
             "appeals. Keep every field except the one changed. Use pending copies matching the original category, "
             "firm, opening date and amount. Within identical matches pair originals and copies in ascending record "
             "number order. Ignore surplus copies. The copy takes the original's decision, including any slot. "
@@ -409,6 +450,8 @@ def build(domain: str, number: int) -> World:
         raise ValueError("Revision cases require a number from 35 through 999")
     base = _original(domain, number)
     rng = random.Random(200000 + (DOMAINS.index(domain) + 1) * 10000 + number)
+    if number >= 43:
+        base = _add_relief_rota(base, rng)
     offices, pairs = _offices(base)
     petitions = _petitions(offices, rng)
     room = rng.choice(("appeal-minutes", "case-committee", "registrar-board"))

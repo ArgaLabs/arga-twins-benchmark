@@ -1,7 +1,7 @@
 """Independently reconcile petitions against the signed terms and visible copies.
 
-The earlier budget crosscheck certifies the plan at staffing time. This test
-rebuilds its population on the expanded register and joins the outgoing
+Separate budget and assignment crosschecks certify the pre-appeal plans. This
+test rebuilds their population on the expanded register and joins the outgoing
 applicants to the incoming recipients of the board's decisions.
 """
 
@@ -15,7 +15,10 @@ from typing import Any
 
 import pytest
 
-from arga_twins_benchmark.v2.discovery_budget import build as original
+from arga_twins_benchmark.v2.cases import ROOT, scenario
+from arga_twins_benchmark.v2.discovery import make_discovery
+from arga_twins_benchmark.v2.discovery_assignment import build as assignment
+from arga_twins_benchmark.v2.discovery_budget import build as budget
 from arga_twins_benchmark.v2.discovery_evidence import World
 from arga_twins_benchmark.v2.discovery_revisions import build, history_subjects
 from arga_twins_benchmark.v2.selection import DOMAINS
@@ -43,6 +46,18 @@ def _read(world: World, planned: dict[int, str]) -> dict[int, str]:
     cover = world.chat[_one(r"#([\w-]+) for cover", policy)]
     signers = "\n".join(world.chat[_one(r"#([\w-]+) for signatories", policy)])
     desk = "\n".join(t for posts in world.chat.values() for t in posts)
+    if "mutual assurance" in terms:
+        relief = _one(r"separate pairings in #([\w-]+)", terms)
+        assert relief != board
+        assert "Freeze those decisions" in terms and "Do not rematch" in terms
+        roster = "\n".join(world.chat[relief])
+        partnerships = re.findall(r"^(.+?) / (.+?) shares a desk with (.+?) / (.+?)\.", roster, re.M)
+        assert len(partnerships) == 8 and all(a != c for a, _, c, _ in partnerships)
+        members = [site for a, b, c, d in partnerships for site in ((a, b), (c, d))]
+        assert len(set(members)) == 16
+        assert set(members) == {(r["organization"], r["branch"]) for r in world.rows}
+    else:
+        roster = desk
     actors: dict[Site, tuple[str, str, str, str]] = {}
     for entry in cover:
         if " hands over to " not in entry:
@@ -143,7 +158,7 @@ def _read(world: World, planned: dict[int, str]) -> dict[int, str]:
                 pair = _one(
                     rf"({firm} / {branch} shares a desk with [^.]+|[^.\n]+ shares a desk with "
                     rf"{firm} / {branch})\.",
-                    desk,
+                    roster,
                 )
                 [other] = [s for s in pair.split(" shares a desk with ") if s != f"{firm} / {branch}"]
                 partner, site = other.split(" / ")
@@ -183,10 +198,28 @@ def _read(world: World, planned: dict[int, str]) -> dict[int, str]:
 
 
 @pytest.mark.parametrize("domain", DOMAINS)
-@pytest.mark.parametrize("number", [*range(35, 43), 999])
+@pytest.mark.parametrize("number", [*range(35, 51), 999])
 def test_appeal_population_and_replay(domain: str, number: int) -> None:
     w = build(domain, number)
-    plan = original(domain, number)
+    if number < 43:
+        plan = budget(domain, number)
+        case = make_discovery(domain, number)
+        fixture = ROOT / "discovery" / "scenarios" / (case.id + ".json")
+        assert json.loads(fixture.read_bytes()) == scenario(case)
+    else:
+        plan = assignment(domain, number)
+        # Every original hearing input stays available, including evidence
+        # from a witness whose own request may subsequently be withdrawn.
+        assert all(w.chat[k] == posts for k, posts in plan.chat.items())
+        for m in plan.mail:
+            if m["subject"] == f"Operating note | {w.title}":
+                [amended] = [msg for msg in w.mail if msg["subject"] == m["subject"]]
+                assert amended["body"].startswith(m["body"])
+            else:
+                assert m in w.mail
+        assert not any("Capacity agreement" in m["subject"] for m in w.mail)
+        rows = {r["subject_id"]: r for r in w.rows}
+        assert all(rows[r["subject_id"]] == r for r in plan.rows)
     assert w.prompt == plan.prompt and w.channel == plan.channel
     assert history_subjects(domain, number) == sorted(plan.expected)
     assert w.expected == _read(w, plan.expected)
