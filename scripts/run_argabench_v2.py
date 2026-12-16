@@ -48,7 +48,7 @@ def pending(group: list[Fixture], root: Path, models: list[str], summary: dict[s
     if summary["blocked_by_cap"]:
         missing = {d: 1 for d in DOMAINS}
     chosen: list[Fixture] = []
-    for f in sorted(group, key=lambda x: FAMILIES.index(x.case.family)):
+    for f in sorted(group, key=lambda x: -1 if x.case.discovery else FAMILIES.index(x.case.family)):
         if not missing[f.case.domain]:
             continue
         if f.case.id in summary["rejected"] or f.case.id in summary["eligible"]:

@@ -116,11 +116,11 @@ def _tasks(cases: list[Case]) -> str:
     return "\n".join(lines)
 
 
-def _json(value: object) -> str:
+def fixture_json(value: object) -> str:
     return json.dumps(value, indent=2, sort_keys=True, ensure_ascii=False, allow_nan=False) + "\n"
 
 
-def _manifest(cases: list[Case]) -> str:
+def freeze_manifest(cases: list[Case]) -> str:
     entries: list[dict[str, str | int]] = []
     for case in cases:
         data = scenario(case)
@@ -130,10 +130,12 @@ def _manifest(cases: list[Case]) -> str:
         if data["tags"].count("content-sha256:" + sha) != 1:
             raise ValueError(f"Invalid Scenario digest for {case.id}")
         entries.append({"id": case.id, "domain": case.domain, "number": case.number, "sha256": sha})
-    return _json({"purpose": "pending_calibration", "per_domain": len(cases) // len(DOMAINS), "candidates": entries})
+    return fixture_json(
+        {"purpose": "pending_calibration", "per_domain": len(cases) // len(DOMAINS), "candidates": entries}
+    )
 
 
-def _matches(path: Path, text: str) -> None:
+def require_match(path: Path, text: str) -> None:
     if not path.is_file() or path.read_bytes() != text.encode():
         raise ValueError(f"Missing or modified frozen artifact {path}")
 
@@ -197,26 +199,26 @@ def process(root: Path, *, build: bool, per_domain: int | None = None, closing: 
 
     if build and previous:
         # Validate the old manifest before appending, even if a file went missing.
-        _matches(manifest, _manifest(cases[: previous * len(DOMAINS)]))
+        require_match(manifest, freeze_manifest(cases[: previous * len(DOMAINS)]))
     missing: list[Case] = []
     for case in cases:
         path = fixtures / f"{case.id}.json"
         if build and not path.exists():
             missing.append(case)
         else:
-            _matches(path, _json(scenario(case)))
+            require_match(path, fixture_json(scenario(case)))
 
-    tasks, pool = _close_tasks(cases) if closing else _tasks(cases), _manifest(cases)
+    tasks, pool = _close_tasks(cases) if closing else _tasks(cases), freeze_manifest(cases)
     if build:
         fixtures.mkdir(parents=True, exist_ok=True)
         for case in missing:
             with (fixtures / f"{case.id}.json").open("x", encoding="utf-8") as file:
-                file.write(_json(scenario(case)))
+                file.write(fixture_json(scenario(case)))
         index.write_text(tasks, encoding="utf-8")
         manifest.write_text(pool, encoding="utf-8")
     else:
-        _matches(index, tasks)
-        _matches(manifest, pool)
+        require_match(index, tasks)
+        require_match(manifest, pool)
     return len(cases)
 
 

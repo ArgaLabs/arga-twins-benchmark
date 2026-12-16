@@ -7,7 +7,7 @@ import argparse
 import asyncio
 from pathlib import Path
 
-from build_argabench_v2 import _json, _manifest, _matches
+from build_argabench_v2 import fixture_json, freeze_manifest, require_match
 from run_argabench_v2 import pending, publish_summary
 
 from arga_twins_benchmark.v2.cases import ROOT, scenario
@@ -36,15 +36,15 @@ def fixtures(source: Path, build: int | None = None) -> list[Fixture]:
     ]
     for c in cases:
         path = source / "scenarios" / (c.id + ".json")
-        text = _json(scenario(c))
+        text = fixture_json(scenario(c))
         if build is not None and not path.exists():
             path.write_text(text, encoding="utf-8")
-        _matches(path, text)
+        require_match(path, text)
         tasks.extend([f"## {c.id} · {c.title}", "", c.prompt, ""])
-    for p, body in [(manifest, _manifest(cases)), (source / "TASKS.md", "\n".join(tasks))]:
+    for p, body in [(manifest, freeze_manifest(cases)), (source / "TASKS.md", "\n".join(tasks))]:
         if build is not None:
             p.write_text(body, encoding="utf-8")
-        _matches(p, body)
+        require_match(p, body)
     return [
         Fixture(c, source / "scenarios" / (c.id + ".json"), entry["sha256"])
         for c, entry in zip(cases, read(manifest)["candidates"], strict=True)
@@ -60,7 +60,7 @@ async def run(args: argparse.Namespace) -> int:
     root.mkdir(exist_ok=True, parents=True)
     if args.action == "report":
         return 0 if publish_summary(group, root)["complete"] else 2
-    models = list(MODELS) if args.model == "both" else [str(args.model)]
+    models: list[str] = list(MODELS) if args.model == "both" else [str(args.model)]
     scope = [f for f in group if args.start <= f.case.number <= args.end]
     if not scope:
         raise ValueError("No matching candidates")
@@ -77,6 +77,7 @@ async def run(args: argparse.Namespace) -> int:
             if not work:
                 return 2
             await run_wave(work, root, models, args.workers, REPEATS)
+    return 0
 
 
 def main() -> int:

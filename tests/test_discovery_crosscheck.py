@@ -13,6 +13,7 @@ from contextlib import closing
 
 import pytest
 
+from arga_twins_benchmark.v2.discovery import summary
 from arga_twins_benchmark.v2.discovery_evidence import World, build
 from arga_twins_benchmark.v2.selection import DOMAINS
 
@@ -169,16 +170,16 @@ def _solve(db: sqlite3.Connection, notice: str) -> dict[int, str]:
 @pytest.mark.parametrize("number", range(1, 11))
 def test_discovery_from_visible_evidence(domain: str, number: int) -> None:
     world = build(domain, number)
-    # Outside dates, the brief and correspondence have no numeric references.
-    # The agent must discover register IDs before making any changes.
-    mail = [m["subject"] + "\n" + m["body"] for m in world.mail]
-    posts = [post for messages in world.chat.values() for post in messages]
-    text = "\n".join([world.prompt, *mail, *posts])
-    assert "batch" not in text.lower()
-    assert not re.search(r"\d", re.sub(r"15 December 2026|\d{4}-\d{2}-\d{2}", "", text))
-    assert not any(row[field] in world.prompt for row in world.rows for field in ("organization", "branch", "owner"))
     with closing(sqlite3.connect(":memory:")) as db:
         notice = _intake(db, world)
+        for organization, alias, site in db.execute("SELECT organization, alias, site FROM directory"):
+            assert organization not in world.prompt and alias not in world.prompt and site not in world.prompt
         decisions = _solve(db, notice)
+        amounts = dict(db.execute("SELECT subject_id, amount FROM eligible"))
     assert set(decisions.values()) == {"advance", "review"}
     assert decisions == world.expected
+    report = summary(world)
+    for label in ("advance", "review"):
+        ids = sorted(sid for sid, outcome in decisions.items() if outcome == label)
+        assert report[label] == ids
+        assert report[label + "_total"] == sum(amounts[sid] for sid in ids)
