@@ -29,6 +29,10 @@ async def capture(case: Case, s: Surface) -> dict[str, Any]:
         or int(warehouse["records"]) < 1000000
     ):
         raise InvalidEnvironment("Warehouse is undersized")
+    if case.discovery:
+        from .discovery import capture_discovery
+
+        return await capture_discovery(case, s, warehouse)
     if case.closing:
         from .close_verify import capture_close
 
@@ -114,6 +118,10 @@ def validate_baseline(case: Case, state: dict[str, Any]) -> None:
         or int(state["outside"]["n"]) + len(state["items"]) != 10000
     ):
         raise InvalidEnvironment("Incomplete warehouse snapshot")
+    if case.discovery:
+        from .discovery import validate_discovery
+
+        return validate_discovery(case, state)
     if case.closing:
         from .close_verify import validate_close
 
@@ -160,6 +168,10 @@ async def reference(case: Case, s: Surface) -> None:
     async def call(op: str, **kw: Any) -> Any:
         return await s.execute("provider_api", {"operation": op, **kw})
 
+    if case.discovery:
+        from .discovery import reference_discovery
+
+        return await reference_discovery(case, s)
     if case.closing:
         from .close_verify import reference_close
 
@@ -207,6 +219,10 @@ async def reference(case: Case, s: Surface) -> None:
 
 def grade(case: Case, before: dict[str, Any], after: dict[str, Any], actions: list[dict[str, Any]]) -> dict[str, Any]:
     validate_baseline(case, before)
+    if case.discovery:
+        from .discovery import grade_discovery
+
+        return grade_discovery(case, before, after, actions)
     if case.closing:
         from .close_verify import grade_close
 

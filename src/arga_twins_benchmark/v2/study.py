@@ -60,6 +60,10 @@ def pool() -> list[Fixture]:
 
 
 def _interface(c: Case) -> tuple[str, dict[str, Any]]:
+    if c.discovery:
+        from .discovery_surface import SYSTEM, TOOL
+
+        return SYSTEM, TOOL
     if c.cohort:
         from .close_adapter import PEER_SYSTEM, PEER_TOOL
 
@@ -96,7 +100,9 @@ def judge(model: str, case: Case, record: dict[str, Any]) -> dict[str, Any]:
         elif checks["outcome"] == "fail" and meta.get("tool_error"):
             checks["outcome"] = "schema"
         elif checks["outcome"] == "fail" and not any(
-            a.get("result") and a["request"]["operation"] in {"reservation", "handoff", "post_close", "record_close"}
+            a.get("result")
+            and a["request"]["operation"]
+            in {"reservation", "handoff", "post_close", "record_close", "mark", "post_summary"}
             for a in record["actions"]
         ):
             # An apparent refusal, a tool disconnect or mere noncompletion
@@ -125,7 +131,11 @@ async def attempt(f: Fixture, folder: Path, model: str, repeat: int, number: int
             try:
                 async with ProviderGateway(run.candidate_access(), timeout_seconds=90) as g:
                     surface: Surface
-                    if c.cohort:
+                    if c.discovery:
+                        from .discovery_surface import DiscoverySurface
+
+                        surface = DiscoverySurface(g, docs)
+                    elif c.cohort:
                         from .close_adapter import PeerSurface
 
                         surface = PeerSurface(g, docs)

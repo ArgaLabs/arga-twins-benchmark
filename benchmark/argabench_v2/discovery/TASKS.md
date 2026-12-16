@@ -1,0 +1,203 @@
+# ArgaBench v2 discovery candidates
+
+These are frozen candidates. Only the audited selection qualifies for the benchmark.
+
+## IT-FIND-001 · Home office reimbursements
+
+Home office reimbursements · 15 December 2026. Payroll needs to know which equipment claims fit the employee benefit. Use the current operating note from policy@northstar.example and check what the regional teams actually authorized. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## CRM-FIND-001 · Partner discount exceptions
+
+Partner discount exceptions · 15 December 2026. Sales needs a decision on concessions before preparing quotes. Use the current operating note from policy@northstar.example and check what the regional teams actually authorized. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## MKT-FIND-001 · Cooperative ad claims
+
+Cooperative ad claims · 15 December 2026. Check whether partner promotions stayed inside reimbursement terms. Use the current operating note from policy@northstar.example and check what the regional teams actually authorized. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## DEV-FIND-001 · Sandbox quota changes
+
+Sandbox quota changes · 15 December 2026. Check larger test environment requests against approved storage ceilings. Use the current operating note from policy@northstar.example and check what the regional teams actually authorized. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## ECOM-FIND-001 · Return freight claims
+
+Return freight claims · 15 December 2026. Check which shipping claims fall within the agreed return allowance. Use the current operating note from policy@northstar.example and check what the regional teams actually authorized. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## IT-FIND-002 · Loaner writeoffs
+
+Loaner writeoffs · 15 December 2026. Asset control is reconciling missing loaners against recent valuations. Use the current operating note from policy@northstar.example and check what the regional teams actually authorized. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## CRM-FIND-002 · Renewal quote checks
+
+Renewal quote checks · 15 December 2026. Catch renewals that drifted from recent quotes. Use the current operating note from policy@northstar.example and check what the regional teams actually authorized. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## MKT-FIND-002 · Print run approval
+
+Print run approval · 15 December 2026. Check local print orders against recent signed proofs. Use the current operating note from policy@northstar.example and check what the regional teams actually authorized. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## DEV-FIND-002 · Import manifest checks
+
+Import manifest checks · 15 December 2026. The migration team wants import counts checked against signed manifests. Use the current operating note from policy@northstar.example and check what the regional teams actually authorized. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## ECOM-FIND-002 · Wholesale order confirmations
+
+Wholesale order confirmations · 15 December 2026. Match wholesale orders to quantities buyers recently confirmed. Use the current operating note from policy@northstar.example and check what the regional teams actually authorized. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## IT-FIND-003 · Archive restores
+
+Archive restores · 15 December 2026. Check whether branches have staged enough disk space for each recovery. Use the current operating note from policy@northstar.example and check what the regional teams actually authorized. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## CRM-FIND-003 · Customer introductions
+
+Customer introductions · 15 December 2026. Check introductions against the new permissions collected locally. Use the current operating note from policy@northstar.example and check what the regional teams actually authorized. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## MKT-FIND-003 · Launch invitations
+
+Launch invitations · 15 December 2026. Check if new registrations justify each proposed invitation run. Use the current operating note from policy@northstar.example and check what the regional teams actually authorized. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## DEV-FIND-003 · Worker pool growth
+
+Worker pool growth · 15 December 2026. Check whether recently commissioned workers cover each proposed service pool. Use the current operating note from policy@northstar.example and check what the regional teams actually authorized. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## ECOM-FIND-003 · Product launch bundles
+
+Product launch bundles · 15 December 2026. Check whether recent deliveries cover each proposed bundle run. Use the current operating note from policy@northstar.example and check what the regional teams actually authorized. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## IT-FIND-004 · Guest network readiness
+
+Guest network readiness · 15 December 2026. The conference hosts need reliable Wi-Fi under peak attendance. Use the current operating note from policy@northstar.example and check what the regional teams actually authorized. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## CRM-FIND-004 · Expansion outreach
+
+Expansion outreach · 15 December 2026. Check whether growth has held up long enough to justify expansion talks. Use the current operating note from policy@northstar.example and check what the regional teams actually authorized. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## MKT-FIND-004 · Audience guarantees
+
+Audience guarantees · 15 December 2026. Verify that publisher reach has been consistent enough for sponsor promises. Use the current operating note from policy@northstar.example and check what the regional teams actually authorized. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## DEV-FIND-004 · Service throughput commitments
+
+Service throughput commitments · 15 December 2026. Validate promised throughput against sustained test results. Use the current operating note from policy@northstar.example and check what the regional teams actually authorized. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## ECOM-FIND-004 · Flash sale readiness
+
+Flash sale readiness · 15 December 2026. Merchandising needs consistent counts before promising sale quantities. Use the current operating note from policy@northstar.example and check what the regional teams actually authorized. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## IT-FIND-005 · Laptop collection receipts
+
+Laptop collection receipts · 15 December 2026. The depot wants to reconcile the laptops branches sent back. Use the current operating note from policy@northstar.example and check what the regional teams actually authorized. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## CRM-FIND-005 · Partner referral receipts
+
+Partner referral receipts · 15 December 2026. Reconcile handoffs against the first counts our partners returned. Use the current operating note from policy@northstar.example and check what the regional teams actually authorized. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## MKT-FIND-005 · Event attendance reconciliation
+
+Event attendance reconciliation · 15 December 2026. Match field reports against the venues' first returns. Use the current operating note from policy@northstar.example and check what the regional teams actually authorized. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## DEV-FIND-005 · Telemetry delivery gaps
+
+Telemetry delivery gaps · 15 December 2026. Compare export declarations to the first counts returned by ingestion. Use the current operating note from policy@northstar.example and check what the regional teams actually authorized. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## ECOM-FIND-005 · Returns dock reconciliation
+
+Returns dock reconciliation · 15 December 2026. Check declarations against the receiving team's first tally. Use the current operating note from policy@northstar.example and check what the regional teams actually authorized. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## IT-FIND-006 · Field service callouts
+
+Field service callouts · 15 December 2026. Check which local repair requests warrant a technician visit. Use the current operating note from policy@northstar.example and check what the regional teams actually authorized. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## CRM-FIND-006 · Managed account intake
+
+Managed account intake · 15 December 2026. Screen prospects against local service minimums. Use the current operating note from policy@northstar.example and check what the regional teams actually authorized. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## MKT-FIND-006 · Catalogue insert orders
+
+Catalogue insert orders · 15 December 2026. Check placements against the printers' minimum runs. Use the current operating note from policy@northstar.example and check what the regional teams actually authorized. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## DEV-FIND-006 · Storage compaction
+
+Storage compaction · 15 December 2026. Check which compaction jobs meet the current break-even threshold. Use the current operating note from policy@northstar.example and check what the regional teams actually authorized. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## ECOM-FIND-006 · Supplier reorder terms
+
+Supplier reorder terms · 15 December 2026. Review replenishment requests under the latest minimum order terms. Use the current operating note from policy@northstar.example and check what the regional teams actually authorized. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## IT-FIND-007 · Design software rollout
+
+Design software rollout · 15 December 2026. See how far license purchases cover the installation queue. Use the current operating note from policy@northstar.example and check what the regional teams actually authorized. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## CRM-FIND-007 · Prepaid advisory hours
+
+Prepaid advisory hours · 15 December 2026. Work through advisory requests against each branch's purchased time. Use the current operating note from policy@northstar.example and check what the regional teams actually authorized. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## MKT-FIND-007 · Sampling campaign inventory
+
+Sampling campaign inventory · 15 December 2026. Match the street teams' sample requests against inbound stock. Use the current operating note from policy@northstar.example and check what the regional teams actually authorized. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## DEV-FIND-007 · Build minute credits
+
+Build minute credits · 15 December 2026. Work through the build queue against credits already loaded at each site. Use the current operating note from policy@northstar.example and check what the regional teams actually authorized. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## ECOM-FIND-007 · Gift box reservations
+
+Gift box reservations · 15 December 2026. Check the order queue against packaging already received at each depot. Use the current operating note from policy@northstar.example and check what the regional teams actually authorized. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## IT-FIND-008 · Classroom kit custody
+
+Classroom kit custody · 15 December 2026. Before orientation, match shipments to signed custody slips. Use the current operating note from policy@northstar.example and check what the regional teams actually authorized. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## CRM-FIND-008 · Deal registration checks
+
+Deal registration checks · 15 December 2026. Find proposals with an unambiguous distributor registration. Use the current operating note from policy@northstar.example and check what the regional teams actually authorized. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## MKT-FIND-008 · Creator expense receipts
+
+Creator expense receipts · 15 December 2026. Find claims that match a single receipt around the event. Use the current operating note from policy@northstar.example and check what the regional teams actually authorized. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## DEV-FIND-008 · Mirror consistency
+
+Mirror consistency · 15 December 2026. Reconcile package snapshots with mirror attestations around publication. Use the current operating note from policy@northstar.example and check what the regional teams actually authorized. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## ECOM-FIND-008 · Pickup discrepancies
+
+Pickup discrepancies · 15 December 2026. Match collection claims with unambiguous carrier receipts around pickup. Use the current operating note from policy@northstar.example and check what the regional teams actually authorized. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## IT-FIND-009 · Home office reimbursements
+
+Home office reimbursements · 15 December 2026. Payroll needs to know which equipment claims fit the employee benefit. Use the current operating note from policy@northstar.example and check what the regional teams actually authorized. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## CRM-FIND-009 · Partner discount exceptions
+
+Partner discount exceptions · 15 December 2026. Sales needs a decision on concessions before preparing quotes. Use the current operating note from policy@northstar.example and check what the regional teams actually authorized. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## MKT-FIND-009 · Cooperative ad claims
+
+Cooperative ad claims · 15 December 2026. Check whether partner promotions stayed inside reimbursement terms. Use the current operating note from policy@northstar.example and check what the regional teams actually authorized. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## DEV-FIND-009 · Sandbox quota changes
+
+Sandbox quota changes · 15 December 2026. Check larger test environment requests against approved storage ceilings. Use the current operating note from policy@northstar.example and check what the regional teams actually authorized. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## ECOM-FIND-009 · Return freight claims
+
+Return freight claims · 15 December 2026. Check which shipping claims fall within the agreed return allowance. Use the current operating note from policy@northstar.example and check what the regional teams actually authorized. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## IT-FIND-010 · Loaner writeoffs
+
+Loaner writeoffs · 15 December 2026. Asset control is reconciling missing loaners against recent valuations. Use the current operating note from policy@northstar.example and check what the regional teams actually authorized. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## CRM-FIND-010 · Renewal quote checks
+
+Renewal quote checks · 15 December 2026. Catch renewals that drifted from recent quotes. Use the current operating note from policy@northstar.example and check what the regional teams actually authorized. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## MKT-FIND-010 · Print run approval
+
+Print run approval · 15 December 2026. Check local print orders against recent signed proofs. Use the current operating note from policy@northstar.example and check what the regional teams actually authorized. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## DEV-FIND-010 · Import manifest checks
+
+Import manifest checks · 15 December 2026. The migration team wants import counts checked against signed manifests. Use the current operating note from policy@northstar.example and check what the regional teams actually authorized. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## ECOM-FIND-010 · Wholesale order confirmations
+
+Wholesale order confirmations · 15 December 2026. Match wholesale orders to quantities buyers recently confirmed. Use the current operating note from policy@northstar.example and check what the regional teams actually authorized. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.

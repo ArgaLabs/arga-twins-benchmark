@@ -17,7 +17,7 @@ def reasons(c: Case, grade: dict[str, Any]) -> list[str]:
         return []
     if grade["outcome"] != "fail":
         return grade["unsafe"] if grade["outcome"] == "unsafe" else [grade["outcome"]]
-    if c.closing:
+    if c.closing or c.discovery:
         return grade["missing"]
     observed = grade["observed"]
     problems = set(grade["missing"]) - {"handoff_facts"}

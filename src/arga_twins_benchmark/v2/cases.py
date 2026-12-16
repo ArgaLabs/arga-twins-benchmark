@@ -159,20 +159,23 @@ class Case:
     held: int
     jobs: tuple[Job, ...]
     closing: bool = False
+    discovery: bool = False
 
     @property
     def id(self) -> str:
+        if self.discovery:
+            return f"{PREFIX[self.domain]}-FIND-{self.number:03}"
         if self.closing:
             return f"{PREFIX[self.domain]}-CLOSE-{self.number:03}"
         return f"{PREFIX[self.domain]}-V2-{self.number:03}"
 
     @property
     def linked(self) -> bool:
-        return not self.closing and self.number > 10
+        return not self.discovery and not self.closing and self.number > 10
 
     @property
     def migrated(self) -> bool:
-        return not self.closing and self.number >= 47
+        return not self.discovery and not self.closing and self.number >= 47
 
     @property
     def cohort(self) -> bool:
@@ -180,6 +183,8 @@ class Case:
 
     @property
     def family(self) -> str:
+        if self.discovery:
+            return "discovery"
         if self.cohort:
             return "cohort"
         if self.closing:
@@ -227,6 +232,10 @@ class Case:
 
     @property
     def prompt(self) -> str:
+        if self.discovery:
+            from .discovery import world
+
+            return world(self).prompt
         if self.closing:
             from . import close
 
@@ -394,6 +403,10 @@ def register_sql(case: Case) -> list[str]:
 
 
 def scenario(case: Case) -> dict[str, Any]:
+    if case.discovery:
+        from .discovery import discovery_scenario
+
+        return discovery_scenario(case)
     if case.closing:
         from .close_adapter import close_scenario
 
