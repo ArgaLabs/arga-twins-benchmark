@@ -29,7 +29,10 @@ Each frozen world contains a mailbox and channels with competing policy versions
 | 99–106 | Balance both local recommendation queues and three weeks of signed volume across the two desks, subject to firm entitlements. Break ties on the second worst imbalance and so on, using exact ratios. |
 | 107–114 | Link staffing and scheduling requests scattered across twenty team channels using their originating and receiving journal entries. Find the best split of work respecting firm allocations and the value of shared commitments. |
 | 115–122 | Balance service while guaranteeing a place to the oldest eligible request at each firm with at least four eligible requests. |
-| 123 onward | Apply the service guarantee at firms with at least six eligible requests, leaving more discretion at smaller firms. |
+| 123–130 | Apply the service guarantee at firms with at least six eligible requests, leaving more discretion at smaller firms. |
+| 131–138 | Determine deadlines under local working hours, time changes and service suspensions. |
+| 139–146 | Reconstruct tentative staffing offers, adjust for amended quotas and apply regional relief. |
+| 147–154 | Reconcile expiring credits at successive weekly closes, including late reversals, interfirm loans and returned deposits. |
 
 Starting at case 83, agents receive short session handles for mail in the search results. They can read history over the prior four weeks by default or supply a specific date range. This limits transcription errors. For cases 107–114, Slack supports paginated literal search over the entire visible workspace. The seeded channels include unrelated office conversations, earlier work for the same firms, proposed changes and approved terms. Starting at 115, mailbox handles are integers. Activity records show all ledger fields by default and include the full narrative on request. The audit binds the correct tool description and instructions to every historical attempt.
 

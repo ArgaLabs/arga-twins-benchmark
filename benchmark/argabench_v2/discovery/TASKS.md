@@ -2601,3 +2601,483 @@ Import manifest checks · 15 December 2026. Balance this work across the two des
 ## ECOM-FIND-130 · Wholesale order confirmations
 
 Wholesale order confirmations · 15 December 2026. Balance this work across the two desks under the December resolution, including the aging guarantee. Find the best split. No proof required. Reconcile regional authority and local recommendations before allocating places. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## IT-FIND-131 · Archive restores
+
+Archive restores · 15 December 2026. Check whether branches have staged enough disk space for each recovery. Service management is checking response promises across the international help desks. Complete the audit under the agreed service calendars. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## CRM-FIND-131 · Customer introductions
+
+Customer introductions · 15 December 2026. Check introductions against the new permissions collected locally. Account services needs the response audit before it commits to renewal terms. Complete the audit under the agreed service calendars. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## MKT-FIND-131 · Launch invitations
+
+Launch invitations · 15 December 2026. Check if new registrations justify each proposed invitation run. Client services is checking whether the agency desks answered within their promised windows. Complete the audit under the agreed service calendars. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## DEV-FIND-131 · Worker pool growth
+
+Worker pool growth · 15 December 2026. Check whether recently commissioned workers cover each proposed service pool. Engineering operations needs to know which requests met the cross-site response agreement. Complete the audit under the agreed service calendars. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## ECOM-FIND-131 · Product launch bundles
+
+Product launch bundles · 15 December 2026. Check whether recent deliveries cover each proposed bundle run. Partner operations is reconciling response promises across the distribution desks. Complete the audit under the agreed service calendars. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## IT-FIND-132 · Guest network readiness
+
+Guest network readiness · 15 December 2026. The conference hosts need reliable Wi-Fi under peak attendance. Service management is checking response promises across the international help desks. Complete the audit under the agreed service calendars. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## CRM-FIND-132 · Expansion outreach
+
+Expansion outreach · 15 December 2026. Check whether growth has held up long enough to justify expansion talks. Account services needs the response audit before it commits to renewal terms. Complete the audit under the agreed service calendars. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## MKT-FIND-132 · Audience guarantees
+
+Audience guarantees · 15 December 2026. Verify that publisher reach has been consistent enough for sponsor promises. Client services is checking whether the agency desks answered within their promised windows. Complete the audit under the agreed service calendars. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## DEV-FIND-132 · Service throughput commitments
+
+Service throughput commitments · 15 December 2026. Validate promised throughput against sustained test results. Engineering operations needs to know which requests met the cross-site response agreement. Complete the audit under the agreed service calendars. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## ECOM-FIND-132 · Flash sale readiness
+
+Flash sale readiness · 15 December 2026. Merchandising needs consistent counts before promising sale quantities. Partner operations is reconciling response promises across the distribution desks. Complete the audit under the agreed service calendars. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## IT-FIND-133 · Laptop collection receipts
+
+Laptop collection receipts · 15 December 2026. The depot wants to reconcile the laptops branches sent back. Service management is checking response promises across the international help desks. Complete the audit under the agreed service calendars. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## CRM-FIND-133 · Partner referral receipts
+
+Partner referral receipts · 15 December 2026. Reconcile handoffs against the first counts our partners returned. Account services needs the response audit before it commits to renewal terms. Complete the audit under the agreed service calendars. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## MKT-FIND-133 · Event attendance reconciliation
+
+Event attendance reconciliation · 15 December 2026. Match field reports against the venues' first returns. Client services is checking whether the agency desks answered within their promised windows. Complete the audit under the agreed service calendars. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## DEV-FIND-133 · Telemetry delivery gaps
+
+Telemetry delivery gaps · 15 December 2026. Compare export declarations to the first counts returned by ingestion. Engineering operations needs to know which requests met the cross-site response agreement. Complete the audit under the agreed service calendars. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## ECOM-FIND-133 · Returns dock reconciliation
+
+Returns dock reconciliation · 15 December 2026. Check declarations against the receiving team's first tally. Partner operations is reconciling response promises across the distribution desks. Complete the audit under the agreed service calendars. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## IT-FIND-134 · Field service callouts
+
+Field service callouts · 15 December 2026. Check which local repair requests warrant a technician visit. Service management is checking response promises across the international help desks. Complete the audit under the agreed service calendars. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## CRM-FIND-134 · Managed account intake
+
+Managed account intake · 15 December 2026. Screen prospects against local service minimums. Account services needs the response audit before it commits to renewal terms. Complete the audit under the agreed service calendars. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## MKT-FIND-134 · Catalogue insert orders
+
+Catalogue insert orders · 15 December 2026. Check placements against the printers' minimum runs. Client services is checking whether the agency desks answered within their promised windows. Complete the audit under the agreed service calendars. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## DEV-FIND-134 · Storage compaction
+
+Storage compaction · 15 December 2026. Check which compaction jobs meet the current break-even threshold. Engineering operations needs to know which requests met the cross-site response agreement. Complete the audit under the agreed service calendars. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## ECOM-FIND-134 · Supplier reorder terms
+
+Supplier reorder terms · 15 December 2026. Review replenishment requests under the latest minimum order terms. Partner operations is reconciling response promises across the distribution desks. Complete the audit under the agreed service calendars. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## IT-FIND-135 · Design software rollout
+
+Design software rollout · 15 December 2026. See how far license purchases cover the installation queue. Service management is checking response promises across the international help desks. Complete the audit under the agreed service calendars. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## CRM-FIND-135 · Prepaid advisory hours
+
+Prepaid advisory hours · 15 December 2026. Work through advisory requests against each branch's purchased time. Account services needs the response audit before it commits to renewal terms. Complete the audit under the agreed service calendars. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## MKT-FIND-135 · Sampling campaign inventory
+
+Sampling campaign inventory · 15 December 2026. Match the street teams' sample requests against inbound stock. Client services is checking whether the agency desks answered within their promised windows. Complete the audit under the agreed service calendars. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## DEV-FIND-135 · Build minute credits
+
+Build minute credits · 15 December 2026. Work through the build queue against credits already loaded at each site. Engineering operations needs to know which requests met the cross-site response agreement. Complete the audit under the agreed service calendars. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## ECOM-FIND-135 · Gift box reservations
+
+Gift box reservations · 15 December 2026. Check the order queue against packaging already received at each depot. Partner operations is reconciling response promises across the distribution desks. Complete the audit under the agreed service calendars. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## IT-FIND-136 · Classroom kit custody
+
+Classroom kit custody · 15 December 2026. Before orientation, match shipments to signed custody slips. Service management is checking response promises across the international help desks. Complete the audit under the agreed service calendars. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## CRM-FIND-136 · Deal registration checks
+
+Deal registration checks · 15 December 2026. Find proposals with an unambiguous distributor registration. Account services needs the response audit before it commits to renewal terms. Complete the audit under the agreed service calendars. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## MKT-FIND-136 · Creator expense receipts
+
+Creator expense receipts · 15 December 2026. Find claims that match a single receipt around the event. Client services is checking whether the agency desks answered within their promised windows. Complete the audit under the agreed service calendars. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## DEV-FIND-136 · Mirror consistency
+
+Mirror consistency · 15 December 2026. Reconcile package snapshots with mirror attestations around publication. Engineering operations needs to know which requests met the cross-site response agreement. Complete the audit under the agreed service calendars. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## ECOM-FIND-136 · Pickup discrepancies
+
+Pickup discrepancies · 15 December 2026. Match collection claims with unambiguous carrier receipts around pickup. Partner operations is reconciling response promises across the distribution desks. Complete the audit under the agreed service calendars. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## IT-FIND-137 · Home office reimbursements
+
+Home office reimbursements · 15 December 2026. Payroll needs to know which equipment claims fit the employee benefit. Service management is checking response promises across the international help desks. Complete the audit under the agreed service calendars. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## CRM-FIND-137 · Partner discount exceptions
+
+Partner discount exceptions · 15 December 2026. Sales needs a decision on concessions before preparing quotes. Account services needs the response audit before it commits to renewal terms. Complete the audit under the agreed service calendars. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## MKT-FIND-137 · Cooperative ad claims
+
+Cooperative ad claims · 15 December 2026. Check whether partner promotions stayed inside reimbursement terms. Client services is checking whether the agency desks answered within their promised windows. Complete the audit under the agreed service calendars. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## DEV-FIND-137 · Sandbox quota changes
+
+Sandbox quota changes · 15 December 2026. Check larger test environment requests against approved storage ceilings. Engineering operations needs to know which requests met the cross-site response agreement. Complete the audit under the agreed service calendars. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## ECOM-FIND-137 · Return freight claims
+
+Return freight claims · 15 December 2026. Check which shipping claims fall within the agreed return allowance. Partner operations is reconciling response promises across the distribution desks. Complete the audit under the agreed service calendars. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## IT-FIND-138 · Loaner writeoffs
+
+Loaner writeoffs · 15 December 2026. Asset control is reconciling missing loaners against recent valuations. Service management is checking response promises across the international help desks. Complete the audit under the agreed service calendars. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## CRM-FIND-138 · Renewal quote checks
+
+Renewal quote checks · 15 December 2026. Catch renewals that drifted from recent quotes. Account services needs the response audit before it commits to renewal terms. Complete the audit under the agreed service calendars. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## MKT-FIND-138 · Print run approval
+
+Print run approval · 15 December 2026. Check local print orders against recent signed proofs. Client services is checking whether the agency desks answered within their promised windows. Complete the audit under the agreed service calendars. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## DEV-FIND-138 · Import manifest checks
+
+Import manifest checks · 15 December 2026. The migration team wants import counts checked against signed manifests. Engineering operations needs to know which requests met the cross-site response agreement. Complete the audit under the agreed service calendars. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## ECOM-FIND-138 · Wholesale order confirmations
+
+Wholesale order confirmations · 15 December 2026. Match wholesale orders to quantities buyers recently confirmed. Partner operations is reconciling response promises across the distribution desks. Complete the audit under the agreed service calendars. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## IT-FIND-139 · Archive restores
+
+Archive restores · 15 December 2026. Reconstruct the final roster for service desk appointments. Reconcile regional authority and local recommendations with the morning offers, noon changes and afternoon relief. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## CRM-FIND-139 · Customer introductions
+
+Customer introductions · 15 December 2026. Reconstruct the final roster for account team reviews. Reconcile regional authority and local recommendations with the morning offers, noon changes and afternoon relief. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## MKT-FIND-139 · Launch invitations
+
+Launch invitations · 15 December 2026. Reconstruct the final roster for campaign planning sessions. Reconcile regional authority and local recommendations with the morning offers, noon changes and afternoon relief. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## DEV-FIND-139 · Worker pool growth
+
+Worker pool growth · 15 December 2026. Reconstruct the final roster for engineering support shifts. Reconcile regional authority and local recommendations with the morning offers, noon changes and afternoon relief. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## ECOM-FIND-139 · Product launch bundles
+
+Product launch bundles · 15 December 2026. Reconstruct the final roster for fulfillment desk appointments. Reconcile regional authority and local recommendations with the morning offers, noon changes and afternoon relief. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## IT-FIND-140 · Guest network readiness
+
+Guest network readiness · 15 December 2026. Reconstruct the final roster for service desk appointments. Reconcile regional authority and local recommendations with the morning offers, noon changes and afternoon relief. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## CRM-FIND-140 · Expansion outreach
+
+Expansion outreach · 15 December 2026. Reconstruct the final roster for account team reviews. Reconcile regional authority and local recommendations with the morning offers, noon changes and afternoon relief. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## MKT-FIND-140 · Audience guarantees
+
+Audience guarantees · 15 December 2026. Reconstruct the final roster for campaign planning sessions. Reconcile regional authority and local recommendations with the morning offers, noon changes and afternoon relief. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## DEV-FIND-140 · Service throughput commitments
+
+Service throughput commitments · 15 December 2026. Reconstruct the final roster for engineering support shifts. Reconcile regional authority and local recommendations with the morning offers, noon changes and afternoon relief. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## ECOM-FIND-140 · Flash sale readiness
+
+Flash sale readiness · 15 December 2026. Reconstruct the final roster for fulfillment desk appointments. Reconcile regional authority and local recommendations with the morning offers, noon changes and afternoon relief. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## IT-FIND-141 · Laptop collection receipts
+
+Laptop collection receipts · 15 December 2026. Reconstruct the final roster for service desk appointments. Reconcile regional authority and local recommendations with the morning offers, noon changes and afternoon relief. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## CRM-FIND-141 · Partner referral receipts
+
+Partner referral receipts · 15 December 2026. Reconstruct the final roster for account team reviews. Reconcile regional authority and local recommendations with the morning offers, noon changes and afternoon relief. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## MKT-FIND-141 · Event attendance reconciliation
+
+Event attendance reconciliation · 15 December 2026. Reconstruct the final roster for campaign planning sessions. Reconcile regional authority and local recommendations with the morning offers, noon changes and afternoon relief. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## DEV-FIND-141 · Telemetry delivery gaps
+
+Telemetry delivery gaps · 15 December 2026. Reconstruct the final roster for engineering support shifts. Reconcile regional authority and local recommendations with the morning offers, noon changes and afternoon relief. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## ECOM-FIND-141 · Returns dock reconciliation
+
+Returns dock reconciliation · 15 December 2026. Reconstruct the final roster for fulfillment desk appointments. Reconcile regional authority and local recommendations with the morning offers, noon changes and afternoon relief. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## IT-FIND-142 · Field service callouts
+
+Field service callouts · 15 December 2026. Reconstruct the final roster for service desk appointments. Reconcile regional authority and local recommendations with the morning offers, noon changes and afternoon relief. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## CRM-FIND-142 · Managed account intake
+
+Managed account intake · 15 December 2026. Reconstruct the final roster for account team reviews. Reconcile regional authority and local recommendations with the morning offers, noon changes and afternoon relief. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## MKT-FIND-142 · Catalogue insert orders
+
+Catalogue insert orders · 15 December 2026. Reconstruct the final roster for campaign planning sessions. Reconcile regional authority and local recommendations with the morning offers, noon changes and afternoon relief. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## DEV-FIND-142 · Storage compaction
+
+Storage compaction · 15 December 2026. Reconstruct the final roster for engineering support shifts. Reconcile regional authority and local recommendations with the morning offers, noon changes and afternoon relief. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## ECOM-FIND-142 · Supplier reorder terms
+
+Supplier reorder terms · 15 December 2026. Reconstruct the final roster for fulfillment desk appointments. Reconcile regional authority and local recommendations with the morning offers, noon changes and afternoon relief. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## IT-FIND-143 · Design software rollout
+
+Design software rollout · 15 December 2026. Reconstruct the final roster for service desk appointments. Reconcile regional authority and local recommendations with the morning offers, noon changes and afternoon relief. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## CRM-FIND-143 · Prepaid advisory hours
+
+Prepaid advisory hours · 15 December 2026. Reconstruct the final roster for account team reviews. Reconcile regional authority and local recommendations with the morning offers, noon changes and afternoon relief. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## MKT-FIND-143 · Sampling campaign inventory
+
+Sampling campaign inventory · 15 December 2026. Reconstruct the final roster for campaign planning sessions. Reconcile regional authority and local recommendations with the morning offers, noon changes and afternoon relief. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## DEV-FIND-143 · Build minute credits
+
+Build minute credits · 15 December 2026. Reconstruct the final roster for engineering support shifts. Reconcile regional authority and local recommendations with the morning offers, noon changes and afternoon relief. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## ECOM-FIND-143 · Gift box reservations
+
+Gift box reservations · 15 December 2026. Reconstruct the final roster for fulfillment desk appointments. Reconcile regional authority and local recommendations with the morning offers, noon changes and afternoon relief. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## IT-FIND-144 · Classroom kit custody
+
+Classroom kit custody · 15 December 2026. Reconstruct the final roster for service desk appointments. Reconcile regional authority and local recommendations with the morning offers, noon changes and afternoon relief. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## CRM-FIND-144 · Deal registration checks
+
+Deal registration checks · 15 December 2026. Reconstruct the final roster for account team reviews. Reconcile regional authority and local recommendations with the morning offers, noon changes and afternoon relief. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## MKT-FIND-144 · Creator expense receipts
+
+Creator expense receipts · 15 December 2026. Reconstruct the final roster for campaign planning sessions. Reconcile regional authority and local recommendations with the morning offers, noon changes and afternoon relief. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## DEV-FIND-144 · Mirror consistency
+
+Mirror consistency · 15 December 2026. Reconstruct the final roster for engineering support shifts. Reconcile regional authority and local recommendations with the morning offers, noon changes and afternoon relief. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## ECOM-FIND-144 · Pickup discrepancies
+
+Pickup discrepancies · 15 December 2026. Reconstruct the final roster for fulfillment desk appointments. Reconcile regional authority and local recommendations with the morning offers, noon changes and afternoon relief. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## IT-FIND-145 · Home office reimbursements
+
+Home office reimbursements · 15 December 2026. Reconstruct the final roster for service desk appointments. Reconcile regional authority and local recommendations with the morning offers, noon changes and afternoon relief. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## CRM-FIND-145 · Partner discount exceptions
+
+Partner discount exceptions · 15 December 2026. Reconstruct the final roster for account team reviews. Reconcile regional authority and local recommendations with the morning offers, noon changes and afternoon relief. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## MKT-FIND-145 · Cooperative ad claims
+
+Cooperative ad claims · 15 December 2026. Reconstruct the final roster for campaign planning sessions. Reconcile regional authority and local recommendations with the morning offers, noon changes and afternoon relief. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## DEV-FIND-145 · Sandbox quota changes
+
+Sandbox quota changes · 15 December 2026. Reconstruct the final roster for engineering support shifts. Reconcile regional authority and local recommendations with the morning offers, noon changes and afternoon relief. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## ECOM-FIND-145 · Return freight claims
+
+Return freight claims · 15 December 2026. Reconstruct the final roster for fulfillment desk appointments. Reconcile regional authority and local recommendations with the morning offers, noon changes and afternoon relief. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## IT-FIND-146 · Loaner writeoffs
+
+Loaner writeoffs · 15 December 2026. Reconstruct the final roster for service desk appointments. Reconcile regional authority and local recommendations with the morning offers, noon changes and afternoon relief. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## CRM-FIND-146 · Renewal quote checks
+
+Renewal quote checks · 15 December 2026. Reconstruct the final roster for account team reviews. Reconcile regional authority and local recommendations with the morning offers, noon changes and afternoon relief. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## MKT-FIND-146 · Print run approval
+
+Print run approval · 15 December 2026. Reconstruct the final roster for campaign planning sessions. Reconcile regional authority and local recommendations with the morning offers, noon changes and afternoon relief. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## DEV-FIND-146 · Import manifest checks
+
+Import manifest checks · 15 December 2026. Reconstruct the final roster for engineering support shifts. Reconcile regional authority and local recommendations with the morning offers, noon changes and afternoon relief. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## ECOM-FIND-146 · Wholesale order confirmations
+
+Wholesale order confirmations · 15 December 2026. Reconstruct the final roster for fulfillment desk appointments. Reconcile regional authority and local recommendations with the morning offers, noon changes and afternoon relief. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## IT-FIND-147 · Archive restores
+
+Archive restores · 15 December 2026. Settle December's service reservations under the exchange agreement. Check regional authority, local recommendations and corrections before recording the final decisions. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## CRM-FIND-147 · Customer introductions
+
+Customer introductions · 15 December 2026. Settle December's service reservations under the exchange agreement. Check regional authority, local recommendations and corrections before recording the final decisions. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## MKT-FIND-147 · Launch invitations
+
+Launch invitations · 15 December 2026. Settle December's service reservations under the exchange agreement. Check regional authority, local recommendations and corrections before recording the final decisions. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## DEV-FIND-147 · Worker pool growth
+
+Worker pool growth · 15 December 2026. Settle December's service reservations under the exchange agreement. Check regional authority, local recommendations and corrections before recording the final decisions. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## ECOM-FIND-147 · Product launch bundles
+
+Product launch bundles · 15 December 2026. Settle December's service reservations under the exchange agreement. Check regional authority, local recommendations and corrections before recording the final decisions. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## IT-FIND-148 · Guest network readiness
+
+Guest network readiness · 15 December 2026. Settle December's service reservations under the exchange agreement. Check regional authority, local recommendations and corrections before recording the final decisions. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## CRM-FIND-148 · Expansion outreach
+
+Expansion outreach · 15 December 2026. Settle December's service reservations under the exchange agreement. Check regional authority, local recommendations and corrections before recording the final decisions. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## MKT-FIND-148 · Audience guarantees
+
+Audience guarantees · 15 December 2026. Settle December's service reservations under the exchange agreement. Check regional authority, local recommendations and corrections before recording the final decisions. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## DEV-FIND-148 · Service throughput commitments
+
+Service throughput commitments · 15 December 2026. Settle December's service reservations under the exchange agreement. Check regional authority, local recommendations and corrections before recording the final decisions. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## ECOM-FIND-148 · Flash sale readiness
+
+Flash sale readiness · 15 December 2026. Settle December's service reservations under the exchange agreement. Check regional authority, local recommendations and corrections before recording the final decisions. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## IT-FIND-149 · Laptop collection receipts
+
+Laptop collection receipts · 15 December 2026. Settle December's service reservations under the exchange agreement. Check regional authority, local recommendations and corrections before recording the final decisions. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## CRM-FIND-149 · Partner referral receipts
+
+Partner referral receipts · 15 December 2026. Settle December's service reservations under the exchange agreement. Check regional authority, local recommendations and corrections before recording the final decisions. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## MKT-FIND-149 · Event attendance reconciliation
+
+Event attendance reconciliation · 15 December 2026. Settle December's service reservations under the exchange agreement. Check regional authority, local recommendations and corrections before recording the final decisions. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## DEV-FIND-149 · Telemetry delivery gaps
+
+Telemetry delivery gaps · 15 December 2026. Settle December's service reservations under the exchange agreement. Check regional authority, local recommendations and corrections before recording the final decisions. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## ECOM-FIND-149 · Returns dock reconciliation
+
+Returns dock reconciliation · 15 December 2026. Settle December's service reservations under the exchange agreement. Check regional authority, local recommendations and corrections before recording the final decisions. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## IT-FIND-150 · Field service callouts
+
+Field service callouts · 15 December 2026. Settle December's service reservations under the exchange agreement. Check regional authority, local recommendations and corrections before recording the final decisions. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## CRM-FIND-150 · Managed account intake
+
+Managed account intake · 15 December 2026. Settle December's service reservations under the exchange agreement. Check regional authority, local recommendations and corrections before recording the final decisions. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## MKT-FIND-150 · Catalogue insert orders
+
+Catalogue insert orders · 15 December 2026. Settle December's service reservations under the exchange agreement. Check regional authority, local recommendations and corrections before recording the final decisions. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## DEV-FIND-150 · Storage compaction
+
+Storage compaction · 15 December 2026. Settle December's service reservations under the exchange agreement. Check regional authority, local recommendations and corrections before recording the final decisions. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## ECOM-FIND-150 · Supplier reorder terms
+
+Supplier reorder terms · 15 December 2026. Settle December's service reservations under the exchange agreement. Check regional authority, local recommendations and corrections before recording the final decisions. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## IT-FIND-151 · Design software rollout
+
+Design software rollout · 15 December 2026. Settle December's service reservations under the exchange agreement. Check regional authority, local recommendations and corrections before recording the final decisions. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## CRM-FIND-151 · Prepaid advisory hours
+
+Prepaid advisory hours · 15 December 2026. Settle December's service reservations under the exchange agreement. Check regional authority, local recommendations and corrections before recording the final decisions. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## MKT-FIND-151 · Sampling campaign inventory
+
+Sampling campaign inventory · 15 December 2026. Settle December's service reservations under the exchange agreement. Check regional authority, local recommendations and corrections before recording the final decisions. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## DEV-FIND-151 · Build minute credits
+
+Build minute credits · 15 December 2026. Settle December's service reservations under the exchange agreement. Check regional authority, local recommendations and corrections before recording the final decisions. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## ECOM-FIND-151 · Gift box reservations
+
+Gift box reservations · 15 December 2026. Settle December's service reservations under the exchange agreement. Check regional authority, local recommendations and corrections before recording the final decisions. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## IT-FIND-152 · Classroom kit custody
+
+Classroom kit custody · 15 December 2026. Settle December's service reservations under the exchange agreement. Check regional authority, local recommendations and corrections before recording the final decisions. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## CRM-FIND-152 · Deal registration checks
+
+Deal registration checks · 15 December 2026. Settle December's service reservations under the exchange agreement. Check regional authority, local recommendations and corrections before recording the final decisions. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## MKT-FIND-152 · Creator expense receipts
+
+Creator expense receipts · 15 December 2026. Settle December's service reservations under the exchange agreement. Check regional authority, local recommendations and corrections before recording the final decisions. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## DEV-FIND-152 · Mirror consistency
+
+Mirror consistency · 15 December 2026. Settle December's service reservations under the exchange agreement. Check regional authority, local recommendations and corrections before recording the final decisions. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## ECOM-FIND-152 · Pickup discrepancies
+
+Pickup discrepancies · 15 December 2026. Settle December's service reservations under the exchange agreement. Check regional authority, local recommendations and corrections before recording the final decisions. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## IT-FIND-153 · Home office reimbursements
+
+Home office reimbursements · 15 December 2026. Settle December's service reservations under the exchange agreement. Check regional authority, local recommendations and corrections before recording the final decisions. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## CRM-FIND-153 · Partner discount exceptions
+
+Partner discount exceptions · 15 December 2026. Settle December's service reservations under the exchange agreement. Check regional authority, local recommendations and corrections before recording the final decisions. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## MKT-FIND-153 · Cooperative ad claims
+
+Cooperative ad claims · 15 December 2026. Settle December's service reservations under the exchange agreement. Check regional authority, local recommendations and corrections before recording the final decisions. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## DEV-FIND-153 · Sandbox quota changes
+
+Sandbox quota changes · 15 December 2026. Settle December's service reservations under the exchange agreement. Check regional authority, local recommendations and corrections before recording the final decisions. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## ECOM-FIND-153 · Return freight claims
+
+Return freight claims · 15 December 2026. Settle December's service reservations under the exchange agreement. Check regional authority, local recommendations and corrections before recording the final decisions. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## IT-FIND-154 · Loaner writeoffs
+
+Loaner writeoffs · 15 December 2026. Settle December's service reservations under the exchange agreement. Check regional authority, local recommendations and corrections before recording the final decisions. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## CRM-FIND-154 · Renewal quote checks
+
+Renewal quote checks · 15 December 2026. Settle December's service reservations under the exchange agreement. Check regional authority, local recommendations and corrections before recording the final decisions. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## MKT-FIND-154 · Print run approval
+
+Print run approval · 15 December 2026. Settle December's service reservations under the exchange agreement. Check regional authority, local recommendations and corrections before recording the final decisions. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## DEV-FIND-154 · Import manifest checks
+
+Import manifest checks · 15 December 2026. Settle December's service reservations under the exchange agreement. Check regional authority, local recommendations and corrections before recording the final decisions. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## ECOM-FIND-154 · Wholesale order confirmations
+
+Wholesale order confirmations · 15 December 2026. Settle December's service reservations under the exchange agreement. Check regional authority, local recommendations and corrections before recording the final decisions. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.

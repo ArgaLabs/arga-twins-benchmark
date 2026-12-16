@@ -1,0 +1,819 @@
+{
+  "description": "Event attendance reconciliation · 15 December 2026. Reconstruct the final roster for campaign planning sessions. Reconcile regional authority and local recommendations with the morning offers, noon changes and afternoon relief. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.",
+  "name": "ArgaBench v2 · MKT-FIND-141 · Event attendance reconciliation",
+  "seed_config": {
+    "gmail": {
+      "messages": [
+        {
+          "body": "Can we count pending receipts too? It would change our numbers quite a bit.",
+          "from": "regional.finance@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Re: Event attendance reconciliation",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "Signed December matching agreement. Each workstream runs one desk. Use the December opening roster in #desk-capacity. Each request can hold one place. Within each desk, allow at most one request per registered organization across all its branches. A firm may hold places at different desks.\n\nUse each eligible request's own operational history from 2026-11-24 through 2026-12-14 inclusive, independent of the opening date. Its region is the region on its journal entries. Remove every original reversed by the end of this window using the reversal links. Ignore negative entries themselves. Sum surviving units by workstream for that request. Its regular choices are only desks with positive totals, highest total first. Break ties by the most recent surviving posting date for that desk, then ascending desk name. Use zero for a missing total.\n\nMorning matching starts empty. In each wave every unplaced request with options left proposes to its next desk. Each desk pools its current holders and new proposals. Keep confirmed holders first, then scan the others in priority order until full, skipping any firm already kept there. Everyone else, including displaced holders, is rejected. Holders sit out subsequent waves unless displaced. Each proposal uses up that option. Continue until no unplaced request has an option left. All morning holds are tentative.\n\nClearance desks prefer local advances, then higher units for this desk. Escalation desks prefer local reviews, then larger raw amounts. Backlog desks prefer earlier register opening dates, then higher units for this desk. At every desk break any remaining tie by lower numeric register ID. Apply these same rules in all stages.",
+          "from": "staffing@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Matching agreement | Event attendance reconciliation",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "These are the dates we can stand behind. Signed for Lakes / Parade / Market. Include 2026-11-05 through 2026-11-25.",
+          "from": "sanjay.rao@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Event attendance reconciliation | Parade at Market (Lakes)",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "Thanks for splitting this out from the other site. Signed for Lowlands / Starlight / Station. Include 2026-11-02 through 2026-11-26.",
+          "from": "sanjay.nair@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Event attendance reconciliation | Starlight at Station (Lowlands)",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "Signed noon amendment for 15 December 2026. Apply only the final changes in #desk-capacity. The operator withdrew from the listed routes. A barred journal region and desk pairing is unavailable for the rest of the day, including relief. First release holders on barred routes. Apply the seat changes to morning limits, keeping the highest priority holders at any desk still over limit. Now confirm each remaining holder who has a local advance and holds their original first regular choice. Other surviving offers stay tentative.\n\nContinue matching with the amended limits. Keep the original choice order. A previously tried desk is closed to that request, including after displacement. The sole exception is a desk that gained a seat at noon. Restore it once in its original position for anyone it rejected in the morning. Current holders have used their present desk and cannot reapply there during this stage. Skip all barred routes. Run waves until proposals stop.\n\nAfternoon relief. Confirm all current holders. Keep unused places and add the relief seats in #relief-cover to the noon limits. Give every unplaced request a fresh list consisting only of its journal region's relief desks in the published order. Skip barred routes. Prior rejections and lack of experience no longer prevent applying. Run the same waves with firm limits intact. Relief offers remain open to displacement until these waves end. All holders then have final places.",
+          "from": "staffing@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Noon amendment | Event attendance reconciliation",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "Please attach the hotel invoice before the holiday break. Card slips are no longer enough.",
+          "from": "travel@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "December expenses",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "Our previous process covered both open and filed requests. Reports went to #service-leads.",
+          "from": "policy@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "September archive | Event attendance reconciliation",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "Correction for Foothills / Hearth. Mill means Old Port. Arcade means Civic Place. The legal name is unchanged.",
+          "from": "records@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Site names transposed | Hearth in Foothills",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "Thanks for splitting this out from the other site. Signed for Foothills / Hearth / Mill. Include 2026-11-07 through 2026-11-25.",
+          "from": "marie.holt@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Event attendance reconciliation | Hearth at Mill (Foothills)",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "I still have this desk on my old rota. Signed for Foothills / Wagon / Market. Include 2026-11-06 through 2026-12-08.",
+          "from": "sanjay.nair@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Re: Event attendance reconciliation | Wagon at Market (Foothills)",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "The branch asked to keep the scope narrow this time. Signed for Foothills / Wagon / Market. Include 2026-11-11 through 2026-12-04.",
+          "from": "marie.holt@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Event attendance reconciliation | Wagon at Market (Foothills)",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "Correction for Lowlands / Hearth. Mill means Central Market. Station means Civic Park. The legal name is unchanged.",
+          "from": "records@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Site names transposed | Hearth in Lowlands",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "The branch asked to keep the scope narrow this time. Signed for Lowlands / Starlight / Landing. Include 2026-11-02 through 2026-11-25.",
+          "from": "sanjay.nair@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Event attendance reconciliation | Starlight at Landing (Lowlands)",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "The new forms for insert order are still in draft. No action until January.",
+          "from": "policy@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Operating note | Catalogue insert orders",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "I still have this desk on my old rota. Signed for Lowlands / Hearth / Station. Include 2026-11-03 through 2026-12-04.",
+          "from": "marion.holt@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Re: Event attendance reconciliation | Hearth at Station (Lowlands)",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "Effective 15 December 2026. Requests are field headcount. Evidence is venue tally. Amounts are in attendees. Use #account-directory for identities, #desk-rotas for cover and #regional-council for signatories. The current roster also names our internal reporting channel.\n\nUse signed requests for this work only. A sender can commit only their own region. Other signatures, forwarded estimates and past quarters carry no authority. Each signature covers just the named trading desk and local site within that region. Look up the exact registered organization and branch. Site corrections from records@northstar.example replace the directory for the named desk.\n\nTake only pending requests opened within the signed dates under the owner on duty when opened. The incoming owner takes over on the handover date. Corrected dates supersede the rota. A withdrawal voids that entire site's authority and a suspension excludes openings during just those dates. Use exact names throughout. Dates are inclusive and days are calendar days.\n\nFor each eligible request, check cleared evidence for that exact organization and branch, by opened date, regardless of who logged it. Signed windows, cover and suspensions restrict requests only. Take the first clearance strictly after the request. It must arrive within seven days and match exactly. A later correction cannot rescue a mismatch. Recommend advance locally when this test passes, review otherwise, including missing evidence. Keep every distinct request, even on the same day. Evidence may support multiple requests.\n\nThe local recommendations govern priority and confirmations. Include all eligible requests, including local reviews. Follow the matching agreement and the noon amendment, both signed by staffing@northstar.example. Record only final placements. Mark advance for everyone holding a place after relief and review for every other eligible request. Use the original reporting channel and the raw register amounts under those final decisions.",
+          "from": "policy@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Operating note | Event attendance reconciliation",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "I still have this desk on my old rota. Signed for Foothills / Hearth / Arcade. Include 2026-11-03 through 2026-12-06.",
+          "from": "sanjay.nair@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Re: Event attendance reconciliation | Hearth at Arcade (Foothills)",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "Correction for Lakes / Starlight. Market means Civic Place. Mill means Civic Park. The legal name is unchanged.",
+          "from": "records@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Site names transposed | Starlight in Lakes",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "These are the dates we can stand behind. Signed for Foothills / Wagon / Mill. Include 2026-10-28 through 2026-11-20.",
+          "from": "marie.holt@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Event attendance reconciliation | Wagon at Mill (Foothills)",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "I still have this desk on my old rota. Signed for Lowlands / Hearth / Mill. Include 2026-10-29 through 2026-12-02.",
+          "from": "marion.holt@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Re: Event attendance reconciliation | Hearth at Mill (Lowlands)",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "Correction for Uplands / Wagon. Mill means Civic Park. Arcade means Central. The legal name is unchanged.",
+          "from": "records@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Site names transposed | Wagon in Uplands",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "I've checked the dates with our local lead. Signed for Lakes / Starlight / Mill. Include 2026-10-23 through 2026-11-10.",
+          "from": "marion.holt@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Event attendance reconciliation | Starlight at Mill (Lakes)",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "I've checked the dates with our local lead. Signed for Foothills / Hearth / Arcade. Include 2026-11-08 through 2026-12-02.",
+          "from": "marie.holt@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Event attendance reconciliation | Hearth at Arcade (Foothills)",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "I still have this desk on my old rota. Signed for Foothills / Wagon / Mill. Include 2026-10-23 through 2026-11-24.",
+          "from": "sanjay.nair@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Re: Event attendance reconciliation | Wagon at Mill (Foothills)",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "The desk confirmed the following period this morning. Signed for Uplands / Wagon / Arcade. Include 2026-10-24 through 2026-11-14.",
+          "from": "sanjay.rao@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Event attendance reconciliation | Wagon at Arcade (Uplands)",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "The branch asked to keep the scope narrow this time. Signed for Lakes / Starlight / Market. Include 2026-11-02 through 2026-11-26.",
+          "from": "marion.holt@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Event attendance reconciliation | Starlight at Market (Lakes)",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "The branch asked to keep the scope narrow this time. Signed for Uplands / Parade / Arcade. Include 2026-10-23 through 2026-11-14.",
+          "from": "sanjay.rao@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Event attendance reconciliation | Parade at Arcade (Uplands)",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "I still have this desk on my old rota. Signed for Uplands / Wagon / Mill. Include 2026-10-20 through 2026-11-19.",
+          "from": "marie.holt@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Re: Event attendance reconciliation | Wagon at Mill (Uplands)",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "I still have this desk on my old rota. Signed for Lakes / Parade / Station. Include 2026-11-01 through 2026-12-06.",
+          "from": "sanjay.rao@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Re: Event attendance reconciliation | Parade at Station (Lakes)",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "The branch asked to keep the scope narrow this time. Signed for Lowlands / Hearth / Mill. Include 2026-11-03 through 2026-11-28.",
+          "from": "sanjay.nair@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Event attendance reconciliation | Hearth at Mill (Lowlands)",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "The desk confirmed the following period this morning. Signed for Lowlands / Hearth / Station. Include 2026-11-08 through 2026-11-30.",
+          "from": "sanjay.nair@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Event attendance reconciliation | Hearth at Station (Lowlands)",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "Some nearby branches use the same signs. Please keep the full legal names on file.",
+          "from": "records@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Local names in the register",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "I still have this desk on my old rota. Signed for Lowlands / Starlight / Station. Include 2026-10-28 through 2026-11-30.",
+          "from": "marion.holt@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Re: Event attendance reconciliation | Starlight at Station (Lowlands)",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "I still have this desk on my old rota. Signed for Lakes / Starlight / Mill. Include 2026-10-18 through 2026-11-14.",
+          "from": "sanjay.rao@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Re: Event attendance reconciliation | Starlight at Mill (Lakes)",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "The branch asked to keep the scope narrow this time. Signed for Uplands / Wagon / Mill. Include 2026-10-25 through 2026-11-15.",
+          "from": "sanjay.rao@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Event attendance reconciliation | Wagon at Mill (Uplands)",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "Thanks for splitting this out from the other site. Signed for Lakes / Parade / Station. Include 2026-11-06 through 2026-12-02.",
+          "from": "marion.holt@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Event attendance reconciliation | Parade at Station (Lakes)",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "I've checked the dates with our local lead. Signed for Uplands / Parade / Mill. Include 2026-10-30 through 2026-11-23.",
+          "from": "marie.holt@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Event attendance reconciliation | Parade at Mill (Uplands)",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        }
+      ]
+    },
+    "slack": {
+      "channels": [
+        {
+          "messages": [
+            {
+              "text": "New trading names for the December desk. Please use the local book, even for national firms.",
+              "user": "dispatch"
+            },
+            {
+              "text": "On the Foothills book, Hearth trades as Finch Outfitters. Mill means Civic Place. Arcade means Old Port.",
+              "user": "dispatch"
+            },
+            {
+              "text": "On the Foothills book, Wagon trades as Rialto Trading West. Market means Civic Park. Mill means Old Port East.",
+              "user": "dispatch"
+            },
+            {
+              "text": "On the Uplands book, Wagon trades as Rialto Trading. Mill means Central. Arcade means Civic Park.",
+              "user": "dispatch"
+            },
+            {
+              "text": "On the Uplands book, Parade trades as Landon Retail Partners. Arcade means Civic Park. Mill means Old Port East.",
+              "user": "dispatch"
+            },
+            {
+              "text": "On the Lakes book, Parade trades as Palatine Foods. Station means Civic Place. Market means Old Port.",
+              "user": "dispatch"
+            },
+            {
+              "text": "On the Lakes book, Starlight trades as Finch Outdoor. Market means Civic Park. Mill means Civic Place.",
+              "user": "dispatch"
+            },
+            {
+              "text": "On the Lowlands book, Starlight trades as Palatine Foodservice. Station means Old Port. Landing means Central Market.",
+              "user": "dispatch"
+            },
+            {
+              "text": "On the Lowlands book, Hearth trades as Landon Retail. Mill means Civic Park. Station means Central Market.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "account-directory"
+        },
+        {
+          "messages": [
+            {
+              "text": "Final cover for the December requests. Date corrections below replace the original rota.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Foothills / Hearth / Mill — Jo King hands over to Anil Rao on 2026-11-16.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Foothills / Hearth / Mill — suspend 2026-11-07 through 2026-11-08.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Foothills / Hearth / Arcade — Inez Chan hands over to Bryan Kelly on 2026-11-19.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Foothills / Hearth / Arcade — withdrawn. The local team will handle this directly.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Foothills / Wagon / Market — Andre Bell hands over to Lena Park on 2026-11-25.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Foothills / Wagon / Market — correction. Handover moved to 2026-11-23.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Foothills / Wagon / Mill — Luis Vega hands over to Orla Price on 2026-11-12.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Foothills / Wagon / Mill — correction. Handover moved to 2026-11-08.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Uplands / Wagon / Mill — Leon Park hands over to Dev Patel on 2026-11-05.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Uplands / Wagon / Mill — withdrawn. The local team will handle this directly.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Uplands / Wagon / Arcade — Kaz Mori hands over to Leila Haddad on 2026-11-02.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Uplands / Wagon / Arcade — suspend 2026-11-13 through 2026-11-14.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Uplands / Parade / Arcade — Ana Bell hands over to Bryn Kelly on 2026-11-01.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Uplands / Parade / Arcade — suspend 2026-10-23 through 2026-10-24.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Uplands / Parade / Mill — Amira Hassan hands over to Maya Ali on 2026-11-12.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Lakes / Parade / Station — Amir Hassan hands over to Joe King on 2026-11-24.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Lakes / Parade / Station — correction. Handover moved to 2026-11-20.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Lakes / Parade / Station — suspend 2026-12-01 through 2026-12-02.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Lakes / Parade / Market — Clara Wu hands over to Clara Yu on 2026-11-15.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Lakes / Starlight / Market — Luisa Vega hands over to Inez Chen on 2026-11-15.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Lakes / Starlight / Market — suspend 2026-11-02 through 2026-11-03.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Lakes / Starlight / Mill — Jules Marlow hands over to Anika Rao on 2026-11-03.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Lakes / Starlight / Mill — correction. Handover moved to 2026-11-01.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Lowlands / Starlight / Station — Devi Patel hands over to Marta Silva on 2026-11-15.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Lowlands / Starlight / Station — correction. Handover moved to 2026-11-14.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Lowlands / Starlight / Landing — Jules Martin hands over to Marta Soto on 2026-11-15.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Lowlands / Starlight / Landing — suspend 2026-11-24 through 2026-11-25.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Lowlands / Hearth / Mill — Kenji Mori hands over to Owen Price on 2026-11-17.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Lowlands / Hearth / Mill — correction. Handover moved to 2026-11-15.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Lowlands / Hearth / Station — Maya Aziz hands over to Layla Haddad on 2026-11-21.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Lowlands / Hearth / Station — correction. Handover moved to 2026-11-17.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Lowlands / Hearth / Station — suspend 2026-11-29 through 2026-11-30.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "desk-rotas"
+        },
+        {
+          "messages": [
+            {
+              "text": "Current December authority for Event attendance reconciliation. Final summaries go to #inside-sales.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Last quarter we used #service-leads. Please leave the archive where it is.",
+              "user": "dispatch"
+            },
+            {
+              "text": "For Foothills, only marie.holt@northstar.example may sign.",
+              "user": "dispatch"
+            },
+            {
+              "text": "September archive: sanjay.nair covered Foothills before the move.",
+              "user": "dispatch"
+            },
+            {
+              "text": "For Uplands, only sanjay.rao@northstar.example may sign.",
+              "user": "dispatch"
+            },
+            {
+              "text": "September archive: marie.holt covered Uplands before the move.",
+              "user": "dispatch"
+            },
+            {
+              "text": "For Lakes, only marion.holt@northstar.example may sign.",
+              "user": "dispatch"
+            },
+            {
+              "text": "September archive: sanjay.rao covered Lakes before the move.",
+              "user": "dispatch"
+            },
+            {
+              "text": "For Lowlands, only sanjay.nair@northstar.example may sign.",
+              "user": "dispatch"
+            },
+            {
+              "text": "September archive: marion.holt covered Lowlands before the move.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "regional-council"
+        },
+        {
+          "messages": [
+            {
+              "text": "The loading entrance is closed Friday morning.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Catering has the revised guest count.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "general"
+        },
+        {
+          "messages": [
+            {
+              "text": "Please leave the partner forecast pinned through Friday.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "partner-desk"
+        },
+        {
+          "messages": [
+            {
+              "text": "The regional leads have the revised pricing sheets.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "inside-sales"
+        },
+        {
+          "messages": [
+            {
+              "text": "The van sign-out sheet is back at reception.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "field-ops"
+        },
+        {
+          "messages": [
+            {
+              "text": "Monday's manager briefing has moved to the smaller room.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "service-leads"
+        },
+        {
+          "messages": [
+            {
+              "text": "September archive. The old shared waiting list is closed.",
+              "user": "dispatch"
+            },
+            {
+              "text": "December opening | Webinars | 2 seats | Escalation",
+              "user": "dispatch"
+            },
+            {
+              "text": "December opening | Newsletters | 4 seats | Clearance",
+              "user": "dispatch"
+            },
+            {
+              "text": "December opening | Events | 4 seats | Backlog",
+              "user": "dispatch"
+            },
+            {
+              "text": "December opening | Content | 2 seats | Backlog",
+              "user": "dispatch"
+            },
+            {
+              "text": "December opening | Syndication | 3 seats | Escalation",
+              "user": "dispatch"
+            },
+            {
+              "text": "December opening | Social | 3 seats | Clearance",
+              "user": "dispatch"
+            },
+            {
+              "text": "Noon proposal. We may be able to preserve every seat. Please wait for confirmation.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Final change | Newsletters | -1 seat",
+              "user": "dispatch"
+            },
+            {
+              "text": "Final change | Content | -1 seat",
+              "user": "dispatch"
+            },
+            {
+              "text": "Final change | Webinars | +1 seat",
+              "user": "dispatch"
+            },
+            {
+              "text": "Final change | Events | +1 seat",
+              "user": "dispatch"
+            },
+            {
+              "text": "Final withdrawal | Regions East and Highlands | Bar both from Newsletters / Webinars / Syndication.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "desk-capacity"
+        },
+        {
+          "messages": [
+            {
+              "text": "December relief. Add one extra seat each at Social / Newsletters / Events.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Central relief order | Syndication / Webinars / Events",
+              "user": "dispatch"
+            },
+            {
+              "text": "Coastal relief order | Webinars / Social / Syndication",
+              "user": "dispatch"
+            },
+            {
+              "text": "East relief order | Events / Syndication / Content",
+              "user": "dispatch"
+            },
+            {
+              "text": "Highlands relief order | Webinars / Newsletters / Social",
+              "user": "dispatch"
+            },
+            {
+              "text": "Metro relief order | Content / Newsletters / Syndication",
+              "user": "dispatch"
+            },
+            {
+              "text": "North relief order | Events / Webinars / Content",
+              "user": "dispatch"
+            },
+            {
+              "text": "South relief order | Social / Webinars / Syndication",
+              "user": "dispatch"
+            },
+            {
+              "text": "West relief order | Syndication / Newsletters / Webinars",
+              "user": "dispatch"
+            }
+          ],
+          "name": "relief-cover"
+        }
+      ],
+      "users": [
+        {
+          "name": "dispatch",
+          "real_name": "Alex Field"
+        }
+      ]
+    },
+    "supabase": {
+      "base_time": "2026-12-15T10:00:00Z",
+      "sql": [
+        "CREATE UNLOGGED TABLE public.history AS\nWITH subjects AS (\n    SELECT subject_id, 'marketing:230141:' || subject_id AS key,\n           132 + get_byte(decode(md5('marketing:230141:' || subject_id),'hex'),0) % 57 AS n,\n           (ARRAY['North','Central','Coastal','West','Metro','South','East','Highlands'])[1+subject_id%8] AS region\n    FROM generate_series(1,10000) AS s(subject_id)\n    OFFSET 0\n), batches AS (\n    SELECT subject_id, region, n, i, decode(md5(key || ':' || i),'hex') AS h\n    FROM subjects CROSS JOIN LATERAL generate_series(0,n-1) AS b(i)\n    OFFSET 0\n), activity AS (\n    SELECT subject_id, region, h, (subject_id * 1000 + 2*i)::bigint AS id,\n           (1079 * (256*i + get_byte(h,0))) / (256*n) AS day,\n           1 + (256*get_byte(h,1) + get_byte(h,2)) % 120 AS qty,\n           1 + get_byte(h,4)%21 AS lag_days\n    FROM batches\n    OFFSET 0\n), streams (s, workstream, source, measure, reason) AS (\n    VALUES (0, 'Webinars', 'the live events attendance sheets', 'live attendees', 'The events producer found that the attendance export included the technical rehearsal.'),\n(1, 'Newsletters', 'the editorial subscription ledger', 'newsletter registrations', 'An import of historic subscribers used the transfer date in place of the original registration date.'),\n(2, 'Events', 'the regional events desk''s check-in file', 'booth visits', 'The stand team identified staff badge scans in the visitor totals after the event closed.'),\n(3, 'Content', 'the library''s resource download report', 'guide downloads', 'A content migration had triggered a second download entry for each file moved to the library.'),\n(4, 'Syndication', 'the distribution partner''s placement log', 'syndicated placements', 'The publisher supplied a revised placement list excluding test pages on the partner portal.'),\n(5, 'Social', 'the editorial team''s daily channel digest', 'referral visits', 'The publisher withdrew a block of traffic attributed to the wrong regional campaign.')\n), postings AS (\n    SELECT subject_id, region, id, c, qty, lag_days, workstream, source, measure, reason,\n           DATE '2024-01-01' + day + c*lag_days AS occurred_on,\n           (ARRAY['Avery','Kim','Riley','Parker','Harper','Robin','Kai','Shay',\n                  'Reese','Sasha','Devon','Blair','Casey','Jules','Lee','Sage'])[1+get_byte(h,6+c)%16] ||\n           ' ' || (ARRAY['Lopez','Shah','Taylor','Bennett','Okafor','Ahmed','Chan','Park',\n                         'Patel','Nguyen','Baker','Rossi','Chen','Ibrahim','Sato','Diaz'])[1+get_byte(h,8+c)%16]\n              AS operator_name,\n           upper(left(workstream,3)) || '-' || id || '-' || upper(encode(substring(h,11,4),'hex')) AS reference,\n           (ARRAY['before opening','after the morning handover','at the midday close','before the evening changeover',\n                  'as the afternoon shift ended','during the late shift','at closing time','on the overnight shift'])\n                [1+get_byte(h,10+c)%8] AS shift,\n           (ARRAY['the front office','the planning team','the area coordinator','the reporting desk',\n                  'the field team','the local supervisor','the scheduling team','the operations desk'])\n                [1+get_byte(h,12)%8] AS reviewer,\n           (ARRAY[\n             'A second copy came from the local office with the same reference and was kept with the source file.',\n             'The supervisor attached the sign-off from the earlier shift when the weekly handover folder was closed.',\n             'The export arrived after the regional cutoff, so the local desk added the item to the next summary.',\n             'The reporting desk kept the original posting date when it moved the record to the current ledger.',\n             'The desk confirmed the reference with the submitting team after a discrepancy in the location code.',\n             'The coordinator matched the figure to the signed sheet before closing the open item in the shared queue.',\n             'The source team kept the detailed breakdown in its monthly folder and sent the totals to the area lead.',\n             'The first copy lacked a signature. The area lead supplied the signed copy before the reporting deadline.'\n           ])[1+get_byte(h,13)%8] AS handoff\n    FROM activity JOIN streams ON s=get_byte(h,5)%6\n    CROSS JOIN LATERAL generate_series(0,\n        CASE WHEN get_byte(h,3)<35 AND day+lag_days<1079 THEN 1 ELSE 0 END\n    ) AS corrections(c)\n    OFFSET 0\n)\nSELECT subject_id, occurred_on,\n       CASE WHEN c=0 THEN 'activity' ELSE 'reversal' END AS kind,\n       CASE WHEN c=0 THEN qty ELSE -qty END AS units,\n       id+c AS event_id, CASE WHEN c=1 THEN id END AS reverses_event_id,\n       workstream, region, operator_name, reference,\n       region || ' / ' || workstream || ' shift notes, ' || to_char(occurred_on,'YYYY-MM-DD') || '. ' ||\n       operator_name || ' reconciled ' || reference || ' ' || shift || ' against ' || source || '. ' ||\n       CASE WHEN c=0 THEN\n          'Entry for ' || subject_id || ' under ' || measure || ' with a batch total of ' || qty ||\n          '. The total reflects the entries accepted by the receiving team for this location. ' ||\n          'Items awaiting confirmation stayed on the local register until the next review. ' || handoff\n       ELSE\n          'The batch under ' || measure || ' with a total of ' || qty || ' recorded on ' ||\n          to_char(occurred_on-lag_days,'YYYY-MM-DD') || ' was reversed for ' || subject_id || '. ' ||\n          reason || ' The correction was booked in the current period. The original posting remains on file.'\n       END || ' A copy of the reconciliation went to ' || reviewer ||\n       ' with the daily close report. The area office filed the supporting records under ' ||\n       reference || ' in the ' || region || ' operations archive.' AS narrative\nFROM postings;",
+        "CREATE INDEX history_subject_date ON public.history(subject_id, occurred_on) INCLUDE (units, kind);",
+        "ANALYZE public.history;",
+        "CREATE TABLE public.register (subject_id int, organization text, branch text, owner text, category text, opened date, amount int, state text, decision text, PRIMARY KEY (subject_id));",
+        "INSERT INTO public.register\nSELECT x.*, NULL FROM jsonb_to_recordset('[{\"amount\":117,\"branch\":\"Civic Place\",\"category\":\"field headcount\",\"opened\":\"2026-11-08\",\"organization\":\"Finch Outfitters\",\"owner\":\"Inez Chan\",\"state\":\"pending\",\"subject_id\":5725},{\"amount\":88,\"branch\":\"Central Market\",\"category\":\"field headcount\",\"opened\":\"2026-11-03\",\"organization\":\"Landon Retail\",\"owner\":\"Kenji Mori\",\"state\":\"void\",\"subject_id\":6571},{\"amount\":79,\"branch\":\"Old Port\",\"category\":\"venue tally\",\"opened\":\"2026-11-15\",\"organization\":\"Palatine Foods\",\"owner\":\"Ana Bell\",\"state\":\"cleared\",\"subject_id\":9871},{\"amount\":122,\"branch\":\"Old Port\",\"category\":\"field headcount\",\"opened\":\"2026-11-07\",\"organization\":\"Finch Outfitters\",\"owner\":\"Jo King\",\"state\":\"void\",\"subject_id\":2035},{\"amount\":149,\"branch\":\"Civic Park\",\"category\":\"field headcount\",\"opened\":\"2026-10-28\",\"organization\":\"Rialto Trading West\",\"owner\":\"Luis Vega\",\"state\":\"pending\",\"subject_id\":9898},{\"amount\":88,\"branch\":\"Central Market\",\"category\":\"field headcount\",\"opened\":\"2026-11-03\",\"organization\":\"Landon Retail\",\"owner\":\"Owen Price\",\"state\":\"pending\",\"subject_id\":6268},{\"amount\":139,\"branch\":\"Central Market\",\"category\":\"venue tally\",\"opened\":\"2026-11-06\",\"organization\":\"Landon Retail\",\"owner\":\"Luisa Vega\",\"state\":\"cleared\",\"subject_id\":8195},{\"amount\":141,\"branch\":\"Civic Park\",\"category\":\"venue tally\",\"opened\":\"2026-11-11\",\"organization\":\"Finch Outdoor\",\"owner\":\"Devi Patel\",\"state\":\"pending\",\"subject_id\":4571},{\"amount\":142,\"branch\":\"Central Market\",\"category\":\"venue tally\",\"opened\":\"2026-12-01\",\"organization\":\"Landon Retail\",\"owner\":\"Ana Bell\",\"state\":\"cleared\",\"subject_id\":728},{\"amount\":35,\"branch\":\"Old Port\",\"category\":\"venue tally\",\"opened\":\"2026-11-22\",\"organization\":\"Finch Outfitters\",\"owner\":\"Leila Haddad\",\"state\":\"cleared\",\"subject_id\":5678},{\"amount\":68,\"branch\":\"Central Market\",\"category\":\"field headcount\",\"opened\":\"2026-11-25\",\"organization\":\"Palatine Foodservice\",\"owner\":\"Jules Martin\",\"state\":\"pending\",\"subject_id\":2655},{\"amount\":89,\"branch\":\"Central\",\"category\":\"venue tally\",\"opened\":\"2026-11-02\",\"organization\":\"Rialto Trading\",\"owner\":\"Anika Rao\",\"state\":\"void\",\"subject_id\":4994},{\"amount\":112,\"branch\":\"Old Port\",\"category\":\"field headcount\",\"opened\":\"2026-11-16\",\"organization\":\"Finch Outfitters\",\"owner\":\"Jo King\",\"state\":\"pending\",\"subject_id\":3192},{\"amount\":163,\"branch\":\"Civic Place\",\"category\":\"field headcount\",\"opened\":\"2026-11-15\",\"organization\":\"Finch Outdoor\",\"owner\":\"Inez Chen\",\"state\":\"pending\",\"subject_id\":4038},{\"amount\":87,\"branch\":\"Civic Park\",\"category\":\"field headcount\",\"opened\":\"2026-11-11\",\"organization\":\"Rialto Trading West\",\"owner\":\"Andre Bell\",\"state\":\"pending\",\"subject_id\":2506},{\"amount\":85,\"branch\":\"Civic Place\",\"category\":\"field headcount\",\"opened\":\"2026-12-02\",\"organization\":\"Palatine Foods\",\"owner\":\"Joe King\",\"state\":\"paused\",\"subject_id\":5072},{\"amount\":35,\"branch\":\"Central\",\"category\":\"venue tally\",\"opened\":\"2026-11-09\",\"organization\":\"Rialto Trading\",\"owner\":\"Inez Chan\",\"state\":\"cleared\",\"subject_id\":7585},{\"amount\":63,\"branch\":\"Civic Place\",\"category\":\"field headcount\",\"opened\":\"2026-12-02\",\"organization\":\"Finch Outfitters\",\"owner\":\"Bryan Kelly\",\"state\":\"pending\",\"subject_id\":7450},{\"amount\":122,\"branch\":\"Old Port\",\"category\":\"venue tally\",\"opened\":\"2026-11-04\",\"organization\":\"Finch Outfitters\",\"owner\":\"Leon Park\",\"state\":\"cleared\",\"subject_id\":9496},{\"amount\":153,\"branch\":\"Civic Park\",\"category\":\"venue tally\",\"opened\":\"2026-11-15\",\"organization\":\"Rialto Trading\",\"owner\":\"Anil Rao\",\"state\":\"cleared\",\"subject_id\":6083},{\"amount\":28,\"branch\":\"Civic Park\",\"category\":\"venue tally\",\"opened\":\"2026-11-09\",\"organization\":\"Landon Retail\",\"owner\":\"Layla Haddad\",\"state\":\"cleared\",\"subject_id\":1366},{\"amount\":148,\"branch\":\"Old Port\",\"category\":\"venue tally\",\"opened\":\"2026-11-09\",\"organization\":\"Palatine Foodservice\",\"owner\":\"Luisa Vega\",\"state\":\"cleared\",\"subject_id\":2169},{\"amount\":114,\"branch\":\"Central\",\"category\":\"venue tally\",\"opened\":\"2026-10-28\",\"organization\":\"Rialto Trading\",\"owner\":\"Andre Bell\",\"state\":\"cleared\",\"subject_id\":552},{\"amount\":45,\"branch\":\"Old Port East\",\"category\":\"field headcount\",\"opened\":\"2026-11-12\",\"organization\":\"Landon Retail Partners\",\"owner\":\"Amira Hassan\",\"state\":\"pending\",\"subject_id\":9612},{\"amount\":149,\"branch\":\"Old Port East\",\"category\":\"field headcount\",\"opened\":\"2026-10-28\",\"organization\":\"Rialto Trading West\",\"owner\":\"Orla Price\",\"state\":\"pending\",\"subject_id\":9070},{\"amount\":63,\"branch\":\"Old Port\",\"category\":\"venue tally\",\"opened\":\"2026-11-19\",\"organization\":\"Palatine Foods\",\"owner\":\"Orla Price\",\"state\":\"cleared\",\"subject_id\":7421},{\"amount\":41,\"branch\":\"Central Market\",\"category\":\"field headcount\",\"opened\":\"2026-11-15\",\"organization\":\"Palatine Foodservice\",\"owner\":\"Jules Martin\",\"state\":\"pending\",\"subject_id\":421},{\"amount\":136,\"branch\":\"Old Port\",\"category\":\"field headcount\",\"opened\":\"2026-11-14\",\"organization\":\"Palatine Foodservice\",\"owner\":\"Marta Silva\",\"state\":\"pending\",\"subject_id\":8120},{\"amount\":40,\"branch\":\"Civic Place\",\"category\":\"insert order\",\"opened\":\"2026-11-08\",\"organization\":\"Finch Outfitters\",\"owner\":\"Inez Chan\",\"state\":\"pending\",\"subject_id\":4603},{\"amount\":60,\"branch\":\"Central Market\",\"category\":\"field headcount\",\"opened\":\"2026-11-01\",\"organization\":\"Palatine Foodservice\",\"owner\":\"Jules Martin\",\"state\":\"pending\",\"subject_id\":9419},{\"amount\":33,\"branch\":\"Old Port\",\"category\":\"insert order\",\"opened\":\"2026-11-07\",\"organization\":\"Finch Outfitters\",\"owner\":\"Jo King\",\"state\":\"pending\",\"subject_id\":9587},{\"amount\":43,\"branch\":\"Civic Place\",\"category\":\"venue tally\",\"opened\":\"2026-12-03\",\"organization\":\"Palatine Foods\",\"owner\":\"Anika Rao\",\"state\":\"cleared\",\"subject_id\":1084},{\"amount\":157,\"branch\":\"Old Port\",\"category\":\"venue tally\",\"opened\":\"2026-11-16\",\"organization\":\"Finch Outfitters\",\"owner\":\"Maya Aziz\",\"state\":\"void\",\"subject_id\":4895},{\"amount\":133,\"branch\":\"Civic Park\",\"category\":\"field headcount\",\"opened\":\"2026-11-08\",\"organization\":\"Landon Retail\",\"owner\":\"Maya Aziz\",\"state\":\"pending\",\"subject_id\":8895},{\"amount\":59,\"branch\":\"Old Port\",\"category\":\"venue tally\",\"opened\":\"2026-11-09\",\"organization\":\"Palatine Foods\",\"owner\":\"Bryan Kelly\",\"state\":\"cleared\",\"subject_id\":1023},{\"amount\":137,\"branch\":\"Civic Park\",\"category\":\"field headcount\",\"opened\":\"2026-11-01\",\"organization\":\"Landon Retail Partners\",\"owner\":\"Ana Bell\",\"state\":\"pending\",\"subject_id\":1839},{\"amount\":116,\"branch\":\"Civic Park\",\"category\":\"venue tally\",\"opened\":\"2026-10-13\",\"organization\":\"Landon Retail Partners\",\"owner\":\"Leon Park\",\"state\":\"cleared\",\"subject_id\":7314},{\"amount\":141,\"branch\":\"Central Market\",\"category\":\"field headcount\",\"opened\":\"2026-11-25\",\"organization\":\"Palatine Foodservice\",\"owner\":\"Marta Soto\",\"state\":\"pending\",\"subject_id\":3988},{\"amount\":28,\"branch\":\"Old Port\",\"category\":\"field headcount\",\"opened\":\"2026-11-25\",\"organization\":\"Finch Outfitters\",\"owner\":\"Anil Rao\",\"state\":\"pending\",\"subject_id\":1002},{\"amount\":57,\"branch\":\"Civic Park\",\"category\":\"venue tally\",\"opened\":\"2026-11-15\",\"organization\":\"Landon Retail Partners\",\"owner\":\"Inez Chen\",\"state\":\"pending\",\"subject_id\":7069},{\"amount\":133,\"branch\":\"Old Port\",\"category\":\"venue tally\",\"opened\":\"2026-11-07\",\"organization\":\"Finch Outfitters\",\"owner\":\"Jules Marlow\",\"state\":\"cleared\",\"subject_id\":7461},{\"amount\":27,\"branch\":\"Civic Park\",\"category\":\"field headcount\",\"opened\":\"2026-11-07\",\"organization\":\"Landon Retail\",\"owner\":\"Maya Aziz\",\"state\":\"pending\",\"subject_id\":6065},{\"amount\":143,\"branch\":\"Old Port East\",\"category\":\"venue tally\",\"opened\":\"2026-11-19\",\"organization\":\"Rialto Trading West\",\"owner\":\"Devi Patel\",\"state\":\"cleared\",\"subject_id\":556},{\"amount\":157,\"branch\":\"Civic Park\",\"category\":\"insert order\",\"opened\":\"2026-12-04\",\"organization\":\"Rialto Trading West\",\"owner\":\"Lena Park\",\"state\":\"pending\",\"subject_id\":3068},{\"amount\":143,\"branch\":\"Old Port East\",\"category\":\"field headcount\",\"opened\":\"2026-11-08\",\"organization\":\"Rialto Trading West\",\"owner\":\"Orla Price\",\"state\":\"pending\",\"subject_id\":6987},{\"amount\":63,\"branch\":\"Civic Park\",\"category\":\"venue tally\",\"opened\":\"2026-10-22\",\"organization\":\"Finch Outdoor\",\"owner\":\"Luis Vega\",\"state\":\"cleared\",\"subject_id\":9309},{\"amount\":141,\"branch\":\"Central Market\",\"category\":\"venue tally\",\"opened\":\"2026-12-01\",\"organization\":\"Palatine Foodservice\",\"owner\":\"Jules Martin\",\"state\":\"cleared\",\"subject_id\":7107},{\"amount\":84,\"branch\":\"Civic Park\",\"category\":\"field headcount\",\"opened\":\"2026-11-05\",\"organization\":\"Rialto Trading\",\"owner\":\"Dev Patel\",\"state\":\"pending\",\"subject_id\":969},{\"amount\":121,\"branch\":\"Civic Place\",\"category\":\"venue tally\",\"opened\":\"2026-11-21\",\"organization\":\"Palatine Foods\",\"owner\":\"Clara Wu\",\"state\":\"cleared\",\"subject_id\":2796},{\"amount\":124,\"branch\":\"Central Market\",\"category\":\"venue tally\",\"opened\":\"2026-10-25\",\"organization\":\"Palatine Foodservice\",\"owner\":\"Luisa Vega\",\"state\":\"cleared\",\"subject_id\":9689},{\"amount\":119,\"branch\":\"Civic Park\",\"category\":\"field headcount\",\"opened\":\"2026-11-01\",\"organization\":\"Landon Retail Partners\",\"owner\":\"Bryn Kelly\",\"state\":\"pending\",\"subject_id\":4638},{\"amount\":30,\"branch\":\"Old Port\",\"category\":\"field headcount\",\"opened\":\"2026-11-05\",\"organization\":\"Palatine Foods\",\"owner\":\"Clara Wu\",\"state\":\"pending\",\"subject_id\":5323},{\"amount\":37,\"branch\":\"Civic Park\",\"category\":\"venue tally\",\"opened\":\"2026-11-24\",\"organization\":\"Rialto Trading West\",\"owner\":\"Dev Patel\",\"state\":\"cleared\",\"subject_id\":3641},{\"amount\":158,\"branch\":\"Central Market\",\"category\":\"venue tally\",\"opened\":\"2026-11-15\",\"organization\":\"Palatine Foodservice\",\"owner\":\"Maya Ali\",\"state\":\"void\",\"subject_id\":8745},{\"amount\":132,\"branch\":\"Central Market\",\"category\":\"insert order\",\"opened\":\"2026-11-25\",\"organization\":\"Palatine Foodservice\",\"owner\":\"Marta Soto\",\"state\":\"pending\",\"subject_id\":9998},{\"amount\":53,\"branch\":\"Civic Place\",\"category\":\"venue tally\",\"opened\":\"2026-11-03\",\"organization\":\"Finch Outdoor\",\"owner\":\"Anika Rao\",\"state\":\"cleared\",\"subject_id\":3210},{\"amount\":102,\"branch\":\"Civic Park\",\"category\":\"venue tally\",\"opened\":\"2026-11-06\",\"organization\":\"Rialto Trading\",\"owner\":\"Marta Soto\",\"state\":\"cleared\",\"subject_id\":2627},{\"amount\":63,\"branch\":\"Civic Park\",\"category\":\"field headcount\",\"opened\":\"2026-11-10\",\"organization\":\"Finch Outdoor\",\"owner\":\"Jules Marlow\",\"state\":\"pending\",\"subject_id\":2399},{\"amount\":114,\"branch\":\"Civic Park\",\"category\":\"venue tally\",\"opened\":\"2026-11-16\",\"organization\":\"Landon Retail Partners\",\"owner\":\"Joe King\",\"state\":\"cleared\",\"subject_id\":6685},{\"amount\":94,\"branch\":\"Old Port East\",\"category\":\"insert order\",\"opened\":\"2026-10-30\",\"organization\":\"Landon Retail Partners\",\"owner\":\"Amira Hassan\",\"state\":\"pending\",\"subject_id\":2388},{\"amount\":28,\"branch\":\"Old Port\",\"category\":\"venue tally\",\"opened\":\"2026-12-01\",\"organization\":\"Finch Outfitters\",\"owner\":\"Owen Price\",\"state\":\"cleared\",\"subject_id\":7163},{\"amount\":28,\"branch\":\"Old Port East\",\"category\":\"venue tally\",\"opened\":\"2026-11-23\",\"organization\":\"Landon Retail Partners\",\"owner\":\"Kaz Mori\",\"state\":\"cleared\",\"subject_id\":1635},{\"amount\":133,\"branch\":\"Old Port East\",\"category\":\"venue tally\",\"opened\":\"2026-11-21\",\"organization\":\"Rialto Trading West\",\"owner\":\"Anika Rao\",\"state\":\"pending\",\"subject_id\":4026},{\"amount\":79,\"branch\":\"Old Port\",\"category\":\"field headcount\",\"opened\":\"2026-11-25\",\"organization\":\"Palatine Foods\",\"owner\":\"Clara Wu\",\"state\":\"pending\",\"subject_id\":3587},{\"amount\":161,\"branch\":\"Civic Place\",\"category\":\"field headcount\",\"opened\":\"2026-11-19\",\"organization\":\"Finch Outfitters\",\"owner\":\"Bryan Kelly\",\"state\":\"pending\",\"subject_id\":8461},{\"amount\":88,\"branch\":\"Central Market\",\"category\":\"venue tally\",\"opened\":\"2026-11-23\",\"organization\":\"Landon Retail\",\"owner\":\"Clara Yu\",\"state\":\"cleared\",\"subject_id\":7770},{\"amount\":78,\"branch\":\"Old Port East\",\"category\":\"field headcount\",\"opened\":\"2026-10-30\",\"organization\":\"Landon Retail Partners\",\"owner\":\"Amira Hassan\",\"state\":\"void\",\"subject_id\":9949},{\"amount\":105,\"branch\":\"Old Port\",\"category\":\"field headcount\",\"opened\":\"2026-11-15\",\"organization\":\"Palatine Foods\",\"owner\":\"Clara Wu\",\"state\":\"pending\",\"subject_id\":1342},{\"amount\":82,\"branch\":\"Civic Park\",\"category\":\"field headcount\",\"opened\":\"2026-11-26\",\"organization\":\"Finch Outdoor\",\"owner\":\"Inez Chen\",\"state\":\"pending\",\"subject_id\":869},{\"amount\":108,\"branch\":\"Civic Place\",\"category\":\"insert order\",\"opened\":\"2026-11-26\",\"organization\":\"Finch Outdoor\",\"owner\":\"Inez Chen\",\"state\":\"pending\",\"subject_id\":2578},{\"amount\":114,\"branch\":\"Central\",\"category\":\"field headcount\",\"opened\":\"2026-10-24\",\"organization\":\"Rialto Trading\",\"owner\":\"Kaz Mori\",\"state\":\"pending\",\"subject_id\":3754},{\"amount\":37,\"branch\":\"Central Market\",\"category\":\"venue tally\",\"opened\":\"2026-11-16\",\"organization\":\"Landon Retail\",\"owner\":\"Devi Patel\",\"state\":\"cleared\",\"subject_id\":9984},{\"amount\":68,\"branch\":\"Central Market\",\"category\":\"venue tally\",\"opened\":\"2026-11-02\",\"organization\":\"Palatine Foodservice\",\"owner\":\"Inez Chen\",\"state\":\"cleared\",\"subject_id\":7872},{\"amount\":148,\"branch\":\"Central\",\"category\":\"field headcount\",\"opened\":\"2026-11-02\",\"organization\":\"Rialto Trading\",\"owner\":\"Kaz Mori\",\"state\":\"pending\",\"subject_id\":1077},{\"amount\":149,\"branch\":\"Old Port East\",\"category\":\"venue tally\",\"opened\":\"2026-11-08\",\"organization\":\"Rialto Trading West\",\"owner\":\"Owen Price\",\"state\":\"cleared\",\"subject_id\":3011},{\"amount\":165,\"branch\":\"Old Port East\",\"category\":\"venue tally\",\"opened\":\"2026-11-06\",\"organization\":\"Rialto Trading West\",\"owner\":\"Layla Haddad\",\"state\":\"cleared\",\"subject_id\":4803},{\"amount\":83,\"branch\":\"Civic Place\",\"category\":\"field headcount\",\"opened\":\"2026-12-03\",\"organization\":\"Palatine Foods\",\"owner\":\"Joe King\",\"state\":\"pending\",\"subject_id\":870},{\"amount\":86,\"branch\":\"Central\",\"category\":\"field headcount\",\"opened\":\"2026-11-14\",\"organization\":\"Rialto Trading\",\"owner\":\"Leila Haddad\",\"state\":\"pending\",\"subject_id\":3662},{\"amount\":59,\"branch\":\"Civic Park\",\"category\":\"venue tally\",\"opened\":\"2026-11-01\",\"organization\":\"Finch Outdoor\",\"owner\":\"Leila Haddad\",\"state\":\"void\",\"subject_id\":7492},{\"amount\":141,\"branch\":\"Civic Place\",\"category\":\"field headcount\",\"opened\":\"2026-11-15\",\"organization\":\"Finch Outdoor\",\"owner\":\"Luisa Vega\",\"state\":\"pending\",\"subject_id\":3825},{\"amount\":111,\"branch\":\"Old Port East\",\"category\":\"venue tally\",\"opened\":\"2026-10-19\",\"organization\":\"Rialto Trading West\",\"owner\":\"Inez Chen\",\"state\":\"cleared\",\"subject_id\":75},{\"amount\":62,\"branch\":\"Old Port\",\"category\":\"field headcount\",\"opened\":\"2026-11-26\",\"organization\":\"Palatine Foodservice\",\"owner\":\"Marta Silva\",\"state\":\"filed\",\"subject_id\":1647},{\"amount\":33,\"branch\":\"Civic Place\",\"category\":\"field headcount\",\"opened\":\"2026-11-19\",\"organization\":\"Finch Outfitters\",\"owner\":\"Inez Chan\",\"state\":\"pending\",\"subject_id\":551},{\"amount\":165,\"branch\":\"Civic Park\",\"category\":\"venue tally\",\"opened\":\"2026-11-14\",\"organization\":\"Finch Outdoor\",\"owner\":\"Leon Park\",\"state\":\"cleared\",\"subject_id\":434},{\"amount\":102,\"branch\":\"Old Port\",\"category\":\"field headcount\",\"opened\":\"2026-11-15\",\"organization\":\"Palatine Foods\",\"owner\":\"Clara Yu\",\"state\":\"pending\",\"subject_id\":9182},{\"amount\":93,\"branch\":\"Civic Park\",\"category\":\"field headcount\",\"opened\":\"2026-12-04\",\"organization\":\"Rialto Trading West\",\"owner\":\"Lena Park\",\"state\":\"void\",\"subject_id\":5507},{\"amount\":65,\"branch\":\"Civic Place\",\"category\":\"venue tally\",\"opened\":\"2026-11-08\",\"organization\":\"Palatine Foods\",\"owner\":\"Amira Hassan\",\"state\":\"cleared\",\"subject_id\":8338},{\"amount\":53,\"branch\":\"Civic Place\",\"category\":\"field headcount\",\"opened\":\"2026-11-02\",\"organization\":\"Finch Outdoor\",\"owner\":\"Luisa Vega\",\"state\":\"pending\",\"subject_id\":8773},{\"amount\":132,\"branch\":\"Civic Park\",\"category\":\"venue tally\",\"opened\":\"2026-11-02\",\"organization\":\"Landon Retail\",\"owner\":\"Owen Price\",\"state\":\"cleared\",\"subject_id\":9482},{\"amount\":98,\"branch\":\"Old Port\",\"category\":\"field headcount\",\"opened\":\"2026-11-16\",\"organization\":\"Finch Outfitters\",\"owner\":\"Anil Rao\",\"state\":\"pending\",\"subject_id\":1529},{\"amount\":116,\"branch\":\"Old Port East\",\"category\":\"field headcount\",\"opened\":\"2026-10-23\",\"organization\":\"Landon Retail Partners\",\"owner\":\"Ana Bell\",\"state\":\"pending\",\"subject_id\":7995},{\"amount\":153,\"branch\":\"Old Port\",\"category\":\"venue tally\",\"opened\":\"2026-12-01\",\"organization\":\"Palatine Foods\",\"owner\":\"Layla Haddad\",\"state\":\"cleared\",\"subject_id\":7197},{\"amount\":140,\"branch\":\"Central\",\"category\":\"venue tally\",\"opened\":\"2026-11-02\",\"organization\":\"Rialto Trading\",\"owner\":\"Leila Haddad\",\"state\":\"cleared\",\"subject_id\":2423},{\"amount\":61,\"branch\":\"Old Port\",\"category\":\"venue tally\",\"opened\":\"2026-11-27\",\"organization\":\"Palatine Foodservice\",\"owner\":\"Kenji Mori\",\"state\":\"pending\",\"subject_id\":2348},{\"amount\":28,\"branch\":\"Old Port\",\"category\":\"venue tally\",\"opened\":\"2026-11-14\",\"organization\":\"Palatine Foodservice\",\"owner\":\"Dev Patel\",\"state\":\"void\",\"subject_id\":4647},{\"amount\":92,\"branch\":\"Old Port East\",\"category\":\"venue tally\",\"opened\":\"2026-11-11\",\"organization\":\"Landon Retail Partners\",\"owner\":\"Bryan Kelly\",\"state\":\"cleared\",\"subject_id\":5496},{\"amount\":122,\"branch\":\"Old Port\",\"category\":\"field headcount\",\"opened\":\"2026-11-07\",\"organization\":\"Finch Outfitters\",\"owner\":\"Anil Rao\",\"state\":\"pending\",\"subject_id\":4946},{\"amount\":136,\"branch\":\"Old Port\",\"category\":\"field headcount\",\"opened\":\"2026-11-26\",\"organization\":\"Finch Outfitters\",\"owner\":\"Anil Rao\",\"state\":\"pending\",\"subject_id\":3243},{\"amount\":157,\"branch\":\"Civic Park\",\"category\":\"field headcount\",\"opened\":\"2026-11-30\",\"organization\":\"Landon Retail\",\"owner\":\"Maya Aziz\",\"state\":\"pending\",\"subject_id\":3237},{\"amount\":84,\"branch\":\"Civic Park\",\"category\":\"field headcount\",\"opened\":\"2026-10-25\",\"organization\":\"Rialto Trading\",\"owner\":\"Leon Park\",\"state\":\"pending\",\"subject_id\":5344},{\"amount\":119,\"branch\":\"Civic Place\",\"category\":\"venue tally\",\"opened\":\"2026-11-19\",\"organization\":\"Finch Outfitters\",\"owner\":\"Orla Price\",\"state\":\"void\",\"subject_id\":1488},{\"amount\":71,\"branch\":\"Civic Place\",\"category\":\"venue tally\",\"opened\":\"2026-10-25\",\"organization\":\"Finch Outdoor\",\"owner\":\"Inez Chen\",\"state\":\"cleared\",\"subject_id\":9478},{\"amount\":93,\"branch\":\"Old Port East\",\"category\":\"field headcount\",\"opened\":\"2026-12-04\",\"organization\":\"Rialto Trading West\",\"owner\":\"Lena Park\",\"state\":\"pending\",\"subject_id\":6883},{\"amount\":61,\"branch\":\"Civic Place\",\"category\":\"venue tally\",\"opened\":\"2026-12-03\",\"organization\":\"Finch Outfitters\",\"owner\":\"Ana Bell\",\"state\":\"pending\",\"subject_id\":9709},{\"amount\":97,\"branch\":\"Old Port East\",\"category\":\"venue tally\",\"opened\":\"2026-11-01\",\"organization\":\"Landon Retail Partners\",\"owner\":\"Bryn Kelly\",\"state\":\"cleared\",\"subject_id\":4570},{\"amount\":142,\"branch\":\"Central Market\",\"category\":\"field headcount\",\"opened\":\"2026-11-28\",\"organization\":\"Landon Retail\",\"owner\":\"Owen Price\",\"state\":\"pending\",\"subject_id\":2128},{\"amount\":62,\"branch\":\"Old Port\",\"category\":\"field headcount\",\"opened\":\"2026-11-26\",\"organization\":\"Palatine Foodservice\",\"owner\":\"Devi Patel\",\"state\":\"pending\",\"subject_id\":6817},{\"amount\":153,\"branch\":\"Central Market\",\"category\":\"venue tally\",\"opened\":\"2026-11-29\",\"organization\":\"Landon Retail\",\"owner\":\"Amira Hassan\",\"state\":\"pending\",\"subject_id\":8263},{\"amount\":44,\"branch\":\"Central Market\",\"category\":\"field headcount\",\"opened\":\"2026-11-15\",\"organization\":\"Landon Retail\",\"owner\":\"Kenji Mori\",\"state\":\"pending\",\"subject_id\":2961},{\"amount\":28,\"branch\":\"Civic Park\",\"category\":\"venue tally\",\"opened\":\"2026-10-23\",\"organization\":\"Landon Retail Partners\",\"owner\":\"Clara Wu\",\"state\":\"cleared\",\"subject_id\":8230},{\"amount\":63,\"branch\":\"Civic Park\",\"category\":\"insert order\",\"opened\":\"2026-10-23\",\"organization\":\"Landon Retail Partners\",\"owner\":\"Ana Bell\",\"state\":\"pending\",\"subject_id\":1415},{\"amount\":39,\"branch\":\"Civic Park\",\"category\":\"venue tally\",\"opened\":\"2026-12-02\",\"organization\":\"Landon Retail\",\"owner\":\"Inez Chan\",\"state\":\"cleared\",\"subject_id\":8122},{\"amount\":78,\"branch\":\"Old Port East\",\"category\":\"venue tally\",\"opened\":\"2026-11-12\",\"organization\":\"Landon Retail Partners\",\"owner\":\"Jules Martin\",\"state\":\"cleared\",\"subject_id\":8218},{\"amount\":86,\"branch\":\"Civic Park\",\"category\":\"field headcount\",\"opened\":\"2026-11-10\",\"organization\":\"Rialto Trading West\",\"owner\":\"Andre Bell\",\"state\":\"pending\",\"subject_id\":3017},{\"amount\":53,\"branch\":\"Civic Park\",\"category\":\"field headcount\",\"opened\":\"2026-11-17\",\"organization\":\"Landon Retail\",\"owner\":\"Layla Haddad\",\"state\":\"pending\",\"subject_id\":9051},{\"amount\":84,\"branch\":\"Central\",\"category\":\"field headcount\",\"opened\":\"2026-10-25\",\"organization\":\"Rialto Trading\",\"owner\":\"Leon Park\",\"state\":\"pending\",\"subject_id\":7008},{\"amount\":85,\"branch\":\"Civic Place\",\"category\":\"field headcount\",\"opened\":\"2026-12-02\",\"organization\":\"Palatine Foods\",\"owner\":\"Amir Hassan\",\"state\":\"pending\",\"subject_id\":1004},{\"amount\":110,\"branch\":\"Old Port\",\"category\":\"venue tally\",\"opened\":\"2026-11-13\",\"organization\":\"Finch Outfitters\",\"owner\":\"Bryan Kelly\",\"state\":\"cleared\",\"subject_id\":7936},{\"amount\":116,\"branch\":\"Civic Place\",\"category\":\"venue tally\",\"opened\":\"2026-12-01\",\"organization\":\"Palatine Foods\",\"owner\":\"Bryn Kelly\",\"state\":\"cleared\",\"subject_id\":1496},{\"amount\":54,\"branch\":\"Old Port\",\"category\":\"venue tally\",\"opened\":\"2026-11-26\",\"organization\":\"Finch Outfitters\",\"owner\":\"Leon Park\",\"state\":\"pending\",\"subject_id\":988},{\"amount\":136,\"branch\":\"Old Port East\",\"category\":\"field headcount\",\"opened\":\"2026-11-15\",\"organization\":\"Landon Retail Partners\",\"owner\":\"Maya Ali\",\"state\":\"pending\",\"subject_id\":4273},{\"amount\":63,\"branch\":\"Civic Place\",\"category\":\"field headcount\",\"opened\":\"2026-11-10\",\"organization\":\"Finch Outdoor\",\"owner\":\"Anika Rao\",\"state\":\"pending\",\"subject_id\":5458},{\"amount\":107,\"branch\":\"Old Port East\",\"category\":\"venue tally\",\"opened\":\"2026-11-12\",\"organization\":\"Landon Retail Partners\",\"owner\":\"Bryn Kelly\",\"state\":\"void\",\"subject_id\":4030},{\"amount\":158,\"branch\":\"Civic Place\",\"category\":\"venue tally\",\"opened\":\"2026-11-20\",\"organization\":\"Finch Outdoor\",\"owner\":\"Maya Aziz\",\"state\":\"cleared\",\"subject_id\":3121},{\"amount\":87,\"branch\":\"Civic Park\",\"category\":\"venue tally\",\"opened\":\"2026-11-12\",\"organization\":\"Rialto Trading West\",\"owner\":\"Leon Park\",\"state\":\"cleared\",\"subject_id\":812},{\"amount\":39,\"branch\":\"Civic Park\",\"category\":\"field headcount\",\"opened\":\"2026-11-30\",\"organization\":\"Landon Retail\",\"owner\":\"Layla Haddad\",\"state\":\"pending\",\"subject_id\":36},{\"amount\":129,\"branch\":\"Civic Park\",\"category\":\"field headcount\",\"opened\":\"2026-10-23\",\"organization\":\"Finch Outdoor\",\"owner\":\"Jules Marlow\",\"state\":\"pending\",\"subject_id\":1794},{\"amount\":152,\"branch\":\"Civic Park\",\"category\":\"venue tally\",\"opened\":\"2026-11-13\",\"organization\":\"Landon Retail\",\"owner\":\"Lena Park\",\"state\":\"cleared\",\"subject_id\":263},{\"amount\":82,\"branch\":\"Civic Place\",\"category\":\"field headcount\",\"opened\":\"2026-11-26\",\"organization\":\"Finch Outdoor\",\"owner\":\"Inez Chen\",\"state\":\"void\",\"subject_id\":2315},{\"amount\":145,\"branch\":\"Civic Park\",\"category\":\"insert order\",\"opened\":\"2026-11-10\",\"organization\":\"Finch Outdoor\",\"owner\":\"Anika Rao\",\"state\":\"pending\",\"subject_id\":1097},{\"amount\":62,\"branch\":\"Civic Place\",\"category\":\"field headcount\",\"opened\":\"2026-11-20\",\"organization\":\"Palatine Foods\",\"owner\":\"Joe King\",\"state\":\"pending\",\"subject_id\":9673},{\"amount\":93,\"branch\":\"Civic Park\",\"category\":\"venue tally\",\"opened\":\"2026-11-08\",\"organization\":\"Rialto Trading West\",\"owner\":\"Maya Ali\",\"state\":\"cleared\",\"subject_id\":3251},{\"amount\":83,\"branch\":\"Old Port\",\"category\":\"venue tally\",\"opened\":\"2026-11-29\",\"organization\":\"Palatine Foodservice\",\"owner\":\"Owen Price\",\"state\":\"cleared\",\"subject_id\":4519},{\"amount\":137,\"branch\":\"Civic Park\",\"category\":\"venue tally\",\"opened\":\"2026-11-17\",\"organization\":\"Landon Retail\",\"owner\":\"Inez Chen\",\"state\":\"void\",\"subject_id\":143},{\"amount\":40,\"branch\":\"Civic Place\",\"category\":\"venue tally\",\"opened\":\"2026-11-20\",\"organization\":\"Palatine Foods\",\"owner\":\"Inez Chan\",\"state\":\"void\",\"subject_id\":4263},{\"amount\":149,\"branch\":\"Old Port East\",\"category\":\"field headcount\",\"opened\":\"2026-10-28\",\"organization\":\"Rialto Trading West\",\"owner\":\"Luis Vega\",\"state\":\"filed\",\"subject_id\":5982},{\"amount\":126,\"branch\":\"Civic Park\",\"category\":\"venue tally\",\"opened\":\"2026-10-26\",\"organization\":\"Finch Outdoor\",\"owner\":\"Luisa Vega\",\"state\":\"cleared\",\"subject_id\":6367},{\"amount\":131,\"branch\":\"Central Market\",\"category\":\"venue tally\",\"opened\":\"2026-11-10\",\"organization\":\"Landon Retail\",\"owner\":\"Luisa Vega\",\"state\":\"cleared\",\"subject_id\":4850},{\"amount\":78,\"branch\":\"Civic Park\",\"category\":\"venue tally\",\"opened\":\"2026-11-01\",\"organization\":\"Landon Retail Partners\",\"owner\":\"Jules Marlow\",\"state\":\"void\",\"subject_id\":2622},{\"amount\":95,\"branch\":\"Civic Place\",\"category\":\"venue tally\",\"opened\":\"2026-11-27\",\"organization\":\"Finch Outfitters\",\"owner\":\"Amira Hassan\",\"state\":\"cleared\",\"subject_id\":4459},{\"amount\":79,\"branch\":\"Old Port\",\"category\":\"field headcount\",\"opened\":\"2026-11-25\",\"organization\":\"Palatine Foods\",\"owner\":\"Clara Yu\",\"state\":\"paused\",\"subject_id\":7313},{\"amount\":129,\"branch\":\"Civic Place\",\"category\":\"venue tally\",\"opened\":\"2026-11-15\",\"organization\":\"Finch Outdoor\",\"owner\":\"Inez Chan\",\"state\":\"void\",\"subject_id\":8522},{\"amount\":45,\"branch\":\"Civic Place\",\"category\":\"field headcount\",\"opened\":\"2026-11-20\",\"organization\":\"Palatine Foods\",\"owner\":\"Amir Hassan\",\"state\":\"pending\",\"subject_id\":3155},{\"amount\":157,\"branch\":\"Civic Park\",\"category\":\"field headcount\",\"opened\":\"2026-11-30\",\"organization\":\"Landon Retail\",\"owner\":\"Layla Haddad\",\"state\":\"filed\",\"subject_id\":2579},{\"amount\":54,\"branch\":\"Old Port\",\"category\":\"venue tally\",\"opened\":\"2026-11-26\",\"organization\":\"Palatine Foods\",\"owner\":\"Anika Rao\",\"state\":\"pending\",\"subject_id\":8207},{\"amount\":86,\"branch\":\"Central\",\"category\":\"field headcount\",\"opened\":\"2026-11-02\",\"organization\":\"Rialto Trading\",\"owner\":\"Leila Haddad\",\"state\":\"pending\",\"subject_id\":9311},{\"amount\":70,\"branch\":\"Civic Park\",\"category\":\"field headcount\",\"opened\":\"2026-10-23\",\"organization\":\"Landon Retail Partners\",\"owner\":\"Ana Bell\",\"state\":\"pending\",\"subject_id\":2356},{\"amount\":70,\"branch\":\"Civic Park\",\"category\":\"venue tally\",\"opened\":\"2026-10-28\",\"organization\":\"Landon Retail Partners\",\"owner\":\"Clara Wu\",\"state\":\"cleared\",\"subject_id\":6587},{\"amount\":102,\"branch\":\"Old Port East\",\"category\":\"venue tally\",\"opened\":\"2026-11-24\",\"organization\":\"Landon Retail Partners\",\"owner\":\"Inez Chen\",\"state\":\"pending\",\"subject_id\":8824},{\"amount\":140,\"branch\":\"Central\",\"category\":\"field headcount\",\"opened\":\"2026-10-24\",\"organization\":\"Rialto Trading\",\"owner\":\"Kaz Mori\",\"state\":\"void\",\"subject_id\":6011},{\"amount\":63,\"branch\":\"Central Market\",\"category\":\"field headcount\",\"opened\":\"2026-11-29\",\"organization\":\"Landon Retail\",\"owner\":\"Owen Price\",\"state\":\"pending\",\"subject_id\":9724},{\"amount\":161,\"branch\":\"Civic Place\",\"category\":\"venue tally\",\"opened\":\"2026-11-20\",\"organization\":\"Finch Outfitters\",\"owner\":\"Jules Marlow\",\"state\":\"cleared\",\"subject_id\":8368},{\"amount\":121,\"branch\":\"Civic Place\",\"category\":\"field headcount\",\"opened\":\"2026-11-06\",\"organization\":\"Palatine Foods\",\"owner\":\"Amir Hassan\",\"state\":\"pending\",\"subject_id\":4179},{\"amount\":97,\"branch\":\"Old Port East\",\"category\":\"field headcount\",\"opened\":\"2026-11-20\",\"organization\":\"Rialto Trading West\",\"owner\":\"Orla Price\",\"state\":\"pending\",\"subject_id\":7348},{\"amount\":53,\"branch\":\"Civic Park\",\"category\":\"venue tally\",\"opened\":\"2026-11-28\",\"organization\":\"Landon Retail\",\"owner\":\"Jo King\",\"state\":\"cleared\",\"subject_id\":9752},{\"amount\":53,\"branch\":\"Civic Park\",\"category\":\"venue tally\",\"opened\":\"2026-11-16\",\"organization\":\"Rialto Trading\",\"owner\":\"Amira Hassan\",\"state\":\"pending\",\"subject_id\":5103},{\"amount\":140,\"branch\":\"Civic Place\",\"category\":\"venue tally\",\"opened\":\"2026-11-17\",\"organization\":\"Finch Outfitters\",\"owner\":\"Marta Silva\",\"state\":\"cleared\",\"subject_id\":1823},{\"amount\":85,\"branch\":\"Civic Place\",\"category\":\"insert order\",\"opened\":\"2026-12-02\",\"organization\":\"Palatine Foods\",\"owner\":\"Joe King\",\"state\":\"pending\",\"subject_id\":6399},{\"amount\":136,\"branch\":\"Civic Park\",\"category\":\"field headcount\",\"opened\":\"2026-11-01\",\"organization\":\"Finch Outdoor\",\"owner\":\"Anika Rao\",\"state\":\"pending\",\"subject_id\":5765},{\"amount\":59,\"branch\":\"Civic Place\",\"category\":\"venue tally\",\"opened\":\"2026-11-01\",\"organization\":\"Finch Outfitters\",\"owner\":\"Amira Hassan\",\"state\":\"cleared\",\"subject_id\":5709},{\"amount\":37,\"branch\":\"Central Market\",\"category\":\"field headcount\",\"opened\":\"2026-11-03\",\"organization\":\"Landon Retail\",\"owner\":\"Kenji Mori\",\"state\":\"pending\",\"subject_id\":6151},{\"amount\":56,\"branch\":\"Civic Park\",\"category\":\"venue tally\",\"opened\":\"2026-11-21\",\"organization\":\"Rialto Trading West\",\"owner\":\"Leila Haddad\",\"state\":\"cleared\",\"subject_id\":1988},{\"amount\":63,\"branch\":\"Old Port East\",\"category\":\"venue tally\",\"opened\":\"2026-11-23\",\"organization\":\"Rialto Trading West\",\"owner\":\"Jules Marlow\",\"state\":\"cleared\",\"subject_id\":1755},{\"amount\":99,\"branch\":\"Central Market\",\"category\":\"field headcount\",\"opened\":\"2026-11-15\",\"organization\":\"Palatine Foodservice\",\"owner\":\"Marta Soto\",\"state\":\"pending\",\"subject_id\":4460},{\"amount\":100,\"branch\":\"Central\",\"category\":\"field headcount\",\"opened\":\"2026-11-15\",\"organization\":\"Rialto Trading\",\"owner\":\"Leila Haddad\",\"state\":\"pending\",\"subject_id\":8347},{\"amount\":43,\"branch\":\"Civic Park\",\"category\":\"venue tally\",\"opened\":\"2026-11-23\",\"organization\":\"Rialto Trading West\",\"owner\":\"Leila Haddad\",\"state\":\"void\",\"subject_id\":54},{\"amount\":41,\"branch\":\"Civic Park\",\"category\":\"venue tally\",\"opened\":\"2026-10-26\",\"organization\":\"Rialto Trading\",\"owner\":\"Amira Hassan\",\"state\":\"cleared\",\"subject_id\":7091},{\"amount\":82,\"branch\":\"Civic Place\",\"category\":\"field headcount\",\"opened\":\"2026-11-26\",\"organization\":\"Finch Outdoor\",\"owner\":\"Luisa Vega\",\"state\":\"pending\",\"subject_id\":8056},{\"amount\":93,\"branch\":\"Civic Park\",\"category\":\"field headcount\",\"opened\":\"2026-12-04\",\"organization\":\"Rialto Trading West\",\"owner\":\"Andre Bell\",\"state\":\"pending\",\"subject_id\":8094},{\"amount\":37,\"branch\":\"Central Market\",\"category\":\"field headcount\",\"opened\":\"2026-11-15\",\"organization\":\"Landon Retail\",\"owner\":\"Owen Price\",\"state\":\"pending\",\"subject_id\":952},{\"amount\":35,\"branch\":\"Civic Park\",\"category\":\"venue tally\",\"opened\":\"2026-12-01\",\"organization\":\"Landon Retail\",\"owner\":\"Maya Ali\",\"state\":\"pending\",\"subject_id\":4676},{\"amount\":74,\"branch\":\"Central\",\"category\":\"insert order\",\"opened\":\"2026-10-24\",\"organization\":\"Rialto Trading\",\"owner\":\"Kaz Mori\",\"state\":\"pending\",\"subject_id\":2230},{\"amount\":66,\"branch\":\"Civic Place\",\"category\":\"venue tally\",\"opened\":\"2026-11-19\",\"organization\":\"Palatine Foods\",\"owner\":\"Joe King\",\"state\":\"cleared\",\"subject_id\":1736},{\"amount\":110,\"branch\":\"Civic Park\",\"category\":\"venue tally\",\"opened\":\"2026-11-18\",\"organization\":\"Rialto Trading\",\"owner\":\"Jules Martin\",\"state\":\"cleared\",\"subject_id\":3926},{\"amount\":84,\"branch\":\"Civic Park\",\"category\":\"field headcount\",\"opened\":\"2026-10-25\",\"organization\":\"Rialto Trading\",\"owner\":\"Leon Park\",\"state\":\"filed\",\"subject_id\":359},{\"amount\":59,\"branch\":\"Old Port\",\"category\":\"field headcount\",\"opened\":\"2026-11-08\",\"organization\":\"Finch Outfitters\",\"owner\":\"Inez Chan\",\"state\":\"pending\",\"subject_id\":6449},{\"amount\":61,\"branch\":\"Civic Place\",\"category\":\"venue tally\",\"opened\":\"2026-11-09\",\"organization\":\"Finch Outdoor\",\"owner\":\"Leila Haddad\",\"state\":\"cleared\",\"subject_id\":1314},{\"amount\":82,\"branch\":\"Central Market\",\"category\":\"insert order\",\"opened\":\"2026-11-03\",\"organization\":\"Landon Retail\",\"owner\":\"Kenji Mori\",\"state\":\"pending\",\"subject_id\":1554},{\"amount\":158,\"branch\":\"Civic Place\",\"category\":\"field headcount\",\"opened\":\"2026-11-15\",\"organization\":\"Finch Outdoor\",\"owner\":\"Inez Chen\",\"state\":\"pending\",\"subject_id\":4739},{\"amount\":114,\"branch\":\"Civic Park\",\"category\":\"field headcount\",\"opened\":\"2026-10-22\",\"organization\":\"Landon Retail Partners\",\"owner\":\"Ana Bell\",\"state\":\"pending\",\"subject_id\":1677},{\"amount\":101,\"branch\":\"Civic Place\",\"category\":\"field headcount\",\"opened\":\"2026-11-01\",\"organization\":\"Finch Outdoor\",\"owner\":\"Luisa Vega\",\"state\":\"pending\",\"subject_id\":3234},{\"amount\":78,\"branch\":\"Old Port East\",\"category\":\"field headcount\",\"opened\":\"2026-10-30\",\"organization\":\"Landon Retail Partners\",\"owner\":\"Maya Ali\",\"state\":\"pending\",\"subject_id\":8832},{\"amount\":42,\"branch\":\"Civic Park\",\"category\":\"venue tally\",\"opened\":\"2026-12-08\",\"organization\":\"Rialto Trading West\",\"owner\":\"Lena Park\",\"state\":\"cleared\",\"subject_id\":7867},{\"amount\":53,\"branch\":\"Old Port East\",\"category\":\"insert order\",\"opened\":\"2026-10-28\",\"organization\":\"Rialto Trading West\",\"owner\":\"Luis Vega\",\"state\":\"pending\",\"subject_id\":5037},{\"amount\":117,\"branch\":\"Civic Place\",\"category\":\"venue tally\",\"opened\":\"2026-11-08\",\"organization\":\"Finch Outfitters\",\"owner\":\"Devi Patel\",\"state\":\"cleared\",\"subject_id\":4343},{\"amount\":163,\"branch\":\"Civic Park\",\"category\":\"venue tally\",\"opened\":\"2026-11-07\",\"organization\":\"Finch Outdoor\",\"owner\":\"Clara Wu\",\"state\":\"cleared\",\"subject_id\":4922},{\"amount\":53,\"branch\":\"Old Port East\",\"category\":\"field headcount\",\"opened\":\"2026-11-23\",\"organization\":\"Landon Retail Partners\",\"owner\":\"Maya Ali\",\"state\":\"pending\",\"subject_id\":5945},{\"amount\":153,\"branch\":\"Old Port\",\"category\":\"venue tally\",\"opened\":\"2026-11-04\",\"organization\":\"Palatine Foods\",\"owner\":\"Layla Haddad\",\"state\":\"cleared\",\"subject_id\":3777},{\"amount\":57,\"branch\":\"Civic Place\",\"category\":\"venue tally\",\"opened\":\"2026-12-03\",\"organization\":\"Finch Outdoor\",\"owner\":\"Owen Price\",\"state\":\"cleared\",\"subject_id\":1226},{\"amount\":136,\"branch\":\"Old Port\",\"category\":\"venue tally\",\"opened\":\"2026-11-15\",\"organization\":\"Palatine Foodservice\",\"owner\":\"Ana Bell\",\"state\":\"cleared\",\"subject_id\":5869},{\"amount\":43,\"branch\":\"Old Port\",\"category\":\"field headcount\",\"opened\":\"2026-11-19\",\"organization\":\"Palatine Foodservice\",\"owner\":\"Marta Silva\",\"state\":\"pending\",\"subject_id\":1505},{\"amount\":72,\"branch\":\"Central Market\",\"category\":\"field headcount\",\"opened\":\"2026-11-02\",\"organization\":\"Palatine Foodservice\",\"owner\":\"Jules Martin\",\"state\":\"pending\",\"subject_id\":9322},{\"amount\":43,\"branch\":\"Old Port\",\"category\":\"venue tally\",\"opened\":\"2026-11-25\",\"organization\":\"Palatine Foodservice\",\"owner\":\"Devi Patel\",\"state\":\"cleared\",\"subject_id\":1522},{\"amount\":59,\"branch\":\"Civic Place\",\"category\":\"field headcount\",\"opened\":\"2026-11-08\",\"organization\":\"Finch Outfitters\",\"owner\":\"Inez Chan\",\"state\":\"void\",\"subject_id\":2746},{\"amount\":93,\"branch\":\"Civic Park\",\"category\":\"field headcount\",\"opened\":\"2026-11-23\",\"organization\":\"Rialto Trading West\",\"owner\":\"Lena Park\",\"state\":\"pending\",\"subject_id\":8425},{\"amount\":85,\"branch\":\"Old Port\",\"category\":\"field headcount\",\"opened\":\"2026-12-02\",\"organization\":\"Palatine Foods\",\"owner\":\"Joe King\",\"state\":\"pending\",\"subject_id\":5302},{\"amount\":151,\"branch\":\"Old Port\",\"category\":\"field headcount\",\"opened\":\"2026-11-04\",\"organization\":\"Palatine Foods\",\"owner\":\"Clara Wu\",\"state\":\"pending\",\"subject_id\":7208},{\"amount\":119,\"branch\":\"Civic Park\",\"category\":\"venue tally\",\"opened\":\"2026-11-02\",\"organization\":\"Landon Retail Partners\",\"owner\":\"Jo King\",\"state\":\"cleared\",\"subject_id\":5558},{\"amount\":149,\"branch\":\"Old Port East\",\"category\":\"field headcount\",\"opened\":\"2026-10-28\",\"organization\":\"Rialto Trading West\",\"owner\":\"Luis Vega\",\"state\":\"pending\",\"subject_id\":4794},{\"amount\":96,\"branch\":\"Civic Park\",\"category\":\"field headcount\",\"opened\":\"2026-11-01\",\"organization\":\"Finch Outdoor\",\"owner\":\"Jules Marlow\",\"state\":\"pending\",\"subject_id\":9404},{\"amount\":78,\"branch\":\"Civic Park\",\"category\":\"field headcount\",\"opened\":\"2026-10-30\",\"organization\":\"Landon Retail Partners\",\"owner\":\"Amira Hassan\",\"state\":\"pending\",\"subject_id\":3319},{\"amount\":157,\"branch\":\"Civic Park\",\"category\":\"venue tally\",\"opened\":\"2026-11-17\",\"organization\":\"Landon Retail\",\"owner\":\"Anika Rao\",\"state\":\"cleared\",\"subject_id\":2666},{\"amount\":164,\"branch\":\"Civic Park\",\"category\":\"venue tally\",\"opened\":\"2026-12-04\",\"organization\":\"Rialto Trading West\",\"owner\":\"Jules Marlow\",\"state\":\"cleared\",\"subject_id\":443},{\"amount\":45,\"branch\":\"Central Market\",\"category\":\"venue tally\",\"opened\":\"2026-11-15\",\"organization\":\"Landon Retail\",\"owner\":\"Leila Haddad\",\"state\":\"void\",\"subject_id\":8837},{\"amount\":144,\"branch\":\"Central Market\",\"category\":\"venue tally\",\"opened\":\"2026-11-26\",\"organization\":\"Palatine Foodservice\",\"owner\":\"Luis Vega\",\"state\":\"pending\",\"subject_id\":5068},{\"amount\":141,\"branch\":\"Civic Park\",\"category\":\"insert order\",\"opened\":\"2026-10-25\",\"organization\":\"Rialto Trading\",\"owner\":\"Leon Park\",\"state\":\"pending\",\"subject_id\":6598},{\"amount\":39,\"branch\":\"Old Port\",\"category\":\"venue tally\",\"opened\":\"2026-11-17\",\"organization\":\"Finch Outfitters\",\"owner\":\"Leila Haddad\",\"state\":\"cleared\",\"subject_id\":2941},{\"amount\":88,\"branch\":\"Civic Park\",\"category\":\"field headcount\",\"opened\":\"2026-11-03\",\"organization\":\"Landon Retail\",\"owner\":\"Kenji Mori\",\"state\":\"pending\",\"subject_id\":8454},{\"amount\":62,\"branch\":\"Old Port\",\"category\":\"venue tally\",\"opened\":\"2026-10-22\",\"organization\":\"Palatine Foodservice\",\"owner\":\"Leon Park\",\"state\":\"cleared\",\"subject_id\":3019},{\"amount\":35,\"branch\":\"Central\",\"category\":\"field headcount\",\"opened\":\"2026-11-05\",\"organization\":\"Rialto Trading\",\"owner\":\"Leila Haddad\",\"state\":\"pending\",\"subject_id\":2960},{\"amount\":110,\"branch\":\"Old Port East\",\"category\":\"field headcount\",\"opened\":\"2026-10-29\",\"organization\":\"Landon Retail Partners\",\"owner\":\"Amira Hassan\",\"state\":\"pending\",\"subject_id\":9287},{\"amount\":35,\"branch\":\"Central\",\"category\":\"venue tally\",\"opened\":\"2026-10-14\",\"organization\":\"Rialto Trading\",\"owner\":\"Bryn Kelly\",\"state\":\"cleared\",\"subject_id\":7299},{\"amount\":59,\"branch\":\"Civic Place\",\"category\":\"field headcount\",\"opened\":\"2026-11-08\",\"organization\":\"Finch Outfitters\",\"owner\":\"Bryan Kelly\",\"state\":\"pending\",\"subject_id\":8374},{\"amount\":48,\"branch\":\"Old Port East\",\"category\":\"field headcount\",\"opened\":\"2026-11-21\",\"organization\":\"Rialto Trading West\",\"owner\":\"Orla Price\",\"state\":\"pending\",\"subject_id\":527},{\"amount\":161,\"branch\":\"Civic Place\",\"category\":\"field headcount\",\"opened\":\"2026-11-19\",\"organization\":\"Finch Outfitters\",\"owner\":\"Bryan Kelly\",\"state\":\"pending\",\"subject_id\":9779},{\"amount\":63,\"branch\":\"Civic Place\",\"category\":\"venue tally\",\"opened\":\"2026-12-09\",\"organization\":\"Finch Outfitters\",\"owner\":\"Luis Vega\",\"state\":\"cleared\",\"subject_id\":8326},{\"amount\":83,\"branch\":\"Civic Park\",\"category\":\"field headcount\",\"opened\":\"2026-10-22\",\"organization\":\"Finch Outdoor\",\"owner\":\"Jules Marlow\",\"state\":\"pending\",\"subject_id\":9299},{\"amount\":93,\"branch\":\"Civic Place\",\"category\":\"venue tally\",\"opened\":\"2026-12-03\",\"organization\":\"Palatine Foods\",\"owner\":\"Owen Price\",\"state\":\"pending\",\"subject_id\":1748},{\"amount\":83,\"branch\":\"Old Port\",\"category\":\"field headcount\",\"opened\":\"2026-11-26\",\"organization\":\"Palatine Foodservice\",\"owner\":\"Marta Silva\",\"state\":\"pending\",\"subject_id\":8603},{\"amount\":136,\"branch\":\"Old Port East\",\"category\":\"venue tally\",\"opened\":\"2026-10-25\",\"organization\":\"Landon Retail Partners\",\"owner\":\"Kenji Mori\",\"state\":\"cleared\",\"subject_id\":5668},{\"amount\":94,\"branch\":\"Civic Park\",\"category\":\"field headcount\",\"opened\":\"2026-11-05\",\"organization\":\"Rialto Trading\",\"owner\":\"Leon Park\",\"state\":\"pending\",\"subject_id\":2188},{\"amount\":107,\"branch\":\"Civic Park\",\"category\":\"venue tally\",\"opened\":\"2026-10-31\",\"organization\":\"Rialto Trading\",\"owner\":\"Leon Park\",\"state\":\"cleared\",\"subject_id\":6615},{\"amount\":37,\"branch\":\"Civic Park\",\"category\":\"insert order\",\"opened\":\"2026-11-30\",\"organization\":\"Landon Retail\",\"owner\":\"Layla Haddad\",\"state\":\"pending\",\"subject_id\":3680},{\"amount\":68,\"branch\":\"Central Market\",\"category\":\"field headcount\",\"opened\":\"2026-11-25\",\"organization\":\"Palatine Foodservice\",\"owner\":\"Marta Soto\",\"state\":\"void\",\"subject_id\":9827},{\"amount\":116,\"branch\":\"Civic Park\",\"category\":\"field headcount\",\"opened\":\"2026-10-23\",\"organization\":\"Landon Retail Partners\",\"owner\":\"Bryn Kelly\",\"state\":\"pending\",\"subject_id\":1055},{\"amount\":69,\"branch\":\"Old Port\",\"category\":\"field headcount\",\"opened\":\"2026-11-14\",\"organization\":\"Palatine Foodservice\",\"owner\":\"Devi Patel\",\"state\":\"pending\",\"subject_id\":7240},{\"amount\":63,\"branch\":\"Civic Park\",\"category\":\"venue tally\",\"opened\":\"2026-11-03\",\"organization\":\"Finch Outdoor\",\"owner\":\"Marta Silva\",\"state\":\"cleared\",\"subject_id\":4227},{\"amount\":42,\"branch\":\"Civic Park\",\"category\":\"field headcount\",\"opened\":\"2026-12-04\",\"organization\":\"Rialto Trading West\",\"owner\":\"Lena Park\",\"state\":\"pending\",\"subject_id\":9815},{\"amount\":97,\"branch\":\"Civic Park\",\"category\":\"field headcount\",\"opened\":\"2026-11-17\",\"organization\":\"Landon Retail\",\"owner\":\"Maya Aziz\",\"state\":\"pending\",\"subject_id\":2357},{\"amount\":110,\"branch\":\"Old Port\",\"category\":\"field headcount\",\"opened\":\"2026-11-07\",\"organization\":\"Finch Outfitters\",\"owner\":\"Jo King\",\"state\":\"pending\",\"subject_id\":4728},{\"amount\":153,\"branch\":\"Old Port\",\"category\":\"field headcount\",\"opened\":\"2026-11-25\",\"organization\":\"Palatine Foods\",\"owner\":\"Clara Yu\",\"state\":\"pending\",\"subject_id\":965},{\"amount\":79,\"branch\":\"Civic Place\",\"category\":\"field headcount\",\"opened\":\"2026-11-25\",\"organization\":\"Palatine Foods\",\"owner\":\"Clara Yu\",\"state\":\"pending\",\"subject_id\":5972},{\"amount\":28,\"branch\":\"Old Port East\",\"category\":\"field headcount\",\"opened\":\"2026-11-12\",\"organization\":\"Landon Retail Partners\",\"owner\":\"Maya Ali\",\"state\":\"pending\",\"subject_id\":3973},{\"amount\":121,\"branch\":\"Civic Place\",\"category\":\"field headcount\",\"opened\":\"2026-11-20\",\"organization\":\"Palatine Foods\",\"owner\":\"Joe King\",\"state\":\"pending\",\"subject_id\":262},{\"amount\":122,\"branch\":\"Civic Place\",\"category\":\"field headcount\",\"opened\":\"2026-11-07\",\"organization\":\"Finch Outfitters\",\"owner\":\"Jo King\",\"state\":\"pending\",\"subject_id\":6342},{\"amount\":164,\"branch\":\"Central\",\"category\":\"venue tally\",\"opened\":\"2026-11-15\",\"organization\":\"Rialto Trading\",\"owner\":\"Lena Park\",\"state\":\"pending\",\"subject_id\":5281},{\"amount\":129,\"branch\":\"Civic Park\",\"category\":\"venue tally\",\"opened\":\"2026-10-29\",\"organization\":\"Finch Outdoor\",\"owner\":\"Maya Ali\",\"state\":\"cleared\",\"subject_id\":4802},{\"amount\":70,\"branch\":\"Civic Park\",\"category\":\"field headcount\",\"opened\":\"2026-11-14\",\"organization\":\"Landon Retail Partners\",\"owner\":\"Bryn Kelly\",\"state\":\"pending\",\"subject_id\":7598},{\"amount\":138,\"branch\":\"Old Port East\",\"category\":\"field headcount\",\"opened\":\"2026-11-08\",\"organization\":\"Rialto Trading West\",\"owner\":\"Luis Vega\",\"state\":\"pending\",\"subject_id\":6047},{\"amount\":86,\"branch\":\"Civic Place\",\"category\":\"venue tally\",\"opened\":\"2026-11-27\",\"organization\":\"Finch Outdoor\",\"owner\":\"Maya Ali\",\"state\":\"pending\",\"subject_id\":4592},{\"amount\":84,\"branch\":\"Civic Park\",\"category\":\"venue tally\",\"opened\":\"2026-10-18\",\"organization\":\"Rialto Trading\",\"owner\":\"Inez Chan\",\"state\":\"cleared\",\"subject_id\":4663},{\"amount\":37,\"branch\":\"Civic Park\",\"category\":\"field headcount\",\"opened\":\"2026-11-23\",\"organization\":\"Rialto Trading West\",\"owner\":\"Lena Park\",\"state\":\"pending\",\"subject_id\":5457},{\"amount\":105,\"branch\":\"Civic Park\",\"category\":\"field headcount\",\"opened\":\"2026-11-16\",\"organization\":\"Rialto Trading\",\"owner\":\"Dev Patel\",\"state\":\"pending\",\"subject_id\":7772},{\"amount\":139,\"branch\":\"Old Port\",\"category\":\"venue tally\",\"opened\":\"2026-11-15\",\"organization\":\"Palatine Foods\",\"owner\":\"Lena Park\",\"state\":\"void\",\"subject_id\":7109},{\"amount\":43,\"branch\":\"Civic Place\",\"category\":\"field headcount\",\"opened\":\"2026-12-02\",\"organization\":\"Palatine Foods\",\"owner\":\"Joe King\",\"state\":\"pending\",\"subject_id\":9503},{\"amount\":99,\"branch\":\"Central Market\",\"category\":\"venue tally\",\"opened\":\"2026-11-19\",\"organization\":\"Palatine Foodservice\",\"owner\":\"Jo King\",\"state\":\"cleared\",\"subject_id\":5370},{\"amount\":153,\"branch\":\"Central\",\"category\":\"venue tally\",\"opened\":\"2026-10-24\",\"organization\":\"Rialto Trading\",\"owner\":\"Bryan Kelly\",\"state\":\"cleared\",\"subject_id\":9243},{\"amount\":68,\"branch\":\"Central Market\",\"category\":\"venue tally\",\"opened\":\"2026-11-15\",\"organization\":\"Palatine Foodservice\",\"owner\":\"Bryan Kelly\",\"state\":\"cleared\",\"subject_id\":7652},{\"amount\":86,\"branch\":\"Central\",\"category\":\"venue tally\",\"opened\":\"2026-11-21\",\"organization\":\"Rialto Trading\",\"owner\":\"Kenji Mori\",\"state\":\"cleared\",\"subject_id\":3913},{\"amount\":139,\"branch\":\"Old Port\",\"category\":\"insert order\",\"opened\":\"2026-11-25\",\"organization\":\"Palatine Foods\",\"owner\":\"Clara Yu\",\"state\":\"pending\",\"subject_id\":7029},{\"amount\":37,\"branch\":\"Old Port\",\"category\":\"insert order\",\"opened\":\"2026-11-26\",\"organization\":\"Palatine Foodservice\",\"owner\":\"Marta Silva\",\"state\":\"pending\",\"subject_id\":8994},{\"amount\":84,\"branch\":\"Civic Park\",\"category\":\"field headcount\",\"opened\":\"2026-10-25\",\"organization\":\"Rialto Trading\",\"owner\":\"Dev Patel\",\"state\":\"pending\",\"subject_id\":2668},{\"amount\":68,\"branch\":\"Old Port\",\"category\":\"field headcount\",\"opened\":\"2026-11-25\",\"organization\":\"Palatine Foodservice\",\"owner\":\"Marta Soto\",\"state\":\"pending\",\"subject_id\":8352},{\"amount\":40,\"branch\":\"Civic Place\",\"category\":\"field headcount\",\"opened\":\"2026-11-07\",\"organization\":\"Finch Outfitters\",\"owner\":\"Inez Chan\",\"state\":\"pending\",\"subject_id\":3184},{\"amount\":53,\"branch\":\"Old Port East\",\"category\":\"venue tally\",\"opened\":\"2026-11-29\",\"organization\":\"Landon Retail Partners\",\"owner\":\"Lena Park\",\"state\":\"cleared\",\"subject_id\":4947},{\"amount\":153,\"branch\":\"Old Port\",\"category\":\"field headcount\",\"opened\":\"2026-11-20\",\"organization\":\"Palatine Foods\",\"owner\":\"Clara Yu\",\"state\":\"pending\",\"subject_id\":3260},{\"amount\":77,\"branch\":\"Old Port\",\"category\":\"venue tally\",\"opened\":\"2026-11-03\",\"organization\":\"Palatine Foodservice\",\"owner\":\"Clara Wu\",\"state\":\"cleared\",\"subject_id\":3417},{\"amount\":140,\"branch\":\"Civic Park\",\"category\":\"field headcount\",\"opened\":\"2026-10-24\",\"organization\":\"Rialto Trading\",\"owner\":\"Kaz Mori\",\"state\":\"pending\",\"subject_id\":3861},{\"amount\":57,\"branch\":\"Civic Park\",\"category\":\"field headcount\",\"opened\":\"2026-11-23\",\"organization\":\"Rialto Trading West\",\"owner\":\"Andre Bell\",\"state\":\"pending\",\"subject_id\":1164},{\"amount\":126,\"branch\":\"Civic Park\",\"category\":\"field headcount\",\"opened\":\"2026-11-10\",\"organization\":\"Finch Outdoor\",\"owner\":\"Anika Rao\",\"state\":\"pending\",\"subject_id\":3337},{\"amount\":30,\"branch\":\"Old Port\",\"category\":\"venue tally\",\"opened\":\"2026-11-07\",\"organization\":\"Palatine Foods\",\"owner\":\"Kenji Mori\",\"state\":\"cleared\",\"subject_id\":7587},{\"amount\":84,\"branch\":\"Civic Park\",\"category\":\"field headcount\",\"opened\":\"2026-11-15\",\"organization\":\"Rialto Trading\",\"owner\":\"Dev Patel\",\"state\":\"pending\",\"subject_id\":9712},{\"amount\":62,\"branch\":\"Central Market\",\"category\":\"field headcount\",\"opened\":\"2026-11-26\",\"organization\":\"Palatine Foodservice\",\"owner\":\"Marta Silva\",\"state\":\"pending\",\"subject_id\":8481},{\"amount\":158,\"branch\":\"Civic Place\",\"category\":\"field headcount\",\"opened\":\"2026-11-26\",\"organization\":\"Finch Outdoor\",\"owner\":\"Inez Chen\",\"state\":\"pending\",\"subject_id\":9983},{\"amount\":50,\"branch\":\"Old Port East\",\"category\":\"venue tally\",\"opened\":\"2026-11-08\",\"organization\":\"Rialto Trading West\",\"owner\":\"Luisa Vega\",\"state\":\"void\",\"subject_id\":3559},{\"amount\":150,\"branch\":\"Old Port\",\"category\":\"field headcount\",\"opened\":\"2026-11-27\",\"organization\":\"Palatine Foodservice\",\"owner\":\"Marta Silva\",\"state\":\"pending\",\"subject_id\":3079},{\"amount\":30,\"branch\":\"Civic Park\",\"category\":\"venue tally\",\"opened\":\"2026-11-05\",\"organization\":\"Rialto Trading\",\"owner\":\"Maya Aziz\",\"state\":\"void\",\"subject_id\":7548},{\"amount\":142,\"branch\":\"Civic Park\",\"category\":\"venue tally\",\"opened\":\"2026-12-05\",\"organization\":\"Rialto Trading West\",\"owner\":\"Joe King\",\"state\":\"pending\",\"subject_id\":5552},{\"amount\":63,\"branch\":\"Civic Park\",\"category\":\"field headcount\",\"opened\":\"2026-11-10\",\"organization\":\"Finch Outdoor\",\"owner\":\"Anika Rao\",\"state\":\"void\",\"subject_id\":9833},{\"amount\":77,\"branch\":\"Old Port\",\"category\":\"field headcount\",\"opened\":\"2026-11-02\",\"organization\":\"Palatine Foodservice\",\"owner\":\"Devi Patel\",\"state\":\"pending\",\"subject_id\":2212},{\"amount\":88,\"branch\":\"Central Market\",\"category\":\"venue tally\",\"opened\":\"2026-10-23\",\"organization\":\"Landon Retail\",\"owner\":\"Clara Yu\",\"state\":\"cleared\",\"subject_id\":2549},{\"amount\":85,\"branch\":\"Civic Place\",\"category\":\"venue tally\",\"opened\":\"2026-10-31\",\"organization\":\"Palatine Foods\",\"owner\":\"Layla Haddad\",\"state\":\"cleared\",\"subject_id\":666},{\"amount\":157,\"branch\":\"Central Market\",\"category\":\"field headcount\",\"opened\":\"2026-11-30\",\"organization\":\"Landon Retail\",\"owner\":\"Layla Haddad\",\"state\":\"pending\",\"subject_id\":7330},{\"amount\":72,\"branch\":\"Central Market\",\"category\":\"venue tally\",\"opened\":\"2026-11-12\",\"organization\":\"Palatine Foodservice\",\"owner\":\"Layla Haddad\",\"state\":\"cleared\",\"subject_id\":2913},{\"amount\":100,\"branch\":\"Old Port East\",\"category\":\"venue tally\",\"opened\":\"2026-10-28\",\"organization\":\"Rialto Trading West\",\"owner\":\"Kaz Mori\",\"state\":\"cleared\",\"subject_id\":1482},{\"amount\":82,\"branch\":\"Civic Place\",\"category\":\"venue tally\",\"opened\":\"2026-11-15\",\"organization\":\"Finch Outdoor\",\"owner\":\"Devi Patel\",\"state\":\"cleared\",\"subject_id\":3063},{\"amount\":118,\"branch\":\"Civic Park\",\"category\":\"venue tally\",\"opened\":\"2026-11-09\",\"organization\":\"Landon Retail Partners\",\"owner\":\"Anika Rao\",\"state\":\"cleared\",\"subject_id\":5123},{\"amount\":97,\"branch\":\"Old Port East\",\"category\":\"field headcount\",\"opened\":\"2026-10-30\",\"organization\":\"Landon Retail Partners\",\"owner\":\"Amira Hassan\",\"state\":\"pending\",\"subject_id\":808},{\"amount\":116,\"branch\":\"Civic Park\",\"category\":\"field headcount\",\"opened\":\"2026-10-23\",\"organization\":\"Landon Retail Partners\",\"owner\":\"Ana Bell\",\"state\":\"paused\",\"subject_id\":8444},{\"amount\":140,\"branch\":\"Central\",\"category\":\"field headcount\",\"opened\":\"2026-10-24\",\"organization\":\"Rialto Trading\",\"owner\":\"Leila Haddad\",\"state\":\"pending\",\"subject_id\":2623}]'::jsonb) AS x(subject_id int, organization text, branch text, owner text, category text, opened date, amount int, state text);",
+        "INSERT INTO public.register\nSELECT h.subject_id,\n       (ARRAY['Lake','Elm','Alder','Pine','Juniper','Ash','Aspen','Oak','Spruce','Laurel','Bay','Silver','Red','Maple','Birch'])[1+h.subject_id%15] || ' ' ||\n       (ARRAY['Orchard','Grove','Point','Fern','Harbor','Hill','Ridge','Bridge','Falls','Creek','Mills','Park','Springs'])[1+(h.subject_id/15)%13],\n       (ARRAY['Central','Central Market','Civic Park','Civic Place','Old Port','Old Port East'])[1+(h.subject_id/5)%6], (ARRAY['Amir Hassan','Amira Hassan','Ana Bell','Andre Bell','Anika Rao','Anil Rao','Bryan Kelly','Bryn Kelly','Clara Wu','Clara Yu','Dev Patel','Devi Patel','Inez Chan','Inez Chen','Jo King','Joe King','Jules Marlow','Jules Martin','Kaz Mori','Kenji Mori','Layla Haddad','Leila Haddad','Lena Park','Leon Park','Luis Vega','Luisa Vega','Marta Silva','Marta Soto','Maya Ali','Maya Aziz','Orla Price','Owen Price'])[1+(h.subject_id/11)%32],\n       (ARRAY['field headcount','insert order','venue tally'])[1+(h.subject_id/17)%3], h.last_seen, h.volume,\n       (ARRAY['cleared','filed','paused','pending','void'])[1+(h.subject_id/7)%5], NULL\nFROM (\n    SELECT subject_id, max(occurred_on) AS last_seen, sum(units)::int AS volume\n    FROM public.history GROUP BY subject_id\n) h WHERE NOT EXISTS (SELECT 1 FROM public.register r WHERE r.subject_id=h.subject_id);",
+        "ANALYZE public.register;"
+      ]
+    }
+  },
+  "tags": [
+    "suite:argabench-v2",
+    "domain:marketing",
+    "content-sha256:2bce54b6a11484caf455eedb81e0ec667ff566b1ff8d36ce5585cf14fcb48f1a"
+  ],
+  "twins": [
+    "gmail",
+    "slack",
+    "supabase"
+  ]
+}
