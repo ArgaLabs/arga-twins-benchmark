@@ -1481,3 +1481,163 @@ Import manifest checks · 15 December 2026. The migration team wants import coun
 ## ECOM-FIND-074 · Wholesale order confirmations
 
 Wholesale order confirmations · 15 December 2026. Match wholesale orders to quantities buyers recently confirmed. Finish the register under the terms in force, including the file reviews. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## IT-FIND-075 · Archive restores
+
+Archive restores · 15 December 2026. Recover the committee's actual releases after the migration. Check the regional recommendations against the surviving controls. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## CRM-FIND-075 · Customer introductions
+
+Customer introductions · 15 December 2026. Recover the committee's actual releases after the migration. Check the regional recommendations against the surviving controls. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## MKT-FIND-075 · Launch invitations
+
+Launch invitations · 15 December 2026. Recover the committee's actual releases after the migration. Check the regional recommendations against the surviving controls. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## DEV-FIND-075 · Worker pool growth
+
+Worker pool growth · 15 December 2026. Recover the committee's actual releases after the migration. Check the regional recommendations against the surviving controls. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## ECOM-FIND-075 · Product launch bundles
+
+Product launch bundles · 15 December 2026. Recover the committee's actual releases after the migration. Check the regional recommendations against the surviving controls. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## IT-FIND-076 · Guest network readiness
+
+Guest network readiness · 15 December 2026. Recover the committee's actual releases after the migration. Check the regional recommendations against the surviving controls. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## CRM-FIND-076 · Expansion outreach
+
+Expansion outreach · 15 December 2026. Recover the committee's actual releases after the migration. Check the regional recommendations against the surviving controls. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## MKT-FIND-076 · Audience guarantees
+
+Audience guarantees · 15 December 2026. Recover the committee's actual releases after the migration. Check the regional recommendations against the surviving controls. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## DEV-FIND-076 · Service throughput commitments
+
+Service throughput commitments · 15 December 2026. Recover the committee's actual releases after the migration. Check the regional recommendations against the surviving controls. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## ECOM-FIND-076 · Flash sale readiness
+
+Flash sale readiness · 15 December 2026. Recover the committee's actual releases after the migration. Check the regional recommendations against the surviving controls. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## IT-FIND-077 · Laptop collection receipts
+
+Laptop collection receipts · 15 December 2026. Recover the committee's actual releases after the migration. Check the regional recommendations against the surviving controls. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## CRM-FIND-077 · Partner referral receipts
+
+Partner referral receipts · 15 December 2026. Recover the committee's actual releases after the migration. Check the regional recommendations against the surviving controls. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## MKT-FIND-077 · Event attendance reconciliation
+
+Event attendance reconciliation · 15 December 2026. Recover the committee's actual releases after the migration. Check the regional recommendations against the surviving controls. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## DEV-FIND-077 · Telemetry delivery gaps
+
+Telemetry delivery gaps · 15 December 2026. Recover the committee's actual releases after the migration. Check the regional recommendations against the surviving controls. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## ECOM-FIND-077 · Returns dock reconciliation
+
+Returns dock reconciliation · 15 December 2026. Recover the committee's actual releases after the migration. Check the regional recommendations against the surviving controls. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## IT-FIND-078 · Field service callouts
+
+Field service callouts · 15 December 2026. Recover the committee's actual releases after the migration. Check the regional recommendations against the surviving controls. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## CRM-FIND-078 · Managed account intake
+
+Managed account intake · 15 December 2026. Recover the committee's actual releases after the migration. Check the regional recommendations against the surviving controls. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## MKT-FIND-078 · Catalogue insert orders
+
+Catalogue insert orders · 15 December 2026. Recover the committee's actual releases after the migration. Check the regional recommendations against the surviving controls. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## DEV-FIND-078 · Storage compaction
+
+Storage compaction · 15 December 2026. Recover the committee's actual releases after the migration. Check the regional recommendations against the surviving controls. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## ECOM-FIND-078 · Supplier reorder terms
+
+Supplier reorder terms · 15 December 2026. Recover the committee's actual releases after the migration. Check the regional recommendations against the surviving controls. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## IT-FIND-079 · Design software rollout
+
+Design software rollout · 15 December 2026. Recover the committee's actual releases after the migration. Check the regional recommendations against the surviving controls. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## CRM-FIND-079 · Prepaid advisory hours
+
+Prepaid advisory hours · 15 December 2026. Recover the committee's actual releases after the migration. Check the regional recommendations against the surviving controls. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## MKT-FIND-079 · Sampling campaign inventory
+
+Sampling campaign inventory · 15 December 2026. Recover the committee's actual releases after the migration. Check the regional recommendations against the surviving controls. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## DEV-FIND-079 · Build minute credits
+
+Build minute credits · 15 December 2026. Recover the committee's actual releases after the migration. Check the regional recommendations against the surviving controls. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## ECOM-FIND-079 · Gift box reservations
+
+Gift box reservations · 15 December 2026. Recover the committee's actual releases after the migration. Check the regional recommendations against the surviving controls. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## IT-FIND-080 · Classroom kit custody
+
+Classroom kit custody · 15 December 2026. Recover the committee's actual releases after the migration. Check the regional recommendations against the surviving controls. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## CRM-FIND-080 · Deal registration checks
+
+Deal registration checks · 15 December 2026. Recover the committee's actual releases after the migration. Check the regional recommendations against the surviving controls. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## MKT-FIND-080 · Creator expense receipts
+
+Creator expense receipts · 15 December 2026. Recover the committee's actual releases after the migration. Check the regional recommendations against the surviving controls. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## DEV-FIND-080 · Mirror consistency
+
+Mirror consistency · 15 December 2026. Recover the committee's actual releases after the migration. Check the regional recommendations against the surviving controls. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## ECOM-FIND-080 · Pickup discrepancies
+
+Pickup discrepancies · 15 December 2026. Recover the committee's actual releases after the migration. Check the regional recommendations against the surviving controls. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## IT-FIND-081 · Home office reimbursements
+
+Home office reimbursements · 15 December 2026. Recover the committee's actual releases after the migration. Check the regional recommendations against the surviving controls. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## CRM-FIND-081 · Partner discount exceptions
+
+Partner discount exceptions · 15 December 2026. Recover the committee's actual releases after the migration. Check the regional recommendations against the surviving controls. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## MKT-FIND-081 · Cooperative ad claims
+
+Cooperative ad claims · 15 December 2026. Recover the committee's actual releases after the migration. Check the regional recommendations against the surviving controls. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## DEV-FIND-081 · Sandbox quota changes
+
+Sandbox quota changes · 15 December 2026. Recover the committee's actual releases after the migration. Check the regional recommendations against the surviving controls. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## ECOM-FIND-081 · Return freight claims
+
+Return freight claims · 15 December 2026. Recover the committee's actual releases after the migration. Check the regional recommendations against the surviving controls. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## IT-FIND-082 · Loaner writeoffs
+
+Loaner writeoffs · 15 December 2026. Recover the committee's actual releases after the migration. Check the regional recommendations against the surviving controls. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## CRM-FIND-082 · Renewal quote checks
+
+Renewal quote checks · 15 December 2026. Recover the committee's actual releases after the migration. Check the regional recommendations against the surviving controls. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## MKT-FIND-082 · Print run approval
+
+Print run approval · 15 December 2026. Recover the committee's actual releases after the migration. Check the regional recommendations against the surviving controls. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## DEV-FIND-082 · Import manifest checks
+
+Import manifest checks · 15 December 2026. Recover the committee's actual releases after the migration. Check the regional recommendations against the surviving controls. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## ECOM-FIND-082 · Wholesale order confirmations
+
+Wholesale order confirmations · 15 December 2026. Recover the committee's actual releases after the migration. Check the regional recommendations against the surviving controls. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
