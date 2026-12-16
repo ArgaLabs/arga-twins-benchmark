@@ -59,7 +59,7 @@ def _nearest(groups: list[Options], totals: Vector) -> int:
     return -best[1]
 
 
-def _plan(w: World, domain: str, seed: int) -> set[int]:
+def _plan(w: World, domain: str, seed: int, *, aging: bool) -> set[int]:
     lines = _contributions(w, domain, seed)
     offices: dict[str, list[int]] = defaultdict(list)
     amounts: dict[str, int] = defaultdict(int)
@@ -77,10 +77,18 @@ def _plan(w: World, domain: str, seed: int) -> set[int]:
     def total(ids: tuple[int, ...]) -> Vector:
         return tuple(map(sum, zip(*(lines[s][1:] for s in ids), strict=True))) if ids else (0,) * 5
 
+    opened = {r["subject_id"]: (r["opened"], -r["amount"], r["subject_id"]) for r in w.rows}
     groups: list[Options] = []
     for firm, ids in offices.items():
         take = len(ids) // 2 + int(firm in extra)
-        groups.append([(total(chosen), sum(bits[s] for s in chosen)) for chosen in combinations(ids, take)])
+        protected = min(ids, key=opened.__getitem__) if aging and len(ids) >= 4 else None
+        groups.append(
+            [
+                (total(chosen), sum(bits[s] for s in chosen))
+                for chosen in combinations(ids, take)
+                if protected is None or protected in chosen
+            ]
+        )
     answer = _nearest(groups, total(tuple(lines)))
     return {s for s, bit in bits.items() if bit & answer}
 
@@ -90,7 +98,8 @@ def build(domain: str, number: int) -> World:
         raise ValueError("Balance plans require a number from 99 to 999")
     w = local(domain, number)
     seed = 200000 + (1 + DOMAINS.index(domain)) * 10000 + number
-    chosen = _plan(w, domain, seed)
+    aging = number >= 115
+    chosen = _plan(w, domain, seed, aging=aging)
     mail = [m.copy() for m in w.mail]
     [note] = [m for m in mail if m["subject"] == f"Operating note | {w.title}"]
     note["body"] = note["body"].replace("Mark advance when", "The local recommendation is advance when")
@@ -130,5 +139,17 @@ def build(domain: str, number: int) -> World:
         "designated internal channel with the record IDs for each decision and the sum of the raw amount "
         "fields for each list. Leave everything else untouched. No external contact or follow-through."
     )
+    if aging:
+        chat["capacity-planning"].append(
+            "Binding December aging guarantee. For every organization with at least four eligible requests, "
+            "its oldest eligible request must go to the immediate desk. Break ties on opening date by larger "
+            "raw amount and then lower numeric record number. This uses one of that firm's places. Include "
+            "these protected requests in all five workloads. Optimize the balance among the allocations "
+            "that meet the guarantee."
+        )
+        prompt = prompt.replace(
+            "resolution. Reconcile",
+            "resolution, including the aging guarantee. Find the best split. No proof required. Reconcile",
+        )
     expected = {s: "advance" if s in chosen else "review" for s in w.expected}
     return replace(w, mail=mail, chat=chat, prompt=prompt, expected=expected)

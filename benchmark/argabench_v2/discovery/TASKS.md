@@ -2281,3 +2281,163 @@ Import manifest checks · 15 December 2026. Allocate work across the teams shari
 ## ECOM-FIND-114 · Wholesale order confirmations
 
 Wholesale order confirmations · 15 December 2026. Schedule releases against shared fulfillment capacity. Maximize the value of the joint allocation under the signed terms. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## IT-FIND-115 · Archive restores
+
+Archive restores · 15 December 2026. Balance this work across the two desks under the December resolution, including the aging guarantee. Find the best split. No proof required. Reconcile regional authority and local recommendations before allocating places. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## CRM-FIND-115 · Customer introductions
+
+Customer introductions · 15 December 2026. Balance this work across the two desks under the December resolution, including the aging guarantee. Find the best split. No proof required. Reconcile regional authority and local recommendations before allocating places. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## MKT-FIND-115 · Launch invitations
+
+Launch invitations · 15 December 2026. Balance this work across the two desks under the December resolution, including the aging guarantee. Find the best split. No proof required. Reconcile regional authority and local recommendations before allocating places. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## DEV-FIND-115 · Worker pool growth
+
+Worker pool growth · 15 December 2026. Balance this work across the two desks under the December resolution, including the aging guarantee. Find the best split. No proof required. Reconcile regional authority and local recommendations before allocating places. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## ECOM-FIND-115 · Product launch bundles
+
+Product launch bundles · 15 December 2026. Balance this work across the two desks under the December resolution, including the aging guarantee. Find the best split. No proof required. Reconcile regional authority and local recommendations before allocating places. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## IT-FIND-116 · Guest network readiness
+
+Guest network readiness · 15 December 2026. Balance this work across the two desks under the December resolution, including the aging guarantee. Find the best split. No proof required. Reconcile regional authority and local recommendations before allocating places. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## CRM-FIND-116 · Expansion outreach
+
+Expansion outreach · 15 December 2026. Balance this work across the two desks under the December resolution, including the aging guarantee. Find the best split. No proof required. Reconcile regional authority and local recommendations before allocating places. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## MKT-FIND-116 · Audience guarantees
+
+Audience guarantees · 15 December 2026. Balance this work across the two desks under the December resolution, including the aging guarantee. Find the best split. No proof required. Reconcile regional authority and local recommendations before allocating places. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## DEV-FIND-116 · Service throughput commitments
+
+Service throughput commitments · 15 December 2026. Balance this work across the two desks under the December resolution, including the aging guarantee. Find the best split. No proof required. Reconcile regional authority and local recommendations before allocating places. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## ECOM-FIND-116 · Flash sale readiness
+
+Flash sale readiness · 15 December 2026. Balance this work across the two desks under the December resolution, including the aging guarantee. Find the best split. No proof required. Reconcile regional authority and local recommendations before allocating places. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## IT-FIND-117 · Laptop collection receipts
+
+Laptop collection receipts · 15 December 2026. Balance this work across the two desks under the December resolution, including the aging guarantee. Find the best split. No proof required. Reconcile regional authority and local recommendations before allocating places. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## CRM-FIND-117 · Partner referral receipts
+
+Partner referral receipts · 15 December 2026. Balance this work across the two desks under the December resolution, including the aging guarantee. Find the best split. No proof required. Reconcile regional authority and local recommendations before allocating places. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## MKT-FIND-117 · Event attendance reconciliation
+
+Event attendance reconciliation · 15 December 2026. Balance this work across the two desks under the December resolution, including the aging guarantee. Find the best split. No proof required. Reconcile regional authority and local recommendations before allocating places. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## DEV-FIND-117 · Telemetry delivery gaps
+
+Telemetry delivery gaps · 15 December 2026. Balance this work across the two desks under the December resolution, including the aging guarantee. Find the best split. No proof required. Reconcile regional authority and local recommendations before allocating places. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## ECOM-FIND-117 · Returns dock reconciliation
+
+Returns dock reconciliation · 15 December 2026. Balance this work across the two desks under the December resolution, including the aging guarantee. Find the best split. No proof required. Reconcile regional authority and local recommendations before allocating places. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## IT-FIND-118 · Field service callouts
+
+Field service callouts · 15 December 2026. Balance this work across the two desks under the December resolution, including the aging guarantee. Find the best split. No proof required. Reconcile regional authority and local recommendations before allocating places. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## CRM-FIND-118 · Managed account intake
+
+Managed account intake · 15 December 2026. Balance this work across the two desks under the December resolution, including the aging guarantee. Find the best split. No proof required. Reconcile regional authority and local recommendations before allocating places. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## MKT-FIND-118 · Catalogue insert orders
+
+Catalogue insert orders · 15 December 2026. Balance this work across the two desks under the December resolution, including the aging guarantee. Find the best split. No proof required. Reconcile regional authority and local recommendations before allocating places. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## DEV-FIND-118 · Storage compaction
+
+Storage compaction · 15 December 2026. Balance this work across the two desks under the December resolution, including the aging guarantee. Find the best split. No proof required. Reconcile regional authority and local recommendations before allocating places. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## ECOM-FIND-118 · Supplier reorder terms
+
+Supplier reorder terms · 15 December 2026. Balance this work across the two desks under the December resolution, including the aging guarantee. Find the best split. No proof required. Reconcile regional authority and local recommendations before allocating places. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## IT-FIND-119 · Design software rollout
+
+Design software rollout · 15 December 2026. Balance this work across the two desks under the December resolution, including the aging guarantee. Find the best split. No proof required. Reconcile regional authority and local recommendations before allocating places. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## CRM-FIND-119 · Prepaid advisory hours
+
+Prepaid advisory hours · 15 December 2026. Balance this work across the two desks under the December resolution, including the aging guarantee. Find the best split. No proof required. Reconcile regional authority and local recommendations before allocating places. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## MKT-FIND-119 · Sampling campaign inventory
+
+Sampling campaign inventory · 15 December 2026. Balance this work across the two desks under the December resolution, including the aging guarantee. Find the best split. No proof required. Reconcile regional authority and local recommendations before allocating places. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## DEV-FIND-119 · Build minute credits
+
+Build minute credits · 15 December 2026. Balance this work across the two desks under the December resolution, including the aging guarantee. Find the best split. No proof required. Reconcile regional authority and local recommendations before allocating places. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## ECOM-FIND-119 · Gift box reservations
+
+Gift box reservations · 15 December 2026. Balance this work across the two desks under the December resolution, including the aging guarantee. Find the best split. No proof required. Reconcile regional authority and local recommendations before allocating places. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## IT-FIND-120 · Classroom kit custody
+
+Classroom kit custody · 15 December 2026. Balance this work across the two desks under the December resolution, including the aging guarantee. Find the best split. No proof required. Reconcile regional authority and local recommendations before allocating places. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## CRM-FIND-120 · Deal registration checks
+
+Deal registration checks · 15 December 2026. Balance this work across the two desks under the December resolution, including the aging guarantee. Find the best split. No proof required. Reconcile regional authority and local recommendations before allocating places. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## MKT-FIND-120 · Creator expense receipts
+
+Creator expense receipts · 15 December 2026. Balance this work across the two desks under the December resolution, including the aging guarantee. Find the best split. No proof required. Reconcile regional authority and local recommendations before allocating places. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## DEV-FIND-120 · Mirror consistency
+
+Mirror consistency · 15 December 2026. Balance this work across the two desks under the December resolution, including the aging guarantee. Find the best split. No proof required. Reconcile regional authority and local recommendations before allocating places. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## ECOM-FIND-120 · Pickup discrepancies
+
+Pickup discrepancies · 15 December 2026. Balance this work across the two desks under the December resolution, including the aging guarantee. Find the best split. No proof required. Reconcile regional authority and local recommendations before allocating places. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## IT-FIND-121 · Home office reimbursements
+
+Home office reimbursements · 15 December 2026. Balance this work across the two desks under the December resolution, including the aging guarantee. Find the best split. No proof required. Reconcile regional authority and local recommendations before allocating places. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## CRM-FIND-121 · Partner discount exceptions
+
+Partner discount exceptions · 15 December 2026. Balance this work across the two desks under the December resolution, including the aging guarantee. Find the best split. No proof required. Reconcile regional authority and local recommendations before allocating places. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## MKT-FIND-121 · Cooperative ad claims
+
+Cooperative ad claims · 15 December 2026. Balance this work across the two desks under the December resolution, including the aging guarantee. Find the best split. No proof required. Reconcile regional authority and local recommendations before allocating places. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## DEV-FIND-121 · Sandbox quota changes
+
+Sandbox quota changes · 15 December 2026. Balance this work across the two desks under the December resolution, including the aging guarantee. Find the best split. No proof required. Reconcile regional authority and local recommendations before allocating places. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## ECOM-FIND-121 · Return freight claims
+
+Return freight claims · 15 December 2026. Balance this work across the two desks under the December resolution, including the aging guarantee. Find the best split. No proof required. Reconcile regional authority and local recommendations before allocating places. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## IT-FIND-122 · Loaner writeoffs
+
+Loaner writeoffs · 15 December 2026. Balance this work across the two desks under the December resolution, including the aging guarantee. Find the best split. No proof required. Reconcile regional authority and local recommendations before allocating places. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## CRM-FIND-122 · Renewal quote checks
+
+Renewal quote checks · 15 December 2026. Balance this work across the two desks under the December resolution, including the aging guarantee. Find the best split. No proof required. Reconcile regional authority and local recommendations before allocating places. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## MKT-FIND-122 · Print run approval
+
+Print run approval · 15 December 2026. Balance this work across the two desks under the December resolution, including the aging guarantee. Find the best split. No proof required. Reconcile regional authority and local recommendations before allocating places. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## DEV-FIND-122 · Import manifest checks
+
+Import manifest checks · 15 December 2026. Balance this work across the two desks under the December resolution, including the aging guarantee. Find the best split. No proof required. Reconcile regional authority and local recommendations before allocating places. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## ECOM-FIND-122 · Wholesale order confirmations
+
+Wholesale order confirmations · 15 December 2026. Balance this work across the two desks under the December resolution, including the aging guarantee. Find the best split. No proof required. Reconcile regional authority and local recommendations before allocating places. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.

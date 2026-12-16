@@ -18,7 +18,7 @@ type ListOfIds = tuple[int, ...]
 
 
 @pytest.mark.parametrize("domain", DOMAINS)
-@pytest.mark.parametrize("number", range(99, 107))
+@pytest.mark.parametrize("number", [*range(99, 107), *range(115, 123)])
 def test_global_best_split(domain: str, number: int) -> None:
     original = local(domain, number)
     result = build(domain, number)
@@ -59,7 +59,12 @@ def test_global_best_split(domain: str, number: int) -> None:
             n += 1
             slots -= 1
         assert len(set(selected).intersection(group)) == n
-        menus.append(list(combinations(group, n)))
+        options = list(combinations(group, n))
+        if number >= 115 and len(group) >= 4:
+            oldest = min((rows[i]["opened"], -rows[i]["amount"], i) for i in group)[-1]
+            assert oldest in selected
+            options = [o for o in options if oldest in o]
+        menus.append(options)
 
     # A better or tied split must fit the incumbent's largest gap in EVERY
     # column. Intersect the corresponding sets of completions as bitmaps.

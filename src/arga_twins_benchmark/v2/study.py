@@ -63,6 +63,10 @@ def pool() -> list[Fixture]:
 
 
 def _interface(c: Case) -> tuple[str, dict[str, Any]]:
+    if c.discovery and c.number > 114:
+        from .discovery_ledger import SYSTEM, TOOL
+
+        return SYSTEM, TOOL
     if c.discovery and c.number > 106:
         from .discovery_search import SYSTEM, TOOL
 
@@ -237,7 +241,11 @@ async def attempt(f: Fixture, folder: Path, model: str, repeat: int, number: int
             try:
                 async with ProviderGateway(run.candidate_access(), timeout_seconds=90) as g:
                     surface: Surface
-                    if c.discovery and c.number > 106:
+                    if c.discovery and c.number > 114:
+                        from .discovery_ledger import LedgerDiscoverySurface
+
+                        surface = LedgerDiscoverySurface(g, docs)
+                    elif c.discovery and c.number > 106:
                         from .discovery_search import SearchDiscoverySurface
 
                         surface = SearchDiscoverySurface(g, docs)

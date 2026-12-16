@@ -26,6 +26,10 @@ from .surface import InvalidEnvironment, Surface
 
 @lru_cache(maxsize=1024)
 def _build(domain: str, number: int) -> World:
+    if number > 114:
+        from . import discovery_balance
+
+        return discovery_balance.build(domain, number)
     if number > 106:
         from . import discovery_coordination
 
@@ -283,7 +287,8 @@ async def reference_discovery(case: Case, s: Surface) -> None:
         # Ensure that every event needed by the amendment is visible on the public surface.
         events: list[dict[str, Any]] = []
         for sid in _journal_ids(case):
-            page = await call("history", subject_id=sid, start=HISTORY_START, end=HISTORY_END)
+            detail = {"include_notes": True} if case.number > 114 else {}
+            page = await call("history", subject_id=sid, start=HISTORY_START, end=HISTORY_END, **detail)
             if page["next_offset"] is not None:
                 raise InvalidEnvironment("Unexpected extra history page")
             events.extend(page["rows"])
