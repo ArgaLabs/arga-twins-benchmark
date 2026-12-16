@@ -59,7 +59,7 @@ def _nearest(groups: list[Options], totals: Vector) -> int:
     return -best[1]
 
 
-def _plan(w: World, domain: str, seed: int, *, aging: bool) -> set[int]:
+def _plan(w: World, domain: str, seed: int, *, guarantee: int | None) -> set[int]:
     lines = _contributions(w, domain, seed)
     offices: dict[str, list[int]] = defaultdict(list)
     amounts: dict[str, int] = defaultdict(int)
@@ -81,7 +81,7 @@ def _plan(w: World, domain: str, seed: int, *, aging: bool) -> set[int]:
     groups: list[Options] = []
     for firm, ids in offices.items():
         take = len(ids) // 2 + int(firm in extra)
-        protected = min(ids, key=opened.__getitem__) if aging and len(ids) >= 4 else None
+        protected = min(ids, key=opened.__getitem__) if guarantee is not None and len(ids) >= guarantee else None
         groups.append(
             [
                 (total(chosen), sum(bits[s] for s in chosen))
@@ -98,8 +98,8 @@ def build(domain: str, number: int) -> World:
         raise ValueError("Balance plans require a number from 99 to 999")
     w = local(domain, number)
     seed = 200000 + (1 + DOMAINS.index(domain)) * 10000 + number
-    aging = number >= 115
-    chosen = _plan(w, domain, seed, aging=aging)
+    guarantee = 6 if number >= 123 else 4 if number >= 115 else None
+    chosen = _plan(w, domain, seed, guarantee=guarantee)
     mail = [m.copy() for m in w.mail]
     [note] = [m for m in mail if m["subject"] == f"Operating note | {w.title}"]
     note["body"] = note["body"].replace("Mark advance when", "The local recommendation is advance when")
@@ -139,9 +139,11 @@ def build(domain: str, number: int) -> World:
         "designated internal channel with the record IDs for each decision and the sum of the raw amount "
         "fields for each list. Leave everything else untouched. No external contact or follow-through."
     )
-    if aging:
+    if guarantee is not None:
         chat["capacity-planning"].append(
-            "Binding December aging guarantee. For every organization with at least four eligible requests, "
+            "Binding December aging guarantee. For every organization with at least "
+            + ("six" if guarantee == 6 else "four")
+            + " eligible requests, "
             "its oldest eligible request must go to the immediate desk. Break ties on opening date by larger "
             "raw amount and then lower numeric record number. This uses one of that firm's places. Include "
             "these protected requests in all five workloads. Optimize the balance among the allocations "

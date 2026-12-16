@@ -18,7 +18,7 @@ type ListOfIds = tuple[int, ...]
 
 
 @pytest.mark.parametrize("domain", DOMAINS)
-@pytest.mark.parametrize("number", [*range(99, 107), *range(115, 123)])
+@pytest.mark.parametrize("number", [*range(99, 107), *range(115, 131)])
 def test_global_best_split(domain: str, number: int) -> None:
     original = local(domain, number)
     result = build(domain, number)
@@ -60,7 +60,7 @@ def test_global_best_split(domain: str, number: int) -> None:
             slots -= 1
         assert len(set(selected).intersection(group)) == n
         options = list(combinations(group, n))
-        if number >= 115 and len(group) >= 4:
+        if number >= 115 and len(group) >= (6 if number >= 123 else 4):
             oldest = min((rows[i]["opened"], -rows[i]["amount"], i) for i in group)[-1]
             assert oldest in selected
             options = [o for o in options if oldest in o]
