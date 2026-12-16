@@ -15,6 +15,11 @@ machine-readable suite is in
 
 ## ArgaBench v2 calibration
 
+The [discovery candidates](benchmark/argabench_v2/discovery/TASKS.md) require agents
+to find the relevant records across Gmail, Slack and Supabase. The briefs give
+business objectives without batch names or record IDs. The [discovery runbook](docs/argabench-discovery.md)
+covers the current Astra 6.3 and Gemini 4 Neon calibration and audit procedure.
+
 The [allocation candidates](benchmark/argabench_v2/TASKS.md) and
 [operational close candidates](benchmark/argabench_v2/close/TASKS.md) cover the same
 five domains with large synthetic histories, signed operating policies, and

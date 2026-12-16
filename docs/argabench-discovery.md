@@ -19,7 +19,8 @@ Each frozen world contains 35–63 messages, eight to ten channels, a 10,000-row
 | 19–26 | Allocate two independent witnesses to each final approval, with competing site allowances, bracketing and domain priorities. |
 | 27–34 | Balance staffing and independent checks, setup charges, shared desk restrictions, exception handling, reversals and earned credits across eligible requests. |
 | 35–42 | Resolve petitions and regional appeals after the plan was locked. Identify corresponding records from the original cover roster, revised ownership and site records. Preserve confirmed allocations without backfilling vacated slots. |
-| 43 onward | Allocate independent witnesses, then apply the appeal rulings and trace reissued requests to their original decisions. |
+| 43–50 | Allocate independent witnesses, then apply the appeal rulings and trace reissued requests to their original decisions. |
+| 51 onward | Resolve competing independent reviews across workstreams and regions. Protect the approved plan through later petitions and transfers. |
 
 Eight distinct clearance tests recur within each domain with different evidence. The historical variants use each eligible record's November and December postings. The reference checks that all required facts are reachable via the agent's own tools. Independent implementations in the discovery tests reconstruct the eligibility and decisions. Every staffing case uses an exact allocation solver.
 

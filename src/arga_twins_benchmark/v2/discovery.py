@@ -10,6 +10,7 @@ from email.utils import parseaddr
 from functools import lru_cache
 from typing import Any, cast
 
+from . import discovery_portfolio
 from .cases import TODAY, Case, canonical, digest
 from .discovery_assignment import build as build_assignment
 from .discovery_budget import build as build_budget
@@ -25,6 +26,8 @@ from .surface import InvalidEnvironment, Surface
 
 @lru_cache(maxsize=512)
 def _build(domain: str, number: int) -> World:
+    if number > 50:
+        return discovery_portfolio.build(domain, number)
     if number > 34:
         return build_revisions(domain, number)
     if number > 26:
@@ -35,6 +38,8 @@ def _build(domain: str, number: int) -> World:
 
 
 def _journal_ids(case: Case) -> list[int]:
+    if case.number > 50:
+        return discovery_portfolio.history_subjects(case.domain, case.number)
     if case.number > 34:
         return history_subjects(case.domain, case.number)
     return sorted(world(case).expected)
