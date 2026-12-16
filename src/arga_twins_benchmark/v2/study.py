@@ -285,7 +285,24 @@ def archive_outage(f: Fixture, folder: Path, model: str, repeat: int, number: in
         raise InvalidEnvironment(f"Active or interrupted slot: {folder}")
     original = read(folder / "started.json")
     evidence = list((folder / "receipts").glob("*.json"))
-    if original["sha"] != f.sha or original["model"] != model or original["repeat"] != repeat or len(evidence) != 1:
+    if original["sha"] != f.sha or original["model"] != model or original["repeat"] != repeat:
+        raise InvalidEnvironment("Cannot establish the identity of the incomplete slot")
+    # Scenario lookup happens before the sole call to create_twin_run. Do
+    # not infer this for a failed creation or any other missing receipt.
+    if (
+        not evidence
+        and not result.exists()
+        and read(folder / "error.json")
+        == {
+            "type": "ArgaCliError",
+            "message": "Arga CLI list scenarios failed or returned an invalid response",
+        }
+    ):
+        archive = folder.parent / "outages"
+        archive.mkdir(exist_ok=True)
+        folder.rename(archive / f"lookup-{folder.stat().st_mtime_ns}")
+        return
+    if len(evidence) != 1:
         raise InvalidEnvironment("Cannot establish the identity of the incomplete slot")
     receipt = read(evidence[0])
     if (

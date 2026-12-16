@@ -56,7 +56,7 @@ def fixtures(source: Path, build: int | None = None) -> list[Fixture]:
 
 async def screen(group: list[Fixture], scope: list[Fixture], root: Path, models: list[str], workers: int) -> int:
     """Prefer cases that use the journal. Keep each independent repeat in its own fresh Twin Run."""
-    ordered = sorted(scope, key=lambda f: sum(f.case.number <= n for n in (10, 18, 26)))
+    ordered = sorted(scope, key=lambda f: sum(f.case.number <= n for n in (10, 18, 26, 34)))
     previous: list[str] = []
     while True:
         summary = report(group, root)
@@ -120,7 +120,7 @@ def main() -> int:
         help="Concurrent scenarios. Screen runs the three independent repeats in parallel per scenario.",
     )
     parser.add_argument("--model", choices=("astra", "gemini", "both"), default="both")
-    parser.add_argument("--per-domain", type=int, default=34)
+    parser.add_argument("--per-domain", type=int, default=42)
     parser.add_argument("--start", type=int, default=1)
     parser.add_argument("--end", type=int)
     parser.add_argument("--output", type=Path, default=Path("runs/discovery"))

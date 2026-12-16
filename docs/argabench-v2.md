@@ -1,5 +1,7 @@
 # ArgaBench v2 calibration
 
+The [discovery study](argabench-discovery.md) supersedes the batch-based development screens for selection. Its business briefs omit all record and batch identifiers. Use the discovery runner for the current 40-task target.
+
 V2 targets 40 tasks with eight each in IT support, CRM outreach, marketing, developer work and e-commerce. The [allocation index](../benchmark/argabench_v2/TASKS.md) and [operational close index](../benchmark/argabench_v2/close/TASKS.md) include development cases and reserve candidates. Only a completed, audited `suite.json` identifies a selected benchmark.
 
 ## What the agent has to do

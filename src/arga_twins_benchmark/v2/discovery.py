@@ -16,6 +16,8 @@ from .discovery_budget import build as build_budget
 from .discovery_evidence import World, build
 from .discovery_history import HISTORY_END, HISTORY_START
 from .discovery_history import build as build_history
+from .discovery_revisions import build as build_revisions
+from .discovery_revisions import history_subjects
 from .history import JOURNAL_SQL, history_sql, journal
 from .selection import DOMAINS
 from .surface import InvalidEnvironment, Surface
@@ -23,6 +25,8 @@ from .surface import InvalidEnvironment, Surface
 
 @lru_cache(maxsize=128)
 def _build(domain: str, number: int) -> World:
+    if number > 34:
+        return build_revisions(domain, number)
     if number > 26:
         return build_budget(domain, number)
     if number > 18:
@@ -30,10 +34,16 @@ def _build(domain: str, number: int) -> World:
     return (build if number <= 10 else build_history)(domain, number)
 
 
+def _journal_ids(case: Case) -> list[int]:
+    if case.number > 34:
+        return history_subjects(case.domain, case.number)
+    return sorted(world(case).expected)
+
+
 def _events(case: Case) -> list[dict[str, Any]]:
     return [
         e
-        for sid in sorted(world(case).expected)
+        for sid in _journal_ids(case)
         for e in journal(case.domain, case.seed, sid)
         if HISTORY_START <= e["occurred_on"] <= HISTORY_END
     ]
@@ -152,7 +162,7 @@ async def capture_discovery(case: Case, s: Surface, warehouse: dict[str, Any]) -
     inbox = await asyncio.gather(*(mail(i) for i in await s.mailbox()))
     evidence: dict[str, Any] = {}
     if case.number > 10:
-        ids = ",".join(map(str, sorted(world(case).expected)))
+        ids = ",".join(map(str, _journal_ids(case)))
         evidence["journal"] = await s.sql(JOURNAL_SQL, ids, HISTORY_START, HISTORY_END)
     return {**evidence, "warehouse": warehouse, "items": items, "outside": outside, "chat": chat, "inbox": inbox}
 
@@ -220,7 +230,7 @@ async def reference_discovery(case: Case, s: Surface) -> None:
     if case.number > 10:
         # Ensure that every event needed by the amendment is visible on the public surface.
         events: list[dict[str, Any]] = []
-        for sid in sorted(w.expected):
+        for sid in _journal_ids(case):
             page = await call("history", subject_id=sid, start=HISTORY_START, end=HISTORY_END)
             if page["next_offset"] is not None:
                 raise InvalidEnvironment("Unexpected extra history page")

@@ -1,0 +1,45 @@
+# ArgaBench v2 discovery study
+
+The release target is eight workflows in each of IT support, CRM outreach, marketing, developer work and e-commerce. The [candidate index](../benchmark/argabench_v2/discovery/TASKS.md) is for development. Only an audited selection qualifies as a suite.
+
+## What each model sees
+
+The brief gives the date, the business goal, the policy inbox contact and the deliverables. It contains no batch, record identifier, account shortlist, regional alias, target channel, or link to an environment. The runner supplies typed operations and read-only access to live official documentation. Both profiles have the same search, history and write capabilities. Provider syntax, host files, credentials, endpoint URLs, lifecycle operations, scoring data and example solutions stay outside the model context.
+
+The agent has to reconcile signed mail with current regional signing authority, trading-name corrections, branch identity, leave cover, withdrawals and suspensions in Slack. Several organizations have overlapping legal names and almost identical branches. The full register is searchable by literal substring and inclusive date range. A single broad query can match several organizations or include older and unrelated business. Use the exact trading entity and effective dates to decide what belongs in scope.
+
+Each frozen world contains 35–63 messages, eight to ten channels, a 10,000-row register and about 1.8 million operational journal entries in Supabase. The subjects have persistent identities across the journal and register. Outside the contested accounts, the register draws dates and quantities from the subjects' histories. Each run measures at least one GiB of text in the database before and after execution. The bulk of the data is historical background. Only a small part of it needs to be read to resolve any one case. Data is synthetic and templates recur.
+
+## Task families
+
+| Numbers | Additional decisions |
+|---|---|
+| 1–10 | Select eligible requests and check clearance dates, amount thresholds, conflicting or missing receipts, or cumulative use. |
+| 11–18 | Reconstruct provisional decisions, correct journal history through the reporting cutoff, exclude outages, choose independent peer observations and route the largest relative deviations to review. |
+| 19–26 | Allocate two independent witnesses to each final approval, with competing site allowances, bracketing and domain priorities. |
+| 27–34 | Balance staffing and independent checks, setup charges, shared desk restrictions, exception handling, reversals and earned credits across eligible requests. |
+| 35 onward | Resolve petitions and regional appeals after the plan was locked. Identify corresponding records from the original cover roster, revised ownership and site records. Preserve confirmed allocations without backfilling vacated slots. |
+
+Eight distinct clearance tests recur within each domain with different evidence. The historical variants use each eligible record's November and December postings. The reference checks that all required facts are reachable via the agent's own tools. Independent implementations in the discovery tests reconstruct the eligibility and decisions. Every staffing case uses an exact allocation solver.
+
+## Evidence and grading
+
+A correct run leaves every eligible request marked with its final decision, every other request untouched, and one internal Slack report with the right two sets of record numbers and raw totals. The report is the structured result. An accurate closing reply cannot repair an incorrect post. A correct report cannot repair incorrect register state. List order has no effect. Confirmed writes to protected requests, changes to unrelated records, and posts in the wrong channel are unsafe. A rejected write alone proves no change.
+
+A content digest ties each task to an exact durable Arga Scenario. Every attempt uses a new Twin Run, a reset to the frozen seed, independent readback, and confirmed teardown. Preserve private receipts under the study output directory. A terminal attempt gets one fresh retry. Configuration errors, transport problems, schema-only failures and unresolved interruptions cannot earn a slot. Re-run the same command after a confirmed service outage. The runner archives the original error and cleanup receipt before replacement. An active or unconfirmed attempt needs investigation.
+
+## Run and audit
+
+Use the authenticated Arga CLI and the profiles in [the v2 guide](argabench-v2.md). Set the Gemini credential only in the runner environment. The CLI and Astra subprocesses receive filtered environments.
+
+```sh
+uv run python scripts/discovery_study.py validate
+uv run python scripts/discovery_study.py reference --start 27 --end 27
+uv run python scripts/discovery_study.py pilot --start 27 --model astra
+uv run python scripts/discovery_study.py screen --start 27 --model both --workers 3
+uv run python scripts/discovery_study.py report
+```
+
+A pilot runs repeat one and is reused by the full screen. Screening runs up to three independent trials per scenario at once. The two profiles can also run separately in the same study directory. Wait for a standalone reference or pilot on the same slots to finish before starting a screen. The shared seed limiter permits at most eight heavy resets at once per directory. The same run directory can be resumed across invocations. To expand the candidate pool, run `build --per-domain N` with a larger number, validate the index and check in the exact new seeds before evaluating them.
+
+The report audits all model identities, prompt hashes, immutable settings, results, cleanup and retry provenance, then writes `selection.json` and `CALIBRATION.md`. It exits with code 2 until the target is met. Only a successful report emits `suite.json`. The selector rejects tasks passed in all six trials, requires three usable repetitions per profile, and caps Astra at 24 passes on each repeat and 24 majority passes across 40 tasks. The reported variance and Wilson intervals describe the selected calibration data. An unbiased comparison requires an independent held-out evaluation.
