@@ -6,15 +6,17 @@ from __future__ import annotations
 import argparse
 import asyncio
 import fcntl
+from collections import Counter
 from pathlib import Path
+from typing import Any
 
 from build_argabench_v2 import fixture_json, freeze_manifest, require_match
 from run_argabench_v2 import pending, publish_summary
 
 from arga_twins_benchmark.v2.cases import ROOT, scenario
 from arga_twins_benchmark.v2.discovery import make_discovery
-from arga_twins_benchmark.v2.selection import DOMAINS, MODELS, REPEATS
-from arga_twins_benchmark.v2.study import Fixture, read, report, run_wave
+from arga_twins_benchmark.v2.selection import DOMAINS, MODELS, REPEATS, Trial, possible_panel
+from arga_twins_benchmark.v2.study import Fixture, read, report, run_wave, slot
 
 SOURCE = ROOT / "discovery"
 
@@ -54,6 +56,56 @@ def fixtures(source: Path, build: int | None = None) -> list[Fixture]:
     ]
 
 
+def next_wave(
+    scope: list[Fixture], summary: dict[str, Any], models: list[str], workers: int
+) -> tuple[list[Fixture], str, int]:
+    """Discover hard cases with Astra first, and limit Neon to feasible panels."""
+    lookup = {f.case.id: f for f in scope}
+    trials = [Trial(**t) for t in summary["trials"] if t["task_id"] in lookup]
+    observed = {(t.task_id, t.model, t.repeat): t.outcome for t in trials}
+    attempted = Counter(t.task_id for t in trials)
+    # Prefer reusing existing observations. No outcome-based ordering is
+    # needed. The cap and joint saturation are handled by the selector.
+    ranked = sorted(
+        scope, key=lambda f: (-attempted[f.case.id], sum(f.case.number <= n for n in (10, 18, 26, 34, 42, 50, 58, 66)))
+    )
+    viable = possible_panel({f.case.id: f.case.domain for f in ranked}, trials)
+    if not viable:
+        return [], "", 0
+    ids = set(viable)
+    for model in MODELS:
+        for repeat in REPEATS:
+            remaining = [f for f in ranked if f.case.id in ids and (f.case.id, model, repeat) not in observed]
+            if remaining:
+                if model not in models:
+                    return [], model, repeat
+                limit = 1 if model == "gemini" else workers
+                return remaining[:limit], model, repeat
+    return [], "", 0
+
+
+async def calibrate(group: list[Fixture], scope: list[Fixture], root: Path, models: list[str], workers: int) -> int:
+    """Bound spending by screening in rounds and stopping when the pool cannot qualify."""
+    while True:
+        summary = report(group, root)
+        if summary["complete"]:
+            publish_summary(group, root)
+            return 0
+        work, model, repeat = next_wave(scope, summary, models, workers)
+        if not work:
+            if model:
+                print("Waiting for", model, repeat)
+            else:
+                print("No feasible panel remains. More candidates are needed.")
+            publish_summary(group, root)
+            return 2
+        print(model, repeat, *[f.case.id for f in work], flush=True)
+        await run_wave(work, root, [model], min(workers, len(work)), (repeat,))
+        for f in work:
+            if read(slot(f, root, model, repeat) / "1" / "result.json")["grade"]["outcome"] == "infra":
+                raise RuntimeError("Infrastructure error. Check availability before resuming.")
+
+
 async def screen(group: list[Fixture], scope: list[Fixture], root: Path, models: list[str], workers: int) -> int:
     """Prefer cases that use the journal. Keep each independent repeat in its own fresh Twin Run."""
     ordered = sorted(scope, key=lambda f: sum(f.case.number <= n for n in (10, 18, 26, 34, 42, 50, 58, 66)))
@@ -79,6 +131,9 @@ async def screen(group: list[Fixture], scope: list[Fixture], root: Path, models:
             with (root / ".references.lock").open("a") as lock:
                 await asyncio.to_thread(fcntl.flock, lock, fcntl.LOCK_EX)
                 await run_wave(missing, root, [], workers, ())
+        if "gemini" in models:
+            await run_wave(work, root, models, 1, REPEATS)
+            continue
         results = await asyncio.gather(
             *(run_wave(work, root, models, workers, (repeat,)) for repeat in REPEATS),
             return_exceptions=True,
@@ -101,6 +156,8 @@ async def run(args: argparse.Namespace) -> int:
     scope = [f for f in group if args.start <= f.case.number <= args.end]
     if not scope:
         raise ValueError("No matching candidates")
+    if args.action == "calibrate":
+        return await calibrate(group, scope, root, models, args.workers)
     if args.action == "reference":
         await run_wave(scope, root, [], args.workers, ())
     elif args.action == "pilot":
@@ -112,12 +169,12 @@ async def run(args: argparse.Namespace) -> int:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=("build", "validate", "reference", "pilot", "screen", "report"))
+    parser.add_argument("action", choices=("build", "validate", "reference", "pilot", "screen", "calibrate", "report"))
     parser.add_argument(
         "--workers",
         type=int,
         default=5,
-        help="Concurrent scenarios. Screen runs the three independent repeats in parallel per scenario.",
+        help="Concurrent scenarios. Gemini calibration runs serially.",
     )
     parser.add_argument("--model", choices=("astra", "gemini", "both"), default="both")
     parser.add_argument("--per-domain", type=int, default=74)

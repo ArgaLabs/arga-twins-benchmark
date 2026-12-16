@@ -81,3 +81,19 @@ def test_screen_verifies_before_all_three_lanes(tmp_path: Path, driver: Any, mon
     monkeypatch.setattr(driver, "run_wave", wave)
     assert asyncio.run(driver.screen(group, group, tmp_path, ["astra"], 2)) == 0
     assert sorted(calls) == [(), (1,), (2,), (3,)]
+
+
+def test_gemini_waits_for_all_astra_repeats_and_runs_serially(driver: Any, tmp_path: Path) -> None:
+    from arga_twins_benchmark.v2.selection import Trial
+
+    group: list[Fixture] = driver.fixtures(tmp_path, 8)
+    cases = {f.case.id: f.case.domain for f in group}
+    rows = [
+        Trial(k, "astra", r, "pass" if i < 24 else "fail", k + str(r)) for r in (1, 2, 3) for i, k in enumerate(cases)
+    ]
+    models = ["astra", "gemini"]
+    assert driver.next_wave(group, select(cases, []), models, 5) == (group[:5], "astra", 1)
+    assert driver.next_wave(group, select(cases, rows[:-1]), models, 5) == ([group[-1]], "astra", 3)
+    assert driver.next_wave(group, select(cases, rows), models, 5) == ([group[0]], "gemini", 1)
+    assert driver.next_wave(group, select(cases, rows), ["astra"], 5) == ([], "gemini", 1)
+    assert driver.next_wave(group, select(cases, []), ["gemini"], 5) == ([], "astra", 1)

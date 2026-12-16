@@ -133,6 +133,28 @@ def _balanced(pools: list[list[tuple[str, Cost]]]) -> tuple[str, ...] | None:
     return choose(0, 0, PER_DOMAIN, (ASTRA_LIMIT,) * 4)
 
 
+def possible_panel(candidates: Mapping[str, str], trials: Iterable[Trial]) -> list[str]:
+    """Bound known passes for scheduling only. Never credit a missing trial as a miss.
+
+    The order is the runner's deterministic preference among compatible candidates.
+    Each repeat and the majority count can only increase as evidence arrives. An
+    impossible panel cannot be rescued by running any remaining slots in this pool.
+    """
+    slots = _index(candidates, trials)
+    pools: dict[str, list[tuple[str, Cost]]] = {d: [] for d in DOMAINS}
+    for task_id, domain in candidates.items():
+        rows = slots[task_id]
+        if any(t.outcome not in _OUTCOMES for t in rows.values()):
+            continue
+        if len(rows) == len(MODELS) * len(REPEATS) and all(t.outcome == "pass" for t in rows.values()):
+            continue
+        passes = tuple(int(("astra", r) in rows and rows["astra", r].outcome == "pass") for r in REPEATS)
+        pools[domain].append((task_id, (*passes, int(sum(passes) >= 2))))
+    if any(len(pool) < PER_DOMAIN for pool in pools.values()):
+        return []
+    return list(_balanced(list(pools.values())) or ())
+
+
 def _majority_interval(passed: int, count: int) -> list[float]:
     """Wilson interval using tasks as units, keeping each task's repeats together."""
     z = statistics.NormalDist().inv_cdf(0.975)

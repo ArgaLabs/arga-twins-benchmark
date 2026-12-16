@@ -40,10 +40,10 @@ Use the authenticated Arga CLI and the profiles in [the v2 guide](argabench-v2.m
 uv run python scripts/discovery_study.py validate
 uv run python scripts/discovery_study.py reference --start 27 --end 27
 uv run python scripts/discovery_study.py pilot --start 27 --model astra
-uv run python scripts/discovery_study.py screen --start 27 --model both --workers 3
+uv run python scripts/discovery_study.py calibrate --start 67 --model both --workers 5
 uv run python scripts/discovery_study.py report
 ```
 
-A pilot runs repeat one and is reused by the full screen. Screening runs up to three independent trials per scenario at once. The two profiles can also run separately in the same study directory. Wait for a standalone reference or pilot on the same slots to finish before starting a screen. The shared seed limiter permits at most eight heavy resets at once per directory. The same run directory can be resumed across invocations. To expand the candidate pool, run `build --per-domain N` with a larger number, validate the index and check in the exact new seeds before evaluating them.
+A pilot runs repeat one and is reusable. The calibrate command uses observed Astra passes as lower bounds on each repeat and the majority. It stops if no set of eight per domain can still meet the ceiling. It runs Astra first and only starts Gemini on a feasible set with three measured Astra repeats. Missing observations are never released as scores. Gemini runs serially. The screen command can instead exercise a specific subset of candidates, with three independent lanes for an Astra-only run. Use the same study directory to resume. Wait for a standalone reference or pilot on the same slots to finish before starting a screen. The shared seed limiter permits at most eight heavy resets at once per directory. To expand the candidate pool, run `build --per-domain N` with a larger number, validate the index and check in the exact new seeds before evaluating them.
 
 The report audits all model identities, prompt hashes, immutable settings, results, cleanup and retry provenance, then writes `selection.json` and `CALIBRATION.md`. It exits with code 2 until the target is met. Only a successful report emits `suite.json`. The selector rejects tasks passed in all six trials, requires three usable repetitions per profile, and caps Astra at 24 passes on each repeat and 24 majority passes across 40 tasks. The reported variance and Wilson intervals describe the selected calibration data. An unbiased comparison requires an independent held-out evaluation.
