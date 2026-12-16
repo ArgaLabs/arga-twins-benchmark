@@ -5,6 +5,8 @@ from __future__ import annotations
 import asyncio
 import json
 import os
+from collections.abc import AsyncGenerator
+from contextlib import AsyncExitStack, asynccontextmanager, nullcontext
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -111,6 +113,27 @@ def judge(model: str, case: Case, record: dict[str, Any]) -> dict[str, Any]:
     return checks
 
 
+@asynccontextmanager
+async def seed_permit(root: Path, limit: int = 8) -> AsyncGenerator[None]:
+    """Bound simultaneous heavy resets across all drivers sharing a study."""
+    import fcntl
+
+    if limit < 1:
+        raise ValueError("Seed limit must be positive")
+    permits = root / ".seed-slots"
+    permits.mkdir(parents=True, exist_ok=True)
+    while True:
+        for index in range(limit):
+            with (permits / str(index)).open("a") as lock:
+                try:
+                    fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                except BlockingIOError:
+                    continue
+                yield
+                return
+        await asyncio.sleep(1)
+
+
 async def attempt(f: Fixture, folder: Path, model: str, repeat: int, number: int) -> dict[str, Any]:
     folder.mkdir(parents=True, exist_ok=False)
     c = f.case
@@ -125,7 +148,10 @@ async def attempt(f: Fixture, folder: Path, model: str, repeat: int, number: int
     }
     write_private_json(folder / "started.json", record)
     try:
-        async with provision(f.path, folder / "receipts") as run:
+        async with AsyncExitStack() as stack:
+            root = folder.parents[2] if folder.parent.parent.name == c.id else folder.parent
+            async with seed_permit(root) if c.discovery else nullcontext():
+                run = await stack.enter_async_context(provision(f.path, folder / "receipts"))
             record["run_id"] = run.run_id
             docs = OfficialDocsGateway(run.twins.keys(), max_calls=40)
             try:
