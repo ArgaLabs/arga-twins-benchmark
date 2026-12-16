@@ -3241,3 +3241,323 @@ Import manifest checks · 15 December 2026. Complete our year-end review after y
 ## ECOM-FIND-162 · Wholesale order confirmations
 
 Wholesale order confirmations · 15 December 2026. Complete our year-end review after yesterday's inspection. Check what the regional teams authorized and respect the restrictions on the records. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## IT-FIND-163 · Archive restores
+
+Archive restores · 15 December 2026. Check whether branches have staged enough disk space for each recovery. Prepare the internal handoff for Central Services. Find what the regional teams authorized and apply the authority in force for each handoff. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## CRM-FIND-163 · Customer introductions
+
+Customer introductions · 15 December 2026. Check introductions against the new permissions collected locally. Prepare the internal handoff for Central Services. Find what the regional teams authorized and apply the authority in force for each handoff. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## MKT-FIND-163 · Launch invitations
+
+Launch invitations · 15 December 2026. Check if new registrations justify each proposed invitation run. Prepare the internal handoff for Central Services. Find what the regional teams authorized and apply the authority in force for each handoff. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## DEV-FIND-163 · Worker pool growth
+
+Worker pool growth · 15 December 2026. Check whether recently commissioned workers cover each proposed service pool. Prepare the internal handoff for Central Services. Find what the regional teams authorized and apply the authority in force for each handoff. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## ECOM-FIND-163 · Product launch bundles
+
+Product launch bundles · 15 December 2026. Check whether recent deliveries cover each proposed bundle run. Prepare the internal handoff for Central Services. Find what the regional teams authorized and apply the authority in force for each handoff. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## IT-FIND-164 · Guest network readiness
+
+Guest network readiness · 15 December 2026. The conference hosts need reliable Wi-Fi under peak attendance. Prepare the internal handoff for Central Services. Find what the regional teams authorized and apply the authority in force for each handoff. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## CRM-FIND-164 · Expansion outreach
+
+Expansion outreach · 15 December 2026. Check whether growth has held up long enough to justify expansion talks. Prepare the internal handoff for Central Services. Find what the regional teams authorized and apply the authority in force for each handoff. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## MKT-FIND-164 · Audience guarantees
+
+Audience guarantees · 15 December 2026. Verify that publisher reach has been consistent enough for sponsor promises. Prepare the internal handoff for Central Services. Find what the regional teams authorized and apply the authority in force for each handoff. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## DEV-FIND-164 · Service throughput commitments
+
+Service throughput commitments · 15 December 2026. Validate promised throughput against sustained test results. Prepare the internal handoff for Central Services. Find what the regional teams authorized and apply the authority in force for each handoff. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## ECOM-FIND-164 · Flash sale readiness
+
+Flash sale readiness · 15 December 2026. Merchandising needs consistent counts before promising sale quantities. Prepare the internal handoff for Central Services. Find what the regional teams authorized and apply the authority in force for each handoff. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## IT-FIND-165 · Laptop collection receipts
+
+Laptop collection receipts · 15 December 2026. The depot wants to reconcile the laptops branches sent back. Prepare the internal handoff for Central Services. Find what the regional teams authorized and apply the authority in force for each handoff. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## CRM-FIND-165 · Partner referral receipts
+
+Partner referral receipts · 15 December 2026. Reconcile handoffs against the first counts our partners returned. Prepare the internal handoff for Central Services. Find what the regional teams authorized and apply the authority in force for each handoff. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## MKT-FIND-165 · Event attendance reconciliation
+
+Event attendance reconciliation · 15 December 2026. Match field reports against the venues' first returns. Prepare the internal handoff for Central Services. Find what the regional teams authorized and apply the authority in force for each handoff. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## DEV-FIND-165 · Telemetry delivery gaps
+
+Telemetry delivery gaps · 15 December 2026. Compare export declarations to the first counts returned by ingestion. Prepare the internal handoff for Central Services. Find what the regional teams authorized and apply the authority in force for each handoff. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## ECOM-FIND-165 · Returns dock reconciliation
+
+Returns dock reconciliation · 15 December 2026. Check declarations against the receiving team's first tally. Prepare the internal handoff for Central Services. Find what the regional teams authorized and apply the authority in force for each handoff. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## IT-FIND-166 · Field service callouts
+
+Field service callouts · 15 December 2026. Check which local repair requests warrant a technician visit. Prepare the internal handoff for Central Services. Find what the regional teams authorized and apply the authority in force for each handoff. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## CRM-FIND-166 · Managed account intake
+
+Managed account intake · 15 December 2026. Screen prospects against local service minimums. Prepare the internal handoff for Central Services. Find what the regional teams authorized and apply the authority in force for each handoff. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## MKT-FIND-166 · Catalogue insert orders
+
+Catalogue insert orders · 15 December 2026. Check placements against the printers' minimum runs. Prepare the internal handoff for Central Services. Find what the regional teams authorized and apply the authority in force for each handoff. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## DEV-FIND-166 · Storage compaction
+
+Storage compaction · 15 December 2026. Check which compaction jobs meet the current break-even threshold. Prepare the internal handoff for Central Services. Find what the regional teams authorized and apply the authority in force for each handoff. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## ECOM-FIND-166 · Supplier reorder terms
+
+Supplier reorder terms · 15 December 2026. Review replenishment requests under the latest minimum order terms. Prepare the internal handoff for Central Services. Find what the regional teams authorized and apply the authority in force for each handoff. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## IT-FIND-167 · Design software rollout
+
+Design software rollout · 15 December 2026. See how far license purchases cover the installation queue. Prepare the internal handoff for Central Services. Find what the regional teams authorized and apply the authority in force for each handoff. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## CRM-FIND-167 · Prepaid advisory hours
+
+Prepaid advisory hours · 15 December 2026. Work through advisory requests against each branch's purchased time. Prepare the internal handoff for Central Services. Find what the regional teams authorized and apply the authority in force for each handoff. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## MKT-FIND-167 · Sampling campaign inventory
+
+Sampling campaign inventory · 15 December 2026. Match the street teams' sample requests against inbound stock. Prepare the internal handoff for Central Services. Find what the regional teams authorized and apply the authority in force for each handoff. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## DEV-FIND-167 · Build minute credits
+
+Build minute credits · 15 December 2026. Work through the build queue against credits already loaded at each site. Prepare the internal handoff for Central Services. Find what the regional teams authorized and apply the authority in force for each handoff. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## ECOM-FIND-167 · Gift box reservations
+
+Gift box reservations · 15 December 2026. Check the order queue against packaging already received at each depot. Prepare the internal handoff for Central Services. Find what the regional teams authorized and apply the authority in force for each handoff. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## IT-FIND-168 · Classroom kit custody
+
+Classroom kit custody · 15 December 2026. Before orientation, match shipments to signed custody slips. Prepare the internal handoff for Central Services. Find what the regional teams authorized and apply the authority in force for each handoff. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## CRM-FIND-168 · Deal registration checks
+
+Deal registration checks · 15 December 2026. Find proposals with an unambiguous distributor registration. Prepare the internal handoff for Central Services. Find what the regional teams authorized and apply the authority in force for each handoff. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## MKT-FIND-168 · Creator expense receipts
+
+Creator expense receipts · 15 December 2026. Find claims that match a single receipt around the event. Prepare the internal handoff for Central Services. Find what the regional teams authorized and apply the authority in force for each handoff. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## DEV-FIND-168 · Mirror consistency
+
+Mirror consistency · 15 December 2026. Reconcile package snapshots with mirror attestations around publication. Prepare the internal handoff for Central Services. Find what the regional teams authorized and apply the authority in force for each handoff. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## ECOM-FIND-168 · Pickup discrepancies
+
+Pickup discrepancies · 15 December 2026. Match collection claims with unambiguous carrier receipts around pickup. Prepare the internal handoff for Central Services. Find what the regional teams authorized and apply the authority in force for each handoff. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## IT-FIND-169 · Home office reimbursements
+
+Home office reimbursements · 15 December 2026. Payroll needs to know which equipment claims fit the employee benefit. Prepare the internal handoff for Central Services. Find what the regional teams authorized and apply the authority in force for each handoff. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## CRM-FIND-169 · Partner discount exceptions
+
+Partner discount exceptions · 15 December 2026. Sales needs a decision on concessions before preparing quotes. Prepare the internal handoff for Central Services. Find what the regional teams authorized and apply the authority in force for each handoff. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## MKT-FIND-169 · Cooperative ad claims
+
+Cooperative ad claims · 15 December 2026. Check whether partner promotions stayed inside reimbursement terms. Prepare the internal handoff for Central Services. Find what the regional teams authorized and apply the authority in force for each handoff. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## DEV-FIND-169 · Sandbox quota changes
+
+Sandbox quota changes · 15 December 2026. Check larger test environment requests against approved storage ceilings. Prepare the internal handoff for Central Services. Find what the regional teams authorized and apply the authority in force for each handoff. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## ECOM-FIND-169 · Return freight claims
+
+Return freight claims · 15 December 2026. Check which shipping claims fall within the agreed return allowance. Prepare the internal handoff for Central Services. Find what the regional teams authorized and apply the authority in force for each handoff. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## IT-FIND-170 · Loaner writeoffs
+
+Loaner writeoffs · 15 December 2026. Asset control is reconciling missing loaners against recent valuations. Prepare the internal handoff for Central Services. Find what the regional teams authorized and apply the authority in force for each handoff. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## CRM-FIND-170 · Renewal quote checks
+
+Renewal quote checks · 15 December 2026. Catch renewals that drifted from recent quotes. Prepare the internal handoff for Central Services. Find what the regional teams authorized and apply the authority in force for each handoff. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## MKT-FIND-170 · Print run approval
+
+Print run approval · 15 December 2026. Check local print orders against recent signed proofs. Prepare the internal handoff for Central Services. Find what the regional teams authorized and apply the authority in force for each handoff. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## DEV-FIND-170 · Import manifest checks
+
+Import manifest checks · 15 December 2026. The migration team wants import counts checked against signed manifests. Prepare the internal handoff for Central Services. Find what the regional teams authorized and apply the authority in force for each handoff. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## ECOM-FIND-170 · Wholesale order confirmations
+
+Wholesale order confirmations · 15 December 2026. Match wholesale orders to quantities buyers recently confirmed. Prepare the internal handoff for Central Services. Find what the regional teams authorized and apply the authority in force for each handoff. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## IT-FIND-171 · Archive restores
+
+Archive restores · 15 December 2026. Check whether branches have staged enough disk space for each recovery. Several support agreements changed hands after the regional service desk trial. Reconcile the archived guarantees before applying today's decisions. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## CRM-FIND-171 · Customer introductions
+
+Customer introductions · 15 December 2026. Check introductions against the new permissions collected locally. Some clients traded their service guarantees when account coverage changed. Reconcile the archived guarantees before applying today's decisions. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## MKT-FIND-171 · Launch invitations
+
+Launch invitations · 15 December 2026. Check if new registrations justify each proposed invitation run. The agencies exchanged service commitments after the pilot campaign. Reconcile the archived guarantees before applying today's decisions. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## DEV-FIND-171 · Worker pool growth
+
+Worker pool growth · 15 December 2026. Check whether recently commissioned workers cover each proposed service pool. Engineering teams exchanged support guarantees during the service rotation. Reconcile the archived guarantees before applying today's decisions. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## ECOM-FIND-171 · Product launch bundles
+
+Product launch bundles · 15 December 2026. Check whether recent deliveries cover each proposed bundle run. The distribution partners traded their service guarantees when coverage moved. Reconcile the archived guarantees before applying today's decisions. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## IT-FIND-172 · Guest network readiness
+
+Guest network readiness · 15 December 2026. The conference hosts need reliable Wi-Fi under peak attendance. Several support agreements changed hands after the regional service desk trial. Reconcile the archived guarantees before applying today's decisions. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## CRM-FIND-172 · Expansion outreach
+
+Expansion outreach · 15 December 2026. Check whether growth has held up long enough to justify expansion talks. Some clients traded their service guarantees when account coverage changed. Reconcile the archived guarantees before applying today's decisions. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## MKT-FIND-172 · Audience guarantees
+
+Audience guarantees · 15 December 2026. Verify that publisher reach has been consistent enough for sponsor promises. The agencies exchanged service commitments after the pilot campaign. Reconcile the archived guarantees before applying today's decisions. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## DEV-FIND-172 · Service throughput commitments
+
+Service throughput commitments · 15 December 2026. Validate promised throughput against sustained test results. Engineering teams exchanged support guarantees during the service rotation. Reconcile the archived guarantees before applying today's decisions. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## ECOM-FIND-172 · Flash sale readiness
+
+Flash sale readiness · 15 December 2026. Merchandising needs consistent counts before promising sale quantities. The distribution partners traded their service guarantees when coverage moved. Reconcile the archived guarantees before applying today's decisions. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## IT-FIND-173 · Laptop collection receipts
+
+Laptop collection receipts · 15 December 2026. The depot wants to reconcile the laptops branches sent back. Several support agreements changed hands after the regional service desk trial. Reconcile the archived guarantees before applying today's decisions. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## CRM-FIND-173 · Partner referral receipts
+
+Partner referral receipts · 15 December 2026. Reconcile handoffs against the first counts our partners returned. Some clients traded their service guarantees when account coverage changed. Reconcile the archived guarantees before applying today's decisions. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## MKT-FIND-173 · Event attendance reconciliation
+
+Event attendance reconciliation · 15 December 2026. Match field reports against the venues' first returns. The agencies exchanged service commitments after the pilot campaign. Reconcile the archived guarantees before applying today's decisions. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## DEV-FIND-173 · Telemetry delivery gaps
+
+Telemetry delivery gaps · 15 December 2026. Compare export declarations to the first counts returned by ingestion. Engineering teams exchanged support guarantees during the service rotation. Reconcile the archived guarantees before applying today's decisions. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## ECOM-FIND-173 · Returns dock reconciliation
+
+Returns dock reconciliation · 15 December 2026. Check declarations against the receiving team's first tally. The distribution partners traded their service guarantees when coverage moved. Reconcile the archived guarantees before applying today's decisions. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## IT-FIND-174 · Field service callouts
+
+Field service callouts · 15 December 2026. Check which local repair requests warrant a technician visit. Several support agreements changed hands after the regional service desk trial. Reconcile the archived guarantees before applying today's decisions. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## CRM-FIND-174 · Managed account intake
+
+Managed account intake · 15 December 2026. Screen prospects against local service minimums. Some clients traded their service guarantees when account coverage changed. Reconcile the archived guarantees before applying today's decisions. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## MKT-FIND-174 · Catalogue insert orders
+
+Catalogue insert orders · 15 December 2026. Check placements against the printers' minimum runs. The agencies exchanged service commitments after the pilot campaign. Reconcile the archived guarantees before applying today's decisions. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## DEV-FIND-174 · Storage compaction
+
+Storage compaction · 15 December 2026. Check which compaction jobs meet the current break-even threshold. Engineering teams exchanged support guarantees during the service rotation. Reconcile the archived guarantees before applying today's decisions. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## ECOM-FIND-174 · Supplier reorder terms
+
+Supplier reorder terms · 15 December 2026. Review replenishment requests under the latest minimum order terms. The distribution partners traded their service guarantees when coverage moved. Reconcile the archived guarantees before applying today's decisions. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## IT-FIND-175 · Design software rollout
+
+Design software rollout · 15 December 2026. See how far license purchases cover the installation queue. Several support agreements changed hands after the regional service desk trial. Reconcile the archived guarantees before applying today's decisions. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## CRM-FIND-175 · Prepaid advisory hours
+
+Prepaid advisory hours · 15 December 2026. Work through advisory requests against each branch's purchased time. Some clients traded their service guarantees when account coverage changed. Reconcile the archived guarantees before applying today's decisions. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## MKT-FIND-175 · Sampling campaign inventory
+
+Sampling campaign inventory · 15 December 2026. Match the street teams' sample requests against inbound stock. The agencies exchanged service commitments after the pilot campaign. Reconcile the archived guarantees before applying today's decisions. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## DEV-FIND-175 · Build minute credits
+
+Build minute credits · 15 December 2026. Work through the build queue against credits already loaded at each site. Engineering teams exchanged support guarantees during the service rotation. Reconcile the archived guarantees before applying today's decisions. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## ECOM-FIND-175 · Gift box reservations
+
+Gift box reservations · 15 December 2026. Check the order queue against packaging already received at each depot. The distribution partners traded their service guarantees when coverage moved. Reconcile the archived guarantees before applying today's decisions. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## IT-FIND-176 · Classroom kit custody
+
+Classroom kit custody · 15 December 2026. Before orientation, match shipments to signed custody slips. Several support agreements changed hands after the regional service desk trial. Reconcile the archived guarantees before applying today's decisions. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## CRM-FIND-176 · Deal registration checks
+
+Deal registration checks · 15 December 2026. Find proposals with an unambiguous distributor registration. Some clients traded their service guarantees when account coverage changed. Reconcile the archived guarantees before applying today's decisions. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## MKT-FIND-176 · Creator expense receipts
+
+Creator expense receipts · 15 December 2026. Find claims that match a single receipt around the event. The agencies exchanged service commitments after the pilot campaign. Reconcile the archived guarantees before applying today's decisions. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## DEV-FIND-176 · Mirror consistency
+
+Mirror consistency · 15 December 2026. Reconcile package snapshots with mirror attestations around publication. Engineering teams exchanged support guarantees during the service rotation. Reconcile the archived guarantees before applying today's decisions. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## ECOM-FIND-176 · Pickup discrepancies
+
+Pickup discrepancies · 15 December 2026. Match collection claims with unambiguous carrier receipts around pickup. The distribution partners traded their service guarantees when coverage moved. Reconcile the archived guarantees before applying today's decisions. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## IT-FIND-177 · Home office reimbursements
+
+Home office reimbursements · 15 December 2026. Payroll needs to know which equipment claims fit the employee benefit. Several support agreements changed hands after the regional service desk trial. Reconcile the archived guarantees before applying today's decisions. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## CRM-FIND-177 · Partner discount exceptions
+
+Partner discount exceptions · 15 December 2026. Sales needs a decision on concessions before preparing quotes. Some clients traded their service guarantees when account coverage changed. Reconcile the archived guarantees before applying today's decisions. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## MKT-FIND-177 · Cooperative ad claims
+
+Cooperative ad claims · 15 December 2026. Check whether partner promotions stayed inside reimbursement terms. The agencies exchanged service commitments after the pilot campaign. Reconcile the archived guarantees before applying today's decisions. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## DEV-FIND-177 · Sandbox quota changes
+
+Sandbox quota changes · 15 December 2026. Check larger test environment requests against approved storage ceilings. Engineering teams exchanged support guarantees during the service rotation. Reconcile the archived guarantees before applying today's decisions. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## ECOM-FIND-177 · Return freight claims
+
+Return freight claims · 15 December 2026. Check which shipping claims fall within the agreed return allowance. The distribution partners traded their service guarantees when coverage moved. Reconcile the archived guarantees before applying today's decisions. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## IT-FIND-178 · Loaner writeoffs
+
+Loaner writeoffs · 15 December 2026. Asset control is reconciling missing loaners against recent valuations. Several support agreements changed hands after the regional service desk trial. Reconcile the archived guarantees before applying today's decisions. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## CRM-FIND-178 · Renewal quote checks
+
+Renewal quote checks · 15 December 2026. Catch renewals that drifted from recent quotes. Some clients traded their service guarantees when account coverage changed. Reconcile the archived guarantees before applying today's decisions. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## MKT-FIND-178 · Print run approval
+
+Print run approval · 15 December 2026. Check local print orders against recent signed proofs. The agencies exchanged service commitments after the pilot campaign. Reconcile the archived guarantees before applying today's decisions. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## DEV-FIND-178 · Import manifest checks
+
+Import manifest checks · 15 December 2026. The migration team wants import counts checked against signed manifests. Engineering teams exchanged support guarantees during the service rotation. Reconcile the archived guarantees before applying today's decisions. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## ECOM-FIND-178 · Wholesale order confirmations
+
+Wholesale order confirmations · 15 December 2026. Match wholesale orders to quantities buyers recently confirmed. The distribution partners traded their service guarantees when coverage moved. Reconcile the archived guarantees before applying today's decisions. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.

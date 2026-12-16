@@ -34,6 +34,8 @@ Each frozen world contains a mailbox and channels with competing policy versions
 | 139–146 | Reconstruct tentative staffing offers, adjust for amended quotas and apply regional relief. |
 | 147–154 | Reconcile expiring credits at successive weekly closes, including late reversals, interfirm loans and returned deposits. |
 | 155–162 | Find the original packets covered by inspection holds. Reconcile a floor log across dispatch email and multiple rooms, including corrections and overlapping notices. |
+| 163–170 | Establish authority after temporary appointments, consent changes and restrictions on personal signing warrants. |
+| 171–178 | Reconcile historical evidence in February 2024 and August 2025 with current authority and requests. |
 
 Starting at case 83, agents receive short session handles for mail in the search results. They can read history over the prior four weeks by default or supply a specific date range. This limits transcription errors. For cases 107–114, Slack supports paginated literal search over the entire visible workspace. The seeded channels include unrelated office conversations, earlier work for the same firms, proposed changes and approved terms. Starting at 115, mailbox handles are integers. Activity records show all ledger fields by default and include the full narrative on request. The audit binds the correct tool description and instructions to every historical attempt.
 

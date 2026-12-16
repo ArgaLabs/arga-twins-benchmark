@@ -26,6 +26,14 @@ from .surface import InvalidEnvironment, Surface
 
 @lru_cache(maxsize=1024)
 def _build(domain: str, number: int) -> World:
+    if number > 170:
+        from . import discovery_archive
+
+        return discovery_archive.build(domain, number)
+    if number > 162:
+        from . import discovery_delegation
+
+        return discovery_delegation.build(domain, number)
     if number > 154:
         from . import discovery_inspection
 
@@ -80,6 +88,10 @@ def _build(domain: str, number: int) -> World:
 
 
 def _journal_ids(case: Case) -> list[int]:
+    if 171 <= case.number <= 178:
+        from . import discovery_archive
+
+        return discovery_archive.history_subjects(case.domain, case.number)
     if 155 <= case.number <= 162:
         from . import discovery_inspection
 
@@ -97,12 +109,22 @@ def _journal_ids(case: Case) -> list[int]:
     return sorted(world(case).expected)
 
 
+def _history_windows(case: Case) -> tuple[tuple[str, str], ...]:
+    if 171 <= case.number <= 178:
+        from .discovery_archive import WINDOWS
+
+        return WINDOWS
+    return ((HISTORY_START, HISTORY_END),)
+
+
 def _events(case: Case) -> list[dict[str, Any]]:
+    ids = _journal_ids(case)
     return [
         e
-        for sid in _journal_ids(case)
+        for start, end in _history_windows(case)
+        for sid in ids
         for e in journal(case.domain, case.seed, sid)
-        if HISTORY_START <= e["occurred_on"] <= HISTORY_END
+        if start <= e["occurred_on"] <= end
     ]
 
 
@@ -236,7 +258,10 @@ async def capture_discovery(case: Case, s: Surface, warehouse: dict[str, Any]) -
     if case.number > 10:
         ids = ",".join(map(str, _journal_ids(case)))
         source = JOURNAL_SQL.replace("operator_name", "operator_name, narrative") if case.number > 66 else JOURNAL_SQL
-        evidence["journal"] = await s.sql(source, ids, HISTORY_START, HISTORY_END)
+        postings: list[dict[str, Any]] = []
+        for start, end in _history_windows(case):
+            postings.extend(await s.sql(source, ids, start, end))
+        evidence["journal"] = postings
     return {**evidence, "warehouse": warehouse, "items": items, "outside": outside, "chat": chat, "inbox": inbox}
 
 
@@ -306,12 +331,14 @@ async def reference_discovery(case: Case, s: Surface) -> None:
     if case.number > 10:
         # Ensure that every event needed by the amendment is visible on the public surface.
         events: list[dict[str, Any]] = []
-        for sid in _journal_ids(case):
-            detail = {"include_notes": True} if case.number > 114 else {}
-            page = await call("history", subject_id=sid, start=HISTORY_START, end=HISTORY_END, **detail)
-            if page["next_offset"] is not None:
-                raise InvalidEnvironment("Unexpected extra history page")
-            events.extend(page["rows"])
+        ids = _journal_ids(case)
+        detail = {"include_notes": True} if case.number > 114 else {}
+        for start, end in _history_windows(case):
+            for sid in ids:
+                page = await call("history", subject_id=sid, start=start, end=end, **detail)
+                if page["next_offset"] is not None:
+                    raise InvalidEnvironment("Unexpected extra history page")
+                events.extend(page["rows"])
         _check_journal(case, events)
     entries = [{"subject_id": i, "decision": d} for i, d in w.expected.items()]
     for index in range(0, len(entries), 100):
