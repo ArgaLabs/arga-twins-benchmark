@@ -51,6 +51,18 @@ uv run python scripts/discovery_study.py calibrate --start 75 --model both --wor
 uv run python scripts/discovery_study.py report
 ```
 
+### Large reset timeout
+
+Some Arga CLI installations use a fixed 60-second read timeout for a reset. When a verified, large Scenario exceeds that limit, run the CLI with its own Python interpreter and the process-local adapter. From the repository root, for an installation managed by uv, use
+
+```sh
+export ARGA_CLI_BIN="$(uv tool dir)/arga-cli/bin/python3 -I $PWD/scripts/arga_large_reset.py"
+```
+
+This runs the installed CLI entry point with a 600-second read timeout on the reset command only. It depends on the CLI's Python client implementation. The command, authentication, JSON checks, fresh run requirements and model limits are unchanged. The adapter leaves installed files untouched. Unset `ARGA_CLI_BIN` to return to the CLI default.
+
+### Calibration and screening
+
 The optional `--max-new-runs` counts attempted new Twin Runs across all workers in one calibration command, including references and retries. Replaying an audited result costs nothing. The limit is per invocation. No limit is applied when omitted. An interrupted retry remains due on resume.
 
 A pilot runs repeat one and is reusable. The calibrate command uses observed Astra passes as lower bounds on each repeat and the majority. It stops if no set of eight per domain can still meet the ceiling. It runs Astra first and only starts Gemini on a feasible set with three measured Astra repeats. Missing observations are never released as scores. Gemini runs serially. A Gemini-only screen completes comparisons for tasks with three usable Astra trials. The screen command can instead exercise a specific subset of candidates, with three independent lanes for an Astra-only run. Use the same study directory to resume. Wait for a standalone reference or pilot on the same slots to finish before starting a screen. The shared seed limiter permits at most eight heavy resets at once per directory. To expand the candidate pool, run `build --per-domain N` with a larger number, validate the index and check in the exact new seeds before evaluating them.
