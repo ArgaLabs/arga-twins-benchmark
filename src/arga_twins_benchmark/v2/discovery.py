@@ -10,7 +10,7 @@ from email.utils import parseaddr
 from functools import lru_cache
 from typing import Any, cast
 
-from . import discovery_handover, discovery_portfolio
+from . import discovery_exceptions, discovery_handover, discovery_portfolio
 from .cases import TODAY, Case, canonical, digest
 from .discovery_assignment import build as build_assignment
 from .discovery_budget import build as build_budget
@@ -19,13 +19,15 @@ from .discovery_history import HISTORY_END, HISTORY_START
 from .discovery_history import build as build_history
 from .discovery_revisions import build as build_revisions
 from .discovery_revisions import history_subjects
-from .history import JOURNAL_SQL, history_sql, journal
+from .history import JOURNAL_SQL, handling_notes, history_sql, journal
 from .selection import DOMAINS
 from .surface import InvalidEnvironment, Surface
 
 
 @lru_cache(maxsize=512)
 def _build(domain: str, number: int) -> World:
+    if number > 66:
+        return discovery_exceptions.build(domain, number)
     if number > 58:
         return discovery_handover.build(domain, number)
     if number > 50:
@@ -40,6 +42,8 @@ def _build(domain: str, number: int) -> World:
 
 
 def _journal_ids(case: Case) -> list[int]:
+    if case.number > 66:
+        return discovery_exceptions.history_subjects(case.domain, case.number)
     if case.number > 58:
         return discovery_handover.history_subjects(case.domain, case.number)
     if case.number > 50:
@@ -56,6 +60,21 @@ def _events(case: Case) -> list[dict[str, Any]]:
         for e in journal(case.domain, case.seed, sid)
         if HISTORY_START <= e["occurred_on"] <= HISTORY_END
     ]
+
+
+def _check_journal(case: Case, rows: list[dict[str, Any]]) -> None:
+    expected = _events(case)
+    if len(rows) != len(expected) or any(
+        any(row.get(k) != v for k, v in event.items()) for row, event in zip(rows, expected, strict=True)
+    ):
+        raise InvalidEnvironment("Journal differs from independent event projection")
+    if case.number > 66:
+        by_event = {
+            key: note for sid in _journal_ids(case) for key, note in handling_notes(case.domain, case.seed, sid).items()
+        }
+        for row in rows:
+            if row["units"] > 0 and by_event[row["event_id"]] not in (row.get("narrative") or ""):
+                raise InvalidEnvironment("Missing original handling note")
 
 
 def make_discovery(domain: str, number: int) -> Case:
@@ -172,7 +191,8 @@ async def capture_discovery(case: Case, s: Surface, warehouse: dict[str, Any]) -
     evidence: dict[str, Any] = {}
     if case.number > 10:
         ids = ",".join(map(str, _journal_ids(case)))
-        evidence["journal"] = await s.sql(JOURNAL_SQL, ids, HISTORY_START, HISTORY_END)
+        source = JOURNAL_SQL.replace("operator_name", "operator_name, narrative") if case.number > 66 else JOURNAL_SQL
+        evidence["journal"] = await s.sql(source, ids, HISTORY_START, HISTORY_END)
     return {**evidence, "warehouse": warehouse, "items": items, "outside": outside, "chat": chat, "inbox": inbox}
 
 
@@ -185,8 +205,8 @@ def validate_discovery(case: Case, state: dict[str, Any]) -> None:
     seeded = [{**r, "decision": None} for r in sorted(w.rows, key=lambda r: r["subject_id"])]
     if state["items"] != seeded or not state["outside"].get("fingerprint"):
         raise InvalidEnvironment("Register differs from frozen rows")
-    if case.number > 10 and state.get("journal") != _events(case):
-        raise InvalidEnvironment("Journal differs from independent event projection")
+    if case.number > 10:
+        _check_journal(case, state.get("journal") or [])
     try:
         if Counter(map(_mail, w.mail)) != Counter(map(_mail, state["inbox"])):
             raise InvalidEnvironment("Unexpected discovery mail")
@@ -247,12 +267,7 @@ async def reference_discovery(case: Case, s: Surface) -> None:
             if page["next_offset"] is not None:
                 raise InvalidEnvironment("Unexpected extra history page")
             events.extend(page["rows"])
-        expected = _events(case)
-        if len(events) != len(expected) or any(
-            any(actual.get(key) != value for key, value in target.items())
-            for actual, target in zip(events, expected, strict=True)
-        ):
-            raise InvalidEnvironment("Missing operational history")
+        _check_journal(case, events)
     entries = [{"subject_id": i, "decision": d} for i, d in w.expected.items()]
     for index in range(0, len(entries), 100):
         await call("mark", entries=entries[index : index + 100])

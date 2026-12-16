@@ -325,6 +325,21 @@ ORDER BY subject_id, occurred_on, event_id
 """.strip()
 
 
+def handling_notes(domain: str, seed: int, subject_id: int) -> dict[int, str]:
+    """Independently project the original filing note by journal event."""
+    notes = (
+        "A second copy came from the local office with the same reference and was kept with the source file.",
+        "The supervisor attached the sign-off from the earlier shift when the weekly handover folder was closed.",
+        "The export arrived after the regional cutoff, so the local desk added the item to the next summary.",
+        "The reporting desk kept the original posting date when it moved the record to the current ledger.",
+        "The desk confirmed the reference with the submitting team after a discrepancy in the location code.",
+        "The coordinator matched the figure to the signed sheet before closing the open item in the shared queue.",
+        "The source team kept the detailed breakdown in its monthly folder and sent the totals to the area lead.",
+        "The first copy lacked a signature. The area lead supplied the signed copy before the reporting deadline.",
+    )
+    return {subject_id * 1000 + 2 * i: notes[h[13] % 8] for i, h, *_ in _postings(domain, seed, subject_id)}
+
+
 def history_events(domain: str, seed: int, subject_id: int) -> list[tuple[date, int]]:
     return _journal(domain, seed, subject_id)[0]
 
