@@ -97,3 +97,46 @@ def test_gemini_waits_for_all_astra_repeats_and_runs_serially(driver: Any, tmp_p
     assert driver.next_wave(group, select(cases, rows), models, 5) == ([group[0]], "gemini", 1)
     assert driver.next_wave(group, select(cases, rows), ["astra"], 5) == ([], "gemini", 1)
     assert driver.next_wave(group, select(cases, []), ["gemini"], 5) == ([], "astra", 1)
+
+
+def test_recoverable_slots_remain_pending(driver: Any, tmp_path: Path) -> None:
+    from arga_twins_benchmark.v2.selection import Trial
+
+    group: list[Fixture] = driver.fixtures(tmp_path, 8)
+    cases = {f.case.id: f.case.domain for f in group}
+    task = group[0].case.id
+    first = tmp_path / task / "astra-1/1"
+    first.mkdir(parents=True)
+    (first / "result.json").write_text('{"grade": {"outcome": "terminal"}}')
+    retry = first.parent / "2"
+    models = ["astra"]
+    for reason in ("terminal", "infra"):
+        summary = select(cases, [Trial(task, "astra", 1, reason, "unique")])
+        assert driver.next_wave(group, summary, models, 1, tmp_path) == (group[:1], "astra", 1)
+        retry.mkdir(exist_ok=True)
+        (retry / "result.json").write_text('{"grade": {"outcome": "' + reason + '"}}')
+        if reason == "terminal":
+            assert driver.next_wave(group, summary, models, 1, tmp_path) == ([], "", 0)
+        else:
+            with pytest.raises(RuntimeError, match="availability"):
+                driver.check_availability(group, tmp_path, "astra", (1,))
+
+
+def test_partial_astra_task_does_not_start_gemini(driver: Any, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    from arga_twins_benchmark.v2.selection import Trial
+
+    group: list[Fixture] = driver.fixtures(tmp_path, 1)
+    cases = {f.case.id: f.case.domain for f in group}
+    trials = [Trial(f.case.id, "astra", r, "pass", f"{f.case.id}/{r}") for f in group for r in (1, 2)]
+    trials.append(Trial(group[1].case.id, "astra", 3, "fail", "third"))
+    trials.append(Trial(group[2].case.id, "astra", 3, "schema", "unusable"))
+    summary = select(cases, trials)
+    summary["references"] = cases
+    monkeypatch.setattr(driver, "report", Mock(return_value=summary))
+
+    async def wave(work: list[Fixture], root: Path, models: list[str], workers: int, repeats: tuple[int, ...]) -> None:
+        assert work == [group[1]] and workers == 1 and models == ["gemini"] and repeats == (1, 2, 3)
+        summary["complete"] = True
+
+    monkeypatch.setattr(driver, "run_wave", wave)
+    assert asyncio.run(driver.screen(group, group, tmp_path, ["gemini"], 5)) == 0

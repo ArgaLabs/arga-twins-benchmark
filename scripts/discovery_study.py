@@ -6,6 +6,7 @@ from __future__ import annotations
 import argparse
 import asyncio
 import fcntl
+import json
 from collections import Counter
 from pathlib import Path
 from typing import Any
@@ -15,6 +16,7 @@ from run_argabench_v2 import pending, publish_summary
 
 from arga_twins_benchmark.v2.cases import ROOT, scenario
 from arga_twins_benchmark.v2.discovery import make_discovery
+from arga_twins_benchmark.v2.discovery_snapshot import snapshot
 from arga_twins_benchmark.v2.selection import DOMAINS, MODELS, REPEATS, Trial, possible_panel
 from arga_twins_benchmark.v2.study import Fixture, read, report, run_wave, slot
 
@@ -57,11 +59,23 @@ def fixtures(source: Path, build: int | None = None) -> list[Fixture]:
 
 
 def next_wave(
-    scope: list[Fixture], summary: dict[str, Any], models: list[str], workers: int
+    scope: list[Fixture], summary: dict[str, Any], models: list[str], workers: int, root: Path | None = None
 ) -> tuple[list[Fixture], str, int]:
     """Discover hard cases with Astra first, and limit Neon to feasible panels."""
     lookup = {f.case.id: f for f in scope}
-    trials = [Trial(**t) for t in summary["trials"] if t["task_id"] in lookup]
+    # An outage leaves a pending slot. A terminal first attempt also needs
+    # its one retry if interrupted before the second result was recorded.
+    # run_slot independently audits cleanup and archives any outage on resume.
+    trials: list[Trial] = []
+    for entry in summary["trials"]:
+        if entry["task_id"] not in lookup or entry["outcome"] == "infra":
+            continue
+        t = Trial(**entry)
+        if root is not None and t.outcome == "terminal":
+            retry = slot(lookup[t.task_id], root, t.model, t.repeat) / "2/result.json"
+            if not retry.exists():
+                continue
+        trials.append(t)
     observed = {(t.task_id, t.model, t.repeat): t.outcome for t in trials}
     attempted = Counter(t.task_id for t in trials)
     # Prefer reusing existing observations. No outcome-based ordering is
@@ -85,6 +99,17 @@ def next_wave(
     return [], "", 0
 
 
+def check_availability(work: list[Fixture], root: Path, model: str, repeats: tuple[int, ...]) -> None:
+    for f in work:
+        for repeat in repeats:
+            path = slot(f, root, model, repeat)
+            result = path / "2/result.json"
+            if not result.exists():
+                result = path / "1/result.json"
+            if result.exists() and read(result)["grade"]["outcome"] == "infra":
+                raise RuntimeError("Infrastructure error. Check availability before resuming.")
+
+
 async def calibrate(group: list[Fixture], scope: list[Fixture], root: Path, models: list[str], workers: int) -> int:
     """Bound spending by screening in rounds and stopping when the pool cannot qualify."""
     while True:
@@ -92,7 +117,7 @@ async def calibrate(group: list[Fixture], scope: list[Fixture], root: Path, mode
         if summary["complete"]:
             publish_summary(group, root)
             return 0
-        work, model, repeat = next_wave(scope, summary, models, workers)
+        work, model, repeat = next_wave(scope, summary, models, workers, root)
         if not work:
             if model:
                 print("Waiting for", model, repeat)
@@ -102,9 +127,7 @@ async def calibrate(group: list[Fixture], scope: list[Fixture], root: Path, mode
             return 2
         print(model, repeat, *[f.case.id for f in work], flush=True)
         await run_wave(work, root, [model], min(workers, len(work)), (repeat,))
-        for f in work:
-            if read(slot(f, root, model, repeat) / "1" / "result.json")["grade"]["outcome"] == "infra":
-                raise RuntimeError("Infrastructure error. Check availability before resuming.")
+        check_availability(work, root, model, (repeat,))
 
 
 async def screen(group: list[Fixture], scope: list[Fixture], root: Path, models: list[str], workers: int) -> int:
@@ -144,6 +167,8 @@ async def screen(group: list[Fixture], scope: list[Fixture], root: Path, models:
                 await run_wave(missing, root, [], workers, ())
         if "gemini" in models:
             await run_wave(work, root, models, 1, REPEATS)
+            for model in models:
+                check_availability(work, root, model, REPEATS)
             continue
         results = await asyncio.gather(
             *(run_wave(work, root, models, workers, (repeat,)) for repeat in REPEATS),
@@ -152,6 +177,8 @@ async def screen(group: list[Fixture], scope: list[Fixture], root: Path, models:
         for result in results:
             if isinstance(result, BaseException):
                 raise result
+        for model in models:
+            check_availability(work, root, model, REPEATS)
 
 
 async def run(args: argparse.Namespace) -> int:
@@ -162,7 +189,10 @@ async def run(args: argparse.Namespace) -> int:
     root: Path = args.output
     root.mkdir(exist_ok=True, parents=True)
     if args.action == "report":
-        return 0 if publish_summary(group, root)["complete"] else 2
+        summary = publish_summary(group, root)
+        body = json.dumps(snapshot(summary), sort_keys=True, indent=2) + "\n"
+        (root / "screening.json").write_text(body, encoding="utf-8")
+        return 0 if summary["complete"] else 2
     models: list[str] = list(MODELS) if args.model == "both" else [str(args.model)]
     scope = [f for f in group if args.start <= f.case.number <= args.end]
     if not scope:
