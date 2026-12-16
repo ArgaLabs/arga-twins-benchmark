@@ -19,8 +19,8 @@ The [allocation candidates](benchmark/argabench_v2/TASKS.md) and
 [operational close candidates](benchmark/argabench_v2/close/TASKS.md) cover the same
 five domains with large synthetic histories, signed operating policies, and
 state-based verifiers. The [v2 runbook](docs/argabench-v2.md) explains the
-two-model screen and the 40-task release criteria. V2 candidates remain
-provisional until the screen succeeds. The results and commands below cover v1.
+two-model screen and the 40-task release criteria. The [development pilot](reports/argabench-v2-pilot.md)
+remained saturated. V2 candidates remain provisional until the screen succeeds. The results and commands below cover v1.
 
 ## Quick start
 
