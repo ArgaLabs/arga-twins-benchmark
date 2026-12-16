@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 import asyncio
+import fcntl
 from pathlib import Path
 
 from build_argabench_v2 import fixture_json, freeze_manifest, require_match
@@ -24,8 +25,10 @@ def fixtures(source: Path, build: int | None = None) -> list[Fixture]:
     if not 1 <= n <= 999:
         raise ValueError("Invalid pool size")
     if build is not None:
-        if manifest.is_file() and n < read(manifest)["per_domain"]:
-            raise ValueError("Discovery pools may only grow")
+        if manifest.is_file():
+            if n < read(manifest)["per_domain"]:
+                raise ValueError("Discovery pools may only grow")
+            fixtures(source)
         (source / "scenarios").mkdir(parents=True, exist_ok=True)
     cases = [make_discovery(d, i) for i in range(1, n + 1) for d in DOMAINS]
     tasks = [
@@ -51,6 +54,40 @@ def fixtures(source: Path, build: int | None = None) -> list[Fixture]:
     ]
 
 
+async def screen(group: list[Fixture], scope: list[Fixture], root: Path, models: list[str], workers: int) -> int:
+    """Prefer cases that use the journal. Keep each independent repeat in its own fresh Twin Run."""
+    ordered = sorted(scope, key=lambda f: f.case.number <= 10)
+    previous: list[str] = []
+    while True:
+        summary = report(group, root)
+        if summary["complete"]:
+            return 0
+        work = pending(ordered, root, models, summary)[:workers]
+        if not work:
+            print("Awaiting the other profile or additional candidates.", flush=True)
+            return 2
+        ids = [f.case.id for f in work]
+        if ids == previous:
+            raise RuntimeError("No conclusive progress. Check infrastructure before resuming.")
+        previous = ids
+        print("Screening", *ids, flush=True)
+        # Serialize reference creation across separate Astra and Gemini drivers.
+        # A pre-verified task costs no new run. Never launch competitors inside
+        # an active environment or suppress exceptions while other runs are live.
+        missing = [f for f in work if f.case.id not in summary["references"]]
+        if missing:
+            with (root / ".references.lock").open("a") as lock:
+                await asyncio.to_thread(fcntl.flock, lock, fcntl.LOCK_EX)
+                await run_wave(missing, root, [], workers, ())
+        results = await asyncio.gather(
+            *(run_wave(work, root, models, workers, (repeat,)) for repeat in REPEATS),
+            return_exceptions=True,
+        )
+        for result in results:
+            if isinstance(result, BaseException):
+                raise result
+
+
 async def run(args: argparse.Namespace) -> int:
     group = fixtures(SOURCE, args.per_domain if args.action == "build" else None)
     print(len(group), "frozen discovery tasks", flush=True)
@@ -69,23 +106,21 @@ async def run(args: argparse.Namespace) -> int:
     elif args.action == "pilot":
         await run_wave(scope, root, models, args.workers, (1,))
     else:
-        while True:
-            summary = report(group, root)
-            if summary["complete"]:
-                return 0
-            work = pending(scope, root, models, summary)
-            if not work:
-                return 2
-            await run_wave(work, root, models, args.workers, REPEATS)
+        return await screen(group, scope, root, models, args.workers)
     return 0
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=("build", "validate", "reference", "pilot", "screen", "report"))
-    parser.add_argument("--workers", type=int, default=5)
+    parser.add_argument(
+        "--workers",
+        type=int,
+        default=5,
+        help="Concurrent scenarios. Screen runs the three independent repeats in parallel per scenario.",
+    )
     parser.add_argument("--model", choices=("astra", "gemini", "both"), default="both")
-    parser.add_argument("--per-domain", type=int, default=10)
+    parser.add_argument("--per-domain", type=int, default=26)
     parser.add_argument("--start", type=int, default=1)
     parser.add_argument("--end", type=int)
     parser.add_argument("--output", type=Path, default=Path("runs/discovery"))

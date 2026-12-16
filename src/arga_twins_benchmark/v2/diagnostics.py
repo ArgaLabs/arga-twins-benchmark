@@ -128,6 +128,8 @@ def describe(fixtures: list[Fixture], root: Path, summary: dict[str, Any]) -> st
     lines.extend(["## All screened candidates", ""])
 
     def family(f: Fixture) -> str:
+        if f.case.discovery and f.case.number > 18:
+            return "Discovery with shared verification capacity"
         if f.case.discovery:
             return "Discovery with journal reconciliation" if f.case.number > 10 else "Cross-twin discovery"
         if f.case.cohort:

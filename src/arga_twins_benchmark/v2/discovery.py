@@ -11,6 +11,7 @@ from functools import lru_cache
 from typing import Any, cast
 
 from .cases import TODAY, Case, canonical, digest
+from .discovery_assignment import build as build_assignment
 from .discovery_evidence import World, build
 from .discovery_history import HISTORY_END, HISTORY_START
 from .discovery_history import build as build_history
@@ -21,6 +22,8 @@ from .surface import InvalidEnvironment, Surface
 
 @lru_cache(maxsize=128)
 def _build(domain: str, number: int) -> World:
+    if number > 18:
+        return build_assignment(domain, number)
     return (build if number <= 10 else build_history)(domain, number)
 
 
