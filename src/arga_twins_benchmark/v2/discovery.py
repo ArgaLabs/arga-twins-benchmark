@@ -10,7 +10,7 @@ from email.utils import parseaddr
 from functools import lru_cache
 from typing import Any, cast
 
-from . import discovery_portfolio
+from . import discovery_handover, discovery_portfolio
 from .cases import TODAY, Case, canonical, digest
 from .discovery_assignment import build as build_assignment
 from .discovery_budget import build as build_budget
@@ -26,6 +26,8 @@ from .surface import InvalidEnvironment, Surface
 
 @lru_cache(maxsize=512)
 def _build(domain: str, number: int) -> World:
+    if number > 58:
+        return discovery_handover.build(domain, number)
     if number > 50:
         return discovery_portfolio.build(domain, number)
     if number > 34:
@@ -38,6 +40,8 @@ def _build(domain: str, number: int) -> World:
 
 
 def _journal_ids(case: Case) -> list[int]:
+    if case.number > 58:
+        return discovery_handover.history_subjects(case.domain, case.number)
     if case.number > 50:
         return discovery_portfolio.history_subjects(case.domain, case.number)
     if case.number > 34:
@@ -222,7 +226,10 @@ async def reference_discovery(case: Case, s: Surface) -> None:
         if ch not in channels or Counter(posts) - Counter(await call("slack_history", channel=ch)):
             raise InvalidEnvironment("Inaccessible channel")
     visible: dict[int, dict[str, Any]] = {}
-    for org in sorted({r["organization"] for r in w.rows}):
+    terms = (
+        discovery_handover.organization_prefixes(w) if case.number > 58 else sorted({r["organization"] for r in w.rows})
+    )
+    for org in terms:
         offset = 0
         while True:
             page = await call("search", organization=org, offset=offset)
@@ -246,7 +253,9 @@ async def reference_discovery(case: Case, s: Surface) -> None:
             for actual, target in zip(events, expected, strict=True)
         ):
             raise InvalidEnvironment("Missing operational history")
-    await call("mark", entries=[{"subject_id": i, "decision": d} for i, d in w.expected.items()])
+    entries = [{"subject_id": i, "decision": d} for i, d in w.expected.items()]
+    for index in range(0, len(entries), 100):
+        await call("mark", entries=entries[index : index + 100])
     await call("post_summary", channel=w.channel, **summary(w))
 
 

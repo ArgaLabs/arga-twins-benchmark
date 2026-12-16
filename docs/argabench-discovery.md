@@ -4,11 +4,11 @@ The release target is eight workflows in each of IT support, CRM outreach, marke
 
 ## What each model sees
 
-The brief gives the date, the business goal, the policy inbox contact and the deliverables. It contains no batch, record identifier, account shortlist, regional alias, target channel, or link to an environment. The runner supplies typed operations and read-only access to live official documentation. Both profiles have the same search, history and write capabilities. Provider syntax, host files, credentials, endpoint URLs, lifecycle operations, scoring data and example solutions stay outside the model context.
+The brief gives the date, the business goal, the deliverables and, in earlier cases, a policy contact. It contains no batch, record identifier, account shortlist, regional alias, target channel, or link to an environment. The runner supplies typed operations and read-only access to live official documentation. Both profiles have the same search, history and write capabilities. Provider syntax, host files, credentials, endpoint URLs, lifecycle operations, scoring data and example solutions stay outside the model context.
 
 The agent has to reconcile signed mail with current regional signing authority, trading-name corrections, branch identity, leave cover, withdrawals and suspensions in Slack. Several organizations have overlapping legal names and almost identical branches. The full register is searchable by literal substring and inclusive date range. A single broad query can match several organizations or include older and unrelated business. Use the exact trading entity and effective dates to decide what belongs in scope.
 
-Each frozen world contains 35–63 messages, eight to ten channels, a 10,000-row register and about 1.8 million operational journal entries in Supabase. The subjects have persistent identities across the journal and register. Outside the contested accounts, the register draws dates and quantities from the subjects' histories. Each run measures at least one GiB of text in the database before and after execution. The bulk of the data is historical background. Only a small part of it needs to be read to resolve any one case. Data is synthetic and templates recur.
+Each frozen world contains 35–68 messages and accompanying channels, a 10,000-row register and about 1.8 million operational journal entries in Supabase. The subjects have persistent identities across the journal and register. Outside the contested accounts, the register draws dates and quantities from the subjects' histories. Each run measures at least one GiB of text in the database before and after execution. The bulk of the data is historical background. Only a small part of it needs to be read to resolve any one case. Data is synthetic and templates recur.
 
 ## Task families
 
@@ -20,7 +20,8 @@ Each frozen world contains 35–63 messages, eight to ten channels, a 10,000-row
 | 27–34 | Balance staffing and independent checks, setup charges, shared desk restrictions, exception handling, reversals and earned credits across eligible requests. |
 | 35–42 | Resolve petitions and regional appeals after the plan was locked. Identify corresponding records from the original cover roster, revised ownership and site records. Preserve confirmed allocations without backfilling vacated slots. |
 | 43–50 | Allocate independent witnesses, then apply the appeal rulings and trace reissued requests to their original decisions. |
-| 51 onward | Resolve competing independent reviews across workstreams and regions. Protect the approved plan through later petitions and transfers. |
+| 51–58 | Resolve competing independent reviews across workstreams and regions. Protect the approved plan through later petitions and transfers. |
+| 59 onward | Find the primary records and companion requests, resolve local filing exceptions, and reconcile the final handover without a named policy contact. |
 
 Eight distinct clearance tests recur within each domain with different evidence. The historical variants use each eligible record's November and December postings. The reference checks that all required facts are reachable via the agent's own tools. Independent implementations in the discovery tests reconstruct the eligibility and decisions. Every staffing case uses an exact allocation solver.
 
