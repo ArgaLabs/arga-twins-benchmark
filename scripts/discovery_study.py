@@ -86,7 +86,7 @@ def next_wave(
             -attempted[f.case.id],
             sum(
                 f.case.number <= n
-                for n in (10, 18, 26, 34, 42, 50, 58, 66, 74, 82, 90, 98, 106, 114, 122, 130, 138, 146)
+                for n in (10, 18, 26, 34, 42, 50, 58, 66, 74, 82, 90, 98, 106, 114, 122, 130, 138, 146, 154)
             ),
         ),
     )
@@ -153,7 +153,8 @@ async def screen(group: list[Fixture], scope: list[Fixture], root: Path, models:
     ordered = sorted(
         scope,
         key=lambda f: sum(
-            f.case.number <= n for n in (10, 18, 26, 34, 42, 50, 58, 66, 74, 82, 90, 98, 106, 114, 122, 130, 138, 146)
+            f.case.number <= n
+            for n in (10, 18, 26, 34, 42, 50, 58, 66, 74, 82, 90, 98, 106, 114, 122, 130, 138, 146, 154)
         ),
     )
     previous: list[str] = []
@@ -241,7 +242,7 @@ def main() -> int:
         help="Concurrent scenarios. Gemini calibration runs serially.",
     )
     parser.add_argument("--model", choices=("astra", "gemini", "both"), default="both")
-    parser.add_argument("--per-domain", type=int, default=154)
+    parser.add_argument("--per-domain", type=int, default=162)
     parser.add_argument("--start", type=int, default=1)
     parser.add_argument("--end", type=int)
     parser.add_argument("--output", type=Path, default=Path("runs/discovery"))

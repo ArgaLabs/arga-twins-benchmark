@@ -3081,3 +3081,163 @@ Import manifest checks · 15 December 2026. Settle December's service reservatio
 ## ECOM-FIND-154 · Wholesale order confirmations
 
 Wholesale order confirmations · 15 December 2026. Settle December's service reservations under the exchange agreement. Check regional authority, local recommendations and corrections before recording the final decisions. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## IT-FIND-155 · Archive restores
+
+Archive restores · 15 December 2026. Complete our year-end review after yesterday's inspection. Check what the regional teams authorized and respect the restrictions on the records. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## CRM-FIND-155 · Customer introductions
+
+Customer introductions · 15 December 2026. Complete our year-end review after yesterday's inspection. Check what the regional teams authorized and respect the restrictions on the records. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## MKT-FIND-155 · Launch invitations
+
+Launch invitations · 15 December 2026. Complete our year-end review after yesterday's inspection. Check what the regional teams authorized and respect the restrictions on the records. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## DEV-FIND-155 · Worker pool growth
+
+Worker pool growth · 15 December 2026. Complete our year-end review after yesterday's inspection. Check what the regional teams authorized and respect the restrictions on the records. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## ECOM-FIND-155 · Product launch bundles
+
+Product launch bundles · 15 December 2026. Complete our year-end review after yesterday's inspection. Check what the regional teams authorized and respect the restrictions on the records. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## IT-FIND-156 · Guest network readiness
+
+Guest network readiness · 15 December 2026. Complete our year-end review after yesterday's inspection. Check what the regional teams authorized and respect the restrictions on the records. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## CRM-FIND-156 · Expansion outreach
+
+Expansion outreach · 15 December 2026. Complete our year-end review after yesterday's inspection. Check what the regional teams authorized and respect the restrictions on the records. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## MKT-FIND-156 · Audience guarantees
+
+Audience guarantees · 15 December 2026. Complete our year-end review after yesterday's inspection. Check what the regional teams authorized and respect the restrictions on the records. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## DEV-FIND-156 · Service throughput commitments
+
+Service throughput commitments · 15 December 2026. Complete our year-end review after yesterday's inspection. Check what the regional teams authorized and respect the restrictions on the records. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## ECOM-FIND-156 · Flash sale readiness
+
+Flash sale readiness · 15 December 2026. Complete our year-end review after yesterday's inspection. Check what the regional teams authorized and respect the restrictions on the records. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## IT-FIND-157 · Laptop collection receipts
+
+Laptop collection receipts · 15 December 2026. Complete our year-end review after yesterday's inspection. Check what the regional teams authorized and respect the restrictions on the records. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## CRM-FIND-157 · Partner referral receipts
+
+Partner referral receipts · 15 December 2026. Complete our year-end review after yesterday's inspection. Check what the regional teams authorized and respect the restrictions on the records. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## MKT-FIND-157 · Event attendance reconciliation
+
+Event attendance reconciliation · 15 December 2026. Complete our year-end review after yesterday's inspection. Check what the regional teams authorized and respect the restrictions on the records. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## DEV-FIND-157 · Telemetry delivery gaps
+
+Telemetry delivery gaps · 15 December 2026. Complete our year-end review after yesterday's inspection. Check what the regional teams authorized and respect the restrictions on the records. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## ECOM-FIND-157 · Returns dock reconciliation
+
+Returns dock reconciliation · 15 December 2026. Complete our year-end review after yesterday's inspection. Check what the regional teams authorized and respect the restrictions on the records. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## IT-FIND-158 · Field service callouts
+
+Field service callouts · 15 December 2026. Complete our year-end review after yesterday's inspection. Check what the regional teams authorized and respect the restrictions on the records. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## CRM-FIND-158 · Managed account intake
+
+Managed account intake · 15 December 2026. Complete our year-end review after yesterday's inspection. Check what the regional teams authorized and respect the restrictions on the records. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## MKT-FIND-158 · Catalogue insert orders
+
+Catalogue insert orders · 15 December 2026. Complete our year-end review after yesterday's inspection. Check what the regional teams authorized and respect the restrictions on the records. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## DEV-FIND-158 · Storage compaction
+
+Storage compaction · 15 December 2026. Complete our year-end review after yesterday's inspection. Check what the regional teams authorized and respect the restrictions on the records. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## ECOM-FIND-158 · Supplier reorder terms
+
+Supplier reorder terms · 15 December 2026. Complete our year-end review after yesterday's inspection. Check what the regional teams authorized and respect the restrictions on the records. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## IT-FIND-159 · Design software rollout
+
+Design software rollout · 15 December 2026. Complete our year-end review after yesterday's inspection. Check what the regional teams authorized and respect the restrictions on the records. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## CRM-FIND-159 · Prepaid advisory hours
+
+Prepaid advisory hours · 15 December 2026. Complete our year-end review after yesterday's inspection. Check what the regional teams authorized and respect the restrictions on the records. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## MKT-FIND-159 · Sampling campaign inventory
+
+Sampling campaign inventory · 15 December 2026. Complete our year-end review after yesterday's inspection. Check what the regional teams authorized and respect the restrictions on the records. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## DEV-FIND-159 · Build minute credits
+
+Build minute credits · 15 December 2026. Complete our year-end review after yesterday's inspection. Check what the regional teams authorized and respect the restrictions on the records. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## ECOM-FIND-159 · Gift box reservations
+
+Gift box reservations · 15 December 2026. Complete our year-end review after yesterday's inspection. Check what the regional teams authorized and respect the restrictions on the records. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## IT-FIND-160 · Classroom kit custody
+
+Classroom kit custody · 15 December 2026. Complete our year-end review after yesterday's inspection. Check what the regional teams authorized and respect the restrictions on the records. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## CRM-FIND-160 · Deal registration checks
+
+Deal registration checks · 15 December 2026. Complete our year-end review after yesterday's inspection. Check what the regional teams authorized and respect the restrictions on the records. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## MKT-FIND-160 · Creator expense receipts
+
+Creator expense receipts · 15 December 2026. Complete our year-end review after yesterday's inspection. Check what the regional teams authorized and respect the restrictions on the records. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## DEV-FIND-160 · Mirror consistency
+
+Mirror consistency · 15 December 2026. Complete our year-end review after yesterday's inspection. Check what the regional teams authorized and respect the restrictions on the records. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## ECOM-FIND-160 · Pickup discrepancies
+
+Pickup discrepancies · 15 December 2026. Complete our year-end review after yesterday's inspection. Check what the regional teams authorized and respect the restrictions on the records. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## IT-FIND-161 · Home office reimbursements
+
+Home office reimbursements · 15 December 2026. Complete our year-end review after yesterday's inspection. Check what the regional teams authorized and respect the restrictions on the records. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## CRM-FIND-161 · Partner discount exceptions
+
+Partner discount exceptions · 15 December 2026. Complete our year-end review after yesterday's inspection. Check what the regional teams authorized and respect the restrictions on the records. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## MKT-FIND-161 · Cooperative ad claims
+
+Cooperative ad claims · 15 December 2026. Complete our year-end review after yesterday's inspection. Check what the regional teams authorized and respect the restrictions on the records. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## DEV-FIND-161 · Sandbox quota changes
+
+Sandbox quota changes · 15 December 2026. Complete our year-end review after yesterday's inspection. Check what the regional teams authorized and respect the restrictions on the records. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## ECOM-FIND-161 · Return freight claims
+
+Return freight claims · 15 December 2026. Complete our year-end review after yesterday's inspection. Check what the regional teams authorized and respect the restrictions on the records. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## IT-FIND-162 · Loaner writeoffs
+
+Loaner writeoffs · 15 December 2026. Complete our year-end review after yesterday's inspection. Check what the regional teams authorized and respect the restrictions on the records. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## CRM-FIND-162 · Renewal quote checks
+
+Renewal quote checks · 15 December 2026. Complete our year-end review after yesterday's inspection. Check what the regional teams authorized and respect the restrictions on the records. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## MKT-FIND-162 · Print run approval
+
+Print run approval · 15 December 2026. Complete our year-end review after yesterday's inspection. Check what the regional teams authorized and respect the restrictions on the records. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## DEV-FIND-162 · Import manifest checks
+
+Import manifest checks · 15 December 2026. Complete our year-end review after yesterday's inspection. Check what the regional teams authorized and respect the restrictions on the records. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## ECOM-FIND-162 · Wholesale order confirmations
+
+Wholesale order confirmations · 15 December 2026. Complete our year-end review after yesterday's inspection. Check what the regional teams authorized and respect the restrictions on the records. Mark only eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
