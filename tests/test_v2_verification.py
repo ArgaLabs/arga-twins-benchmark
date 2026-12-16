@@ -468,3 +468,25 @@ def test_reject_mixed_astra_transports_before_resume_and_on_replay(
     write_private_json(path, row)
     with pytest.raises(ValueError, match="Mixed Astra"):
         study.report([offline.fixture], offline.root)
+
+
+def test_budget_includes_references_and_terminal_retries(offline: OfflineRun) -> None:
+    offline.statuses = ["timed_out", "completed"]
+
+    def wave(budget: study.RunBudget) -> None:
+        asyncio.run(study.run_wave([offline.fixture], offline.root, ["astra"], 1, (1,), budget=budget))
+
+    first = study.RunBudget(2)
+    wave(first)
+    assert first.remaining == 0 and offline.runs == 2
+    folder = study.slot(offline.fixture, offline.root, "astra", 1)
+    assert (folder / "1/result.json").exists() and not (folder / "2").exists()
+    wave(first)
+    assert offline.runs == 2
+    second = study.RunBudget(1)
+    wave(second)
+    assert second.remaining == 0 and offline.runs == 3
+    assert study.read(folder / "2/result.json")["grade"]["outcome"] == "pass"
+    third = study.RunBudget(1)
+    wave(third)
+    assert third.remaining == 1 and offline.runs == 3

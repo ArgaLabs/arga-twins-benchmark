@@ -18,7 +18,7 @@ from arga_twins_benchmark.v2.cases import ROOT, scenario
 from arga_twins_benchmark.v2.discovery import make_discovery
 from arga_twins_benchmark.v2.discovery_snapshot import snapshot
 from arga_twins_benchmark.v2.selection import DOMAINS, MODELS, REPEATS, Trial, possible_panel
-from arga_twins_benchmark.v2.study import Fixture, read, report, run_wave, slot
+from arga_twins_benchmark.v2.study import Fixture, RunBudget, read, report, run_wave, slot
 
 SOURCE = ROOT / "discovery"
 
@@ -110,8 +110,16 @@ def check_availability(work: list[Fixture], root: Path, model: str, repeats: tup
                 raise RuntimeError("Infrastructure error. Check availability before resuming.")
 
 
-async def calibrate(group: list[Fixture], scope: list[Fixture], root: Path, models: list[str], workers: int) -> int:
+async def calibrate(
+    group: list[Fixture],
+    scope: list[Fixture],
+    root: Path,
+    models: list[str],
+    workers: int,
+    max_new_runs: int | None = None,
+) -> int:
     """Bound spending by screening in rounds and stopping when the pool cannot qualify."""
+    budget = None if max_new_runs is None else RunBudget(max_new_runs)
     while True:
         summary = report(group, root)
         if summary["complete"]:
@@ -125,8 +133,12 @@ async def calibrate(group: list[Fixture], scope: list[Fixture], root: Path, mode
                 print("No feasible panel remains. More candidates are needed.")
             publish_summary(group, root)
             return 2
+        if budget is not None and not budget.remaining:
+            print("Reached the new-run limit. The study can be resumed.")
+            publish_summary(group, root)
+            return 2
         print(model, repeat, *[f.case.id for f in work], flush=True)
-        await run_wave(work, root, [model], min(workers, len(work)), (repeat,))
+        await run_wave(work, root, [model], min(workers, len(work)), (repeat,), budget=budget)
         check_availability(work, root, model, (repeat,))
 
 
@@ -198,7 +210,7 @@ async def run(args: argparse.Namespace) -> int:
     if not scope:
         raise ValueError("No matching candidates")
     if args.action == "calibrate":
-        return await calibrate(group, scope, root, models, args.workers)
+        return await calibrate(group, scope, root, models, args.workers, args.max_new_runs)
     if args.action == "reference":
         await run_wave(scope, root, [], args.workers, ())
     elif args.action == "pilot":
@@ -222,7 +234,12 @@ def main() -> int:
     parser.add_argument("--start", type=int, default=1)
     parser.add_argument("--end", type=int)
     parser.add_argument("--output", type=Path, default=Path("runs/discovery"))
+    parser.add_argument(
+        "--max-new-runs", type=int, help="Limit new calibration runs, including references and retries."
+    )
     args = parser.parse_args()
+    if args.max_new_runs is not None and (args.action != "calibrate" or args.max_new_runs < 0):
+        parser.error("--max-new-runs requires calibrate and a nonnegative limit")
     if args.end is None:
         args.end = args.start if args.action == "pilot" else 999
     if args.workers < 1:

@@ -326,13 +326,33 @@ def archive_outage(f: Fixture, folder: Path, model: str, repeat: int, number: in
     folder.rename(archive / evidence[0].stem)
 
 
-async def run_slot(f: Fixture, root: Path, model: str, repeat: int) -> str:
+@dataclass
+class RunBudget:
+    """Shared by the workers of one calibration process. Reserve before provisioning."""
+
+    remaining: int
+
+    def reserve(self) -> bool:
+        # There is no await between the check and decrement on the event loop.
+        if self.remaining <= 0:
+            return False
+        self.remaining -= 1
+        return True
+
+
+async def run_slot(f: Fixture, root: Path, model: str, repeat: int, budget: RunBudget | None = None) -> str:
     path = slot(f, root, model, repeat)
     for number in (1, 2):
         folder = path / str(number)
+        if budget is not None and not budget.remaining and folder.exists():
+            old = folder / "result.json"
+            if not old.exists() or read(old)["grade"]["outcome"] == "infra":
+                return "paused"
         if folder.exists():
             archive_outage(f, folder, model, repeat, number)
         if not folder.exists():
+            if budget is not None and not budget.reserve():
+                return "paused"
             await attempt(f, folder, model, repeat, number)
         row = audited(f, folder, model, repeat, number)
         if row["grade"]["outcome"] != "terminal" or model == "reference":
@@ -390,7 +410,12 @@ def report(fixtures: list[Fixture], root: Path) -> dict[str, Any]:
 
 
 async def run_wave(
-    fixtures: list[Fixture], root: Path, models: list[str], workers: int, repeats: tuple[int, ...] = REPEATS
+    fixtures: list[Fixture],
+    root: Path,
+    models: list[str],
+    workers: int,
+    repeats: tuple[int, ...] = REPEATS,
+    budget: RunBudget | None = None,
 ) -> None:
     if "astra" in models:
         requested = astra_transport()
@@ -403,11 +428,14 @@ async def run_wave(
 
     async def task(f: Fixture) -> None:
         async with semaphore:
-            if await run_slot(f, root, "reference", 0) != "pass":
+            reference_status = await run_slot(f, root, "reference", 0, budget)
+            if reference_status == "paused":
+                return
+            if reference_status != "pass":
                 raise InvalidEnvironment(f"{f.case.id} reference failed")
             for repeat in repeats:
                 for model in models:
-                    status = await run_slot(f, root, model, repeat)
+                    status = await run_slot(f, root, model, repeat, budget)
                     if status not in VALID:
                         print(f.case.id, model, repeat, "unscored", status, flush=True)
                         return
