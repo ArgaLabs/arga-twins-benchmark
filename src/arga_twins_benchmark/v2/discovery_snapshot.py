@@ -90,6 +90,19 @@ def snapshot(summary: dict[str, Any]) -> dict[str, Any]:
             status = "both_models_passed_all_repeats"
         cases[task] = {"domain": candidates[task], "status": status, "grades": scores}
 
+    for item in summary.get("recovered_mail_reads", []):
+        key, label, index = item["task_id"], item["model"], item["repeat"]
+        if (
+            key not in cases
+            or label not in MODELS
+            or type(index) is not int
+            or index not in REPEATS
+            or grades[key].get(label, [None] * len(REPEATS))[index - 1] != "fail"
+            or item["original"] != "schema"
+            or item["outcome"] != "fail"
+        ):
+            raise ValueError("Invalid recovery annotation")
+        cases[key].setdefault("verified_mail_recovery", {}).setdefault(label, []).append(index)
     return {
         "counts": {
             "candidates": len(candidates),

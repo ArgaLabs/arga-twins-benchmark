@@ -5,6 +5,7 @@ from __future__ import annotations
 import asyncio
 import json
 import os
+import re
 from collections.abc import AsyncGenerator
 from contextlib import AsyncExitStack, asynccontextmanager, nullcontext
 from dataclasses import dataclass
@@ -129,6 +130,67 @@ def judge(model: str, case: Case, record: dict[str, Any]) -> dict[str, Any]:
             # cannot establish a reasoning failure for calibration.
             checks["outcome"] = "terminal"
     return checks
+
+
+def adjudicated_outcome(row: dict[str, Any]) -> str:
+    """Conservatively distinguish a completed business miss from an unusable read.
+
+    The original attempt is immutable. Some clients append stray text to a
+    mailbox handle, get a bad-arguments result, then read that very message.
+    Require a listed, successfully read handle before handoff for every error,
+    a complete in-scope register and a published report. Never infer repair
+    from the agent's narrative or an edit distance to a similar message.
+    """
+    grade = row["grade"]
+    outcome = str(grade["outcome"])
+    if outcome != "schema" or "-FIND-" not in row["task"]:
+        return outcome
+    meta = row["invocation"]
+    if (
+        meta["status"] != "completed"
+        or meta["over_limit"]
+        or not meta["final_text"].strip()
+        or meta.get("reason") in {"invalid_action_schema", "MALFORMED_FUNCTION_CALL"}
+        or meta.get("tool_error")
+        or not identity(meta, PROFILES[row["model"]])
+        or not grade["missing"]
+        or grade["unsafe"]
+    ):
+        return outcome
+    observed, expected = grade["observed"], grade["expected"]
+    if len(observed["reports"]) != 1 or set(dict(observed["decisions"])) != set(
+        expected["advance"] + expected["review"]
+    ):
+        return outcome
+    listed: set[str] = set()
+    repaired: set[str] = set()
+    submitted = False
+    invalid: set[str] = set()
+    for action in row["actions"]:
+        request = action["request"]
+        op = request.get("operation")
+        if action.get("error"):
+            if (
+                action["error"] != "invalid_arguments"
+                or op != "gmail_read"
+                or request.keys() != {"operation", "message_id"}
+                or not isinstance(request["message_id"], str)
+            ):
+                return outcome
+            match = re.match(r"^(?:[0-9a-f]{16}|m[1-9][0-9]*)", request["message_id"])
+            if not match or match[0] not in listed:
+                return outcome
+            invalid.add(match[0])
+        elif action.get("result") and not submitted:
+            if op == "gmail_list":
+                listed.update(m["message_id"] for m in action["result"])
+            elif op == "gmail_read":
+                repaired.add(request["message_id"])
+            elif op == "post_summary":
+                submitted = True
+    if submitted and invalid and invalid <= repaired:
+        return "fail"
+    return outcome
 
 
 @asynccontextmanager
@@ -373,7 +435,7 @@ async def run_slot(f: Fixture, root: Path, model: str, repeat: int, budget: RunB
         row = audited(f, folder, model, repeat, number)
         if row["grade"]["outcome"] != "terminal" or model == "reference":
             break
-    return row["grade"]["outcome"]
+    return adjudicated_outcome(row)
 
 
 def _astra_endpoint(record: dict[str, Any]) -> str:
@@ -385,6 +447,7 @@ def _astra_endpoint(record: dict[str, Any]) -> str:
 
 def report(fixtures: list[Fixture], root: Path) -> dict[str, Any]:
     trials: list[Trial] = []
+    recovered: list[dict[str, Any]] = []
     refs: dict[str, Any] = {}
     used: set[str] = set()
     endpoints: set[str] = set()
@@ -415,12 +478,24 @@ def report(fixtures: list[Fixture], root: Path) -> dict[str, Any]:
                     if row["run_id"] in used:
                         raise ValueError("Retry reused a run")
                     used.add(row["run_id"])
-                trials.append(Trial(f.case.id, model, repeat, row["grade"]["outcome"], row["run_id"]))
+                outcome = adjudicated_outcome(row)
+                if outcome != row["grade"]["outcome"]:
+                    recovered.append(
+                        {
+                            "task_id": f.case.id,
+                            "model": model,
+                            "repeat": repeat,
+                            "original": row["grade"]["outcome"],
+                            "outcome": outcome,
+                        }
+                    )
+                trials.append(Trial(f.case.id, model, repeat, outcome, row["run_id"]))
     if len(endpoints) > 1:
         raise ValueError("Mixed Astra transports in one study")
     output = select({f.case.id: f.case.domain for f in fixtures}, trials)
     output["astra_transport"] = next(iter(endpoints), None)
     output["references"] = refs
+    output["recovered_mail_reads"] = recovered
     write_private_json(root / "selection.json", output)
     return output
 
