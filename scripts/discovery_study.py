@@ -21,7 +21,7 @@ from arga_twins_benchmark.v2.selection import DOMAINS, MODELS, REPEATS, Trial, p
 from arga_twins_benchmark.v2.study import NEON_CONCURRENCY, Fixture, RunBudget, read, report, run_wave, slot
 
 SOURCE = ROOT / "discovery"
-FAMILY_ENDS = (10, *range(18, 259, 8))
+FAMILY_ENDS = (10, *range(18, 267, 8))
 
 
 def fixtures(source: Path, build: int | None = None) -> list[Fixture]:
@@ -249,7 +249,7 @@ def main() -> int:
         help="Concurrent scenarios. Gemini calibration runs serially.",
     )
     parser.add_argument("--model", choices=("astra", "gemini", "both"), default="both")
-    parser.add_argument("--per-domain", type=int, default=266)
+    parser.add_argument("--per-domain", type=int, default=274)
     parser.add_argument("--start", type=int, default=1)
     parser.add_argument("--end", type=int)
     parser.add_argument("--output", type=Path, default=Path("runs/discovery"))

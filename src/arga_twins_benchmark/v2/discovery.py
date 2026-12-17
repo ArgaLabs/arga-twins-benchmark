@@ -26,6 +26,10 @@ from .surface import InvalidEnvironment, Surface
 
 @lru_cache(maxsize=2048)
 def _build(domain: str, number: int) -> World:
+    if number > 266:
+        from . import discovery_consent
+
+        return discovery_consent.build(domain, number)
     if number > 242:
         from . import discovery_allocations
 

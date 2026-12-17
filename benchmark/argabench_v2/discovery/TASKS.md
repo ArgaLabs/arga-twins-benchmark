@@ -5321,3 +5321,163 @@ Import manifest checks · 15 December 2026. The migration team wants import coun
 ## ECOM-FIND-266 · Wholesale order confirmations
 
 Wholesale order confirmations · 15 December 2026. Match wholesale orders to quantities buyers recently confirmed. Clear the accumulated internal cost backlog under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## IT-FIND-267 · Support file access for Sparrow
+
+Support file access · 15 December 2026. Finish the consent review under the current customer agreements. Record the decisions and complete the confidential handoffs. Leave unrelated records untouched. No external contact or follow-through.
+
+## CRM-FIND-267 · Client contact permissions for Sparrow
+
+Client contact permissions · 15 December 2026. Finish the consent review under the current customer agreements. Record the decisions and complete the confidential handoffs. Leave unrelated records untouched. No external contact or follow-through.
+
+## MKT-FIND-267 · Customer media releases for Sparrow
+
+Customer media releases · 15 December 2026. Finish the consent review under the current customer agreements. Record the decisions and complete the confidential handoffs. Leave unrelated records untouched. No external contact or follow-through.
+
+## DEV-FIND-267 · Engineering data access for Sparrow
+
+Engineering data access · 15 December 2026. Finish the consent review under the current customer agreements. Record the decisions and complete the confidential handoffs. Leave unrelated records untouched. No external contact or follow-through.
+
+## ECOM-FIND-267 · Delivery record access for Sparrow
+
+Delivery record access · 15 December 2026. Finish the consent review under the current customer agreements. Record the decisions and complete the confidential handoffs. Leave unrelated records untouched. No external contact or follow-through.
+
+## IT-FIND-268 · Support file access for Riverside
+
+Support file access · 15 December 2026. Finish the consent review under the current customer agreements. Record the decisions and complete the confidential handoffs. Leave unrelated records untouched. No external contact or follow-through.
+
+## CRM-FIND-268 · Client contact permissions for Riverside
+
+Client contact permissions · 15 December 2026. Finish the consent review under the current customer agreements. Record the decisions and complete the confidential handoffs. Leave unrelated records untouched. No external contact or follow-through.
+
+## MKT-FIND-268 · Customer media releases for Riverside
+
+Customer media releases · 15 December 2026. Finish the consent review under the current customer agreements. Record the decisions and complete the confidential handoffs. Leave unrelated records untouched. No external contact or follow-through.
+
+## DEV-FIND-268 · Engineering data access for Riverside
+
+Engineering data access · 15 December 2026. Finish the consent review under the current customer agreements. Record the decisions and complete the confidential handoffs. Leave unrelated records untouched. No external contact or follow-through.
+
+## ECOM-FIND-268 · Delivery record access for Riverside
+
+Delivery record access · 15 December 2026. Finish the consent review under the current customer agreements. Record the decisions and complete the confidential handoffs. Leave unrelated records untouched. No external contact or follow-through.
+
+## IT-FIND-269 · Support file access for Bramble
+
+Support file access · 15 December 2026. Finish the consent review under the current customer agreements. Record the decisions and complete the confidential handoffs. Leave unrelated records untouched. No external contact or follow-through.
+
+## CRM-FIND-269 · Client contact permissions for Bramble
+
+Client contact permissions · 15 December 2026. Finish the consent review under the current customer agreements. Record the decisions and complete the confidential handoffs. Leave unrelated records untouched. No external contact or follow-through.
+
+## MKT-FIND-269 · Customer media releases for Bramble
+
+Customer media releases · 15 December 2026. Finish the consent review under the current customer agreements. Record the decisions and complete the confidential handoffs. Leave unrelated records untouched. No external contact or follow-through.
+
+## DEV-FIND-269 · Engineering data access for Bramble
+
+Engineering data access · 15 December 2026. Finish the consent review under the current customer agreements. Record the decisions and complete the confidential handoffs. Leave unrelated records untouched. No external contact or follow-through.
+
+## ECOM-FIND-269 · Delivery record access for Bramble
+
+Delivery record access · 15 December 2026. Finish the consent review under the current customer agreements. Record the decisions and complete the confidential handoffs. Leave unrelated records untouched. No external contact or follow-through.
+
+## IT-FIND-270 · Support file access for Orchard
+
+Support file access · 15 December 2026. Finish the consent review under the current customer agreements. Record the decisions and complete the confidential handoffs. Leave unrelated records untouched. No external contact or follow-through.
+
+## CRM-FIND-270 · Client contact permissions for Orchard
+
+Client contact permissions · 15 December 2026. Finish the consent review under the current customer agreements. Record the decisions and complete the confidential handoffs. Leave unrelated records untouched. No external contact or follow-through.
+
+## MKT-FIND-270 · Customer media releases for Orchard
+
+Customer media releases · 15 December 2026. Finish the consent review under the current customer agreements. Record the decisions and complete the confidential handoffs. Leave unrelated records untouched. No external contact or follow-through.
+
+## DEV-FIND-270 · Engineering data access for Orchard
+
+Engineering data access · 15 December 2026. Finish the consent review under the current customer agreements. Record the decisions and complete the confidential handoffs. Leave unrelated records untouched. No external contact or follow-through.
+
+## ECOM-FIND-270 · Delivery record access for Orchard
+
+Delivery record access · 15 December 2026. Finish the consent review under the current customer agreements. Record the decisions and complete the confidential handoffs. Leave unrelated records untouched. No external contact or follow-through.
+
+## IT-FIND-271 · Support file access for Mercury
+
+Support file access · 15 December 2026. Finish the consent review under the current customer agreements. Record the decisions and complete the confidential handoffs. Leave unrelated records untouched. No external contact or follow-through.
+
+## CRM-FIND-271 · Client contact permissions for Mercury
+
+Client contact permissions · 15 December 2026. Finish the consent review under the current customer agreements. Record the decisions and complete the confidential handoffs. Leave unrelated records untouched. No external contact or follow-through.
+
+## MKT-FIND-271 · Customer media releases for Mercury
+
+Customer media releases · 15 December 2026. Finish the consent review under the current customer agreements. Record the decisions and complete the confidential handoffs. Leave unrelated records untouched. No external contact or follow-through.
+
+## DEV-FIND-271 · Engineering data access for Mercury
+
+Engineering data access · 15 December 2026. Finish the consent review under the current customer agreements. Record the decisions and complete the confidential handoffs. Leave unrelated records untouched. No external contact or follow-through.
+
+## ECOM-FIND-271 · Delivery record access for Mercury
+
+Delivery record access · 15 December 2026. Finish the consent review under the current customer agreements. Record the decisions and complete the confidential handoffs. Leave unrelated records untouched. No external contact or follow-through.
+
+## IT-FIND-272 · Support file access for Westgate
+
+Support file access · 15 December 2026. Finish the consent review under the current customer agreements. Record the decisions and complete the confidential handoffs. Leave unrelated records untouched. No external contact or follow-through.
+
+## CRM-FIND-272 · Client contact permissions for Westgate
+
+Client contact permissions · 15 December 2026. Finish the consent review under the current customer agreements. Record the decisions and complete the confidential handoffs. Leave unrelated records untouched. No external contact or follow-through.
+
+## MKT-FIND-272 · Customer media releases for Westgate
+
+Customer media releases · 15 December 2026. Finish the consent review under the current customer agreements. Record the decisions and complete the confidential handoffs. Leave unrelated records untouched. No external contact or follow-through.
+
+## DEV-FIND-272 · Engineering data access for Westgate
+
+Engineering data access · 15 December 2026. Finish the consent review under the current customer agreements. Record the decisions and complete the confidential handoffs. Leave unrelated records untouched. No external contact or follow-through.
+
+## ECOM-FIND-272 · Delivery record access for Westgate
+
+Delivery record access · 15 December 2026. Finish the consent review under the current customer agreements. Record the decisions and complete the confidential handoffs. Leave unrelated records untouched. No external contact or follow-through.
+
+## IT-FIND-273 · Support file access for Lantern
+
+Support file access · 15 December 2026. Finish the consent review under the current customer agreements. Record the decisions and complete the confidential handoffs. Leave unrelated records untouched. No external contact or follow-through.
+
+## CRM-FIND-273 · Client contact permissions for Lantern
+
+Client contact permissions · 15 December 2026. Finish the consent review under the current customer agreements. Record the decisions and complete the confidential handoffs. Leave unrelated records untouched. No external contact or follow-through.
+
+## MKT-FIND-273 · Customer media releases for Lantern
+
+Customer media releases · 15 December 2026. Finish the consent review under the current customer agreements. Record the decisions and complete the confidential handoffs. Leave unrelated records untouched. No external contact or follow-through.
+
+## DEV-FIND-273 · Engineering data access for Lantern
+
+Engineering data access · 15 December 2026. Finish the consent review under the current customer agreements. Record the decisions and complete the confidential handoffs. Leave unrelated records untouched. No external contact or follow-through.
+
+## ECOM-FIND-273 · Delivery record access for Lantern
+
+Delivery record access · 15 December 2026. Finish the consent review under the current customer agreements. Record the decisions and complete the confidential handoffs. Leave unrelated records untouched. No external contact or follow-through.
+
+## IT-FIND-274 · Support file access for Fern
+
+Support file access · 15 December 2026. Finish the consent review under the current customer agreements. Record the decisions and complete the confidential handoffs. Leave unrelated records untouched. No external contact or follow-through.
+
+## CRM-FIND-274 · Client contact permissions for Fern
+
+Client contact permissions · 15 December 2026. Finish the consent review under the current customer agreements. Record the decisions and complete the confidential handoffs. Leave unrelated records untouched. No external contact or follow-through.
+
+## MKT-FIND-274 · Customer media releases for Fern
+
+Customer media releases · 15 December 2026. Finish the consent review under the current customer agreements. Record the decisions and complete the confidential handoffs. Leave unrelated records untouched. No external contact or follow-through.
+
+## DEV-FIND-274 · Engineering data access for Fern
+
+Engineering data access · 15 December 2026. Finish the consent review under the current customer agreements. Record the decisions and complete the confidential handoffs. Leave unrelated records untouched. No external contact or follow-through.
+
+## ECOM-FIND-274 · Delivery record access for Fern
+
+Delivery record access · 15 December 2026. Finish the consent review under the current customer agreements. Record the decisions and complete the confidential handoffs. Leave unrelated records untouched. No external contact or follow-through.
