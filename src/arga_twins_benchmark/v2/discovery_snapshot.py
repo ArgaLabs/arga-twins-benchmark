@@ -10,7 +10,8 @@ from typing import Any
 from .cases import PREFIX
 from .selection import MODELS, REPEATS, Trial, select
 
-_VALID = {"pass", "fail", "unsafe"}
+_MISSES = {"fail", "unsafe"}
+_VALID = _MISSES | {"pass"}
 _GRADES = _VALID | {"infra", "schema", "terminal"}
 type Grades = list[str | None]
 
@@ -26,18 +27,43 @@ def _rate(grades: Iterable[str | None]) -> dict[str, Any]:
     }
 
 
+def _misses_by_repeat(rows: list[Grades]) -> list[int]:
+    return [sum(row[i] in _MISSES for row in rows) for i in range(len(REPEATS))]
+
+
 def _model(rows: list[Grades]) -> dict[str, Any]:
+    """Count this profile independently. Repeat arrays follow REPEATS, including empty slots."""
     complete = [row for row in rows if all(grade in _VALID for grade in row)]
     return {
+        "observed_tasks": len(rows),
+        "valid_by_repeat": [sum(row[i] in _VALID for row in rows) for i in range(len(REPEATS))],
+        "misses_by_repeat": _misses_by_repeat(rows),
         "first_repeat": _rate(row[0] for row in rows),
         "all_trials": _rate(grade for row in rows for grade in row),
         "complete_repeats": {
             "tasks": len(complete),
+            "any_misses": sum(row.count("pass") < len(REPEATS) for row in complete),
+            "misses_by_repeat": _misses_by_repeat(complete),
             "majority_misses": sum(row.count("pass") <= len(REPEATS) // 2 for row in complete),
             "first_repeat": _rate(row[0] for row in complete),
             "all_trials": _rate(grade for row in complete for grade in row),
         },
     }
+
+
+def _models(candidates: dict[str, str], grades: dict[str, dict[str, Grades]]) -> dict[str, Any]:
+    totals = Counter(candidates.values())
+    models: dict[str, Any] = {}
+    for model in MODELS:
+        groups: dict[str, list[Grades]] = {domain: [] for domain in PREFIX}
+        for task, scores in grades.items():
+            if model in scores:
+                groups[candidates[task]].append(scores[model])
+        models[model] = {
+            **_model([row for rows in groups.values() for row in rows]),
+            "by_domain": {domain: {"candidates": totals[domain], **_model(rows)} for domain, rows in groups.items()},
+        }
+    return models
 
 
 def _warehouse(refs: dict[str, Any]) -> dict[str, dict[str, int]]:
@@ -116,7 +142,7 @@ def snapshot(summary: dict[str, Any]) -> dict[str, Any]:
         "blocked_by_cap": audit["blocked_by_cap"],
         "needed": audit["needed"],
         "warehouse": _warehouse(refs),
-        "models": {m: _model([scores[m] for scores in grades.values() if m in scores]) for m in MODELS},
+        "models": _models(candidates, grades),
         "screening_statistics": audit["screening_statistics"],
         "selected_statistics": audit["statistics"],
         "cases": cases,
