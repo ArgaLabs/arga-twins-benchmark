@@ -19,7 +19,8 @@ The [discovery candidates](benchmark/argabench_v2/discovery/TASKS.md) require ag
 to find the relevant records across Gmail, Slack and Supabase. The briefs give
 business objectives without batch names or record IDs. The [discovery runbook](docs/argabench-discovery.md)
 covers the current Astra 6.3 and Gemini 4 Neon calibration and audit procedure.
-The [discovery results](reports/argabench-v2-discovery.md) document an interim checkpoint.
+The [Astra shortlist](benchmark/argabench_v2/SHORTLIST.md) has 40 tasks, eight per domain.
+The [calibration results](reports/argabench-v2-discovery.md) include the current Gemini coverage.
 
 The [allocation candidates](benchmark/argabench_v2/TASKS.md) and
 [operational close candidates](benchmark/argabench_v2/close/TASKS.md) cover the same

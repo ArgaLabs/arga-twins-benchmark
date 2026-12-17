@@ -84,6 +84,70 @@ def load_panel(manifest: dict[str, Any], fixtures: list[Fixture]) -> list[Fixtur
     return panel
 
 
+def shortlist(summary: dict[str, Any], fixtures: list[Fixture]) -> tuple[dict[str, Any], str]:
+    """Freeze the Astra-only calibration without implying a finished joint screen."""
+    from .selection import Trial, panel_statistics
+
+    audit = snapshot(summary)
+    panel = _panel([f.case.id for f in fixtures], fixtures)
+    candidates = {f.case.id: f.case.domain for f in panel}
+    if len({f.case.prompt for f in panel}) != _SIZE:
+        raise ValueError("Expected distinct business briefs")
+    grades: dict[str, list[str]] = {}
+    for key, domain in candidates.items():
+        case = audit["cases"].get(key, {})
+        row = case.get("grades", {}).get("astra", [])
+        if (
+            case.get("domain") != domain
+            or len(row) != len(REPEATS)
+            or case.get("screen_only")
+            or not set(row) <= {"pass", "fail", "unsafe"}
+            or not set(row).intersection({"fail", "unsafe"})
+        ):
+            raise ValueError("Missing clean Astra observations or no business miss")
+        grades[key] = row
+    trials = [Trial(**t) for t in summary["trials"] if t["task_id"] in candidates and t["model"] == "astra"]
+    scores = panel_statistics(candidates, trials, ("astra",))["astra"]
+    if scores["majority_passed"] > ASTRA_LIMIT or any(r["pass"] > ASTRA_LIMIT for r in scores["repeats"]):
+        raise ValueError("Astra threshold exceeded")
+    manifest = _manifest(panel)
+    counts = ", ".join(f"{r['pass']}/40" for r in scores["repeats"])
+    lines = [
+        "# ArgaBench v2 · Astra shortlist",
+        "",
+        "This is an Astra-only calibration. The separate joint audit governs the final release. "
+        "The [manifest](shortlist.json) contains exact prompts, fixture paths and hashes for the runner. "
+        "Only the brief and provider interface go to the model.",
+        "",
+        f"Astra 6.3 passed {counts} on successive repeats and {scores['majority_passed']}/40 by majority. "
+        "The pilot followed up initial misses. The first repeat is therefore especially sensitive to selection. "
+        "All misses finished without rejected tool operations.",
+        "",
+    ]
+    for domain in DOMAINS:
+        lines.extend([f"## {_NAMES[domain]}", ""])
+        for item in manifest["tasks"]:
+            if item["domain"] != domain:
+                continue
+            key = item["id"]
+            lines.extend(
+                [
+                    f"### [{key}]({item['scenario']}) · {item['title']}",
+                    "",
+                    item["prompt"],
+                    "",
+                    "Astra outcomes were " + ", ".join(grades[key]) + ".",
+                    "",
+                ]
+            )
+    return {
+        "protocol": "argabench-v2-astra-shortlist/1",
+        "manifest": manifest,
+        "astra": scores,
+        "grades": grades,
+    }, "\n".join(lines)
+
+
 def release(summary: dict[str, Any], fixtures: list[Fixture]) -> tuple[dict[str, Any], str]:
     """Recompute selection from audited slots. Export business briefs only."""
     if summary.get("complete") is not True:

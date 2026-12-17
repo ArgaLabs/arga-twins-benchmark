@@ -221,3 +221,29 @@ def test_release_and_loading_require_the_exact_frozen_fixture(pool: list[Fixture
             load_panel(manifest, forged)
     finally:
         first.path.write_bytes(original)
+
+
+def test_shortlist_requires_verified_astra_but_never_claims_joint_release(pool: list[Fixture]) -> None:
+    partial = _summary(pool)
+    trials = [
+        Trial(f.case.id, "astra", r, "unsafe" if r == 1 else "fail", f"{_PRIVATE}/a/{f.case.id}/{r}")
+        for f in pool
+        for r in REPEATS
+    ]
+    summary = select({f.case.id: f.case.domain for f in pool}, trials)
+    summary["references"] = partial["references"]
+    result, text = discovery_release.shortlist(summary, pool)
+    assert result["protocol"] == "argabench-v2-astra-shortlist/1"
+    assert discovery_release.load_panel(result["manifest"], pool) == pool
+    assert result["astra"]["majority_passed"] == 0
+    assert _PRIVATE not in json.dumps(result) and _PRIVATE not in text
+    assert "Astra-only" in text and text.count("### [") == 40
+    with pytest.raises(ValueError, match="incomplete"):
+        discovery_release.release(summary, pool)
+    with pytest.raises(ValueError, match="clean Astra"):
+        discovery_release.shortlist(partial, pool)
+    trials[0] = replace(trials[0], screen_only=True)
+    mixed = select(summary["candidates"], trials)
+    mixed["references"] = summary["references"]
+    with pytest.raises(ValueError, match="clean Astra"):
+        discovery_release.shortlist(mixed, pool)

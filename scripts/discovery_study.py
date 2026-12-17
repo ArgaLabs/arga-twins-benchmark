@@ -166,9 +166,10 @@ def astra_panel(candidates: list[Fixture], summary: dict[str, Any], root: Path) 
         else:
             if t.outcome == "infra":
                 continue
-            if t.outcome == "terminal" and not (
-                slot(lookup[t.task_id], root, "gemini", t.repeat) / "2/result.json"
-            ).exists():
+            if (
+                t.outcome == "terminal"
+                and not (slot(lookup[t.task_id], root, "gemini", t.repeat) / "2/result.json").exists()
+            ):
                 continue
             gemini[t.task_id] += 1
         trials.append(t)
@@ -290,10 +291,22 @@ async def run(args: argparse.Namespace) -> int:
     root.mkdir(exist_ok=True, parents=True)
     if args.action != "replay" and (root / "panel.json").exists():
         raise ValueError("Use a separate study directory for calibration")
-    if args.action in ("report", "export"):
+    if args.action in ("report", "export", "shortlist"):
         summary = publish_summary(group, root)
         body = json.dumps(snapshot(summary), sort_keys=True, indent=2) + "\n"
         (root / "screening.json").write_text(body, encoding="utf-8")
+        if args.action == "shortlist":
+            from arga_twins_benchmark.v2.discovery_release import shortlist
+
+            panel = astra_panel(group, summary, root)
+            if not panel:
+                print("No feasible Astra panel")
+                return 2
+            manifest, tasks = shortlist(summary, panel)
+            (ROOT / "shortlist.json").write_text(fixture_json(manifest), encoding="utf-8")
+            (ROOT / "SHORTLIST.md").write_text(tasks, encoding="utf-8")
+            print("Astra shortlist only", manifest["astra"])
+            return 0
         if args.action == "export" and summary["complete"]:
             from arga_twins_benchmark.v2.discovery_release import release
 
@@ -333,7 +346,18 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "action",
-        choices=("build", "validate", "reference", "pilot", "screen", "calibrate", "report", "export", "replay"),
+        choices=(
+            "build",
+            "validate",
+            "reference",
+            "pilot",
+            "screen",
+            "calibrate",
+            "report",
+            "export",
+            "replay",
+            "shortlist",
+        ),
     )
     parser.add_argument(
         "--workers",

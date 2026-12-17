@@ -97,6 +97,10 @@ Some long calculations use the entire Gemini response budget before the agent ca
 
 Report exhaustion separately, including when an entire task has no Gemini business decision. Each pass rate uses only that repeat's usable decisions. Mean and sample variance across defined rates require at least one and two rates respectively. Majority counts and intervals for each model require all three decisions on a task. Empty denominators yield null. Differences in coverage prevent a direct model ranking. The reported variance and Wilson intervals describe the selected calibration data. An unbiased comparison requires an independent held-out evaluation.
 
+## Inspect the Astra shortlist
+
+Run `uv run python scripts/discovery_study.py shortlist` to audit the available evidence and write `shortlist.json` and `SHORTLIST.md` under `benchmark/argabench_v2/`. The shortlist requires 40 distinct briefs, eight per domain, three measured Astra trials per task and a clean business miss on each task. It enforces the pass limits before writing. The shortlist contains no private evidence. It does not constitute a completed two-model release.
+
 ## Freeze and replay the selected tasks
 
 After the audit succeeds, use `export` to write the 40 selected tasks to `benchmark/argabench_v2/suite.json` and their human index to `benchmark/argabench_v2/SELECTED.md`. The exported IDs and scenario references are runner metadata. The agent only receives the task brief and the applicable provider tools.
