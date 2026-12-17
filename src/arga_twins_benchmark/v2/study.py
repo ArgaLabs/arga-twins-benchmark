@@ -19,6 +19,7 @@ from arga_twins_benchmark.lifecycle import CLEAN_TERMINAL_TWIN_RUN_STATUSES, wri
 from arga_twins_benchmark.providers import OfficialDocsGateway, ProviderGateway
 
 from .cases import ROOT, Case, digest, make_case, scenario
+from .neon_usage import turn_usage
 from .selection import MODELS, REPEATS, Trial, select
 from .surface import InvalidEnvironment, Surface, interface
 from .twins import provision
@@ -317,6 +318,7 @@ async def attempt(f: Fixture, folder: Path, model: str, repeat: int, number: int
                                 e.get("type") == "tool_call" and e.get("is_error") for e in result.events
                             ),
                             "turns": result.config.get("turns"),
+                            **({"turn_usage": turn_usage(result.events)} if model_id == NEON else {}),
                             "transport": result.config.get("transport"),
                             "usage": result.usage,
                             "final_text": result.final_text,

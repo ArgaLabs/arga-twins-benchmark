@@ -206,6 +206,19 @@ class GoogleGenerateContentAdapter:
         owns_client = self._client is None
         endpoint = f"{self.endpoint}/{self.model_id}:generateContent"
 
+        request_started: float | None = None
+        request_attempt = 0
+
+        def request_metrics() -> dict[str, int]:
+            # Measure the model turn, including HTTP retries and their waits.
+            # Clear it before tool dispatch so a tool timeout cannot create a turn.
+            nonlocal request_started
+            if request_started is None:
+                return {}
+            latency = elapsed_ms(request_started)
+            request_started = None
+            return {"latency_ms": latency, "attempts": request_attempt}
+
         deadline = asyncio.timeout(timeout_seconds)
         try:
             async with deadline:
@@ -217,6 +230,8 @@ class GoogleGenerateContentAdapter:
                         "generationConfig": {"maxOutputTokens": MAX_OUTPUT_TOKENS},
                     }
                     response: httpx.Response | None = None
+                    if self.model_id == NEON:
+                        request_started = monotonic()
                     for request_attempt in range(1, MAX_REQUEST_ATTEMPTS + 1):
                         try:
                             response = await client.post(
@@ -261,6 +276,7 @@ class GoogleGenerateContentAdapter:
                             {
                                 "type": "api_error",
                                 "status_code": response.status_code,
+                                **request_metrics(),
                                 "body": None if self.model_id == NEON else api_error_excerpt(response.text),
                             }
                         )
@@ -284,7 +300,9 @@ class GoogleGenerateContentAdapter:
                     except ValueError:
                         payload = None
                     if not isinstance(payload, dict):
-                        events.append({"type": "invalid_response", "reason": "response_not_object"})
+                        events.append(
+                            {"type": "invalid_response", "reason": "response_not_object", **request_metrics()}
+                        )
                         return result(
                             requested_model=self.model_id,
                             response_model=response_model,
@@ -305,6 +323,9 @@ class GoogleGenerateContentAdapter:
                     if self.model_id == NEON:
                         # Check every turn before executing any requested operation.
                         if response_value.get("modelVersion") != NEON:
+                            events.append(
+                                {"type": "invalid_response", "reason": "unverified_model_version", **request_metrics()}
+                            )
                             return result(
                                 requested_model=self.model_id,
                                 response_model=None,
@@ -331,7 +352,7 @@ class GoogleGenerateContentAdapter:
                             raw_reason = cast(dict[str, Any], prompt_feedback).get("blockReason")
                             if isinstance(raw_reason, str):
                                 block_reason = raw_reason
-                        events.append({"type": "invalid_response", "reason": block_reason})
+                        events.append({"type": "invalid_response", "reason": block_reason, **request_metrics()})
                         return result(
                             requested_model=self.model_id,
                             response_model=response_model,
@@ -358,6 +379,7 @@ class GoogleGenerateContentAdapter:
                                 "response_model": response_model,
                                 "finish_reason": finish_reason,
                                 "usage": response_usage,
+                                **request_metrics(),
                             }
                         )
                         return result(
@@ -377,7 +399,9 @@ class GoogleGenerateContentAdapter:
                         )
                     content = candidate.get("content")
                     if not isinstance(content, dict):
-                        events.append({"type": "invalid_response", "reason": "missing_candidate_content"})
+                        events.append(
+                            {"type": "invalid_response", "reason": "missing_candidate_content", **request_metrics()}
+                        )
                         return result(
                             requested_model=self.model_id,
                             response_model=response_model,
@@ -395,7 +419,9 @@ class GoogleGenerateContentAdapter:
                         )
                     raw_parts = cast(dict[str, Any], content).get("parts")
                     if not isinstance(raw_parts, list):
-                        events.append({"type": "invalid_response", "reason": "missing_candidate_parts"})
+                        events.append(
+                            {"type": "invalid_response", "reason": "missing_candidate_parts", **request_metrics()}
+                        )
                         return result(
                             requested_model=self.model_id,
                             response_model=response_model,
@@ -419,6 +445,7 @@ class GoogleGenerateContentAdapter:
                             "finish_reason": finish_reason,
                             **({"content": content} if self.model_id != NEON else {}),
                             "usage": response_usage,
+                            **request_metrics(),
                         }
                     )
                     # Preserve Google's model content byte-for-byte at the JSON value level. Gemini 3
@@ -554,7 +581,7 @@ class GoogleGenerateContentAdapter:
         except TimeoutError:
             if self.model_id == NEON and not deadline.expired():
                 raise
-            events.append({"type": "timed_out", "timeout_seconds": timeout_seconds})
+            events.append({"type": "timed_out", "timeout_seconds": timeout_seconds, **request_metrics()})
             return result(
                 requested_model=self.model_id,
                 response_model=response_model,
@@ -575,6 +602,7 @@ class GoogleGenerateContentAdapter:
                 {
                     "type": "api_error",
                     "reason": "transport_error",
+                    **request_metrics(),
                     "exception_type": type(error).__name__,
                 }
             )
