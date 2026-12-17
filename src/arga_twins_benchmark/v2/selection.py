@@ -32,6 +32,7 @@ class Trial:
     repeat: int
     outcome: str
     evidence: str
+    screen_only: bool = False
 
 
 type Slots = dict[tuple[str, int], Trial]
@@ -51,6 +52,10 @@ def _index(candidates: Mapping[str, str], trials: Iterable[Trial]) -> dict[str, 
             raise ValueError(f"Unknown task or baseline {trial.task_id!r}/{trial.model!r}")
         if type(trial.repeat) is not int or trial.repeat not in REPEATS:
             raise ValueError(f"Invalid repeat {trial.repeat!r}")
+        if type(trial.screen_only) is not bool or (
+            trial.screen_only and (trial.model != "astra" or trial.outcome not in {"fail", "unsafe"})
+        ):
+            raise ValueError("Invalid screening-only flag")
         slot = (trial.model, trial.repeat)
         if slot in slots[trial.task_id]:
             raise ValueError(f"Duplicate trial for {trial.task_id}/{trial.model}/{trial.repeat}")
@@ -63,6 +68,8 @@ def _index(candidates: Mapping[str, str], trials: Iterable[Trial]) -> dict[str, 
 
 
 def _measured(trial: Trial, slots: Slots) -> bool:
+    if trial.screen_only:
+        return False
     if trial.outcome in _OUTCOMES:
         return True
     # A Gemini interruption can never be the reason to select a case.
@@ -88,6 +95,8 @@ def _issues(slots: Slots) -> dict[str, str]:
             label = f"{model}/{repeat}"
             if trial is None:
                 issues[label] = "missing_trial"
+            elif trial.screen_only:
+                issues[label] = "screen_only"
             elif not _measured(trial, slots):
                 issues[label] = trial.outcome or "missing_outcome"
             elif not trial.evidence.strip():
@@ -262,7 +271,7 @@ def select(candidates: Mapping[str, str], trials: Iterable[Trial]) -> dict[str, 
     quotas_met = not any(needed.values())
     selected = list(_balanced(list(pools.values())) or ()) if quotas_met else []
     return {
-        "protocol": "argabench-v2-selection/2",
+        "protocol": "argabench-v2-selection/3",
         "complete": bool(selected),
         "selected": selected,
         "needed": needed,
@@ -274,6 +283,7 @@ def select(candidates: Mapping[str, str], trials: Iterable[Trial]) -> dict[str, 
             "per_domain": PER_DOMAIN,
             "astra_max_per_repeat_and_majority": ASTRA_LIMIT,
             "discovery_gemini_exhaustion_requires_astra_miss": True,
+            "discovery_astra_misses_require_clean_completion": True,
         },
         "statistics": _statistics(selected, slots),
         "screening_statistics": _statistics(sorted(set(candidates) - set(unscored)), slots),

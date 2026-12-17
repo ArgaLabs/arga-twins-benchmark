@@ -269,3 +269,56 @@ def test_fixed_panel_treats_verified_limits_separately() -> None:
         panel_statistics(cases, trials[:-1], ("gemini",))
     with pytest.raises(ValueError, match="complete"):
         panel_statistics({}, [], ("gemini",))
+
+
+def test_mixed_astra_misses_do_not_establish_difficulty() -> None:
+    from arga_twins_benchmark.v2.selection import Trial, possible_panel
+    from arga_twins_benchmark.v2.study import screen_only
+
+    record: dict[str, Any] = {
+        "model": "astra",
+        "task": "DEV-FIND-219",
+        "invocation": {"status": "completed", "final_text": "Done"},
+        "actions": [{"result": []}],
+    }
+    assert not screen_only(record, "unsafe")
+    record["invocation"]["status"] = "timed_out"
+    assert screen_only(record, "unsafe")
+    record["invocation"]["status"] = "completed"
+    record["actions"].append({"error": "invalid_arguments"})
+    assert screen_only(record, "fail")
+    assert not screen_only(record, "pass")
+    assert not screen_only({**record, "model": "gemini"}, "fail")
+    from arga_twins_benchmark.v2.cases import PREFIX
+
+    cases = {f"{p}-FIND-{i:03}": d for d, p in PREFIX.items() for i in range(1, 9)}
+    key = next(iter(cases))
+    t = Trial(key, "astra", 3, "unsafe", "unique", screen_only=True)
+    report = select(cases, [t])
+    assert report["unscored"][key]["astra/3"] == "screen_only"
+    assert report["trials"][0]["outcome"] == "unsafe"
+    assert not possible_panel(cases, [t])
+    with pytest.raises(ValueError, match="screening-only"):
+        select(cases, [Trial(key, "astra", 1, "pass", "unique", screen_only=True)])
+
+
+def test_astra_screen_uses_only_complete_business_misses_and_distinct_prompts_first(
+    driver: Any, tmp_path: Path
+) -> None:
+    from dataclasses import replace
+
+    from arga_twins_benchmark.v2.selection import Trial
+
+    group: list[Fixture] = driver.fixtures(tmp_path, 9)
+    cases = {f.case.id: f.case.domain for f in group}
+    grades = [Trial(k, "astra", r, "fail", f"{k}/{r}") for k in cases for r in (1, 2, 3)]
+    grades[0] = replace(grades[0], screen_only=True)
+    grades.extend(Trial(group[1].case.id, "gemini", r, "exhausted", f"neon/{r}") for r in (1, 2, 3))
+    chosen = driver.astra_panel(group, select(cases, grades), tmp_path)
+    assert len(chosen) == 40 and group[0] not in chosen and group[-5] in chosen
+    assert group[1] in chosen
+    # First nine tasks in a single domain include a pair with the same business wording.
+    assert len({f.case.prompt for f in chosen}) == 40
+    grades[-4] = replace(grades[-4], outcome="terminal")
+    grades[14] = replace(grades[14], outcome="schema")
+    assert not driver.astra_panel(group, select(cases, grades), tmp_path)

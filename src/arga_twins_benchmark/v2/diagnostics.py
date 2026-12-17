@@ -94,6 +94,8 @@ def describe(fixtures: list[Fixture], root: Path, summary: dict[str, Any]) -> st
         causes = reasons(f.case, {**row["grade"], "outcome": item["outcome"]})
         if item["outcome"] == "fail" and row["grade"]["outcome"] == "schema":
             causes.append("verified_mail_recovery")
+        if item.get("screen_only"):
+            causes.append("screen_only")
         problems[model].update(causes)
         attempts[f.case.id].append(
             f"{model} {item['repeat']} {item['outcome']}" + (f" ({', '.join(causes)})" if causes else "")

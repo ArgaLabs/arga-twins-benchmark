@@ -147,6 +147,49 @@ async def calibrate(
         check_availability(work, root, model, (repeat,))
 
 
+def astra_panel(candidates: list[Fixture], summary: dict[str, Any], root: Path) -> list[Fixture]:
+    """Target a feasible comparison cohort before spending on the second model."""
+    lookup = {f.case.id: f for f in candidates}
+    trials: list[Trial] = []
+    gemini: Counter[str] = Counter()
+    astra: Counter[str] = Counter()
+    misses: set[str] = set()
+    for row in summary["trials"]:
+        t = Trial(**row)
+        if t.task_id not in lookup:
+            continue
+        if t.model == "astra":
+            if not t.screen_only and t.outcome in {"pass", "fail", "unsafe"}:
+                astra[t.task_id] += 1
+                if t.outcome != "pass":
+                    misses.add(t.task_id)
+        else:
+            if t.outcome == "infra":
+                continue
+            if t.outcome == "terminal" and not (
+                slot(lookup[t.task_id], root, "gemini", t.repeat) / "2/result.json"
+            ).exists():
+                continue
+            gemini[t.task_id] += 1
+        trials.append(t)
+
+    # Reuse observations before adding new work. Prefer different business
+    # briefs when multiple seeds have the same wording.
+    ordered = sorted(
+        (key for key in misses if astra[key] == len(REPEATS)),
+        key=lambda key: (-gemini[key], key),
+    )
+    unique: dict[str, str] = {}
+    for key in ordered:
+        unique.setdefault(lookup[key].case.prompt, key)
+    for pool in (list(unique.values()), ordered):
+        domains = {key: lookup[key].case.domain for key in pool}
+        ids = possible_panel(domains, [t for t in trials if t.task_id in domains])
+        if ids:
+            return [lookup[key] for key in ids]
+    return []
+
+
 async def screen(group: list[Fixture], scope: list[Fixture], root: Path, models: list[str], workers: int) -> int:
     """Prefer cases that use the journal. Keep each independent repeat in its own fresh Twin Run."""
     ordered = sorted(
@@ -169,7 +212,11 @@ async def screen(group: list[Fixture], scope: list[Fixture], root: Path, models:
             )
             candidates = [f for f in ordered if measured[f.case.id] == len(REPEATS)]
         width = min(workers, NEON_CONCURRENCY) if "gemini" in models else workers
-        work = pending(candidates, root, models, summary)[:width]
+        panel = astra_panel(candidates, summary, root) if models == ["gemini"] else []
+        if panel:
+            work = [f for f in panel if f.case.id not in summary["eligible"]][:width]
+        else:
+            work = pending(candidates, root, models, summary)[:width]
         if not work:
             print("Awaiting the other profile or additional candidates.", flush=True)
             return 2

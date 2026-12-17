@@ -98,7 +98,7 @@ def snapshot(summary: dict[str, Any]) -> dict[str, Any]:
             raise ValueError("Only Gemini can report an exhausted discovery slot")
         if outcome not in _GRADES or not row.get("evidence", "").strip():
             raise ValueError("Invalid discovery grade or missing evidence")
-        trials.append(Trial(task, model, repeat, outcome, row["evidence"]))
+        trials.append(Trial(task, model, repeat, outcome, row["evidence"], row.get("screen_only", False)))
         grades[task].setdefault(model, [None] * len(REPEATS))[REPEATS.index(repeat)] = outcome
 
     # Recompute rather than copying nested report objects. This also checks unique slots and evidence.
@@ -118,6 +118,9 @@ def snapshot(summary: dict[str, Any]) -> dict[str, Any]:
             status = "both_models_passed_all_repeats"
         cases[task] = {"domain": candidates[task], "status": status, "grades": scores}
 
+    for trial in trials:
+        if trial.screen_only:
+            cases[trial.task_id].setdefault("screen_only", {}).setdefault(trial.model, []).append(trial.repeat)
     for item in summary.get("recovered_mail_reads", []):
         key, label, index = item["task_id"], item["model"], item["repeat"]
         if (

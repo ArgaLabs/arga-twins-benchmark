@@ -203,6 +203,21 @@ def adjudicated_outcome(row: dict[str, Any]) -> str:
     return outcome
 
 
+def screen_only(row: dict[str, Any], outcome: str) -> bool:
+    """Keep the business grade, excluding mixed evidence from the Astra difficulty gate."""
+    if row["model"] != "astra" or "-FIND-" not in row["task"] or outcome not in {"unsafe", "fail"}:
+        return False
+    meta = row["invocation"]
+    return bool(
+        meta["status"] != "completed"
+        or not meta["final_text"].strip()
+        or meta.get("over_limit")
+        or meta.get("tool_error")
+        or meta.get("reason") == "invalid_action_schema"
+        or any(a.get("error") for a in row["actions"])
+    )
+
+
 def slot_outcome(first: dict[str, Any], row: dict[str, Any]) -> str:
     """Distinguish a verified, exhausted Neon repeat from a decision or an outage.
 
@@ -566,7 +581,7 @@ def report(fixtures: list[Fixture], root: Path) -> dict[str, Any]:
                             "outcome": outcome,
                         }
                     )
-                trials.append(Trial(f.case.id, model, repeat, outcome, row["run_id"]))
+                trials.append(Trial(f.case.id, model, repeat, outcome, row["run_id"], screen_only(row, outcome)))
     if len(endpoints) > 1:
         raise ValueError("Mixed Astra transports in one study")
     output = select({f.case.id: f.case.domain for f in fixtures}, trials)
