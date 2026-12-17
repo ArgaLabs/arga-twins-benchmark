@@ -130,6 +130,12 @@ def describe(fixtures: list[Fixture], root: Path, summary: dict[str, Any]) -> st
     lines.extend(["## All screened candidates", ""])
 
     def family(f: Fixture) -> str:
+        if f.case.discovery and f.case.number > 234:
+            return "Shared coverage and recoveries"
+        if f.case.discovery and f.case.number > 226:
+            return "Conflicts of interest and signing authority"
+        if f.case.discovery and f.case.number > 218:
+            return "Reallocated costs and corrected settlements"
         if f.case.discovery and f.case.number > 210:
             return "Review a provisional service allocation"
         if f.case.discovery and f.case.number > 202:
