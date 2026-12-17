@@ -5,7 +5,7 @@ from __future__ import annotations
 import asyncio
 import json
 import re
-from collections.abc import AsyncGenerator, Awaitable, Mapping
+from collections.abc import AsyncGenerator, Awaitable, Callable, Mapping
 from contextlib import asynccontextmanager, suppress
 from pathlib import Path
 from typing import Any, cast
@@ -32,6 +32,20 @@ async def _call[T](operation: str, action: Awaitable[T]) -> T:
         return await action
     except (ArgaCliError, OSError, UnicodeError):
         raise ArgaCliError(f"Arga CLI {operation} failed or returned an invalid response") from None
+
+
+async def _read_cli[T](operation: str, request: Callable[[], Awaitable[T]]) -> T:
+    """Retry transport errors only on read-only control operations.
+
+    Never replay create, import or reset when a reply is lost. Validate the
+    first successful response normally, even if its content is unexpected.
+    """
+    for delay in (2, 5, 10, 20):
+        try:
+            return await _call(operation, request())
+        except ArgaCliError:
+            await asyncio.sleep(delay)
+    return await _call(operation, request())
 
 
 def _identifier(value: object) -> str:
@@ -78,18 +92,18 @@ async def stage(cli: SubprocessArgaCli, path: Path) -> str:
     tag = CONTENT_HASH_TAG_PREFIX + content
     # Concurrent repeats may reach the first import simultaneously.
     async with _STAGE_LOCK:
-        matches = await _call("list scenarios", cli.list_scenarios(tag=tag))
+        matches = await _read_cli("list scenarios", lambda: cli.list_scenarios(tag=tag))
         imported_id = None
         if not matches:
             imported = await _call("import scenario", cli.import_scenario(path))
             imported_id = _identifier(imported.get("id"))
-            matches = await _call("list scenarios", cli.list_scenarios(tag=tag))
+            matches = await _read_cli("list scenarios", lambda: cli.list_scenarios(tag=tag))
         if len(matches) != 1:
             raise ArgaCliError("Expected one saved Scenario with this content digest")
         scenario_id = _identifier(matches[0].get("id"))
         if imported_id and scenario_id != imported_id:
             raise ArgaCliError("Imported and persisted Scenario IDs differ")
-        saved = await _call("get scenario", cli.get_scenario(scenario_id))
+        saved = await _read_cli("get scenario", lambda: cli.get_scenario(scenario_id))
         if (
             saved.get("id") != scenario_id
             or saved.get("prompt") is not None
@@ -142,7 +156,7 @@ async def _wait(cli: SubprocessArgaCli, run_id: str, *, cleanup: bool = False) -
     try:
         async with asyncio.timeout(CLEANUP_CONFIRM_TIMEOUT_SECONDS if cleanup else 600):
             while True:
-                run = await _call("twin status", cli.status(run_id))
+                run = await _read_cli("twin status", lambda: cli.status(run_id))
                 if run.run_id != run_id:
                     raise ArgaCliError("CLI returned another Twin Run")
                 if cleanup:

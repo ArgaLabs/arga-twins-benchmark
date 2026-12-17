@@ -239,3 +239,34 @@ def test_parallel_stage_saves_once(fixture: Fixture) -> None:
 
     asyncio.run(stage_both())
     assert fixture.calls.count("import") == 1
+
+
+@pytest.mark.parametrize("op", ["list", "get", "status"])
+def test_temporary_read_failure_preserves_single_twin_run(
+    fixture: Fixture, monkeypatch: pytest.MonkeyPatch, op: str
+) -> None:
+    fixture.fail_op = op
+    delays: list[float] = []
+
+    async def recover(delay: float) -> None:
+        if delay > 0:
+            delays.append(delay)
+            fixture.fail_op = ""
+
+    monkeypatch.setattr(asyncio, "sleep", recover)
+    asyncio.run(_trial(fixture))
+    assert delays == [2]
+    assert all(fixture.calls.count(name) == 1 for name in ("import", "create", "reset", "teardown"))
+    assert json.loads(fixture.receipt.read_text())["cleanup_succeeded"]
+
+
+def test_read_failure_after_backoff_does_not_provision(fixture: Fixture, monkeypatch: pytest.MonkeyPatch) -> None:
+    fixture.fail_op = "list"
+
+    async def skip(delay: float) -> None:
+        assert delay >= 0
+
+    monkeypatch.setattr(asyncio, "sleep", skip)
+    with pytest.raises(ArgaCliError, match="list scenarios"):
+        asyncio.run(_trial(fixture))
+    assert fixture.calls == ["list"] * 5
