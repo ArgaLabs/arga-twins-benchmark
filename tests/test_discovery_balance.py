@@ -11,6 +11,7 @@ import pytest
 
 from arga_twins_benchmark.v2.discovery_balance import _nearest, build  # pyright: ignore[reportPrivateUsage]
 from arga_twins_benchmark.v2.discovery_evidence import build as local
+from arga_twins_benchmark.v2.discovery_proposal import build as proposal
 from arga_twins_benchmark.v2.history import journal
 from arga_twins_benchmark.v2.selection import DOMAINS
 
@@ -18,10 +19,10 @@ type ListOfIds = tuple[int, ...]
 
 
 @pytest.mark.parametrize("domain", DOMAINS)
-@pytest.mark.parametrize("number", [*range(99, 107), *range(115, 131)])
+@pytest.mark.parametrize("number", [*range(99, 107), *range(115, 131), *range(211, 219)])
 def test_global_best_split(domain: str, number: int) -> None:
     original = local(domain, number)
-    result = build(domain, number)
+    result = proposal(domain, number) if number > 210 else build(domain, number)
     assert result.expected.keys() == original.expected.keys()
     assert "#" not in result.prompt and "@" not in result.prompt and "batch" not in result.prompt
     assert "December resolution" in " ".join(result.chat["capacity-planning"])
@@ -49,6 +50,21 @@ def test_global_best_split(domain: str, number: int) -> None:
         return tuple(sorted(gaps, reverse=True)), tuple(sorted(ids))
 
     best = score(selected)
+    incumbent = selected
+    if number > 210:
+        draft: set[int] = set()
+        for line in result.chat["roster-drafts"][2:]:
+            firm, text = line.split(" | ")
+            order = sorted(
+                (r["opened"], j) for j, r in rows.items() if r["organization"] == firm and r["state"] == "pending"
+            )
+            assert set(text.split()) <= {"I", "R"}
+            for (_, j), marker in zip(order, text.split(), strict=True):
+                if marker == "I" and j in original.expected:
+                    draft.add(j)
+        incumbent = tuple(sorted(draft))
+        assert score(incumbent) >= best
+    bound = score(incumbent)
     rank = sorted(sites, key=lambda k: (-sum(rows[i]["amount"] for i in sites[k]), k))
     slots = len(original.expected) // 2 - sum(len(group) // 2 for group in sites.values())
     menus: list[list[ListOfIds]] = []
@@ -64,6 +80,7 @@ def test_global_best_split(domain: str, number: int) -> None:
             oldest = min((rows[i]["opened"], -rows[i]["amount"], i) for i in group)[-1]
             assert oldest in selected
             options = [o for o in options if oldest in o]
+        assert set(incumbent).intersection(group) in [set(option) for option in options]
         menus.append(options)
 
     # A better or tied split must fit the incumbent's largest gap in EVERY
@@ -81,7 +98,7 @@ def test_global_best_split(domain: str, number: int) -> None:
         for value, i in sorted((v, i) for i, v in enumerate(column)):
             values.append(value)
             bits.append(bits[-1] | (1 << i))
-        margin = int(total * best[0][0])
+        margin = int(total * bound[0][0])
         masks.append((values, bits, (total - margin + 1) // 2, (total + margin) // 2))
     found = False
     for prefix in choices(menus[1::2]):
@@ -95,6 +112,7 @@ def test_global_best_split(domain: str, number: int) -> None:
             possible ^= 1 << i
             candidate = score(prefix + right[i])
             assert candidate >= best
+            assert candidate == best or candidate >= bound
             found |= candidate == best
     assert found
 

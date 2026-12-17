@@ -22,7 +22,7 @@ type Vector = tuple[int, ...]
 type Options = list[tuple[Vector, int]]
 
 
-def _nearest(groups: list[Options], totals: Vector) -> int:
+def _nearest(groups: list[Options], totals: Vector, *, exclude: int | None = None) -> int:
     """Join all legal plans, skipping pairs that cannot match the best known worst gap."""
     if any(x <= 0 for x in totals):
         raise ValueError("Every published control needs positive total volume")
@@ -51,6 +51,8 @@ def _nearest(groups: list[Options], totals: Vector) -> int:
                 continue
             gaps = tuple(sorted((abs(a + p), abs(b + q), abs(c + r), abs(d + s), abs(e + t)), reverse=True))
             # The most significant bit represents the lowest record number.
+            if (m | n) == exclude:
+                continue
             rank = gaps, -(m | n)
             if best is None or rank < best:
                 best = rank
@@ -59,7 +61,9 @@ def _nearest(groups: list[Options], totals: Vector) -> int:
     return -best[1]
 
 
-def _plan(w: World, domain: str, seed: int, *, guarantee: int | None) -> set[int]:
+def _plan(
+    w: World, domain: str, seed: int, *, guarantee: int | None, exclude: set[int] | None = None
+) -> set[int]:
     lines = _contributions(w, domain, seed)
     offices: dict[str, list[int]] = defaultdict(list)
     amounts: dict[str, int] = defaultdict(int)
@@ -89,7 +93,8 @@ def _plan(w: World, domain: str, seed: int, *, guarantee: int | None) -> set[int
                 if protected is None or protected in chosen
             ]
         )
-    answer = _nearest(groups, total(tuple(lines)))
+    omitted = None if exclude is None else sum(bits[s] for s in exclude)
+    answer = _nearest(groups, total(tuple(lines)), exclude=omitted)
     return {s for s, bit in bits.items() if bit & answer}
 
 

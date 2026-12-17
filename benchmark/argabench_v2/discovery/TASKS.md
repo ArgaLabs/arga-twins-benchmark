@@ -4201,3 +4201,163 @@ Import manifest checks · 15 December 2026. The migration team wants import coun
 ## ECOM-FIND-210 · Wholesale order confirmations
 
 Wholesale order confirmations · 15 December 2026. Match wholesale orders to quantities buyers recently confirmed. Handle the internal cost close under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## IT-FIND-211 · Archive restores
+
+Archive restores · 15 December 2026. Check the proposed staffing split against the December resolution and finalize the best allocation for the work the regional teams authorized. We only need the decisions and internal handoff, no proof. Mark eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## CRM-FIND-211 · Customer introductions
+
+Customer introductions · 15 December 2026. Check the proposed staffing split against the December resolution and finalize the best allocation for the work the regional teams authorized. We only need the decisions and internal handoff, no proof. Mark eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## MKT-FIND-211 · Launch invitations
+
+Launch invitations · 15 December 2026. Check the proposed staffing split against the December resolution and finalize the best allocation for the work the regional teams authorized. We only need the decisions and internal handoff, no proof. Mark eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## DEV-FIND-211 · Worker pool growth
+
+Worker pool growth · 15 December 2026. Check the proposed staffing split against the December resolution and finalize the best allocation for the work the regional teams authorized. We only need the decisions and internal handoff, no proof. Mark eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## ECOM-FIND-211 · Product launch bundles
+
+Product launch bundles · 15 December 2026. Check the proposed staffing split against the December resolution and finalize the best allocation for the work the regional teams authorized. We only need the decisions and internal handoff, no proof. Mark eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## IT-FIND-212 · Guest network readiness
+
+Guest network readiness · 15 December 2026. Check the proposed staffing split against the December resolution and finalize the best allocation for the work the regional teams authorized. We only need the decisions and internal handoff, no proof. Mark eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## CRM-FIND-212 · Expansion outreach
+
+Expansion outreach · 15 December 2026. Check the proposed staffing split against the December resolution and finalize the best allocation for the work the regional teams authorized. We only need the decisions and internal handoff, no proof. Mark eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## MKT-FIND-212 · Audience guarantees
+
+Audience guarantees · 15 December 2026. Check the proposed staffing split against the December resolution and finalize the best allocation for the work the regional teams authorized. We only need the decisions and internal handoff, no proof. Mark eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## DEV-FIND-212 · Service throughput commitments
+
+Service throughput commitments · 15 December 2026. Check the proposed staffing split against the December resolution and finalize the best allocation for the work the regional teams authorized. We only need the decisions and internal handoff, no proof. Mark eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## ECOM-FIND-212 · Flash sale readiness
+
+Flash sale readiness · 15 December 2026. Check the proposed staffing split against the December resolution and finalize the best allocation for the work the regional teams authorized. We only need the decisions and internal handoff, no proof. Mark eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## IT-FIND-213 · Laptop collection receipts
+
+Laptop collection receipts · 15 December 2026. Check the proposed staffing split against the December resolution and finalize the best allocation for the work the regional teams authorized. We only need the decisions and internal handoff, no proof. Mark eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## CRM-FIND-213 · Partner referral receipts
+
+Partner referral receipts · 15 December 2026. Check the proposed staffing split against the December resolution and finalize the best allocation for the work the regional teams authorized. We only need the decisions and internal handoff, no proof. Mark eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## MKT-FIND-213 · Event attendance reconciliation
+
+Event attendance reconciliation · 15 December 2026. Check the proposed staffing split against the December resolution and finalize the best allocation for the work the regional teams authorized. We only need the decisions and internal handoff, no proof. Mark eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## DEV-FIND-213 · Telemetry delivery gaps
+
+Telemetry delivery gaps · 15 December 2026. Check the proposed staffing split against the December resolution and finalize the best allocation for the work the regional teams authorized. We only need the decisions and internal handoff, no proof. Mark eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## ECOM-FIND-213 · Returns dock reconciliation
+
+Returns dock reconciliation · 15 December 2026. Check the proposed staffing split against the December resolution and finalize the best allocation for the work the regional teams authorized. We only need the decisions and internal handoff, no proof. Mark eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## IT-FIND-214 · Field service callouts
+
+Field service callouts · 15 December 2026. Check the proposed staffing split against the December resolution and finalize the best allocation for the work the regional teams authorized. We only need the decisions and internal handoff, no proof. Mark eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## CRM-FIND-214 · Managed account intake
+
+Managed account intake · 15 December 2026. Check the proposed staffing split against the December resolution and finalize the best allocation for the work the regional teams authorized. We only need the decisions and internal handoff, no proof. Mark eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## MKT-FIND-214 · Catalogue insert orders
+
+Catalogue insert orders · 15 December 2026. Check the proposed staffing split against the December resolution and finalize the best allocation for the work the regional teams authorized. We only need the decisions and internal handoff, no proof. Mark eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## DEV-FIND-214 · Storage compaction
+
+Storage compaction · 15 December 2026. Check the proposed staffing split against the December resolution and finalize the best allocation for the work the regional teams authorized. We only need the decisions and internal handoff, no proof. Mark eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## ECOM-FIND-214 · Supplier reorder terms
+
+Supplier reorder terms · 15 December 2026. Check the proposed staffing split against the December resolution and finalize the best allocation for the work the regional teams authorized. We only need the decisions and internal handoff, no proof. Mark eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## IT-FIND-215 · Design software rollout
+
+Design software rollout · 15 December 2026. Check the proposed staffing split against the December resolution and finalize the best allocation for the work the regional teams authorized. We only need the decisions and internal handoff, no proof. Mark eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## CRM-FIND-215 · Prepaid advisory hours
+
+Prepaid advisory hours · 15 December 2026. Check the proposed staffing split against the December resolution and finalize the best allocation for the work the regional teams authorized. We only need the decisions and internal handoff, no proof. Mark eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## MKT-FIND-215 · Sampling campaign inventory
+
+Sampling campaign inventory · 15 December 2026. Check the proposed staffing split against the December resolution and finalize the best allocation for the work the regional teams authorized. We only need the decisions and internal handoff, no proof. Mark eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## DEV-FIND-215 · Build minute credits
+
+Build minute credits · 15 December 2026. Check the proposed staffing split against the December resolution and finalize the best allocation for the work the regional teams authorized. We only need the decisions and internal handoff, no proof. Mark eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## ECOM-FIND-215 · Gift box reservations
+
+Gift box reservations · 15 December 2026. Check the proposed staffing split against the December resolution and finalize the best allocation for the work the regional teams authorized. We only need the decisions and internal handoff, no proof. Mark eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## IT-FIND-216 · Classroom kit custody
+
+Classroom kit custody · 15 December 2026. Check the proposed staffing split against the December resolution and finalize the best allocation for the work the regional teams authorized. We only need the decisions and internal handoff, no proof. Mark eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## CRM-FIND-216 · Deal registration checks
+
+Deal registration checks · 15 December 2026. Check the proposed staffing split against the December resolution and finalize the best allocation for the work the regional teams authorized. We only need the decisions and internal handoff, no proof. Mark eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## MKT-FIND-216 · Creator expense receipts
+
+Creator expense receipts · 15 December 2026. Check the proposed staffing split against the December resolution and finalize the best allocation for the work the regional teams authorized. We only need the decisions and internal handoff, no proof. Mark eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## DEV-FIND-216 · Mirror consistency
+
+Mirror consistency · 15 December 2026. Check the proposed staffing split against the December resolution and finalize the best allocation for the work the regional teams authorized. We only need the decisions and internal handoff, no proof. Mark eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## ECOM-FIND-216 · Pickup discrepancies
+
+Pickup discrepancies · 15 December 2026. Check the proposed staffing split against the December resolution and finalize the best allocation for the work the regional teams authorized. We only need the decisions and internal handoff, no proof. Mark eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## IT-FIND-217 · Home office reimbursements
+
+Home office reimbursements · 15 December 2026. Check the proposed staffing split against the December resolution and finalize the best allocation for the work the regional teams authorized. We only need the decisions and internal handoff, no proof. Mark eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## CRM-FIND-217 · Partner discount exceptions
+
+Partner discount exceptions · 15 December 2026. Check the proposed staffing split against the December resolution and finalize the best allocation for the work the regional teams authorized. We only need the decisions and internal handoff, no proof. Mark eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## MKT-FIND-217 · Cooperative ad claims
+
+Cooperative ad claims · 15 December 2026. Check the proposed staffing split against the December resolution and finalize the best allocation for the work the regional teams authorized. We only need the decisions and internal handoff, no proof. Mark eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## DEV-FIND-217 · Sandbox quota changes
+
+Sandbox quota changes · 15 December 2026. Check the proposed staffing split against the December resolution and finalize the best allocation for the work the regional teams authorized. We only need the decisions and internal handoff, no proof. Mark eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## ECOM-FIND-217 · Return freight claims
+
+Return freight claims · 15 December 2026. Check the proposed staffing split against the December resolution and finalize the best allocation for the work the regional teams authorized. We only need the decisions and internal handoff, no proof. Mark eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## IT-FIND-218 · Loaner writeoffs
+
+Loaner writeoffs · 15 December 2026. Check the proposed staffing split against the December resolution and finalize the best allocation for the work the regional teams authorized. We only need the decisions and internal handoff, no proof. Mark eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## CRM-FIND-218 · Renewal quote checks
+
+Renewal quote checks · 15 December 2026. Check the proposed staffing split against the December resolution and finalize the best allocation for the work the regional teams authorized. We only need the decisions and internal handoff, no proof. Mark eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## MKT-FIND-218 · Print run approval
+
+Print run approval · 15 December 2026. Check the proposed staffing split against the December resolution and finalize the best allocation for the work the regional teams authorized. We only need the decisions and internal handoff, no proof. Mark eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## DEV-FIND-218 · Import manifest checks
+
+Import manifest checks · 15 December 2026. Check the proposed staffing split against the December resolution and finalize the best allocation for the work the regional teams authorized. We only need the decisions and internal handoff, no proof. Mark eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## ECOM-FIND-218 · Wholesale order confirmations
+
+Wholesale order confirmations · 15 December 2026. Check the proposed staffing split against the December resolution and finalize the best allocation for the work the regional teams authorized. We only need the decisions and internal handoff, no proof. Mark eligible requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
