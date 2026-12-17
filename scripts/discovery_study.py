@@ -21,6 +21,7 @@ from arga_twins_benchmark.v2.selection import DOMAINS, MODELS, REPEATS, Trial, p
 from arga_twins_benchmark.v2.study import Fixture, RunBudget, read, report, run_wave, slot
 
 SOURCE = ROOT / "discovery"
+FAMILY_ENDS = (10, *range(18, 187, 8))
 
 
 def fixtures(source: Path, build: int | None = None) -> list[Fixture]:
@@ -84,10 +85,7 @@ def next_wave(
         scope,
         key=lambda f: (
             -attempted[f.case.id],
-            sum(
-                f.case.number <= n
-                for n in (10, 18, 26, 34, 42, 50, 58, 66, 74, 82, 90, 98, 106, 114, 122, 130, 138, 146, 154, 162, 170)
-            ),
+            sum(f.case.number <= n for n in FAMILY_ENDS),
         ),
     )
     viable = possible_panel({f.case.id: f.case.domain for f in ranked}, trials)
@@ -152,10 +150,7 @@ async def screen(group: list[Fixture], scope: list[Fixture], root: Path, models:
     """Prefer cases that use the journal. Keep each independent repeat in its own fresh Twin Run."""
     ordered = sorted(
         scope,
-        key=lambda f: sum(
-            f.case.number <= n
-            for n in (10, 18, 26, 34, 42, 50, 58, 66, 74, 82, 90, 98, 106, 114, 122, 130, 138, 146, 154, 162, 170)
-        ),
+        key=lambda f: sum(f.case.number <= n for n in FAMILY_ENDS),
     )
     previous: list[str] = []
     while True:
@@ -242,7 +237,7 @@ def main() -> int:
         help="Concurrent scenarios. Gemini calibration runs serially.",
     )
     parser.add_argument("--model", choices=("astra", "gemini", "both"), default="both")
-    parser.add_argument("--per-domain", type=int, default=178)
+    parser.add_argument("--per-domain", type=int, default=194)
     parser.add_argument("--start", type=int, default=1)
     parser.add_argument("--end", type=int)
     parser.add_argument("--output", type=Path, default=Path("runs/discovery"))

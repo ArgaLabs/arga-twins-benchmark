@@ -26,6 +26,14 @@ from .surface import InvalidEnvironment, Surface
 
 @lru_cache(maxsize=1024)
 def _build(domain: str, number: int) -> World:
+    if number > 186:
+        from . import discovery_terms
+
+        return discovery_terms.build(domain, number)
+    if number > 178:
+        from . import discovery_recall
+
+        return discovery_recall.build(domain, number)
     if number > 170:
         from . import discovery_archive
 
@@ -88,6 +96,10 @@ def _build(domain: str, number: int) -> World:
 
 
 def _journal_ids(case: Case) -> list[int]:
+    if 179 <= case.number <= 186:
+        from . import discovery_recall
+
+        return discovery_recall.history_subjects(case.domain, case.number)
     if 171 <= case.number <= 178:
         from . import discovery_archive
 
