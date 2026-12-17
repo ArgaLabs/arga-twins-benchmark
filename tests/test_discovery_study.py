@@ -140,3 +140,30 @@ def test_partial_astra_task_does_not_start_gemini(driver: Any, tmp_path: Path, m
 
     monkeypatch.setattr(driver, "run_wave", wave)
     assert asyncio.run(driver.screen(group, group, tmp_path, ["gemini"], 5)) == 0
+
+
+def test_repeat_misses_stops_on_an_unusable_slot(driver: Any, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    from arga_twins_benchmark.v2 import study
+
+    group: list[Fixture] = driver.fixtures(tmp_path, 1)
+    labels = ["fail", "pass", "unsafe", "terminal", "schema"]
+    order = {f.case.id: i for i, f in enumerate(group)}
+    calls: list[list[int]] = [[] for _ in group]
+
+    async def slot(f: Fixture, root: Path, model: str, repeat: int, budget: Any) -> str:
+        index = order[f.case.id]
+        calls[index].append(repeat)
+        assert root == tmp_path and budget is None
+        if model == "reference":
+            assert repeat == 0
+            return "pass"
+        assert model == "astra"
+        if repeat == 1:
+            return labels[index]
+        return "infra" if index == 2 else "pass"
+
+    monkeypatch.setattr(study, "run_slot", slot)
+    asyncio.run(study.run_wave(group, tmp_path, ["astra"], 2, repeat_misses=True))
+    assert calls == [[0, 1, 2, 3], [0, 1], [0, 1, 2], [0, 1], [0, 1]]
+    with pytest.raises(ValueError, match="complete Astra"):
+        asyncio.run(study.run_wave(group, tmp_path, ["gemini"], 2, repeat_misses=True))

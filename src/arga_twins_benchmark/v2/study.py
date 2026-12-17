@@ -523,7 +523,11 @@ async def run_wave(
     workers: int,
     repeats: tuple[int, ...] = REPEATS,
     budget: RunBudget | None = None,
+    *,
+    repeat_misses: bool = False,
 ) -> None:
+    if repeat_misses and (models != ["astra"] or repeats != REPEATS):
+        raise ValueError("Repeating pilot misses requires the complete Astra schedule")
     if "astra" in models:
         requested = astra_transport()
         for artifact in root.glob("*/astra-*/[12]/result.json"):
@@ -543,6 +547,8 @@ async def run_wave(
             for repeat in repeats:
                 for model in models:
                     status = await run_slot(f, root, model, repeat, budget)
+                    if repeat_misses and repeat == 1 and status == "pass":
+                        return
                     if status not in VALID:
                         print(f.case.id, model, repeat, "unscored", status, flush=True)
                         return

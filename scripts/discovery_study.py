@@ -220,6 +220,17 @@ async def run(args: argparse.Namespace) -> int:
         return await calibrate(group, scope, root, models, args.workers, args.max_new_runs)
     if args.action == "reference":
         await run_wave(scope, root, [], args.workers, ())
+    elif args.action == "pilot" and args.repeat_misses:
+        # Sample every family before moving on to the next variant.
+        ordered = sorted(
+            scope,
+            key=lambda f: (
+                f.case.number - max((n for n in FAMILY_ENDS if n < f.case.number), default=0),
+                DOMAINS.index(f.case.domain),
+                f.case.number,
+            ),
+        )
+        await run_wave(ordered, root, models, args.workers, repeat_misses=True)
     elif args.action == "pilot":
         await run_wave(scope, root, models, args.workers, (1,))
     else:
@@ -244,7 +255,14 @@ def main() -> int:
     parser.add_argument(
         "--max-new-runs", type=int, help="Limit new calibration runs, including references and retries."
     )
+    parser.add_argument(
+        "--repeat-misses",
+        action="store_true",
+        help="On an Astra pilot, run repeats two and three after a first-repeat business miss.",
+    )
     args = parser.parse_args()
+    if args.repeat_misses and (args.action != "pilot" or args.model != "astra"):
+        parser.error("--repeat-misses requires pilot --model astra")
     if args.max_new_runs is not None and (args.action != "calibrate" or args.max_new_runs < 0):
         parser.error("--max-new-runs requires calibrate and a nonnegative limit")
     if args.end is None:
