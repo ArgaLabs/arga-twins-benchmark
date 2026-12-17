@@ -28,6 +28,7 @@ PROFILES = {"astra": ASTRA, "gemini": NEON, "reference": "reference"}
 TERMINAL = {"refused", "timed_out", "tool_limit_exceeded", "incomplete"}
 VALID = {"pass", "fail", "unsafe"}
 PROTOCOL = "argabench-v2-study/1"
+NEON_CONCURRENCY = 3
 
 
 def read(path: Path) -> dict[str, Any]:
@@ -202,13 +203,12 @@ def adjudicated_outcome(row: dict[str, Any]) -> str:
 
 
 @asynccontextmanager
-async def seed_permit(root: Path, limit: int = 8) -> AsyncGenerator[None]:
-    """Bound simultaneous heavy resets across all drivers sharing a study."""
+async def _permit(permits: Path, limit: int) -> AsyncGenerator[None]:
+    """A file lock releases on cancellation, process exit or normal completion."""
     import fcntl
 
     if limit < 1:
-        raise ValueError("Seed limit must be positive")
-    permits = root / ".seed-slots"
+        raise ValueError("Concurrency limit must be positive")
     permits.mkdir(parents=True, exist_ok=True)
     while True:
         for index in range(limit):
@@ -220,6 +220,13 @@ async def seed_permit(root: Path, limit: int = 8) -> AsyncGenerator[None]:
                 yield
                 return
         await asyncio.sleep(1)
+
+
+@asynccontextmanager
+async def seed_permit(root: Path, limit: int = 8) -> AsyncGenerator[None]:
+    """Bound simultaneous heavy resets across all drivers sharing a study."""
+    async with _permit(root / ".seed-slots", limit):
+        yield
 
 
 async def attempt(f: Fixture, folder: Path, model: str, repeat: int, number: int) -> dict[str, Any]:
@@ -447,7 +454,12 @@ async def run_slot(f: Fixture, root: Path, model: str, repeat: int, budget: RunB
         if not folder.exists():
             if budget is not None and not budget.reserve():
                 return "paused"
-            await attempt(f, folder, model, repeat, number)
+            if model == "gemini" and f.case.discovery:
+                # Wait before provisioning. Slow inference must not hold a seed permit.
+                async with _permit(root / ".neon-slots", NEON_CONCURRENCY):
+                    await attempt(f, folder, model, repeat, number)
+            else:
+                await attempt(f, folder, model, repeat, number)
         row = audited(f, folder, model, repeat, number)
         if row["grade"]["outcome"] != "terminal" or model == "reference":
             break

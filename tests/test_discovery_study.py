@@ -167,3 +167,52 @@ def test_repeat_misses_stops_on_an_unusable_slot(driver: Any, tmp_path: Path, mo
     assert calls == [[0, 1, 2, 3], [0, 1], [0, 1, 2], [0, 1], [0, 1]]
     with pytest.raises(ValueError, match="complete Astra"):
         asyncio.run(study.run_wave(group, tmp_path, ["gemini"], 2, repeat_misses=True))
+
+
+def test_neon_permit_precedes_twin_creation_and_covers_retries(
+    driver: Any, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from arga_twins_benchmark.v2 import study
+
+    group: list[Fixture] = driver.fixtures(tmp_path, 1)
+    active = peak = 0
+    attempts: list[int] = []
+
+    async def fake(f: Fixture, folder: Path, model: str, repeat: int, number: int) -> None:
+        nonlocal active, peak
+        assert model == "gemini"
+        active += 1
+        peak = max(peak, active)
+        attempts.append(number)
+        await asyncio.sleep(0.01)
+        active -= 1
+
+    def result(f: Fixture, folder: Path, model: str, repeat: int, number: int) -> dict[str, Any]:
+        return {"grade": {"outcome": "terminal" if number == 1 else "pass"}}
+
+    async def work() -> list[str]:
+        return await asyncio.gather(*(study.run_slot(f, tmp_path, "gemini", 1) for f in group))
+
+    monkeypatch.setattr(study, "attempt", fake)
+    monkeypatch.setattr(study, "audited", result)
+    assert asyncio.run(work()) == ["pass"] * len(group)
+    assert peak == study.NEON_CONCURRENCY < len(group)
+    assert attempts.count(1) == attempts.count(2) == len(group)
+
+
+def test_neon_screen_bounds_parallelism(driver: Any, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    from arga_twins_benchmark.v2.selection import Trial
+
+    group: list[Fixture] = driver.fixtures(tmp_path, 1)
+    cases = {f.case.id: f.case.domain for f in group}
+    summary = select(cases, [Trial(k, "astra", r, "unsafe", f"{k}/{r}") for k in cases for r in (1, 2, 3)])
+    summary["references"] = cases
+    monkeypatch.setattr(driver, "report", Mock(return_value=summary))
+
+    async def wave(work: list[Fixture], root: Path, models: list[str], workers: int, repeats: tuple[int, ...]) -> None:
+        assert workers == driver.NEON_CONCURRENCY
+        assert work == group[:workers] and models == ["gemini"] and repeats == (1, 2, 3)
+        summary["complete"] = True
+
+    monkeypatch.setattr(driver, "run_wave", wave)
+    assert asyncio.run(driver.screen(group, group, tmp_path, ["gemini"], 5)) == 0

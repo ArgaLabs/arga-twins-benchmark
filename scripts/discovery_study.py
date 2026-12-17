@@ -18,7 +18,7 @@ from arga_twins_benchmark.v2.cases import ROOT, scenario
 from arga_twins_benchmark.v2.discovery import make_discovery
 from arga_twins_benchmark.v2.discovery_snapshot import snapshot
 from arga_twins_benchmark.v2.selection import DOMAINS, MODELS, REPEATS, Trial, possible_panel
-from arga_twins_benchmark.v2.study import Fixture, RunBudget, read, report, run_wave, slot
+from arga_twins_benchmark.v2.study import NEON_CONCURRENCY, Fixture, RunBudget, read, report, run_wave, slot
 
 SOURCE = ROOT / "discovery"
 FAMILY_ENDS = (10, *range(18, 259, 8))
@@ -167,7 +167,8 @@ async def screen(group: list[Fixture], scope: list[Fixture], root: Path, models:
                 if t["model"] == "astra" and t["outcome"] in {"pass", "fail", "unsafe"}
             )
             candidates = [f for f in ordered if measured[f.case.id] == len(REPEATS)]
-        work = pending(candidates, root, models, summary)[: 1 if "gemini" in models else workers]
+        width = min(workers, NEON_CONCURRENCY) if "gemini" in models else workers
+        work = pending(candidates, root, models, summary)[:width]
         if not work:
             print("Awaiting the other profile or additional candidates.", flush=True)
             return 2
@@ -185,7 +186,7 @@ async def screen(group: list[Fixture], scope: list[Fixture], root: Path, models:
                 await asyncio.to_thread(fcntl.flock, lock, fcntl.LOCK_EX)
                 await run_wave(missing, root, [], workers, ())
         if "gemini" in models:
-            await run_wave(work, root, models, 1, REPEATS)
+            await run_wave(work, root, models, min(width, len(work)), REPEATS)
             for model in models:
                 check_availability(work, root, model, REPEATS)
             continue
