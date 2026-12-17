@@ -43,12 +43,18 @@ def test_both_attempts_require_verified_limits(n: int) -> None:
     assert a["grade"] == b["grade"] == {"outcome": "terminal"}
     inv = (a if n == 1 else b)["invocation"]
     inv.update(status="timed_out", reason="timeout", latency_ms=1_800_012)
+    assert study.slot_outcome(a, b) == "terminal"
+    last = {"finish_reason": "TIMEOUT", "retries": 0, "rate_limits": 0, "transport_errors": 0}
+    inv["turn_usage"] = [last]
     assert study.slot_outcome(a, b) == "exhausted"
     for change in (
         {"reported": None},
         {"requested": "other"},
         {"tool_error": True},
-        {"turn_usage": [{"tool_timed_out": True}]},
+        {"turn_usage": [{**last, "tool_timed_out": True}]},
+        {"turn_usage": [{**last, "rate_limits": 1}]},
+        {"turn_usage": [{**last, "transport_errors": 1}]},
+        {"turn_usage": [{**last, "retries": 1}]},
         {"status": "refused"},
         {"reason": "http_429"},
         {"over_limit": True},

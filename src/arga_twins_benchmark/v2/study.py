@@ -238,10 +238,16 @@ def slot_outcome(first: dict[str, Any], row: dict[str, Any]) -> str:
         return outcome
     for record in (first, row):
         meta = record["invocation"]
+        turns = meta.get("turn_usage", ())
+        # Older receipts cannot distinguish a long model turn from a
+        # timeout in HTTP retry backoff. Fail closed without that evidence.
+        last: dict[str, Any] = turns[-1] if turns else {}
         stopped = (
             (meta["status"], meta.get("reason")) == ("incomplete", "MAX_TOKENS")
             or (meta["status"], meta.get("reason")) == ("timed_out", "timeout")
             and meta.get("latency_ms", 0) >= 1_800_000
+            and last.get("finish_reason") == "TIMEOUT"
+            and last.get("rate_limits") == last.get("transport_errors") == last.get("retries") == 0
         )
         if (
             not stopped
