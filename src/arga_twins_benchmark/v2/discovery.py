@@ -26,6 +26,10 @@ from .surface import InvalidEnvironment, Surface
 
 @lru_cache(maxsize=2048)
 def _build(domain: str, number: int) -> World:
+    if number > 242:
+        from . import discovery_allocations
+
+        return discovery_allocations.build(domain, number)
     if number > 234:
         from . import discovery_insurance
 
@@ -146,6 +150,10 @@ def _journal_ids(case: Case) -> list[int]:
 
 
 def _history_windows(case: Case) -> tuple[tuple[str, str], ...]:
+    if 243 <= case.number <= 266:
+        from .discovery_allocations import period_start
+
+        return ((period_start(case.number), HISTORY_END),)
     if 171 <= case.number <= 178:
         from .discovery_archive import WINDOWS
 

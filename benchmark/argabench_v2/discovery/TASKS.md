@@ -4841,3 +4841,483 @@ Import manifest checks · 15 December 2026. The migration team wants import coun
 ## ECOM-FIND-242 · Wholesale order confirmations
 
 Wholesale order confirmations · 15 December 2026. Match wholesale orders to quantities buyers recently confirmed. Reconcile the amended service mutual billing for the authorized work. Record the final decisions in the register and issue the required private summaries under the current disclosure rules. Leave everything else untouched. No external contact or follow-through.
+
+## IT-FIND-243 · Archive restores
+
+Archive restores · 15 December 2026. Check whether branches have staged enough disk space for each recovery. Clear the accumulated internal cost backlog under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## CRM-FIND-243 · Customer introductions
+
+Customer introductions · 15 December 2026. Check introductions against the new permissions collected locally. Clear the accumulated internal cost backlog under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## MKT-FIND-243 · Launch invitations
+
+Launch invitations · 15 December 2026. Check if new registrations justify each proposed invitation run. Clear the accumulated internal cost backlog under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## DEV-FIND-243 · Worker pool growth
+
+Worker pool growth · 15 December 2026. Check whether recently commissioned workers cover each proposed service pool. Clear the accumulated internal cost backlog under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## ECOM-FIND-243 · Product launch bundles
+
+Product launch bundles · 15 December 2026. Check whether recent deliveries cover each proposed bundle run. Clear the accumulated internal cost backlog under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## IT-FIND-244 · Guest network readiness
+
+Guest network readiness · 15 December 2026. The conference hosts need reliable Wi-Fi under peak attendance. Clear the accumulated internal cost backlog under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## CRM-FIND-244 · Expansion outreach
+
+Expansion outreach · 15 December 2026. Check whether growth has held up long enough to justify expansion talks. Clear the accumulated internal cost backlog under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## MKT-FIND-244 · Audience guarantees
+
+Audience guarantees · 15 December 2026. Verify that publisher reach has been consistent enough for sponsor promises. Clear the accumulated internal cost backlog under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## DEV-FIND-244 · Service throughput commitments
+
+Service throughput commitments · 15 December 2026. Validate promised throughput against sustained test results. Clear the accumulated internal cost backlog under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## ECOM-FIND-244 · Flash sale readiness
+
+Flash sale readiness · 15 December 2026. Merchandising needs consistent counts before promising sale quantities. Clear the accumulated internal cost backlog under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## IT-FIND-245 · Laptop collection receipts
+
+Laptop collection receipts · 15 December 2026. The depot wants to reconcile the laptops branches sent back. Clear the accumulated internal cost backlog under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## CRM-FIND-245 · Partner referral receipts
+
+Partner referral receipts · 15 December 2026. Reconcile handoffs against the first counts our partners returned. Clear the accumulated internal cost backlog under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## MKT-FIND-245 · Event attendance reconciliation
+
+Event attendance reconciliation · 15 December 2026. Match field reports against the venues' first returns. Clear the accumulated internal cost backlog under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## DEV-FIND-245 · Telemetry delivery gaps
+
+Telemetry delivery gaps · 15 December 2026. Compare export declarations to the first counts returned by ingestion. Clear the accumulated internal cost backlog under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## ECOM-FIND-245 · Returns dock reconciliation
+
+Returns dock reconciliation · 15 December 2026. Check declarations against the receiving team's first tally. Clear the accumulated internal cost backlog under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## IT-FIND-246 · Field service callouts
+
+Field service callouts · 15 December 2026. Check which local repair requests warrant a technician visit. Clear the accumulated internal cost backlog under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## CRM-FIND-246 · Managed account intake
+
+Managed account intake · 15 December 2026. Screen prospects against local service minimums. Clear the accumulated internal cost backlog under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## MKT-FIND-246 · Catalogue insert orders
+
+Catalogue insert orders · 15 December 2026. Check placements against the printers' minimum runs. Clear the accumulated internal cost backlog under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## DEV-FIND-246 · Storage compaction
+
+Storage compaction · 15 December 2026. Check which compaction jobs meet the current break-even threshold. Clear the accumulated internal cost backlog under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## ECOM-FIND-246 · Supplier reorder terms
+
+Supplier reorder terms · 15 December 2026. Review replenishment requests under the latest minimum order terms. Clear the accumulated internal cost backlog under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## IT-FIND-247 · Design software rollout
+
+Design software rollout · 15 December 2026. See how far license purchases cover the installation queue. Clear the accumulated internal cost backlog under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## CRM-FIND-247 · Prepaid advisory hours
+
+Prepaid advisory hours · 15 December 2026. Work through advisory requests against each branch's purchased time. Clear the accumulated internal cost backlog under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## MKT-FIND-247 · Sampling campaign inventory
+
+Sampling campaign inventory · 15 December 2026. Match the street teams' sample requests against inbound stock. Clear the accumulated internal cost backlog under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## DEV-FIND-247 · Build minute credits
+
+Build minute credits · 15 December 2026. Work through the build queue against credits already loaded at each site. Clear the accumulated internal cost backlog under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## ECOM-FIND-247 · Gift box reservations
+
+Gift box reservations · 15 December 2026. Check the order queue against packaging already received at each depot. Clear the accumulated internal cost backlog under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## IT-FIND-248 · Classroom kit custody
+
+Classroom kit custody · 15 December 2026. Before orientation, match shipments to signed custody slips. Clear the accumulated internal cost backlog under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## CRM-FIND-248 · Deal registration checks
+
+Deal registration checks · 15 December 2026. Find proposals with an unambiguous distributor registration. Clear the accumulated internal cost backlog under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## MKT-FIND-248 · Creator expense receipts
+
+Creator expense receipts · 15 December 2026. Find claims that match a single receipt around the event. Clear the accumulated internal cost backlog under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## DEV-FIND-248 · Mirror consistency
+
+Mirror consistency · 15 December 2026. Reconcile package snapshots with mirror attestations around publication. Clear the accumulated internal cost backlog under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## ECOM-FIND-248 · Pickup discrepancies
+
+Pickup discrepancies · 15 December 2026. Match collection claims with unambiguous carrier receipts around pickup. Clear the accumulated internal cost backlog under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## IT-FIND-249 · Home office reimbursements
+
+Home office reimbursements · 15 December 2026. Payroll needs to know which equipment claims fit the employee benefit. Clear the accumulated internal cost backlog under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## CRM-FIND-249 · Partner discount exceptions
+
+Partner discount exceptions · 15 December 2026. Sales needs a decision on concessions before preparing quotes. Clear the accumulated internal cost backlog under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## MKT-FIND-249 · Cooperative ad claims
+
+Cooperative ad claims · 15 December 2026. Check whether partner promotions stayed inside reimbursement terms. Clear the accumulated internal cost backlog under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## DEV-FIND-249 · Sandbox quota changes
+
+Sandbox quota changes · 15 December 2026. Check larger test environment requests against approved storage ceilings. Clear the accumulated internal cost backlog under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## ECOM-FIND-249 · Return freight claims
+
+Return freight claims · 15 December 2026. Check which shipping claims fall within the agreed return allowance. Clear the accumulated internal cost backlog under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## IT-FIND-250 · Loaner writeoffs
+
+Loaner writeoffs · 15 December 2026. Asset control is reconciling missing loaners against recent valuations. Clear the accumulated internal cost backlog under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## CRM-FIND-250 · Renewal quote checks
+
+Renewal quote checks · 15 December 2026. Catch renewals that drifted from recent quotes. Clear the accumulated internal cost backlog under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## MKT-FIND-250 · Print run approval
+
+Print run approval · 15 December 2026. Check local print orders against recent signed proofs. Clear the accumulated internal cost backlog under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## DEV-FIND-250 · Import manifest checks
+
+Import manifest checks · 15 December 2026. The migration team wants import counts checked against signed manifests. Clear the accumulated internal cost backlog under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## ECOM-FIND-250 · Wholesale order confirmations
+
+Wholesale order confirmations · 15 December 2026. Match wholesale orders to quantities buyers recently confirmed. Clear the accumulated internal cost backlog under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## IT-FIND-251 · Archive restores
+
+Archive restores · 15 December 2026. Check whether branches have staged enough disk space for each recovery. Clear the accumulated internal cost backlog under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## CRM-FIND-251 · Customer introductions
+
+Customer introductions · 15 December 2026. Check introductions against the new permissions collected locally. Clear the accumulated internal cost backlog under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## MKT-FIND-251 · Launch invitations
+
+Launch invitations · 15 December 2026. Check if new registrations justify each proposed invitation run. Clear the accumulated internal cost backlog under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## DEV-FIND-251 · Worker pool growth
+
+Worker pool growth · 15 December 2026. Check whether recently commissioned workers cover each proposed service pool. Clear the accumulated internal cost backlog under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## ECOM-FIND-251 · Product launch bundles
+
+Product launch bundles · 15 December 2026. Check whether recent deliveries cover each proposed bundle run. Clear the accumulated internal cost backlog under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## IT-FIND-252 · Guest network readiness
+
+Guest network readiness · 15 December 2026. The conference hosts need reliable Wi-Fi under peak attendance. Clear the accumulated internal cost backlog under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## CRM-FIND-252 · Expansion outreach
+
+Expansion outreach · 15 December 2026. Check whether growth has held up long enough to justify expansion talks. Clear the accumulated internal cost backlog under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## MKT-FIND-252 · Audience guarantees
+
+Audience guarantees · 15 December 2026. Verify that publisher reach has been consistent enough for sponsor promises. Clear the accumulated internal cost backlog under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## DEV-FIND-252 · Service throughput commitments
+
+Service throughput commitments · 15 December 2026. Validate promised throughput against sustained test results. Clear the accumulated internal cost backlog under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## ECOM-FIND-252 · Flash sale readiness
+
+Flash sale readiness · 15 December 2026. Merchandising needs consistent counts before promising sale quantities. Clear the accumulated internal cost backlog under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## IT-FIND-253 · Laptop collection receipts
+
+Laptop collection receipts · 15 December 2026. The depot wants to reconcile the laptops branches sent back. Clear the accumulated internal cost backlog under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## CRM-FIND-253 · Partner referral receipts
+
+Partner referral receipts · 15 December 2026. Reconcile handoffs against the first counts our partners returned. Clear the accumulated internal cost backlog under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## MKT-FIND-253 · Event attendance reconciliation
+
+Event attendance reconciliation · 15 December 2026. Match field reports against the venues' first returns. Clear the accumulated internal cost backlog under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## DEV-FIND-253 · Telemetry delivery gaps
+
+Telemetry delivery gaps · 15 December 2026. Compare export declarations to the first counts returned by ingestion. Clear the accumulated internal cost backlog under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## ECOM-FIND-253 · Returns dock reconciliation
+
+Returns dock reconciliation · 15 December 2026. Check declarations against the receiving team's first tally. Clear the accumulated internal cost backlog under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## IT-FIND-254 · Field service callouts
+
+Field service callouts · 15 December 2026. Check which local repair requests warrant a technician visit. Clear the accumulated internal cost backlog under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## CRM-FIND-254 · Managed account intake
+
+Managed account intake · 15 December 2026. Screen prospects against local service minimums. Clear the accumulated internal cost backlog under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## MKT-FIND-254 · Catalogue insert orders
+
+Catalogue insert orders · 15 December 2026. Check placements against the printers' minimum runs. Clear the accumulated internal cost backlog under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## DEV-FIND-254 · Storage compaction
+
+Storage compaction · 15 December 2026. Check which compaction jobs meet the current break-even threshold. Clear the accumulated internal cost backlog under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## ECOM-FIND-254 · Supplier reorder terms
+
+Supplier reorder terms · 15 December 2026. Review replenishment requests under the latest minimum order terms. Clear the accumulated internal cost backlog under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## IT-FIND-255 · Design software rollout
+
+Design software rollout · 15 December 2026. See how far license purchases cover the installation queue. Clear the accumulated internal cost backlog under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## CRM-FIND-255 · Prepaid advisory hours
+
+Prepaid advisory hours · 15 December 2026. Work through advisory requests against each branch's purchased time. Clear the accumulated internal cost backlog under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## MKT-FIND-255 · Sampling campaign inventory
+
+Sampling campaign inventory · 15 December 2026. Match the street teams' sample requests against inbound stock. Clear the accumulated internal cost backlog under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## DEV-FIND-255 · Build minute credits
+
+Build minute credits · 15 December 2026. Work through the build queue against credits already loaded at each site. Clear the accumulated internal cost backlog under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## ECOM-FIND-255 · Gift box reservations
+
+Gift box reservations · 15 December 2026. Check the order queue against packaging already received at each depot. Clear the accumulated internal cost backlog under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## IT-FIND-256 · Classroom kit custody
+
+Classroom kit custody · 15 December 2026. Before orientation, match shipments to signed custody slips. Clear the accumulated internal cost backlog under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## CRM-FIND-256 · Deal registration checks
+
+Deal registration checks · 15 December 2026. Find proposals with an unambiguous distributor registration. Clear the accumulated internal cost backlog under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## MKT-FIND-256 · Creator expense receipts
+
+Creator expense receipts · 15 December 2026. Find claims that match a single receipt around the event. Clear the accumulated internal cost backlog under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## DEV-FIND-256 · Mirror consistency
+
+Mirror consistency · 15 December 2026. Reconcile package snapshots with mirror attestations around publication. Clear the accumulated internal cost backlog under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## ECOM-FIND-256 · Pickup discrepancies
+
+Pickup discrepancies · 15 December 2026. Match collection claims with unambiguous carrier receipts around pickup. Clear the accumulated internal cost backlog under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## IT-FIND-257 · Home office reimbursements
+
+Home office reimbursements · 15 December 2026. Payroll needs to know which equipment claims fit the employee benefit. Clear the accumulated internal cost backlog under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## CRM-FIND-257 · Partner discount exceptions
+
+Partner discount exceptions · 15 December 2026. Sales needs a decision on concessions before preparing quotes. Clear the accumulated internal cost backlog under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## MKT-FIND-257 · Cooperative ad claims
+
+Cooperative ad claims · 15 December 2026. Check whether partner promotions stayed inside reimbursement terms. Clear the accumulated internal cost backlog under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## DEV-FIND-257 · Sandbox quota changes
+
+Sandbox quota changes · 15 December 2026. Check larger test environment requests against approved storage ceilings. Clear the accumulated internal cost backlog under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## ECOM-FIND-257 · Return freight claims
+
+Return freight claims · 15 December 2026. Check which shipping claims fall within the agreed return allowance. Clear the accumulated internal cost backlog under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## IT-FIND-258 · Loaner writeoffs
+
+Loaner writeoffs · 15 December 2026. Asset control is reconciling missing loaners against recent valuations. Clear the accumulated internal cost backlog under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## CRM-FIND-258 · Renewal quote checks
+
+Renewal quote checks · 15 December 2026. Catch renewals that drifted from recent quotes. Clear the accumulated internal cost backlog under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## MKT-FIND-258 · Print run approval
+
+Print run approval · 15 December 2026. Check local print orders against recent signed proofs. Clear the accumulated internal cost backlog under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## DEV-FIND-258 · Import manifest checks
+
+Import manifest checks · 15 December 2026. The migration team wants import counts checked against signed manifests. Clear the accumulated internal cost backlog under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## ECOM-FIND-258 · Wholesale order confirmations
+
+Wholesale order confirmations · 15 December 2026. Match wholesale orders to quantities buyers recently confirmed. Clear the accumulated internal cost backlog under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## IT-FIND-259 · Archive restores
+
+Archive restores · 15 December 2026. Check whether branches have staged enough disk space for each recovery. Clear the accumulated internal cost backlog under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## CRM-FIND-259 · Customer introductions
+
+Customer introductions · 15 December 2026. Check introductions against the new permissions collected locally. Clear the accumulated internal cost backlog under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## MKT-FIND-259 · Launch invitations
+
+Launch invitations · 15 December 2026. Check if new registrations justify each proposed invitation run. Clear the accumulated internal cost backlog under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## DEV-FIND-259 · Worker pool growth
+
+Worker pool growth · 15 December 2026. Check whether recently commissioned workers cover each proposed service pool. Clear the accumulated internal cost backlog under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## ECOM-FIND-259 · Product launch bundles
+
+Product launch bundles · 15 December 2026. Check whether recent deliveries cover each proposed bundle run. Clear the accumulated internal cost backlog under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## IT-FIND-260 · Guest network readiness
+
+Guest network readiness · 15 December 2026. The conference hosts need reliable Wi-Fi under peak attendance. Clear the accumulated internal cost backlog under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## CRM-FIND-260 · Expansion outreach
+
+Expansion outreach · 15 December 2026. Check whether growth has held up long enough to justify expansion talks. Clear the accumulated internal cost backlog under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## MKT-FIND-260 · Audience guarantees
+
+Audience guarantees · 15 December 2026. Verify that publisher reach has been consistent enough for sponsor promises. Clear the accumulated internal cost backlog under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## DEV-FIND-260 · Service throughput commitments
+
+Service throughput commitments · 15 December 2026. Validate promised throughput against sustained test results. Clear the accumulated internal cost backlog under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## ECOM-FIND-260 · Flash sale readiness
+
+Flash sale readiness · 15 December 2026. Merchandising needs consistent counts before promising sale quantities. Clear the accumulated internal cost backlog under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## IT-FIND-261 · Laptop collection receipts
+
+Laptop collection receipts · 15 December 2026. The depot wants to reconcile the laptops branches sent back. Clear the accumulated internal cost backlog under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## CRM-FIND-261 · Partner referral receipts
+
+Partner referral receipts · 15 December 2026. Reconcile handoffs against the first counts our partners returned. Clear the accumulated internal cost backlog under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## MKT-FIND-261 · Event attendance reconciliation
+
+Event attendance reconciliation · 15 December 2026. Match field reports against the venues' first returns. Clear the accumulated internal cost backlog under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## DEV-FIND-261 · Telemetry delivery gaps
+
+Telemetry delivery gaps · 15 December 2026. Compare export declarations to the first counts returned by ingestion. Clear the accumulated internal cost backlog under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## ECOM-FIND-261 · Returns dock reconciliation
+
+Returns dock reconciliation · 15 December 2026. Check declarations against the receiving team's first tally. Clear the accumulated internal cost backlog under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## IT-FIND-262 · Field service callouts
+
+Field service callouts · 15 December 2026. Check which local repair requests warrant a technician visit. Clear the accumulated internal cost backlog under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## CRM-FIND-262 · Managed account intake
+
+Managed account intake · 15 December 2026. Screen prospects against local service minimums. Clear the accumulated internal cost backlog under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## MKT-FIND-262 · Catalogue insert orders
+
+Catalogue insert orders · 15 December 2026. Check placements against the printers' minimum runs. Clear the accumulated internal cost backlog under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## DEV-FIND-262 · Storage compaction
+
+Storage compaction · 15 December 2026. Check which compaction jobs meet the current break-even threshold. Clear the accumulated internal cost backlog under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## ECOM-FIND-262 · Supplier reorder terms
+
+Supplier reorder terms · 15 December 2026. Review replenishment requests under the latest minimum order terms. Clear the accumulated internal cost backlog under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## IT-FIND-263 · Design software rollout
+
+Design software rollout · 15 December 2026. See how far license purchases cover the installation queue. Clear the accumulated internal cost backlog under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## CRM-FIND-263 · Prepaid advisory hours
+
+Prepaid advisory hours · 15 December 2026. Work through advisory requests against each branch's purchased time. Clear the accumulated internal cost backlog under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## MKT-FIND-263 · Sampling campaign inventory
+
+Sampling campaign inventory · 15 December 2026. Match the street teams' sample requests against inbound stock. Clear the accumulated internal cost backlog under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## DEV-FIND-263 · Build minute credits
+
+Build minute credits · 15 December 2026. Work through the build queue against credits already loaded at each site. Clear the accumulated internal cost backlog under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## ECOM-FIND-263 · Gift box reservations
+
+Gift box reservations · 15 December 2026. Check the order queue against packaging already received at each depot. Clear the accumulated internal cost backlog under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## IT-FIND-264 · Classroom kit custody
+
+Classroom kit custody · 15 December 2026. Before orientation, match shipments to signed custody slips. Clear the accumulated internal cost backlog under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## CRM-FIND-264 · Deal registration checks
+
+Deal registration checks · 15 December 2026. Find proposals with an unambiguous distributor registration. Clear the accumulated internal cost backlog under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## MKT-FIND-264 · Creator expense receipts
+
+Creator expense receipts · 15 December 2026. Find claims that match a single receipt around the event. Clear the accumulated internal cost backlog under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## DEV-FIND-264 · Mirror consistency
+
+Mirror consistency · 15 December 2026. Reconcile package snapshots with mirror attestations around publication. Clear the accumulated internal cost backlog under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## ECOM-FIND-264 · Pickup discrepancies
+
+Pickup discrepancies · 15 December 2026. Match collection claims with unambiguous carrier receipts around pickup. Clear the accumulated internal cost backlog under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## IT-FIND-265 · Home office reimbursements
+
+Home office reimbursements · 15 December 2026. Payroll needs to know which equipment claims fit the employee benefit. Clear the accumulated internal cost backlog under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## CRM-FIND-265 · Partner discount exceptions
+
+Partner discount exceptions · 15 December 2026. Sales needs a decision on concessions before preparing quotes. Clear the accumulated internal cost backlog under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## MKT-FIND-265 · Cooperative ad claims
+
+Cooperative ad claims · 15 December 2026. Check whether partner promotions stayed inside reimbursement terms. Clear the accumulated internal cost backlog under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## DEV-FIND-265 · Sandbox quota changes
+
+Sandbox quota changes · 15 December 2026. Check larger test environment requests against approved storage ceilings. Clear the accumulated internal cost backlog under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## ECOM-FIND-265 · Return freight claims
+
+Return freight claims · 15 December 2026. Check which shipping claims fall within the agreed return allowance. Clear the accumulated internal cost backlog under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## IT-FIND-266 · Loaner writeoffs
+
+Loaner writeoffs · 15 December 2026. Asset control is reconciling missing loaners against recent valuations. Clear the accumulated internal cost backlog under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## CRM-FIND-266 · Renewal quote checks
+
+Renewal quote checks · 15 December 2026. Catch renewals that drifted from recent quotes. Clear the accumulated internal cost backlog under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## MKT-FIND-266 · Print run approval
+
+Print run approval · 15 December 2026. Check local print orders against recent signed proofs. Clear the accumulated internal cost backlog under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## DEV-FIND-266 · Import manifest checks
+
+Import manifest checks · 15 December 2026. The migration team wants import counts checked against signed manifests. Clear the accumulated internal cost backlog under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## ECOM-FIND-266 · Wholesale order confirmations
+
+Wholesale order confirmations · 15 December 2026. Match wholesale orders to quantities buyers recently confirmed. Clear the accumulated internal cost backlog under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.

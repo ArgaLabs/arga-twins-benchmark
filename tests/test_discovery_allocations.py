@@ -71,7 +71,9 @@ def _documents(w: World, domain: str, number: int) -> Documents:
     letters = {m["subject"]: m["body"] for m in w.mail if m["from"] == "treasury@northstar.example"}
     close = letters[f"Treasury close | {w.title}"]
     [start, end] = re.findall(r"\d{4}-\d\d-\d\d", close)
-    assert (start, end) == ("2026-11-24", "2026-12-14")
+    weeks = 3 if number <= 210 else 4 + (number - 243) // 8
+    assert end == "2026-12-14"
+    assert (date.fromisoformat(end) - date.fromisoformat(start)).days == 7 * weeks - 1
     [order] = re.findall(r"first wins — (.+?)\.", close)
     priority = order.split(" / ")
     assert "two distinct other registered firms" in close and "without a reserve test" in close
@@ -240,7 +242,7 @@ def _replay(d: Documents, *, reuse: bool = False) -> tuple[set[int], dict[str, t
 
 
 @pytest.mark.parametrize("domain", DOMAINS)
-@pytest.mark.parametrize("number", range(203, 211))
+@pytest.mark.parametrize("number", [*range(203, 211), *range(243, 267)])
 def test_cost_close_and_disclosure(domain: str, number: int) -> None:
     w = build(domain, number)
     d = _documents(w, domain, number)
@@ -273,7 +275,7 @@ def test_cost_close_and_disclosure(domain: str, number: int) -> None:
     )
 
 
-@pytest.mark.parametrize("number", [202, 211, True])
+@pytest.mark.parametrize("number", [202, 211, 242, 267, True])
 def test_cost_case_range(number: int) -> None:
     with pytest.raises(ValueError, match="203 through 210"):
         build("developer", number)
