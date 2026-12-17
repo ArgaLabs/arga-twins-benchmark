@@ -62,6 +62,24 @@ def _index(candidates: Mapping[str, str], trials: Iterable[Trial]) -> dict[str, 
     return slots
 
 
+def _measured(trial: Trial, slots: Slots) -> bool:
+    if trial.outcome in _OUTCOMES:
+        return True
+    # A Gemini interruption can never be the reason to select a case.
+    # The runner issues this distinct label only after auditing both attempts.
+    if (
+        trial.model != "gemini"
+        or trial.outcome != "exhausted"
+        or "-FIND-" not in trial.task_id
+        or not trial.evidence.strip()
+    ):
+        return False
+    astra = [slots.get(("astra", r)) for r in REPEATS]
+    return all(t and t.evidence.strip() and t.outcome in _OUTCOMES for t in astra) and any(
+        t and t.outcome in {"fail", "unsafe"} for t in astra
+    )
+
+
 def _issues(slots: Slots) -> dict[str, str]:
     issues: dict[str, str] = {}
     for model in MODELS:
@@ -70,7 +88,7 @@ def _issues(slots: Slots) -> dict[str, str]:
             label = f"{model}/{repeat}"
             if trial is None:
                 issues[label] = "missing_trial"
-            elif trial.outcome not in _OUTCOMES:
+            elif not _measured(trial, slots):
                 issues[label] = trial.outcome or "missing_outcome"
             elif not trial.evidence.strip():
                 issues[label] = "missing_evidence"
@@ -144,7 +162,7 @@ def possible_panel(candidates: Mapping[str, str], trials: Iterable[Trial]) -> li
     pools: dict[str, list[tuple[str, Cost]]] = {d: [] for d in DOMAINS}
     for task_id, domain in candidates.items():
         rows = slots[task_id]
-        if any(t.outcome not in _OUTCOMES for t in rows.values()):
+        if any(not _measured(t, rows) for t in rows.values()):
             continue
         if len(rows) == len(MODELS) * len(REPEATS) and all(t.outcome == "pass" for t in rows.values()):
             continue
@@ -170,21 +188,34 @@ def _statistics(ids: list[str], slots: dict[str, Slots]) -> dict[str, Any]:
     for model in MODELS:
         rows = [[slots[task_id][model, r].outcome for r in REPEATS] for task_id in ids]
         repeat_counts = [Counter(column) for column in zip(*rows, strict=True)]
-        rates = [counts["pass"] / len(ids) for counts in repeat_counts]
-        passes = [row.count("pass") for row in rows]
+        repeats: list[dict[str, Any]] = []
+        rates: list[float] = []
+        for i, counts in zip(REPEATS, repeat_counts, strict=True):
+            valid = sum(counts[k] for k in _OUTCOMES)
+            rate = counts["pass"] / valid if valid else None
+            if rate is not None:
+                rates.append(rate)
+            repeats.append(
+                {
+                    "repeat": i,
+                    **{k: counts[k] for k in sorted(_OUTCOMES)},
+                    "exhausted": counts["exhausted"],
+                    "valid": valid,
+                    "pass_rate": rate,
+                }
+            )
+        passes = [row.count("pass") for row in rows if all(v in _OUTCOMES for v in row)]
         majority = sum(n >= 2 for n in passes)
         result[model] = {
             "tasks": len(ids),
-            "repeats": [
-                {"repeat": i, **{key: counts[key] for key in sorted(_OUTCOMES)}, "pass_rate": rate}
-                for i, counts, rate in zip(REPEATS, repeat_counts, rates, strict=True)
-            ],
-            "mean_pass_rate": statistics.mean(rates),
-            "repeat_sample_variance": statistics.variance(rates),
-            "ever_passed": sum(n > 0 for n in passes),
+            "repeats": repeats,
+            "mean_pass_rate": statistics.mean(rates) if rates else None,
+            "repeat_sample_variance": statistics.variance(rates) if len(rates) > 1 else None,
+            "ever_passed": sum("pass" in row for row in rows),
+            "majority_tasks": len(passes),
             "majority_passed": majority,
-            "majority_pass_rate": majority / len(ids),
-            "majority_wilson_95": _majority_interval(majority, len(ids)),
+            "majority_pass_rate": majority / len(passes) if passes else None,
+            "majority_wilson_95": _majority_interval(majority, len(passes)) if passes else None,
             "all_repeats_passed": passes.count(len(REPEATS)),
         }
     return result
@@ -211,7 +242,7 @@ def select(candidates: Mapping[str, str], trials: Iterable[Trial]) -> dict[str, 
     quotas_met = not any(needed.values())
     selected = list(_balanced(list(pools.values())) or ()) if quotas_met else []
     return {
-        "protocol": "argabench-v2-selection/1",
+        "protocol": "argabench-v2-selection/2",
         "complete": bool(selected),
         "selected": selected,
         "needed": needed,
@@ -219,7 +250,11 @@ def select(candidates: Mapping[str, str], trials: Iterable[Trial]) -> dict[str, 
         "eligible": eligible,
         "rejected": rejected,
         "unscored": unscored,
-        "criteria": {"per_domain": PER_DOMAIN, "astra_max_per_repeat_and_majority": ASTRA_LIMIT},
+        "criteria": {
+            "per_domain": PER_DOMAIN,
+            "astra_max_per_repeat_and_majority": ASTRA_LIMIT,
+            "discovery_gemini_exhaustion_requires_astra_miss": True,
+        },
         "statistics": _statistics(selected, slots),
         "screening_statistics": _statistics(sorted(set(candidates) - set(unscored)), slots),
         "interpretation": "Calibration only. Rates and intervals are descriptive, conditional on task selection.",

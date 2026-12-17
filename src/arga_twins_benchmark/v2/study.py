@@ -203,6 +203,48 @@ def adjudicated_outcome(row: dict[str, Any]) -> str:
     return outcome
 
 
+def slot_outcome(first: dict[str, Any], row: dict[str, Any]) -> str:
+    """Distinguish a verified, exhausted Neon repeat from a decision or an outage.
+
+    Both attempts have already passed the fixture, grade and lifecycle audit.
+    This label never contributes to either model's business error count.
+    """
+    outcome = adjudicated_outcome(row)
+    if (
+        outcome != "terminal"
+        or row["model"] != "gemini"
+        or "-FIND-" not in row["task"]
+        or first["attempt"] != 1
+        or row["attempt"] != 2
+        or row["retry_of"] != 1
+        or first["run_id"] == row["run_id"]
+        or any(first[key] != row[key] for key in ("task", "sha", "model", "repeat"))
+    ):
+        return outcome
+    for record in (first, row):
+        meta = record["invocation"]
+        stopped = (
+            (meta["status"], meta.get("reason")) == ("incomplete", "MAX_TOKENS")
+            or (meta["status"], meta.get("reason")) == ("timed_out", "timeout")
+            and meta.get("latency_ms", 0) >= 1_800_000
+        )
+        if (
+            not stopped
+            or record["grade"]["outcome"] != "terminal"
+            or not identity(meta, NEON)
+            or meta["endpoint"] != "generateContent"
+            or meta.get("over_limit") is not False
+            or meta.get("tool_error") is not False
+            or len(record["actions"]) < 6
+            or any(a.get("error") or "result" not in a for a in record["actions"])
+            or {a["provider"] for a in record["api"]} != {"gmail", "supabase", "slack"}
+            or any(a["error"] or not 200 <= (a["status_code"] or 0) < 300 for a in record["api"])
+            or any(t.get("tool_timed_out") for t in meta.get("turn_usage", ()))
+        ):
+            return outcome
+    return "exhausted"
+
+
 @asynccontextmanager
 async def _permit(permits: Path, limit: int) -> AsyncGenerator[None]:
     """A file lock releases on cancellation, process exit or normal completion."""
@@ -445,6 +487,7 @@ class RunBudget:
 
 async def run_slot(f: Fixture, root: Path, model: str, repeat: int, budget: RunBudget | None = None) -> str:
     path = slot(f, root, model, repeat)
+    first: dict[str, Any] | None = None
     for number in (1, 2):
         folder = path / str(number)
         if budget is not None and not budget.remaining and folder.exists():
@@ -463,9 +506,12 @@ async def run_slot(f: Fixture, root: Path, model: str, repeat: int, budget: RunB
             else:
                 await attempt(f, folder, model, repeat, number)
         row = audited(f, folder, model, repeat, number)
+        if first is None:
+            first = row
         if row["grade"]["outcome"] != "terminal" or model == "reference":
             break
-    return adjudicated_outcome(row)
+    assert first is not None
+    return slot_outcome(first, row)
 
 
 def _astra_endpoint(record: dict[str, Any]) -> str:
@@ -499,6 +545,7 @@ def report(fixtures: list[Fixture], root: Path) -> dict[str, Any]:
                     endpoints.add(_astra_endpoint(row))
                 if f.case.id not in refs:
                     raise ValueError("Missing passing reference")
+                first = row
                 if (base / "2/result.json").is_file():
                     if row["grade"]["outcome"] != "terminal":
                         raise ValueError("Unexpected retry")
@@ -508,8 +555,8 @@ def report(fixtures: list[Fixture], root: Path) -> dict[str, Any]:
                     if row["run_id"] in used:
                         raise ValueError("Retry reused a run")
                     used.add(row["run_id"])
-                outcome = adjudicated_outcome(row)
-                if outcome != row["grade"]["outcome"]:
+                outcome = slot_outcome(first, row)
+                if outcome == "fail" and row["grade"]["outcome"] == "schema":
                     recovered.append(
                         {
                             "task_id": f.case.id,
@@ -563,6 +610,9 @@ async def run_wave(
                     status = await run_slot(f, root, model, repeat, budget)
                     if repeat_misses and repeat == 1 and status == "pass":
                         return
+                    if status == "exhausted" and model == "gemini":
+                        print(f.case.id, model, repeat, "exhausted", flush=True)
+                        continue
                     if status not in VALID:
                         print(f.case.id, model, repeat, "unscored", status, flush=True)
                         return

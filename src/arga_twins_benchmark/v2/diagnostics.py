@@ -92,7 +92,7 @@ def describe(fixtures: list[Fixture], root: Path, summary: dict[str, Any]) -> st
             recovered[model] += 1
         by_domain[f.case.domain][model] += 1
         causes = reasons(f.case, {**row["grade"], "outcome": item["outcome"]})
-        if item["outcome"] != row["grade"]["outcome"]:
+        if item["outcome"] == "fail" and row["grade"]["outcome"] == "schema":
             causes.append("verified_mail_recovery")
         problems[model].update(causes)
         attempts[f.case.id].append(
@@ -118,14 +118,25 @@ def describe(fixtures: list[Fixture], root: Path, summary: dict[str, Any]) -> st
     else:
         lines.extend(["## Selected set", ""])
         for model, stats in summary["statistics"].items():
-            counts = ", ".join(f"{r['pass']}/40" for r in stats["repeats"])
-            lo, hi = stats["majority_wilson_95"]
-            lines.append(
-                f"- **{model.capitalize()}** passed {counts} across the three repeats. "
-                f"Repeat variance was {stats['repeat_sample_variance']:.5f}. "
-                f"Majority passes were {stats['majority_passed']}/40 "
-                f"(descriptive 95% Wilson interval {lo:.1%}–{hi:.1%})."
+            counts = ", ".join(
+                f"{r['pass']}/{r['valid']}" if r["valid"] else "no decisions" for r in stats["repeats"]
             )
+            suspended = sum(r["exhausted"] for r in stats["repeats"])
+            variance = stats["repeat_sample_variance"]
+            label = f"- **{model.capitalize()}** business passes across the three repeats were {counts}. "
+            if suspended:
+                label += f"{suspended} exhausted repeats are outside the business denominators. "
+            if variance is not None:
+                label += f"Repeat variance was {variance:.5f}. "
+            if stats["majority_tasks"]:
+                lo, hi = stats["majority_wilson_95"]
+                label += (
+                    f"Majority passes were {stats['majority_passed']}/{stats['majority_tasks']} "
+                    f"(descriptive 95% Wilson interval {lo:.1%}–{hi:.1%})."
+                )
+            else:
+                label += "No task had three business results for this model."
+            lines.append(label)
         lines.append("")
     lines.extend(["## All screened candidates", ""])
 
@@ -244,9 +255,10 @@ def describe(fixtures: list[Fixture], root: Path, summary: dict[str, Any]) -> st
             "",
             "## Screening trials",
             "",
-            f"Each task needs {len(REPEATS)} independent trials per model. Only tasks with all six usable trials "
-            "can enter the balanced set. The per-model counts below include partial screens. Missing evidence, "
-            "schema errors, service errors and unresolved interruptions cannot qualify a task.",
+            f"Each task needs {len(REPEATS)} independent trials per model and three Astra decisions. "
+            "An exhausted Gemini repeat is reported separately after both attempts and requires an independent "
+            "Astra business miss on the same discovery task. Missing evidence, schema failures, service errors "
+            "and unresolved interruptions cannot qualify a task. The counts below include partial screens.",
             "",
         ]
     )

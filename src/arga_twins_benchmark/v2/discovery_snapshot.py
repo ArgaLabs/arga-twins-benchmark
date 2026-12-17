@@ -12,7 +12,7 @@ from .selection import MODELS, REPEATS, Trial, select
 
 _MISSES = {"fail", "unsafe"}
 _VALID = _MISSES | {"pass"}
-_GRADES = _VALID | {"infra", "schema", "terminal"}
+_GRADES = _VALID | {"infra", "schema", "terminal", "exhausted"}
 type Grades = list[str | None]
 
 
@@ -94,6 +94,8 @@ def snapshot(summary: dict[str, Any]) -> dict[str, Any]:
         outcome = row["outcome"]
         if task not in refs or model not in MODELS or type(repeat) is not int or repeat not in REPEATS:
             raise ValueError("Invalid discovery trial slot")
+        if outcome == "exhausted" and model != "gemini":
+            raise ValueError("Only Gemini can report an exhausted discovery slot")
         if outcome not in _GRADES or not row.get("evidence", "").strip():
             raise ValueError("Invalid discovery grade or missing evidence")
         trials.append(Trial(task, model, repeat, outcome, row["evidence"]))
