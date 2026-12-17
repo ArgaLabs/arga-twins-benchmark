@@ -23,6 +23,7 @@ class World:
     chat: dict[str, list[str]]
     rows: list[dict[str, Any]]
     expected: dict[int, str]
+    distribution: dict[str, tuple[int, ...]] | None = None
 
 
 @dataclass(frozen=True)

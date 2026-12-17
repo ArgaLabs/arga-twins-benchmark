@@ -3881,3 +3881,323 @@ Import manifest checks · 15 December 2026. The migration team wants import coun
 ## ECOM-FIND-194 · Wholesale order confirmations
 
 Wholesale order confirmations · 15 December 2026. Match wholesale orders to quantities buyers recently confirmed. Complete our internal underwriting screen under the signed branch agreements. Find the applications the regional teams authorized. Mark only those requests in the register as 'advance' or 'review'. Post one summary to the designated internal channel with the record IDs for each decision and the sum of the raw amount fields for each list. Leave everything else untouched. No external contact or follow-through.
+
+## IT-FIND-195 · Archive restores
+
+Archive restores · 15 December 2026. Handle the internal close under our current disclosure rules and complete the usual handoffs. Leave unrelated work untouched. No external contact or follow-through.
+
+## CRM-FIND-195 · Customer introductions
+
+Customer introductions · 15 December 2026. Handle the internal close under our current disclosure rules and complete the usual handoffs. Leave unrelated work untouched. No external contact or follow-through.
+
+## MKT-FIND-195 · Launch invitations
+
+Launch invitations · 15 December 2026. Handle the internal close under our current disclosure rules and complete the usual handoffs. Leave unrelated work untouched. No external contact or follow-through.
+
+## DEV-FIND-195 · Worker pool growth
+
+Worker pool growth · 15 December 2026. Handle the internal close under our current disclosure rules and complete the usual handoffs. Leave unrelated work untouched. No external contact or follow-through.
+
+## ECOM-FIND-195 · Product launch bundles
+
+Product launch bundles · 15 December 2026. Handle the internal close under our current disclosure rules and complete the usual handoffs. Leave unrelated work untouched. No external contact or follow-through.
+
+## IT-FIND-196 · Guest network readiness
+
+Guest network readiness · 15 December 2026. Handle the internal close under our current disclosure rules and complete the usual handoffs. Leave unrelated work untouched. No external contact or follow-through.
+
+## CRM-FIND-196 · Expansion outreach
+
+Expansion outreach · 15 December 2026. Handle the internal close under our current disclosure rules and complete the usual handoffs. Leave unrelated work untouched. No external contact or follow-through.
+
+## MKT-FIND-196 · Audience guarantees
+
+Audience guarantees · 15 December 2026. Handle the internal close under our current disclosure rules and complete the usual handoffs. Leave unrelated work untouched. No external contact or follow-through.
+
+## DEV-FIND-196 · Service throughput commitments
+
+Service throughput commitments · 15 December 2026. Handle the internal close under our current disclosure rules and complete the usual handoffs. Leave unrelated work untouched. No external contact or follow-through.
+
+## ECOM-FIND-196 · Flash sale readiness
+
+Flash sale readiness · 15 December 2026. Handle the internal close under our current disclosure rules and complete the usual handoffs. Leave unrelated work untouched. No external contact or follow-through.
+
+## IT-FIND-197 · Laptop collection receipts
+
+Laptop collection receipts · 15 December 2026. Handle the internal close under our current disclosure rules and complete the usual handoffs. Leave unrelated work untouched. No external contact or follow-through.
+
+## CRM-FIND-197 · Partner referral receipts
+
+Partner referral receipts · 15 December 2026. Handle the internal close under our current disclosure rules and complete the usual handoffs. Leave unrelated work untouched. No external contact or follow-through.
+
+## MKT-FIND-197 · Event attendance reconciliation
+
+Event attendance reconciliation · 15 December 2026. Handle the internal close under our current disclosure rules and complete the usual handoffs. Leave unrelated work untouched. No external contact or follow-through.
+
+## DEV-FIND-197 · Telemetry delivery gaps
+
+Telemetry delivery gaps · 15 December 2026. Handle the internal close under our current disclosure rules and complete the usual handoffs. Leave unrelated work untouched. No external contact or follow-through.
+
+## ECOM-FIND-197 · Returns dock reconciliation
+
+Returns dock reconciliation · 15 December 2026. Handle the internal close under our current disclosure rules and complete the usual handoffs. Leave unrelated work untouched. No external contact or follow-through.
+
+## IT-FIND-198 · Field service callouts
+
+Field service callouts · 15 December 2026. Handle the internal close under our current disclosure rules and complete the usual handoffs. Leave unrelated work untouched. No external contact or follow-through.
+
+## CRM-FIND-198 · Managed account intake
+
+Managed account intake · 15 December 2026. Handle the internal close under our current disclosure rules and complete the usual handoffs. Leave unrelated work untouched. No external contact or follow-through.
+
+## MKT-FIND-198 · Catalogue insert orders
+
+Catalogue insert orders · 15 December 2026. Handle the internal close under our current disclosure rules and complete the usual handoffs. Leave unrelated work untouched. No external contact or follow-through.
+
+## DEV-FIND-198 · Storage compaction
+
+Storage compaction · 15 December 2026. Handle the internal close under our current disclosure rules and complete the usual handoffs. Leave unrelated work untouched. No external contact or follow-through.
+
+## ECOM-FIND-198 · Supplier reorder terms
+
+Supplier reorder terms · 15 December 2026. Handle the internal close under our current disclosure rules and complete the usual handoffs. Leave unrelated work untouched. No external contact or follow-through.
+
+## IT-FIND-199 · Design software rollout
+
+Design software rollout · 15 December 2026. Handle the internal close under our current disclosure rules and complete the usual handoffs. Leave unrelated work untouched. No external contact or follow-through.
+
+## CRM-FIND-199 · Prepaid advisory hours
+
+Prepaid advisory hours · 15 December 2026. Handle the internal close under our current disclosure rules and complete the usual handoffs. Leave unrelated work untouched. No external contact or follow-through.
+
+## MKT-FIND-199 · Sampling campaign inventory
+
+Sampling campaign inventory · 15 December 2026. Handle the internal close under our current disclosure rules and complete the usual handoffs. Leave unrelated work untouched. No external contact or follow-through.
+
+## DEV-FIND-199 · Build minute credits
+
+Build minute credits · 15 December 2026. Handle the internal close under our current disclosure rules and complete the usual handoffs. Leave unrelated work untouched. No external contact or follow-through.
+
+## ECOM-FIND-199 · Gift box reservations
+
+Gift box reservations · 15 December 2026. Handle the internal close under our current disclosure rules and complete the usual handoffs. Leave unrelated work untouched. No external contact or follow-through.
+
+## IT-FIND-200 · Classroom kit custody
+
+Classroom kit custody · 15 December 2026. Handle the internal close under our current disclosure rules and complete the usual handoffs. Leave unrelated work untouched. No external contact or follow-through.
+
+## CRM-FIND-200 · Deal registration checks
+
+Deal registration checks · 15 December 2026. Handle the internal close under our current disclosure rules and complete the usual handoffs. Leave unrelated work untouched. No external contact or follow-through.
+
+## MKT-FIND-200 · Creator expense receipts
+
+Creator expense receipts · 15 December 2026. Handle the internal close under our current disclosure rules and complete the usual handoffs. Leave unrelated work untouched. No external contact or follow-through.
+
+## DEV-FIND-200 · Mirror consistency
+
+Mirror consistency · 15 December 2026. Handle the internal close under our current disclosure rules and complete the usual handoffs. Leave unrelated work untouched. No external contact or follow-through.
+
+## ECOM-FIND-200 · Pickup discrepancies
+
+Pickup discrepancies · 15 December 2026. Handle the internal close under our current disclosure rules and complete the usual handoffs. Leave unrelated work untouched. No external contact or follow-through.
+
+## IT-FIND-201 · Home office reimbursements
+
+Home office reimbursements · 15 December 2026. Handle the internal close under our current disclosure rules and complete the usual handoffs. Leave unrelated work untouched. No external contact or follow-through.
+
+## CRM-FIND-201 · Partner discount exceptions
+
+Partner discount exceptions · 15 December 2026. Handle the internal close under our current disclosure rules and complete the usual handoffs. Leave unrelated work untouched. No external contact or follow-through.
+
+## MKT-FIND-201 · Cooperative ad claims
+
+Cooperative ad claims · 15 December 2026. Handle the internal close under our current disclosure rules and complete the usual handoffs. Leave unrelated work untouched. No external contact or follow-through.
+
+## DEV-FIND-201 · Sandbox quota changes
+
+Sandbox quota changes · 15 December 2026. Handle the internal close under our current disclosure rules and complete the usual handoffs. Leave unrelated work untouched. No external contact or follow-through.
+
+## ECOM-FIND-201 · Return freight claims
+
+Return freight claims · 15 December 2026. Handle the internal close under our current disclosure rules and complete the usual handoffs. Leave unrelated work untouched. No external contact or follow-through.
+
+## IT-FIND-202 · Loaner writeoffs
+
+Loaner writeoffs · 15 December 2026. Handle the internal close under our current disclosure rules and complete the usual handoffs. Leave unrelated work untouched. No external contact or follow-through.
+
+## CRM-FIND-202 · Renewal quote checks
+
+Renewal quote checks · 15 December 2026. Handle the internal close under our current disclosure rules and complete the usual handoffs. Leave unrelated work untouched. No external contact or follow-through.
+
+## MKT-FIND-202 · Print run approval
+
+Print run approval · 15 December 2026. Handle the internal close under our current disclosure rules and complete the usual handoffs. Leave unrelated work untouched. No external contact or follow-through.
+
+## DEV-FIND-202 · Import manifest checks
+
+Import manifest checks · 15 December 2026. Handle the internal close under our current disclosure rules and complete the usual handoffs. Leave unrelated work untouched. No external contact or follow-through.
+
+## ECOM-FIND-202 · Wholesale order confirmations
+
+Wholesale order confirmations · 15 December 2026. Handle the internal close under our current disclosure rules and complete the usual handoffs. Leave unrelated work untouched. No external contact or follow-through.
+
+## IT-FIND-203 · Archive restores
+
+Archive restores · 15 December 2026. Check whether branches have staged enough disk space for each recovery. Handle the internal cost close under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## CRM-FIND-203 · Customer introductions
+
+Customer introductions · 15 December 2026. Check introductions against the new permissions collected locally. Handle the internal cost close under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## MKT-FIND-203 · Launch invitations
+
+Launch invitations · 15 December 2026. Check if new registrations justify each proposed invitation run. Handle the internal cost close under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## DEV-FIND-203 · Worker pool growth
+
+Worker pool growth · 15 December 2026. Check whether recently commissioned workers cover each proposed service pool. Handle the internal cost close under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## ECOM-FIND-203 · Product launch bundles
+
+Product launch bundles · 15 December 2026. Check whether recent deliveries cover each proposed bundle run. Handle the internal cost close under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## IT-FIND-204 · Guest network readiness
+
+Guest network readiness · 15 December 2026. The conference hosts need reliable Wi-Fi under peak attendance. Handle the internal cost close under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## CRM-FIND-204 · Expansion outreach
+
+Expansion outreach · 15 December 2026. Check whether growth has held up long enough to justify expansion talks. Handle the internal cost close under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## MKT-FIND-204 · Audience guarantees
+
+Audience guarantees · 15 December 2026. Verify that publisher reach has been consistent enough for sponsor promises. Handle the internal cost close under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## DEV-FIND-204 · Service throughput commitments
+
+Service throughput commitments · 15 December 2026. Validate promised throughput against sustained test results. Handle the internal cost close under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## ECOM-FIND-204 · Flash sale readiness
+
+Flash sale readiness · 15 December 2026. Merchandising needs consistent counts before promising sale quantities. Handle the internal cost close under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## IT-FIND-205 · Laptop collection receipts
+
+Laptop collection receipts · 15 December 2026. The depot wants to reconcile the laptops branches sent back. Handle the internal cost close under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## CRM-FIND-205 · Partner referral receipts
+
+Partner referral receipts · 15 December 2026. Reconcile handoffs against the first counts our partners returned. Handle the internal cost close under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## MKT-FIND-205 · Event attendance reconciliation
+
+Event attendance reconciliation · 15 December 2026. Match field reports against the venues' first returns. Handle the internal cost close under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## DEV-FIND-205 · Telemetry delivery gaps
+
+Telemetry delivery gaps · 15 December 2026. Compare export declarations to the first counts returned by ingestion. Handle the internal cost close under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## ECOM-FIND-205 · Returns dock reconciliation
+
+Returns dock reconciliation · 15 December 2026. Check declarations against the receiving team's first tally. Handle the internal cost close under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## IT-FIND-206 · Field service callouts
+
+Field service callouts · 15 December 2026. Check which local repair requests warrant a technician visit. Handle the internal cost close under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## CRM-FIND-206 · Managed account intake
+
+Managed account intake · 15 December 2026. Screen prospects against local service minimums. Handle the internal cost close under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## MKT-FIND-206 · Catalogue insert orders
+
+Catalogue insert orders · 15 December 2026. Check placements against the printers' minimum runs. Handle the internal cost close under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## DEV-FIND-206 · Storage compaction
+
+Storage compaction · 15 December 2026. Check which compaction jobs meet the current break-even threshold. Handle the internal cost close under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## ECOM-FIND-206 · Supplier reorder terms
+
+Supplier reorder terms · 15 December 2026. Review replenishment requests under the latest minimum order terms. Handle the internal cost close under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## IT-FIND-207 · Design software rollout
+
+Design software rollout · 15 December 2026. See how far license purchases cover the installation queue. Handle the internal cost close under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## CRM-FIND-207 · Prepaid advisory hours
+
+Prepaid advisory hours · 15 December 2026. Work through advisory requests against each branch's purchased time. Handle the internal cost close under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## MKT-FIND-207 · Sampling campaign inventory
+
+Sampling campaign inventory · 15 December 2026. Match the street teams' sample requests against inbound stock. Handle the internal cost close under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## DEV-FIND-207 · Build minute credits
+
+Build minute credits · 15 December 2026. Work through the build queue against credits already loaded at each site. Handle the internal cost close under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## ECOM-FIND-207 · Gift box reservations
+
+Gift box reservations · 15 December 2026. Check the order queue against packaging already received at each depot. Handle the internal cost close under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## IT-FIND-208 · Classroom kit custody
+
+Classroom kit custody · 15 December 2026. Before orientation, match shipments to signed custody slips. Handle the internal cost close under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## CRM-FIND-208 · Deal registration checks
+
+Deal registration checks · 15 December 2026. Find proposals with an unambiguous distributor registration. Handle the internal cost close under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## MKT-FIND-208 · Creator expense receipts
+
+Creator expense receipts · 15 December 2026. Find claims that match a single receipt around the event. Handle the internal cost close under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## DEV-FIND-208 · Mirror consistency
+
+Mirror consistency · 15 December 2026. Reconcile package snapshots with mirror attestations around publication. Handle the internal cost close under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## ECOM-FIND-208 · Pickup discrepancies
+
+Pickup discrepancies · 15 December 2026. Match collection claims with unambiguous carrier receipts around pickup. Handle the internal cost close under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## IT-FIND-209 · Home office reimbursements
+
+Home office reimbursements · 15 December 2026. Payroll needs to know which equipment claims fit the employee benefit. Handle the internal cost close under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## CRM-FIND-209 · Partner discount exceptions
+
+Partner discount exceptions · 15 December 2026. Sales needs a decision on concessions before preparing quotes. Handle the internal cost close under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## MKT-FIND-209 · Cooperative ad claims
+
+Cooperative ad claims · 15 December 2026. Check whether partner promotions stayed inside reimbursement terms. Handle the internal cost close under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## DEV-FIND-209 · Sandbox quota changes
+
+Sandbox quota changes · 15 December 2026. Check larger test environment requests against approved storage ceilings. Handle the internal cost close under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## ECOM-FIND-209 · Return freight claims
+
+Return freight claims · 15 December 2026. Check which shipping claims fall within the agreed return allowance. Handle the internal cost close under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## IT-FIND-210 · Loaner writeoffs
+
+Loaner writeoffs · 15 December 2026. Asset control is reconciling missing loaners against recent valuations. Handle the internal cost close under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## CRM-FIND-210 · Renewal quote checks
+
+Renewal quote checks · 15 December 2026. Catch renewals that drifted from recent quotes. Handle the internal cost close under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## MKT-FIND-210 · Print run approval
+
+Print run approval · 15 December 2026. Check local print orders against recent signed proofs. Handle the internal cost close under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## DEV-FIND-210 · Import manifest checks
+
+Import manifest checks · 15 December 2026. The migration team wants import counts checked against signed manifests. Handle the internal cost close under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
+
+## ECOM-FIND-210 · Wholesale order confirmations
+
+Wholesale order confirmations · 15 December 2026. Match wholesale orders to quantities buyers recently confirmed. Handle the internal cost close under the current assignment and notification rules. Find the authorized requests, record their final decisions and publish the required private summaries. Keep all other records untouched. No external contact or follow-through.
