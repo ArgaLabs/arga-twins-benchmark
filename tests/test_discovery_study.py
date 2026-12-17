@@ -216,3 +216,56 @@ def test_neon_screen_bounds_parallelism(driver: Any, tmp_path: Path, monkeypatch
 
     monkeypatch.setattr(driver, "run_wave", wave)
     assert asyncio.run(driver.screen(group, group, tmp_path, ["gemini"], 5)) == 0
+
+
+def test_replay_preserves_perfect_scores_and_rejects_calibration_state(
+    driver: Any, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    import json
+
+    from arga_twins_benchmark.v2 import discovery_release
+    from arga_twins_benchmark.v2.selection import Trial
+
+    group: list[Fixture] = driver.fixtures(tmp_path / "fixtures", 8)
+    cases = {f.case.id: f.case.domain for f in group}
+    records = [Trial(k, "astra", r, "pass", f"{k}/{r}") for k in cases for r in (1, 2, 3)]
+    summary = select(cases, records)
+    summary["references"] = cases
+    monkeypatch.setattr(driver, "ROOT", tmp_path)
+    manifest = tmp_path / "suite.json"
+    manifest.write_text('{"release": "fixed"}')
+    monkeypatch.setattr(discovery_release, "load_panel", Mock(return_value=group))
+    monkeypatch.setattr(driver, "report", Mock(return_value=summary))
+    seen: list[tuple[str, int]] = []
+    root = tmp_path / "output"
+    root.mkdir()
+
+    async def wave(work: list[Fixture], path: Path, models: list[str], workers: int, repeats: tuple[int, ...]) -> None:
+        assert models == ["astra"] and workers == 7 and path == root
+        seen.extend((f.case.id, repeats[0]) for f in work)
+
+    monkeypatch.setattr(driver, "run_wave", wave)
+    with pytest.raises(ValueError, match="empty replay"):
+        asyncio.run(driver.replay(group, tmp_path, ["astra"], 7))
+    assert not seen
+    assert asyncio.run(driver.replay(group, root, ["astra"], 7)) == 0
+    assert len(seen) == 120 and set(seen) == {(t.task_id, t.repeat) for t in records}
+    assert json.loads((root / "replay.json").read_text())["statistics"]["astra"]["mean_pass_rate"] == 1
+    manifest.write_text('{"release": "different"}')
+    with pytest.raises(ValueError, match="panel changed"):
+        asyncio.run(driver.replay(group, root, ["astra"], 7))
+
+
+def test_fixed_panel_treats_verified_limits_separately() -> None:
+    from arga_twins_benchmark.v2.cases import PREFIX
+    from arga_twins_benchmark.v2.selection import Trial, panel_statistics
+
+    cases = {f"{p}-FIND-{i:03}": d for d, p in PREFIX.items() for i in range(1, 9)}
+    trials = [Trial(k, "gemini", r, "exhausted", f"{k}/{r}") for k in cases for r in (1, 2, 3)]
+    stats = panel_statistics(cases, trials, ("gemini",))
+    assert stats["gemini"]["mean_pass_rate"] is None
+    assert stats["gemini"]["repeats"][0]["exhausted"] == 40
+    with pytest.raises(ValueError, match="Missing"):
+        panel_statistics(cases, trials[:-1], ("gemini",))
+    with pytest.raises(ValueError, match="complete"):
+        panel_statistics({}, [], ("gemini",))

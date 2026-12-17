@@ -181,11 +181,31 @@ def _majority_interval(passed: int, count: int) -> list[float]:
     return [max(0.0, (center - half) / (count + z**2)), min(1.0, (center + half) / (count + z**2))]
 
 
-def _statistics(ids: list[str], slots: dict[str, Slots]) -> dict[str, Any]:
+def panel_statistics(
+    candidates: Mapping[str, str], trials: Iterable[Trial], models: tuple[str, ...] = MODELS
+) -> dict[str, Any]:
+    """Report a fixed panel, including cases solved perfectly on replay."""
+    if Counter(candidates.values()) != Counter(dict.fromkeys(DOMAINS, PER_DOMAIN)):
+        raise ValueError("Expected a complete fixed panel")
+    slots = _index(candidates, trials)
+    if not models or not set(models) <= set(MODELS):
+        raise ValueError("Expected a known baseline")
+    for results in slots.values():
+        for model in models:
+            for repeat in REPEATS:
+                t = results.get((model, repeat))
+                if not t or not t.evidence.strip() or t.outcome not in _OUTCOMES | {"exhausted"}:
+                    raise ValueError("Missing or unusable replay evidence")
+                if t.outcome == "exhausted" and (model != "gemini" or "-FIND-" not in t.task_id):
+                    raise ValueError("Invalid exhausted repeat")
+    return _statistics(list(candidates), slots, models)
+
+
+def _statistics(ids: list[str], slots: dict[str, Slots], models: tuple[str, ...] = MODELS) -> dict[str, Any]:
     if not ids:
         return {}
     result: dict[str, Any] = {}
-    for model in MODELS:
+    for model in models:
         rows = [[slots[task_id][model, r].outcome for r in REPEATS] for task_id in ids]
         repeat_counts = [Counter(column) for column in zip(*rows, strict=True)]
         repeats: list[dict[str, Any]] = []

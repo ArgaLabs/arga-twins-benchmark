@@ -92,3 +92,14 @@ The report audits all model identities, prompt hashes, immutable settings, resul
 Some long calculations use the entire Gemini response budget before the agent can publish anything. Selection protocol 2 distinguishes these trials from business mistakes. A discovery task with a verified Astra business miss can retain a Gemini repeat labelled `exhausted`. Both the initial attempt and its one fresh retry must hit the output limit or the full 1,800-second deadline, with verified Gemini identity, successful reads across all three services, no failed tool operations or provider calls, and clean teardown. This label does not apply to a refusal, a malformed call, a service failure or an unfinished retry. The raw grades remain immutable. The runner continues to the remaining independent repeats.
 
 Report exhaustion separately, including when an entire task has no Gemini business decision. Each pass rate uses only that repeat's usable decisions. Mean and sample variance across defined rates require at least one and two rates respectively. Majority counts and intervals for each model require all three decisions on a task. Empty denominators yield null. Differences in coverage prevent a direct model ranking. The reported variance and Wilson intervals describe the selected calibration data. An unbiased comparison requires an independent held-out evaluation.
+
+## Freeze and replay the selected tasks
+
+After the audit succeeds, use `export` to write the 40 selected tasks to `benchmark/argabench_v2/suite.json` and their human index to `benchmark/argabench_v2/SELECTED.md`. The exported IDs and scenario references are runner metadata. The agent only receives the task brief and the applicable provider tools.
+
+```sh
+uv run python scripts/discovery_study.py export
+uv run python scripts/discovery_study.py replay --output runs/discovery-replay --model both --workers 3
+```
+
+Replay incurs new live usage. It checks the saved task definitions and hashes against frozen fixtures, runs independent repeats in a separate directory, and never replaces tasks based on the new scores. Use the same replay directory to resume interrupted work, or a new empty directory to start another comparison. Read the fixed-panel results from `replay.json`. A fresh evaluation may exceed 60%. Always distinguish these measurements from the calibration that selected the tasks.

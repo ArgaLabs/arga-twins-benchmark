@@ -14,10 +14,11 @@ from typing import Any
 from build_argabench_v2 import fixture_json, freeze_manifest, require_match
 from run_argabench_v2 import pending, publish_summary
 
-from arga_twins_benchmark.v2.cases import ROOT, scenario
+from arga_twins_benchmark.lifecycle import write_private_json
+from arga_twins_benchmark.v2.cases import ROOT, digest, scenario
 from arga_twins_benchmark.v2.discovery import make_discovery
 from arga_twins_benchmark.v2.discovery_snapshot import snapshot
-from arga_twins_benchmark.v2.selection import DOMAINS, MODELS, REPEATS, Trial, possible_panel
+from arga_twins_benchmark.v2.selection import DOMAINS, MODELS, REPEATS, Trial, panel_statistics, possible_panel
 from arga_twins_benchmark.v2.study import NEON_CONCURRENCY, Fixture, RunBudget, read, report, run_wave, slot
 
 SOURCE = ROOT / "discovery"
@@ -201,6 +202,38 @@ async def screen(group: list[Fixture], scope: list[Fixture], root: Path, models:
             check_availability(work, root, model, REPEATS)
 
 
+async def replay(group: list[Fixture], root: Path, models: list[str], workers: int) -> int:
+    """Run the fixed release without screening or replacing solved tasks."""
+    from arga_twins_benchmark.v2.discovery_release import load_panel
+
+    manifest = read(ROOT / "suite.json")
+    work = load_panel(manifest, group)
+    marker = root / "panel.json"
+    signature = {"protocol": "argabench-v2-replay/1", "panel_sha256": digest(manifest)}
+    if marker.is_file():
+        if read(marker) != signature:
+            raise ValueError("The replay panel changed")
+    elif any(root.iterdir()):
+        raise ValueError("Use an empty replay directory separate from calibration")
+    else:
+        write_private_json(marker, signature)
+    for model in models:
+        width = min(workers, NEON_CONCURRENCY) if model == "gemini" else workers
+        for repeat in REPEATS:
+            for start in range(0, len(work), width):
+                wave = work[start : start + width]
+                await run_wave(wave, root, [model], width, (repeat,))
+                check_availability(wave, root, model, (repeat,))
+    summary = report(work, root)
+    if set(summary["references"]) != set(summary["candidates"]):
+        raise ValueError("Missing replay references")
+    trials = [Trial(**item) for item in summary["trials"]]
+    statistics = panel_statistics(summary["candidates"], trials, tuple(models))
+    write_private_json(root / "replay.json", {**signature, "statistics": statistics})
+    print(json.dumps(statistics, indent=2), flush=True)
+    return 0
+
+
 async def run(args: argparse.Namespace) -> int:
     group = fixtures(SOURCE, args.per_domain if args.action == "build" else None)
     print(len(group), "frozen discovery tasks", flush=True)
@@ -208,12 +241,22 @@ async def run(args: argparse.Namespace) -> int:
         return 0
     root: Path = args.output
     root.mkdir(exist_ok=True, parents=True)
-    if args.action == "report":
+    if args.action != "replay" and (root / "panel.json").exists():
+        raise ValueError("Use a separate study directory for calibration")
+    if args.action in ("report", "export"):
         summary = publish_summary(group, root)
         body = json.dumps(snapshot(summary), sort_keys=True, indent=2) + "\n"
         (root / "screening.json").write_text(body, encoding="utf-8")
+        if args.action == "export" and summary["complete"]:
+            from arga_twins_benchmark.v2.discovery_release import release
+
+            manifest, tasks = release(summary, group)
+            (ROOT / "suite.json").write_text(fixture_json(manifest), encoding="utf-8")
+            (ROOT / "SELECTED.md").write_text(tasks, encoding="utf-8")
         return 0 if summary["complete"] else 2
     models: list[str] = list(MODELS) if args.model == "both" else [str(args.model)]
+    if args.action == "replay":
+        return await replay(group, root, models, args.workers)
     scope = [f for f in group if args.start <= f.case.number <= args.end]
     if not scope:
         raise ValueError("No matching candidates")
@@ -241,7 +284,10 @@ async def run(args: argparse.Namespace) -> int:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=("build", "validate", "reference", "pilot", "screen", "calibrate", "report"))
+    parser.add_argument(
+        "action",
+        choices=("build", "validate", "reference", "pilot", "screen", "calibrate", "report", "export", "replay"),
+    )
     parser.add_argument(
         "--workers",
         type=int,
@@ -266,6 +312,8 @@ def main() -> int:
         parser.error("--repeat-misses requires pilot --model astra")
     if args.max_new_runs is not None and (args.action != "calibrate" or args.max_new_runs < 0):
         parser.error("--max-new-runs requires calibrate and a nonnegative limit")
+    if args.action == "replay" and (args.start != 1 or args.end is not None):
+        parser.error("A replay always uses the entire saved panel")
     if args.end is None:
         args.end = args.start if args.action == "pilot" else 999
     if args.workers < 1:
