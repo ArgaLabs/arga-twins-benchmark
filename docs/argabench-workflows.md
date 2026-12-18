@@ -48,6 +48,9 @@ seed hash and cleanup receipts.
 | 355–362 | Detect disclosures implied by overlapping counts and choose cells to withhold | Suppression plan |
 | 363–370 | Check routes after correlated outages and cascading failures | Impact of each proposed connection |
 | 371–378 | Apply the signed randomization test and adjust across cohorts | Experiment findings |
+| 379–386 | Reconcile symptoms with clean controls under every best explanation | Confidence in each suspected cause |
+| 387–394 | Coordinate dependent work across crews with different constraints | Synchronized crew orders |
+| 395–402 | Replay stock proposals with expiry, substitutions and lead times | Service impact of each intervention |
 
 Gmail, Slack and Supabase contain operating policy, history and nearby distractors.
 Only the brief and provider tools reach the agent. The labels below are runner

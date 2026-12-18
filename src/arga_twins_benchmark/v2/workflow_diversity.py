@@ -80,6 +80,12 @@ def family(task: str) -> str:
             return "Network resilience"
         if number <= 378:
             return "Experiment analysis"
+        if number <= 386:
+            return "Causal diagnosis"
+        if number <= 394:
+            return "Synchronized job scheduling"
+        if number <= 402:
+            return "Replenishment trials"
     raise ValueError(f"Unclassified discovery workflow {task!r}")
 
 
