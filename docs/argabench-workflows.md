@@ -17,8 +17,9 @@ both catalogs. An unregistered procedure cannot fill a slot.
 
 The selector keeps alternatives with different Astra pass patterns. It searches
 across domains under four simultaneous limits of 24 passes, one for each repeat
-and one for a majority of three. It prefers the five specialized operations and
-other new workflows before older tasks. Within a family, task order breaks ties.
+and one for a majority of three. It maximizes the number of distinct procedures
+across the full suite. Among equally diverse solutions it prefers the five
+specialized operations and other new workflows before older tasks. Within a family, task order breaks ties.
 The release requires three usable Astra decisions with at least one clean business
 miss per task and three audited Gemini slots. The [discovery protocol](argabench-discovery.md)
 defines retry, exclusion and exhaustion rules. A Gemini exhaustion is reported

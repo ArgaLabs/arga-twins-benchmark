@@ -9,7 +9,7 @@ from unittest.mock import Mock
 
 import pytest
 
-from arga_twins_benchmark.v2.cases import ROOT
+from arga_twins_benchmark.v2.cases import PREFIX, ROOT
 from arga_twins_benchmark.v2.study import Fixture
 
 
@@ -46,6 +46,34 @@ def test_pilot_across_families_before_variants(tmp_path: Path, driver: Any, monk
     assert [r for n, r in schedule if n == 307] == [0, 1, 2]
     assert [r for n, r in schedule if n == 299] == [0, 1]
     assert [r for n, r in schedule if n == 308] == [0, 1, 2, 3]
+
+
+def test_comparison_panel_uses_only_clean_astra_misses(driver: Any, tmp_path: Path) -> None:
+    cases: dict[str, Any] = {
+        f"{prefix}-FIND-{n:03}": {"domain": domain, "grades": {"astra": ["fail", "pass", "fail"]}}
+        for domain, prefix in PREFIX.items()
+        for n in [203, 219, 275, 283, 291, 299, 315, 323, 331]
+    }
+    audit = {"cases": cases}
+    # All 40 would pass repeat two, even though each would fail by majority.
+    assert not driver.comparison_panel(audit, tmp_path)
+    for case in cases.values():
+        case["grades"]["astra"][1] = "fail"
+    assert len(driver.comparison_panel(audit, tmp_path)) == 40
+    key = "DEV-FIND-315"
+    cases[key]["grades"]["gemini"] = ["terminal", None, None]
+    assert len(driver.comparison_panel(audit, tmp_path)) == 40
+    retry = tmp_path / key / "gemini-1" / "2" / "result.json"
+    retry.parent.mkdir(parents=True)
+    retry.write_text("{}")
+    assert not driver.comparison_panel(audit, tmp_path)
+    cases[key]["grades"]["gemini"] = ["exhausted", None, None]
+    assert len(driver.comparison_panel(audit, tmp_path)) == 40
+    cases[key]["screen_only"] = {"astra": [3]}
+    assert not driver.comparison_panel(audit, tmp_path)
+    del cases[key]["screen_only"]
+    cases[key]["grades"]["astra"] = ["fail", "pass", None]
+    assert not driver.comparison_panel(audit, tmp_path)
 
 
 def test_old_suite_cannot_be_presented_as_diverse(driver: Any) -> None:

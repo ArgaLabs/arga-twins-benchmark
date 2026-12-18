@@ -60,6 +60,15 @@ def test_keep_alternatives_when_repeat_budgets_differ() -> None:
     assert choose([one, two], 2, 0) is None
 
 
+def test_maximize_procedures_across_domains_even_if_local_order_prefers_another() -> None:
+    zero = (0, 0, 0, 0)
+    first: Pool = [("IT-FIND-275", zero), ("IT-FIND-129", zero)]
+    second: Pool = [("DEV-FIND-275", zero)]
+    assert choose([first, second], 1, 0) == ("IT-FIND-129", "DEV-FIND-275")
+    first[1] = ("IT-FIND-129", (1, 0, 0, 0))
+    assert choose([first, second], 1, 0) == ("IT-FIND-275", "DEV-FIND-275")
+
+
 def test_perfect_astra_case_cannot_fill_a_gap_in_the_diverse_release() -> None:
     keys, trials = _trial_set([203, 275, 283, 291, 299, 307, 315, 323])
     target = "DEV-FIND-315"

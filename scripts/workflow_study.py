@@ -15,11 +15,11 @@ from build_argabench_v2 import fixture_json, freeze_manifest, require_match
 
 from arga_twins_benchmark.v2.cases import ROOT, scenario
 from arga_twins_benchmark.v2.discovery import make_discovery
-from arga_twins_benchmark.v2.discovery_release import load_panel, release
+from arga_twins_benchmark.v2.discovery_release import load_panel, release, shortlist
 from arga_twins_benchmark.v2.discovery_snapshot import snapshot
-from arga_twins_benchmark.v2.selection import DOMAINS, MODELS, REPEATS
+from arga_twins_benchmark.v2.selection import ASTRA_LIMIT, DOMAINS, MODELS, PER_DOMAIN, REPEATS
 from arga_twins_benchmark.v2.study import VALID, Fixture, read, report, run_slot, run_wave, screen_only, slot
-from arga_twins_benchmark.v2.workflow_diversity import family
+from arga_twins_benchmark.v2.workflow_diversity import Pool, choose, family
 
 SOURCE = ROOT / "discovery"
 FIRST = 275
@@ -71,28 +71,56 @@ def fixtures(ids: list[str]) -> list[Fixture]:
     return group
 
 
+def comparison_panel(audit: dict[str, Any], root: Path) -> list[str]:
+    """Check complete Astra trials for scheduling. Missing comparison slots remain pending."""
+    pools: dict[str, Pool] = {domain: [] for domain in DOMAINS}
+    for key, case in audit["cases"].items():
+        grades = case["grades"]
+        runs = grades.get("astra", [])
+        if case.get("screen_only") or len(runs) != len(REPEATS) or not set(runs) <= VALID or set(runs) == {"pass"}:
+            continue
+        # A terminal first attempt needs its one prescribed retry. Do not
+        # promote an unusable final comparison by assuming that retry succeeded.
+        excluded = False
+        for repeat, verdict in enumerate(grades.get("gemini", []), 1):
+            if verdict is None or verdict in VALID or verdict in {"exhausted", "infra"}:
+                continue
+            if verdict == "terminal" and not (root / key / f"gemini-{repeat}" / "2/result.json").exists():
+                continue
+            excluded = True
+        if not excluded:
+            flags = tuple(int(v == "pass") for v in runs)
+            pools[case["domain"]].append((key, (*flags, int(sum(flags) >= 2))))
+    for domain, pool in pools.items():
+        names = sorted({family(key) for key, _ in pool})
+        print(domain, len(names), "Astra families", ", ".join(names))
+    return list(choose(list(pools.values()), PER_DOMAIN, ASTRA_LIMIT) or ())
+
+
 def summarize(root: Path, *, export: bool) -> None:
     """Audit all referenced tasks, excluding no measured trials from calibration."""
     keys = sorted(p.name for p in root.glob("*-FIND-*") if p.is_dir())
     group = fixtures(keys)
     summary = report(group, root, diverse=True)
     audit = snapshot(summary)
-    families: dict[str, dict[str, list[str]]] = {domain: {} for domain in DOMAINS}
     for key, row in audit["cases"].items():
         row["family"] = family(key)
-        grades = row["grades"]
-        runs = grades.get("astra", [])
-        if runs == ["pass"] * 3:
-            continue
-        if (
-            not row.get("screen_only")
-            and len(runs) == 3
-            and set(runs) <= {"pass", "fail", "unsafe"}
-            and set(grades.get("gemini", [])) <= {"pass", "fail", "unsafe", "exhausted", None}
-        ):
-            families[row["domain"]].setdefault(row["family"], []).append(key)
-    for domain, mapping in families.items():
-        print(domain, len(mapping), "Astra families", ", ".join(mapping))
+    proposed = comparison_panel(audit, root)
+    if proposed:
+        picks = [f for f in group if f.case.id in proposed]
+        candidate, briefs = shortlist(summary, picks)
+        validate_panel(candidate["manifest"], picks)
+        (root / "shortlist.json").write_text(fixture_json(candidate), encoding="utf-8")
+        (root / "SHORTLIST.md").write_text(briefs, encoding="utf-8")
+        print(
+            "Astra shortlist",
+            [r["pass"] for r in candidate["astra"]["repeats"]],
+            "majority",
+            candidate["astra"]["majority_passed"],
+        )
+        print("Pending comparison", [key for key in proposed if key not in summary["eligible"]])
+    else:
+        print("No feasible Astra shortlist")
     print("Joint selection", audit["counts"], "remaining families", audit["needed"])
     body = json.dumps(audit, sort_keys=True, indent=2) + "\n"
     (root / "screening.json").write_text(body, encoding="utf-8")
@@ -107,12 +135,33 @@ def summarize(root: Path, *, export: bool) -> None:
     tasks = tasks.replace("# ArgaBench v2 selected tasks", "# ArgaBench v2 workflows").replace(
         "[suite.json](suite.json)", "[workflows.json](workflows.json)"
     )
+    tasks = tasks.replace("## IT support", workflow_matrix(manifest) + "## IT support", 1)
     for task in manifest["tasks"]:
         label = task["id"]
         tasks = tasks.replace(f"### [{label}]", f"### {family(label)} · [{label}]")
     (ROOT / "workflows.json").write_text(fixture_json(manifest), encoding="utf-8")
     (ROOT / "WORKFLOWS.md").write_text(tasks, encoding="utf-8")
     (ROOT.parents[1] / "reports" / "argabench-v2-workflows.json").write_text(body, encoding="utf-8")
+
+
+def workflow_matrix(manifest: dict[str, Any]) -> str:
+    """Give reviewers a direct view of repeated logic across all five domains."""
+    cells: dict[str, dict[str, str]] = {}
+    for task in manifest["tasks"]:
+        label = task["id"]
+        cells.setdefault(family(label), {})[task["domain"]] = f"[{label}]({task['scenario']})"
+    lines = [
+        "## Workflow coverage",
+        "",
+        f"These 40 tasks use {len(cells)} decision procedures. Each domain uses eight, with no repeats. "
+        "The scenario links are for reviewers. Only the brief and provider tools reach the agent.",
+        "",
+        "| Procedure | IT support | CRM outreach | Marketing | Developer | E-commerce |",
+        "| --- | --- | --- | --- | --- | --- |",
+    ]
+    for name, row in sorted(cells.items(), key=lambda item: (-len(item[1]), item[0])):
+        lines.append("| " + name + " | " + " | ".join(row.get(d, "—") for d in DOMAINS) + " |")
+    return "\n".join(lines) + "\n\n"
 
 
 def validate_panel(manifest: dict[str, Any], group: list[Fixture]) -> None:

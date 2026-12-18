@@ -109,8 +109,9 @@ def choose(pools: list[Pool], size: int, limit: int) -> tuple[str, ...] | None:
     """Keep one option per family and pass pattern, then search all feasible slates.
 
     The ordinary selector's pruning by pass pattern alone is unsound here.
-    Prefer domain-specific procedures and new workflows, then nonfinancial
-    workflows. Within a family use task order, never a model's pass rate.
+    First maximize distinct procedures across the entire release. Break ties
+    by preferring specialized and new procedures, then nonfinancial ones.
+    Within a family use task order, never a model's pass rate.
     """
 
     def priority(name: str) -> tuple[bool, bool, bool, str]:
@@ -118,13 +119,15 @@ def choose(pools: list[Pool], size: int, limit: int) -> tuple[str, ...] | None:
 
     new = {family(task) for pool in pools for task, _ in pool if int(task[-3:]) >= 275}
     groups: list[list[dict[Cost, str]]] = []
+    names: list[list[str]] = []
     for pool in pools:
         grouped: dict[str, dict[Cost, str]] = defaultdict(dict)
         for task, cost in sorted(pool):
             grouped[family(task)].setdefault(cost, task)
         if len(grouped) < size:
             return None
-        groups.append([grouped[name] for name in sorted(grouped, key=priority)])
+        names.append(sorted(grouped, key=priority))
+        groups.append([grouped[name] for name in names[-1]])
 
     @cache
     def minimum(domain: int, start: int, needed: int) -> Cost:
@@ -138,20 +141,37 @@ def choose(pools: list[Pool], size: int, limit: int) -> tuple[str, ...] | None:
         )
 
     @cache
-    def visit(domain: int, start: int, needed: int, left: Cost) -> tuple[str, ...] | None:
+    def available(domain: int, start: int) -> frozenset[str]:
+        if domain == len(groups):
+            return frozenset()
+        return available(domain + 1, 0).union(names[domain][start:])
+
+    @cache
+    def visit(
+        domain: int, start: int, needed: int, left: Cost, seen: frozenset[str], target: int
+    ) -> tuple[str, ...] | None:
+        if len(seen | available(domain, start)) < target:
+            return None
         if domain == len(groups):
             return ()
         if not needed:
-            return visit(domain + 1, 0, size, left)
+            return visit(domain + 1, 0, size, left, seen, target)
+        if len(seen) + needed + (len(groups) - 1 - domain) * size < target:
+            return None
         if any(a < b for a, b in zip((*left, sum(left)), minimum(domain, start, needed), strict=True)):
             return None
         for i in range(start, len(groups[domain]) - needed + 1):
             for cost, task in groups[domain][i].items():
                 budget = tuple(a - b for a, b in zip(left, cost, strict=True))
                 if min(budget) >= 0:
-                    rest = visit(domain, i + 1, needed - 1, budget)
+                    rest = visit(domain, i + 1, needed - 1, budget, seen | {names[domain][i]}, target)
                     if rest is not None:
                         return (task, *rest)
         return None
 
-    return visit(0, 0, size, (limit,) * 4)
+    for target in range(min(len(available(0, 0)), size * len(groups)), size - 1, -1):
+        result = visit(0, 0, size, (limit,) * 4, frozenset[str](), target)
+        if result is not None:
+            return result
+        visit.cache_clear()
+    return None
