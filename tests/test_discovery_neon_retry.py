@@ -99,4 +99,3 @@ def test_finish_scheduled_repeats_after_exhaustion(tmp_path: Path, monkeypatch: 
     monkeypatch.setenv("GEMINI_API_KEY", "offline-test")
     asyncio.run(study.run_wave([fixture], tmp_path, ["gemini"], 1))
     assert calls == [("reference", 0), ("gemini", 1), ("gemini", 2), ("gemini", 3)]
-

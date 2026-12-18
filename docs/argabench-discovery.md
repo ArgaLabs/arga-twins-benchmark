@@ -1,6 +1,10 @@
 # ArgaBench v2 discovery study
 
-The release target is eight workflows in each of IT support, CRM outreach, marketing, developer work and e-commerce. The [candidate index](../benchmark/argabench_v2/discovery/TASKS.md) is for development. Only an audited selection qualifies as a suite.
+The [selected suite](../benchmark/argabench_v2/SELECTED.md) has eight workflows in each of IT support, CRM outreach, marketing, developer work and e-commerce. Use the [runner manifest](../benchmark/argabench_v2/suite.json) for fixed-panel evaluation. The [calibration report](../reports/argabench-v2-discovery.md) gives per-repeat results, selection effects and Gemini coverage. The [candidate index](../benchmark/argabench_v2/discovery/TASKS.md) is for development.
+
+To verify the release offline, run `uv run pytest -q tests/test_discovery_published.py`. It rebuilds the selected seeds and verifies the manifest against the frozen pool. It also recomputes selection and scores from the published grades. To regrade actual provider state, run the private audit below with the original receipts.
+
+The [history generator](../src/arga_twins_benchmark/v2/history.py) produces the bulk SQL seed. The [discovery module](../src/arga_twins_benchmark/v2/discovery.py) assembles each environment, captures provider state, runs the reference workflow and verifies the result. The [study driver](../scripts/discovery_study.py) manages screening and replay.
 
 ## What each model sees
 

@@ -13,21 +13,23 @@ The task index is in
 machine-readable suite is in
 [`benchmark/argabench_40/suite.json`](benchmark/argabench_40/suite.json).
 
-## ArgaBench v2 calibration
+## ArgaBench v2
 
-The [discovery candidates](benchmark/argabench_v2/discovery/TASKS.md) require agents
-to find the relevant records across Gmail, Slack and Supabase. The briefs give
-business objectives without batch names or record IDs. The [discovery runbook](docs/argabench-discovery.md)
-covers the current Astra 6.3 and Gemini 4 Neon calibration and audit procedure.
-The [Astra shortlist](benchmark/argabench_v2/SHORTLIST.md) has 40 tasks, eight per domain.
-The [calibration results](reports/argabench-v2-discovery.md) include the current Gemini coverage.
+The [40 selected tasks](benchmark/argabench_v2/SELECTED.md) cover eight workflows in
+each of the same five domains. The [suite manifest](benchmark/argabench_v2/suite.json)
+binds the exact business briefs to frozen scenarios. Agents have to find the relevant
+records across Gmail, Slack and Supabase without batch names or record IDs in the
+brief. Each environment contains more than one GiB of synthetic operational history.
 
-The [allocation candidates](benchmark/argabench_v2/TASKS.md) and
-[operational close candidates](benchmark/argabench_v2/close/TASKS.md) cover the same
-five domains with large synthetic histories, signed operating policies, and
-state-based verifiers. The [v2 runbook](docs/argabench-v2.md) explains the
-two-model screen and the 40-task release criteria. The [development pilot](reports/argabench-v2-pilot.md)
-remained saturated. V2 candidates remain provisional until the screen succeeds. The results and commands below cover v1.
+Astra 6.3 passed 39/120 calibration trials and 11/40 tasks by majority. Gemini 4 Neon
+produced 15 business decisions and exhausted both attempts on 105 trials.
+Read the [calibration report](reports/argabench-v2-discovery.md) for selection effects,
+failure analysis and coverage. The [discovery runbook](docs/argabench-discovery.md)
+covers audit and fixed-panel replay.
+
+The [candidate pool](benchmark/argabench_v2/discovery/TASKS.md) and
+[earlier pilot](reports/argabench-v2-pilot.md) document development. The results
+and commands below cover v1.
 
 ## Quick start
 
