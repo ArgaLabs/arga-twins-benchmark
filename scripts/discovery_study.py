@@ -250,11 +250,13 @@ async def screen(group: list[Fixture], scope: list[Fixture], root: Path, models:
             check_availability(work, root, model, REPEATS)
 
 
-async def replay(group: list[Fixture], root: Path, models: list[str], workers: int) -> int:
+async def replay(
+    group: list[Fixture], root: Path, models: list[str], workers: int, *, filename: str = "suite.json"
+) -> int:
     """Run the fixed release without screening or replacing solved tasks."""
     from arga_twins_benchmark.v2.discovery_release import load_panel
 
-    manifest = read(ROOT / "suite.json")
+    manifest = read(ROOT / filename)
     work = load_panel(manifest, group)
     marker = root / "panel.json"
     signature = {"protocol": "argabench-v2-replay/1", "panel_sha256": digest(manifest)}

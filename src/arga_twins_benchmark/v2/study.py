@@ -558,7 +558,7 @@ def _astra_endpoint(record: dict[str, Any]) -> str:
     return str(endpoint)
 
 
-def report(fixtures: list[Fixture], root: Path) -> dict[str, Any]:
+def report(fixtures: list[Fixture], root: Path, *, diverse: bool = False) -> dict[str, Any]:
     trials: list[Trial] = []
     recovered: list[dict[str, Any]] = []
     refs: dict[str, Any] = {}
@@ -606,7 +606,7 @@ def report(fixtures: list[Fixture], root: Path) -> dict[str, Any]:
                 trials.append(Trial(f.case.id, model, repeat, outcome, row["run_id"], screen_only(row, outcome)))
     if len(endpoints) > 1:
         raise ValueError("Mixed Astra transports in one study")
-    output = select({f.case.id: f.case.domain for f in fixtures}, trials)
+    output = select({f.case.id: f.case.domain for f in fixtures}, trials, diverse=diverse)
     output["astra_transport"] = next(iter(endpoints), None)
     output["references"] = refs
     output["recovered_mail_reads"] = recovered

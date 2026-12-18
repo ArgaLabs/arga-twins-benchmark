@@ -1,0 +1,127 @@
+"""Group by the decision procedure, including variants that use different briefs."""
+
+from __future__ import annotations
+
+import re
+from collections import defaultdict
+from functools import cache
+
+# Keep aligned with discovery._build. An unregistered case cannot fill a quota.
+# Conservative groupings include appeals, longer lookbacks, proposed solutions
+# and even the separate layered insurance calculation in the service cost cap.
+_COSTS = "Shared charges and insurance"
+_WITNESS = "Witness assignment and appeals"
+_BALANCE = "Workload balancing"
+_RANGES = (
+    (10, "Branch eligibility"),
+    (18, "Peer deviation"),
+    (26, _WITNESS),
+    (42, "Capacity planning"),
+    (66, _WITNESS),
+    (74, "Conflicting reviews"),
+    (82, "Reconstructing a release"),
+    (90, "Negotiated exceptions"),
+    (98, "Continuity planning"),
+    (106, _BALANCE),
+    (114, "Cross-firm commitments"),
+    (130, _BALANCE),
+    (138, "Response deadlines"),
+    (146, "Deferred acceptance"),
+    (154, "Inventory exchange"),
+    (162, "Seal inspection"),
+    (170, "Delegated authority"),
+    (178, "Guarantee transfers"),
+    (186, "Contract reconciliation"),
+    (194, "Branch coverage"),
+    (202, "Disclosure controls"),
+    (210, _COSTS),
+    (218, _BALANCE),
+    (226, _COSTS),
+    (234, "Recusals and guarantees"),
+    (266, _COSTS),
+    (274, "Disclosure controls"),
+    (282, "Component recalls"),
+    (290, "Migration rollbacks"),
+    (298, "Identity resolution"),
+)
+_OPERATIONS = {
+    "IT": "Incident dispatch",
+    "CRM": "Contact cadence",
+    "MKT": "Conversion attribution",
+    "DEV": "Release sequencing",
+    "ECOM": "Shipment routing",
+}
+
+
+def family(task: str) -> str:
+    match = re.fullmatch(r"(IT|CRM|MKT|DEV|ECOM)-FIND-(?!000)([0-9]{3})", task)
+    if match:
+        number = int(match[2])
+        for end, name in _RANGES:
+            if number <= end:
+                return name
+        if number <= 306:
+            return _OPERATIONS[match[1]]
+        if number <= 314:
+            return "Shift rotations"
+        if number <= 322:
+            return "Record retention"
+        if number <= 330:
+            return "Approval ballots"
+    raise ValueError(f"Unclassified discovery workflow {task!r}")
+
+
+type Cost = tuple[int, ...]
+type Pool = list[tuple[str, Cost]]
+
+
+def choose(pools: list[Pool], size: int, limit: int) -> tuple[str, ...] | None:
+    """Keep one option per family and pass pattern, then search all feasible slates.
+
+    The ordinary selector's pruning by pass pattern alone is unsound here.
+    Prefer domain-specific procedures and new workflows, then nonfinancial
+    workflows. Within a family use task order, never a model's pass rate.
+    """
+
+    def priority(name: str) -> tuple[bool, bool, bool, str]:
+        return name not in _OPERATIONS.values(), name not in new, name == _COSTS, name
+
+    new = {family(task) for pool in pools for task, _ in pool if int(task[-3:]) >= 275}
+    groups: list[list[dict[Cost, str]]] = []
+    for pool in pools:
+        grouped: dict[str, dict[Cost, str]] = defaultdict(dict)
+        for task, cost in sorted(pool):
+            grouped[family(task)].setdefault(cost, task)
+        if len(grouped) < size:
+            return None
+        groups.append([grouped[name] for name in sorted(grouped, key=priority)])
+
+    @cache
+    def minimum(domain: int, start: int, needed: int) -> Cost:
+        if domain == len(groups):
+            return (0,) * 5
+        future = minimum(domain + 1, 0, size)
+        remaining = groups[domain][start:]
+        return tuple(
+            rest + sum(sorted(min((*c, sum(c))[i] for c in group) for group in remaining)[:needed])
+            for i, rest in enumerate(future)
+        )
+
+    @cache
+    def visit(domain: int, start: int, needed: int, left: Cost) -> tuple[str, ...] | None:
+        if domain == len(groups):
+            return ()
+        if not needed:
+            return visit(domain + 1, 0, size, left)
+        if any(a < b for a, b in zip((*left, sum(left)), minimum(domain, start, needed), strict=True)):
+            return None
+        for i in range(start, len(groups[domain]) - needed + 1):
+            for cost, task in groups[domain][i].items():
+                budget = tuple(a - b for a, b in zip(left, cost, strict=True))
+                if min(budget) >= 0:
+                    rest = visit(domain, i + 1, needed - 1, budget)
+                    if rest is not None:
+                        return (task, *rest)
+        return None
+
+    return visit(0, 0, size, (limit,) * 4)

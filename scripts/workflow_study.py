@@ -5,14 +5,20 @@ from __future__ import annotations
 
 import argparse
 import asyncio
+import json
+import re
 from pathlib import Path
+from typing import Any
 
 from build_argabench_v2 import fixture_json, freeze_manifest, require_match
 
 from arga_twins_benchmark.v2.cases import ROOT, scenario
 from arga_twins_benchmark.v2.discovery import make_discovery
-from arga_twins_benchmark.v2.selection import DOMAINS
-from arga_twins_benchmark.v2.study import Fixture, read, run_wave
+from arga_twins_benchmark.v2.discovery_release import load_panel, release
+from arga_twins_benchmark.v2.discovery_snapshot import snapshot
+from arga_twins_benchmark.v2.selection import DOMAINS, MODELS
+from arga_twins_benchmark.v2.study import Fixture, read, report, run_wave
+from arga_twins_benchmark.v2.workflow_diversity import family
 
 SOURCE = ROOT / "discovery"
 FIRST = 275
@@ -64,13 +70,68 @@ def fixtures(ids: list[str]) -> list[Fixture]:
     return group
 
 
+def summarize(root: Path, *, export: bool) -> None:
+    """Audit all referenced tasks, excluding no measured trials from calibration."""
+    keys = sorted(p.name for p in root.glob("*-FIND-*") if p.is_dir())
+    group = fixtures(keys)
+    summary = report(group, root, diverse=True)
+    audit = snapshot(summary)
+    families: dict[str, dict[str, list[str]]] = {domain: {} for domain in DOMAINS}
+    for key, row in audit["cases"].items():
+        row["family"] = family(key)
+        grades = row["grades"]
+        runs = grades.get("astra", [])
+        if runs == ["pass"] * 3:
+            continue
+        if (
+            not row.get("screen_only")
+            and len(runs) == 3
+            and set(runs) <= {"pass", "fail", "unsafe"}
+            and set(grades.get("gemini", [])) <= {"pass", "fail", "unsafe", "exhausted", None}
+        ):
+            families[row["domain"]].setdefault(row["family"], []).append(key)
+    for domain, mapping in families.items():
+        print(domain, len(mapping), "Astra families", ", ".join(mapping))
+    print("Joint selection", audit["counts"], "remaining families", audit["needed"])
+    body = json.dumps(audit, sort_keys=True, indent=2) + "\n"
+    (root / "screening.json").write_text(body, encoding="utf-8")
+    if not export:
+        return
+    if not audit["complete"]:
+        raise SystemExit("Incomplete study. No release written.")
+    if set(keys) != set(audit["cases"]):
+        raise SystemExit("Resolve incomplete reference checks before export.")
+    manifest, tasks = release(summary, group)
+    validate_panel(manifest, group)
+    tasks = tasks.replace("# ArgaBench v2 selected tasks", "# ArgaBench v2 workflows").replace(
+        "[suite.json](suite.json)", "[workflows.json](workflows.json)"
+    )
+    for task in manifest["tasks"]:
+        label = task["id"]
+        tasks = tasks.replace(f"### [{label}]", f"### {family(label)} · [{label}]")
+    (ROOT / "workflows.json").write_text(fixture_json(manifest), encoding="utf-8")
+    (ROOT / "WORKFLOWS.md").write_text(tasks, encoding="utf-8")
+    (ROOT.parents[1] / "reports" / "argabench-v2-workflows.json").write_text(body, encoding="utf-8")
+
+
+def validate_panel(manifest: dict[str, Any], group: list[Fixture]) -> None:
+    panel = load_panel(manifest, group)
+    pairs = {(f.case.domain, family(f.case.id)) for f in panel}
+    if len(pairs) != len(panel) or len({f.case.prompt for f in panel}) != len(panel):
+        raise ValueError("Repeated workflow within a domain or duplicate prompt")
+    if any(
+        re.search(r"\d|batch|-FIND-|#|https?://", f.case.prompt.replace("15 December 2026", ""), re.I) for f in panel
+    ):
+        raise ValueError("Unexpected identifier in task brief")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=["build", "validate", "pilot", "screen"])
+    parser.add_argument("action", choices=["build", "validate", "pilot", "screen", "report", "export", "replay"])
     parser.add_argument("ids", nargs="*")
     parser.add_argument("--end", type=int)
     parser.add_argument("--output", type=Path, default=Path("runs/diversity"))
-    parser.add_argument("--model", choices=["astra", "gemini"], default="astra")
+    parser.add_argument("--model", choices=["astra", "gemini", "both"], default="astra")
     parser.add_argument("--workers", type=int, default=3)
     args = parser.parse_args()
     if args.action in {"build", "validate"}:
@@ -81,6 +142,24 @@ def main() -> None:
     if args.workers < 1 or (args.action == "pilot" and args.model != "astra"):
         parser.error("Expected positive workers and an Astra-only pilot")
     args.output.mkdir(mode=0o700, parents=True, exist_ok=True)
+    if args.action in {"report", "export", "replay"} and args.ids:
+        parser.error("Report, export and replay always use the full study or release")
+    if args.action == "replay":
+        from discovery_study import replay
+
+        manifest = read(ROOT / "workflows.json")
+        group = fixtures([row["id"] for row in manifest["tasks"]])
+        validate_panel(manifest, group)
+        models = list(MODELS) if args.model == "both" else [args.model]
+        asyncio.run(replay(group, args.output, models, args.workers, filename="workflows.json"))
+        return
+    if (args.output / "panel.json").exists():
+        parser.error("Use a separate study directory for calibration")
+    if args.action in {"report", "export"}:
+        summarize(args.output, export=args.action == "export")
+        return
+    if args.model == "both":
+        parser.error("Use one model for a screen, or both for replay")
     group = fixtures(args.ids)
     asyncio.run(run_wave(group, args.output, [args.model], args.workers, repeat_misses=args.action == "pilot"))
 

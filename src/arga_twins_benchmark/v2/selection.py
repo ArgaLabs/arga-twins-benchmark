@@ -15,6 +15,8 @@ from functools import cache
 from math import sqrt
 from typing import Any
 
+from . import workflow_diversity
+
 DOMAINS = ("it_support", "crm_outreach", "marketing", "developer", "ecommerce")
 MODELS = ("astra", "gemini")
 REPEATS = (1, 2, 3)
@@ -250,7 +252,7 @@ def _statistics(ids: list[str], slots: dict[str, Slots], models: tuple[str, ...]
     return result
 
 
-def select(candidates: Mapping[str, str], trials: Iterable[Trial]) -> dict[str, Any]:
+def select(candidates: Mapping[str, str], trials: Iterable[Trial], *, diverse: bool = False) -> dict[str, Any]:
     """Return an auditable report. Never return a partial set as a finished suite."""
     slots = _index(candidates, trials)
     unscored: dict[str, dict[str, str]] = {}
@@ -263,15 +265,26 @@ def select(candidates: Mapping[str, str], trials: Iterable[Trial]) -> dict[str, 
             unscored[task_id] = issues
         elif all(t.outcome == "pass" for t in task.values()):
             rejected[task_id] = "both_models_passed_all_repeats"
+        elif diverse and all(task["astra", r].outcome == "pass" for r in REPEATS):
+            rejected[task_id] = "astra_passed_all_repeats"
         else:
             eligible.append(task_id)
             pools[candidates[task_id]].append((task_id, _cost(task)))
 
-    needed = {domain: max(0, PER_DOMAIN - len(pool)) for domain, pool in pools.items()}
+    counts = {
+        domain: len({workflow_diversity.family(key) for key, _ in pool}) if diverse else len(pool)
+        for domain, pool in pools.items()
+    }
+    needed = {domain: max(0, PER_DOMAIN - count) for domain, count in counts.items()}
     quotas_met = not any(needed.values())
-    selected = list(_balanced(list(pools.values())) or ()) if quotas_met else []
+    selected: list[str] = []
+    if quotas_met:
+        options = list(pools.values())
+        selected = list(
+            (workflow_diversity.choose(options, PER_DOMAIN, ASTRA_LIMIT) if diverse else _balanced(options)) or ()
+        )
     return {
-        "protocol": "argabench-v2-selection/3",
+        "protocol": "argabench-v2-workflows/1" if diverse else "argabench-v2-selection/3",
         "complete": bool(selected),
         "selected": selected,
         "needed": needed,
@@ -284,6 +297,7 @@ def select(candidates: Mapping[str, str], trials: Iterable[Trial]) -> dict[str, 
             "astra_max_per_repeat_and_majority": ASTRA_LIMIT,
             "discovery_gemini_exhaustion_requires_astra_miss": True,
             "discovery_astra_misses_require_clean_completion": True,
+            **({"per_family_per_domain": 1, "require_astra_miss": True} if diverse else {}),
         },
         "statistics": _statistics(selected, slots),
         "screening_statistics": _statistics(sorted(set(candidates) - set(unscored)), slots),

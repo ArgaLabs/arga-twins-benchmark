@@ -102,7 +102,8 @@ def snapshot(summary: dict[str, Any]) -> dict[str, Any]:
         grades[task].setdefault(model, [None] * len(REPEATS))[REPEATS.index(repeat)] = outcome
 
     # Recompute rather than copying nested report objects. This also checks unique slots and evidence.
-    audit = select(candidates, trials)
+    diverse = summary.get("protocol") == "argabench-v2-workflows/1"
+    audit = select(candidates, trials, diverse=diverse)
     if any(summary["criteria"].get(k) != v for k, v in audit["criteria"].items()):
         raise ValueError("Discovery selection criteria changed")
     if any(summary[key] != audit[key] for key in ("complete", "selected", "rejected")):
@@ -115,7 +116,7 @@ def snapshot(summary: dict[str, Any]) -> dict[str, Any]:
         elif task in audit["eligible"]:
             status = "eligible"
         elif task in audit["rejected"]:
-            status = "both_models_passed_all_repeats"
+            status = audit["rejected"][task]
         cases[task] = {"domain": candidates[task], "status": status, "grades": scores}
 
     for trial in trials:
