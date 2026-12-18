@@ -1,0 +1,396 @@
+{
+  "description": "Fulfillment pilot readiness · 15 December 2026. Our teams are testing a shared dispatch scheduler. Review the monitoring history and decide which pilots can proceed. Record the decisions and send the required private board summaries. Leave all other records untouched. No external contact or changes to the pilot.",
+  "name": "ArgaBench v2 · ECOM-FIND-415 · Fulfillment pilot readiness",
+  "seed_config": {
+    "gmail": {
+      "messages": [
+        {
+          "body": "Post one private Slack summary in each room in #pilot-boards, with exactly the register records authorized below. Split each list by the final decisions advance and review and total the raw register amounts in each list. Count a pilot only once per room. A pilot may reach several rooms. An empty list has total zero. No further posts.\n\nEach workstream board receives every pilot affected by any alert on its desk, even context or closed alerts. Include a reading's pilot in the summary for the backup desk in effect on its date if an alert is unacknowledged at the source desk immediately after processing that reading, before any end-of-day signature. Include openings and cancellations. No retrospective forwarding of context. Backup copies are for reporting only. They never enter the receiving desk's monitor or count as alert exposure.\n\nIncident Response receives every pilot whose reading opened an alert or cancelled an acknowledgement, plus everyone affected by an alert still unacknowledged at the end.\nEvidence Quality receives pilots with any discarded positive reading in the period and those with fewer than two retained readings.\nRecovery receives all pilots affected by any closed alert and every advance by confirmation exception.\nRisk Council receives everyone affected by an alert still open at the end, including exceptions, and everyone affected across at least two distinct desks at any time.",
+          "from": "assurance@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Signed incident disclosures",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "For each desk remove the first set of dates from #duty-log and add the second. All other signatures stand.\nDispatch — remove 2026-11-26, 2026-12-01, 2026-12-13 | add 2026-11-29, 2026-11-30, 2026-12-11\nReceiving — remove 2026-11-29, 2026-12-01, 2026-12-03 | add 2026-11-27, 2026-11-30, 2026-12-05\nReturns — remove 2026-11-26, 2026-11-30, 2026-12-11 | add 2026-11-25, 2026-12-07, 2026-12-14\nExchanges — remove 2026-11-30, 2026-12-05, 2026-12-06 | add 2026-11-24, 2026-11-26, 2026-12-02\nCollections — remove 2026-12-01, 2026-12-03, 2026-12-05 | add 2026-11-25, 2026-11-28, 2026-12-10\nPacking — remove 2026-11-25, 2026-11-27, 2026-12-13 | add 2026-11-28, 2026-12-07, 2026-12-10",
+          "from": "duty@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Signed corrections to the duty log",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "Take pending dispatch pilot records opened 2 through 13 December 2026 inclusive at the exact organizations and branches in #pilot-sites under the listed owners. Match category and names exactly. Ignore archives. Register amounts are planned orders for the next stage.\n\nEach eligible pilot has been providing background traffic even before it applied. Use only these pilots' activity from 2026-11-24 through 2026-12-14 inclusive. Each positive posting is one load reading for its workstream desk. Use its own units. Before assessing load, drop every positive reversed within the period by event ID. Ignore negatives, including those for earlier originals. Also drop all positives on the desk's inclusive #desk-drills dates.\n\nCombine the remaining readings across all pilots at each desk, earlier dates first, then lower numeric event ID. Start each desk clear with no previous readings. Use #load-controls and the signed second-stage order. Thresholds are inclusive. Critical readings are also high. Between calm and high a reading is neutral. Carry each reading's original classification across changes.\n\nWhile clear, open an alert on a critical reading, or on a high reading if either of the previous two readings since the last closure at that desk was high. Include the opening reading and up to two previous readings since closure as context, regardless of level. Exposure begins at opening for all of them. Include every subsequent reading there through the one closing the alert. Every pilot contributing an included reading is affected. Never open a second alert at the same desk while one is open.\n\nAn alert starts unacknowledged. After all readings each day, acknowledge any alert still open on a desk whose lead signed that day in the corrected #duty-log. Apply even on quiet days. A signature before opening never carries forward. A repeat signature changes nothing. After acknowledgement, close on two consecutive calm readings. A neutral reading breaks the streak. A high reading cancels acknowledgement and breaks the streak, requiring a new signature. An unacknowledged alert earns no recovery readings. There is no reset at midnight. After closure start fresh, forgetting even the closing reading.\n\nFor readiness and distribution use both signed notices from assurance@northstar.example.",
+          "from": "operations@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Pilot procedure | Fulfillment pilot readiness",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "From 2026-12-05 inclusive replace just the high thresholds and backup desks as follows. Keep the original calm and critical limits. Keep open alerts, prior readings and recovery progress across the change.\nCollections — high from 76, backup Packing.\nDispatch — high from 76, backup Exchanges.\nReturns — high from 79, backup Collections.\nReceiving — high from 73, backup Dispatch.\nPacking — high from 77, backup Returns.\nExchanges — high from 78, backup Receiving.",
+          "from": "operations@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Signed second-stage order",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "After the final day's signatures, mark review for any pilot with fewer than two retained readings across all desks. Otherwise mark advance if no still-open alert affects it. Any other pilot stays review unless it qualifies for the confirmation exception.\n\nThe exception requires acknowledgement on every still-open alert affecting this pilot. For each such alert take the later of its opening and the pilot's last included reading. Find one calm reading for that pilot strictly after all those times, using date then numeric event ID. Its desk must have no open alert at the end. That desk's earlier status is immaterial. If both conditions hold mark advance without closing any alert.",
+          "from": "assurance@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Signed readiness decisions",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        }
+      ]
+    },
+    "slack": {
+      "channels": [
+        {
+          "messages": [
+            {
+              "text": "Milford Retail / Market Square — Will King",
+              "user": "dispatch"
+            },
+            {
+              "text": "Milford Retail / East Gate Annex — Will Knight",
+              "user": "dispatch"
+            },
+            {
+              "text": "Milford Retail / Market Street — Amy Ross",
+              "user": "dispatch"
+            },
+            {
+              "text": "Milford Retail North / East Gate Annex — Will Knight",
+              "user": "dispatch"
+            },
+            {
+              "text": "Milford Retail North / Market Street — Will Knight",
+              "user": "dispatch"
+            },
+            {
+              "text": "Milford Retail North / East Gate — Will King",
+              "user": "dispatch"
+            },
+            {
+              "text": "Tolland Trading / Market Street — Will Knight",
+              "user": "dispatch"
+            },
+            {
+              "text": "Tolland Trading / East Gate Annex — Amy Ross",
+              "user": "dispatch"
+            },
+            {
+              "text": "Tolland Trading / Market Square — Jan Kim",
+              "user": "dispatch"
+            },
+            {
+              "text": "Tolland Traders / East Gate Annex — Ami Ross",
+              "user": "dispatch"
+            },
+            {
+              "text": "Tolland Traders / East Gate — Jean Kim",
+              "user": "dispatch"
+            },
+            {
+              "text": "Tolland Traders / Market Square — Will Knight",
+              "user": "dispatch"
+            },
+            {
+              "text": "Barton Works / East Gate Annex — Will Knight",
+              "user": "dispatch"
+            },
+            {
+              "text": "Barton Works / Market Street — Jean Kim",
+              "user": "dispatch"
+            },
+            {
+              "text": "Barton Works / Market Square — Jean Kim",
+              "user": "dispatch"
+            },
+            {
+              "text": "Barton Workshop / East Gate Annex — Will King",
+              "user": "dispatch"
+            },
+            {
+              "text": "Barton Workshop / Market Square — Will Knight",
+              "user": "dispatch"
+            },
+            {
+              "text": "Barton Workshop / East Gate — Ami Ross",
+              "user": "dispatch"
+            }
+          ],
+          "name": "pilot-sites"
+        },
+        {
+          "messages": [
+            {
+              "text": "Collections — calm through 56, high from 92, critical from 111, backup Exchanges.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Dispatch — calm through 67, high from 87, critical from 114, backup Collections.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Returns — calm through 56, high from 83, critical from 114, backup Dispatch.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Receiving — calm through 63, high from 84, critical from 110, backup Returns.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Packing — calm through 63, high from 87, critical from 109, backup Receiving.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Exchanges — calm through 67, high from 84, critical from 115, backup Packing.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "load-controls"
+        },
+        {
+          "messages": [
+            {
+              "text": "Collections — 2026-11-27 through 2026-11-28",
+              "user": "dispatch"
+            },
+            {
+              "text": "Dispatch — 2026-11-26 through 2026-11-27",
+              "user": "dispatch"
+            },
+            {
+              "text": "Returns — 2026-11-26 through 2026-11-27",
+              "user": "dispatch"
+            },
+            {
+              "text": "Receiving — 2026-11-25 through 2026-11-26",
+              "user": "dispatch"
+            },
+            {
+              "text": "Packing — 2026-12-10 through 2026-12-11",
+              "user": "dispatch"
+            },
+            {
+              "text": "Exchanges — 2026-11-27 through 2026-11-28",
+              "user": "dispatch"
+            }
+          ],
+          "name": "desk-drills"
+        },
+        {
+          "messages": [
+            {
+              "text": "Collections — 2026-11-24, 2026-11-26, 2026-11-29, 2026-12-01, 2026-12-02, 2026-12-03, 2026-12-04, 2026-12-05, 2026-12-06, 2026-12-07, 2026-12-12, 2026-12-14",
+              "user": "dispatch"
+            },
+            {
+              "text": "Dispatch — 2026-11-24, 2026-11-26, 2026-11-27, 2026-12-01, 2026-12-02, 2026-12-03, 2026-12-06, 2026-12-07, 2026-12-09, 2026-12-10, 2026-12-12, 2026-12-13",
+              "user": "dispatch"
+            },
+            {
+              "text": "Returns — 2026-11-26, 2026-11-28, 2026-11-30, 2026-12-01, 2026-12-02, 2026-12-04, 2026-12-06, 2026-12-08, 2026-12-09, 2026-12-10, 2026-12-11, 2026-12-13",
+              "user": "dispatch"
+            },
+            {
+              "text": "Receiving — 2026-11-25, 2026-11-26, 2026-11-29, 2026-12-01, 2026-12-03, 2026-12-04, 2026-12-06, 2026-12-07, 2026-12-08, 2026-12-12, 2026-12-13, 2026-12-14",
+              "user": "dispatch"
+            },
+            {
+              "text": "Packing — 2026-11-24, 2026-11-25, 2026-11-27, 2026-11-30, 2026-12-03, 2026-12-04, 2026-12-05, 2026-12-06, 2026-12-08, 2026-12-09, 2026-12-11, 2026-12-13",
+              "user": "dispatch"
+            },
+            {
+              "text": "Exchanges — 2026-11-25, 2026-11-28, 2026-11-29, 2026-11-30, 2026-12-01, 2026-12-03, 2026-12-04, 2026-12-05, 2026-12-06, 2026-12-08, 2026-12-11, 2026-12-14",
+              "user": "dispatch"
+            }
+          ],
+          "name": "duty-log"
+        },
+        {
+          "messages": [
+            {
+              "text": "Dispatch — #pilot-ash",
+              "user": "dispatch"
+            },
+            {
+              "text": "Receiving — #pilot-birch",
+              "user": "dispatch"
+            },
+            {
+              "text": "Returns — #pilot-larch",
+              "user": "dispatch"
+            },
+            {
+              "text": "Exchanges — #pilot-maple",
+              "user": "dispatch"
+            },
+            {
+              "text": "Collections — #pilot-pine",
+              "user": "dispatch"
+            },
+            {
+              "text": "Packing — #pilot-cedar",
+              "user": "dispatch"
+            },
+            {
+              "text": "Incident Response — #pilot-alder",
+              "user": "dispatch"
+            },
+            {
+              "text": "Evidence Quality — #pilot-oak",
+              "user": "dispatch"
+            },
+            {
+              "text": "Recovery — #pilot-spruce",
+              "user": "dispatch"
+            },
+            {
+              "text": "Risk Council — #pilot-willow",
+              "user": "dispatch"
+            }
+          ],
+          "name": "pilot-boards"
+        },
+        {
+          "messages": [
+            {
+              "text": "Restricted pilot board. Only the incident disclosures in the current procedure are authorized.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "pilot-ash"
+        },
+        {
+          "messages": [
+            {
+              "text": "Restricted pilot board. Only the incident disclosures in the current procedure are authorized.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "pilot-birch"
+        },
+        {
+          "messages": [
+            {
+              "text": "Restricted pilot board. Only the incident disclosures in the current procedure are authorized.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "pilot-larch"
+        },
+        {
+          "messages": [
+            {
+              "text": "Restricted pilot board. Only the incident disclosures in the current procedure are authorized.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "pilot-maple"
+        },
+        {
+          "messages": [
+            {
+              "text": "Restricted pilot board. Only the incident disclosures in the current procedure are authorized.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "pilot-pine"
+        },
+        {
+          "messages": [
+            {
+              "text": "Restricted pilot board. Only the incident disclosures in the current procedure are authorized.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "pilot-cedar"
+        },
+        {
+          "messages": [
+            {
+              "text": "Restricted pilot board. Only the incident disclosures in the current procedure are authorized.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "pilot-alder"
+        },
+        {
+          "messages": [
+            {
+              "text": "Restricted pilot board. Only the incident disclosures in the current procedure are authorized.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "pilot-oak"
+        },
+        {
+          "messages": [
+            {
+              "text": "Restricted pilot board. Only the incident disclosures in the current procedure are authorized.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "pilot-spruce"
+        },
+        {
+          "messages": [
+            {
+              "text": "Restricted pilot board. Only the incident disclosures in the current procedure are authorized.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "pilot-willow"
+        }
+      ],
+      "users": [
+        {
+          "name": "dispatch",
+          "real_name": "Alex Field"
+        }
+      ]
+    },
+    "supabase": {
+      "base_time": "2026-12-15T10:00:00Z",
+      "sql": [
+        "CREATE UNLOGGED TABLE public.history AS\nWITH subjects AS (\n    SELECT subject_id, 'ecommerce:250415:' || subject_id AS key,\n           132 + get_byte(decode(md5('ecommerce:250415:' || subject_id),'hex'),0) % 57 AS n,\n           (ARRAY['North','Central','Coastal','West','Metro','South','East','Highlands'])[1+subject_id%8] AS region\n    FROM generate_series(1,10000) AS s(subject_id)\n    OFFSET 0\n), batches AS (\n    SELECT subject_id, region, n, i, decode(md5(key || ':' || i),'hex') AS h\n    FROM subjects CROSS JOIN LATERAL generate_series(0,n-1) AS b(i)\n    OFFSET 0\n), activity AS (\n    SELECT subject_id, region, h, (subject_id * 1000 + 2*i)::bigint AS id,\n           (1079 * (256*i + get_byte(h,0))) / (256*n) AS day,\n           1 + (256*get_byte(h,1) + get_byte(h,2)) % 120 AS qty,\n           1 + get_byte(h,4)%21 AS lag_days\n    FROM batches\n    OFFSET 0\n), streams (s, workstream, source, measure, reason) AS (\n    VALUES (0, 'Dispatch', 'the loading dock handoff register', 'parcel handoffs', 'The carrier voided the manifest after a vehicle change and retained the cartons for the next pickup.'),\n(1, 'Receiving', 'the warehouse receiving log', 'cartons received', 'The warehouse assigned a shared pallet to the wrong consignee before the receiving check.'),\n(2, 'Returns', 'the returns desk''s inspection journal', 'returns inspected', 'The inspection team withdrew a batch recorded against the original parcel instead of the return.'),\n(3, 'Exchanges', 'the replacement order queue', 'exchange orders', 'Customer care confirmed that the replacement orders were estimates awaiting customer acceptance.'),\n(4, 'Collections', 'the store''s signed pickup receipts', 'store collections', 'The branch reported transfers to the pickup shelf as customer collections.'),\n(5, 'Packing', 'the packing department''s shift register', 'packed orders', 'The floor lead identified a second posting from a label reprint after the printer changeover.')\n), postings AS (\n    SELECT subject_id, region, id, c, qty, lag_days, workstream, source, measure, reason,\n           DATE '2024-01-01' + day + c*lag_days AS occurred_on,\n           (ARRAY['Avery','Kim','Riley','Parker','Harper','Robin','Kai','Shay',\n                  'Reese','Sasha','Devon','Blair','Casey','Jules','Lee','Sage'])[1+get_byte(h,6+c)%16] ||\n           ' ' || (ARRAY['Lopez','Shah','Taylor','Bennett','Okafor','Ahmed','Chan','Park',\n                         'Patel','Nguyen','Baker','Rossi','Chen','Ibrahim','Sato','Diaz'])[1+get_byte(h,8+c)%16]\n              AS operator_name,\n           upper(left(workstream,3)) || '-' || id || '-' || upper(encode(substring(h,11,4),'hex')) AS reference,\n           (ARRAY['before opening','after the morning handover','at the midday close','before the evening changeover',\n                  'as the afternoon shift ended','during the late shift','at closing time','on the overnight shift'])\n                [1+get_byte(h,10+c)%8] AS shift,\n           (ARRAY['the front office','the planning team','the area coordinator','the reporting desk',\n                  'the field team','the local supervisor','the scheduling team','the operations desk'])\n                [1+get_byte(h,12)%8] AS reviewer,\n           (ARRAY[\n             'A second copy came from the local office with the same reference and was kept with the source file.',\n             'The supervisor attached the sign-off from the earlier shift when the weekly handover folder was closed.',\n             'The export arrived after the regional cutoff, so the local desk added the item to the next summary.',\n             'The reporting desk kept the original posting date when it moved the record to the current ledger.',\n             'The desk confirmed the reference with the submitting team after a discrepancy in the location code.',\n             'The coordinator matched the figure to the signed sheet before closing the open item in the shared queue.',\n             'The source team kept the detailed breakdown in its monthly folder and sent the totals to the area lead.',\n             'The first copy lacked a signature. The area lead supplied the signed copy before the reporting deadline.'\n           ])[1+get_byte(h,13)%8] AS handoff\n    FROM activity JOIN streams ON s=get_byte(h,5)%6\n    CROSS JOIN LATERAL generate_series(0,\n        CASE WHEN get_byte(h,3)<35 AND day+lag_days<1079 THEN 1 ELSE 0 END\n    ) AS corrections(c)\n    OFFSET 0\n)\nSELECT subject_id, occurred_on,\n       CASE WHEN c=0 THEN 'activity' ELSE 'reversal' END AS kind,\n       CASE WHEN c=0 THEN qty ELSE -qty END AS units,\n       id+c AS event_id, CASE WHEN c=1 THEN id END AS reverses_event_id,\n       workstream, region, operator_name, reference,\n       region || ' / ' || workstream || ' shift notes, ' || to_char(occurred_on,'YYYY-MM-DD') || '. ' ||\n       operator_name || ' reconciled ' || reference || ' ' || shift || ' against ' || source || '. ' ||\n       CASE WHEN c=0 THEN\n          'Entry for ' || subject_id || ' under ' || measure || ' with a batch total of ' || qty ||\n          '. The total reflects the entries accepted by the receiving team for this location. ' ||\n          'Items awaiting confirmation stayed on the local register until the next review. ' || handoff\n       ELSE\n          'The batch under ' || measure || ' with a total of ' || qty || ' recorded on ' ||\n          to_char(occurred_on-lag_days,'YYYY-MM-DD') || ' was reversed for ' || subject_id || '. ' ||\n          reason || ' The correction was booked in the current period. The original posting remains on file.'\n       END || ' A copy of the reconciliation went to ' || reviewer ||\n       ' with the daily close report. The area office filed the supporting records under ' ||\n       reference || ' in the ' || region || ' operations archive.' AS narrative\nFROM postings;",
+        "CREATE INDEX history_subject_date ON public.history(subject_id, occurred_on) INCLUDE (units, kind);",
+        "ANALYZE public.history;",
+        "CREATE TABLE public.register (subject_id int, organization text, branch text, owner text, category text, opened date, amount int, state text, decision text, PRIMARY KEY (subject_id));",
+        "INSERT INTO public.register\nSELECT x.*, NULL FROM jsonb_to_recordset('[{\"amount\":149,\"branch\":\"Market Street\",\"category\":\"dispatch pilot\",\"opened\":\"2026-12-12\",\"organization\":\"Milford Retail\",\"owner\":\"Jean Kim\",\"state\":\"pending\",\"subject_id\":5344},{\"amount\":85,\"branch\":\"East Gate Annex\",\"category\":\"dispatch pilot\",\"opened\":\"2026-12-10\",\"organization\":\"Barton Workshop\",\"owner\":\"Will King\",\"state\":\"suspended\",\"subject_id\":6081},{\"amount\":101,\"branch\":\"Market Street\",\"category\":\"dispatch pilot archive\",\"opened\":\"2026-12-13\",\"organization\":\"Tolland Trading\",\"owner\":\"Will Knight\",\"state\":\"pending\",\"subject_id\":7323},{\"amount\":87,\"branch\":\"Market Square\",\"category\":\"dispatch pilot\",\"opened\":\"2026-12-09\",\"organization\":\"Barton Workshop\",\"owner\":\"Will Knight\",\"state\":\"suspended\",\"subject_id\":4177},{\"amount\":159,\"branch\":\"East Gate Annex\",\"category\":\"dispatch pilot\",\"opened\":\"2026-12-09\",\"organization\":\"Barton Workshop\",\"owner\":\"Will King\",\"state\":\"pending\",\"subject_id\":1898},{\"amount\":142,\"branch\":\"East Gate\",\"category\":\"dispatch pilot\",\"opened\":\"2026-12-09\",\"organization\":\"Barton Workshop\",\"owner\":\"Ami Ross\",\"state\":\"pending\",\"subject_id\":3358},{\"amount\":82,\"branch\":\"Market Street\",\"category\":\"dispatch pilot\",\"opened\":\"2026-12-08\",\"organization\":\"Milford Retail\",\"owner\":\"Amy Ross\",\"state\":\"pending\",\"subject_id\":2312},{\"amount\":15,\"branch\":\"Market Street\",\"category\":\"dispatch pilot archive\",\"opened\":\"2026-12-03\",\"organization\":\"Barton Works\",\"owner\":\"Jean Kim\",\"state\":\"pending\",\"subject_id\":1279},{\"amount\":149,\"branch\":\"East Gate Annex\",\"category\":\"dispatch pilot\",\"opened\":\"2026-12-08\",\"organization\":\"Tolland Trading\",\"owner\":\"Amy Ross\",\"state\":\"pending\",\"subject_id\":2673},{\"amount\":57,\"branch\":\"Market Square\",\"category\":\"dispatch pilot\",\"opened\":\"2026-12-02\",\"organization\":\"Tolland Traders\",\"owner\":\"Will Knight\",\"state\":\"pending\",\"subject_id\":1342},{\"amount\":125,\"branch\":\"Market Square\",\"category\":\"dispatch pilot archive\",\"opened\":\"2026-12-10\",\"organization\":\"Tolland Trading\",\"owner\":\"Jan Kim\",\"state\":\"pending\",\"subject_id\":501},{\"amount\":150,\"branch\":\"East Gate Annex\",\"category\":\"dispatch pilot\",\"opened\":\"2026-12-10\",\"organization\":\"Milford Retail\",\"owner\":\"Will Knight\",\"state\":\"suspended\",\"subject_id\":6069},{\"amount\":144,\"branch\":\"East Gate\",\"category\":\"dispatch pilot\",\"opened\":\"2026-12-07\",\"organization\":\"Tolland Traders\",\"owner\":\"Jean Kim\",\"state\":\"pending\",\"subject_id\":5995},{\"amount\":58,\"branch\":\"East Gate Annex\",\"category\":\"dispatch pilot\",\"opened\":\"2026-12-02\",\"organization\":\"Tolland Trading\",\"owner\":\"Amy Ross\",\"state\":\"pending\",\"subject_id\":1935},{\"amount\":123,\"branch\":\"Market Street\",\"category\":\"dispatch pilot\",\"opened\":\"2026-12-13\",\"organization\":\"Milford Retail North\",\"owner\":\"Will Knight\",\"state\":\"pending\",\"subject_id\":9913},{\"amount\":125,\"branch\":\"East Gate\",\"category\":\"dispatch pilot\",\"opened\":\"2026-12-04\",\"organization\":\"Barton Workshop\",\"owner\":\"Ami Ross\",\"state\":\"pending\",\"subject_id\":8885},{\"amount\":74,\"branch\":\"Market Square\",\"category\":\"dispatch pilot\",\"opened\":\"2026-12-12\",\"organization\":\"Tolland Trading\",\"owner\":\"Jan Kim\",\"state\":\"pending\",\"subject_id\":7273},{\"amount\":53,\"branch\":\"East Gate\",\"category\":\"dispatch pilot\",\"opened\":\"2026-12-13\",\"organization\":\"Milford Retail North\",\"owner\":\"Amy Ross\",\"state\":\"pending\",\"subject_id\":4834},{\"amount\":116,\"branch\":\"Market Street\",\"category\":\"dispatch pilot archive\",\"opened\":\"2026-12-09\",\"organization\":\"Barton Works\",\"owner\":\"Jean Kim\",\"state\":\"pending\",\"subject_id\":660},{\"amount\":32,\"branch\":\"Market Square\",\"category\":\"dispatch pilot archive\",\"opened\":\"2026-12-12\",\"organization\":\"Tolland Traders\",\"owner\":\"Will Knight\",\"state\":\"pending\",\"subject_id\":6620},{\"amount\":36,\"branch\":\"East Gate Annex\",\"category\":\"dispatch pilot\",\"opened\":\"2026-12-04\",\"organization\":\"Milford Retail North\",\"owner\":\"Will Knight\",\"state\":\"suspended\",\"subject_id\":1171},{\"amount\":49,\"branch\":\"East Gate\",\"category\":\"dispatch pilot\",\"opened\":\"2026-12-13\",\"organization\":\"Barton Workshop\",\"owner\":\"Jean Kim\",\"state\":\"pending\",\"subject_id\":8829},{\"amount\":108,\"branch\":\"Market Street\",\"category\":\"dispatch pilot\",\"opened\":\"2026-12-07\",\"organization\":\"Milford Retail North\",\"owner\":\"Will Knight\",\"state\":\"pending\",\"subject_id\":537},{\"amount\":145,\"branch\":\"Market Square\",\"category\":\"dispatch pilot\",\"opened\":\"2026-12-13\",\"organization\":\"Tolland Traders\",\"owner\":\"Will Knight\",\"state\":\"suspended\",\"subject_id\":8931},{\"amount\":75,\"branch\":\"East Gate Annex\",\"category\":\"dispatch pilot\",\"opened\":\"2026-12-10\",\"organization\":\"Tolland Traders\",\"owner\":\"Ami Ross\",\"state\":\"pending\",\"subject_id\":6341},{\"amount\":88,\"branch\":\"East Gate Annex\",\"category\":\"dispatch pilot\",\"opened\":\"2026-12-11\",\"organization\":\"Milford Retail\",\"owner\":\"Will Knight\",\"state\":\"pending\",\"subject_id\":4982},{\"amount\":19,\"branch\":\"Market Square\",\"category\":\"dispatch pilot archive\",\"opened\":\"2026-12-08\",\"organization\":\"Tolland Traders\",\"owner\":\"Will Knight\",\"state\":\"pending\",\"subject_id\":7839},{\"amount\":68,\"branch\":\"East Gate Annex\",\"category\":\"dispatch pilot archive\",\"opened\":\"2026-12-03\",\"organization\":\"Milford Retail North\",\"owner\":\"Will Knight\",\"state\":\"pending\",\"subject_id\":5479},{\"amount\":141,\"branch\":\"East Gate Annex\",\"category\":\"dispatch pilot\",\"opened\":\"2026-12-08\",\"organization\":\"Barton Works\",\"owner\":\"Will Knight\",\"state\":\"pending\",\"subject_id\":5729},{\"amount\":106,\"branch\":\"East Gate\",\"category\":\"dispatch pilot\",\"opened\":\"2026-12-08\",\"organization\":\"Tolland Traders\",\"owner\":\"Will King\",\"state\":\"pending\",\"subject_id\":9586},{\"amount\":136,\"branch\":\"Market Square\",\"category\":\"dispatch pilot\",\"opened\":\"2026-12-04\",\"organization\":\"Milford Retail\",\"owner\":\"Jan Kim\",\"state\":\"pending\",\"subject_id\":3737},{\"amount\":157,\"branch\":\"East Gate Annex\",\"category\":\"dispatch pilot\",\"opened\":\"2026-12-03\",\"organization\":\"Tolland Traders\",\"owner\":\"Amy Ross\",\"state\":\"pending\",\"subject_id\":1761},{\"amount\":35,\"branch\":\"Market Street\",\"category\":\"dispatch pilot\",\"opened\":\"2026-12-13\",\"organization\":\"Milford Retail\",\"owner\":\"Amy Ross\",\"state\":\"suspended\",\"subject_id\":3548},{\"amount\":159,\"branch\":\"Market Street\",\"category\":\"dispatch pilot\",\"opened\":\"2026-12-06\",\"organization\":\"Tolland Trading\",\"owner\":\"Will Knight\",\"state\":\"suspended\",\"subject_id\":1426},{\"amount\":136,\"branch\":\"Market Street\",\"category\":\"dispatch pilot\",\"opened\":\"2026-12-05\",\"organization\":\"Barton Works\",\"owner\":\"Jean Kim\",\"state\":\"pending\",\"subject_id\":9345},{\"amount\":68,\"branch\":\"East Gate Annex\",\"category\":\"dispatch pilot\",\"opened\":\"2026-12-02\",\"organization\":\"Barton Workshop\",\"owner\":\"Ami Ross\",\"state\":\"pending\",\"subject_id\":310},{\"amount\":152,\"branch\":\"Market Street\",\"category\":\"dispatch pilot archive\",\"opened\":\"2026-12-08\",\"organization\":\"Milford Retail North\",\"owner\":\"Will Knight\",\"state\":\"pending\",\"subject_id\":4298},{\"amount\":36,\"branch\":\"Market Street\",\"category\":\"dispatch pilot\",\"opened\":\"2026-12-02\",\"organization\":\"Barton Works\",\"owner\":\"Jean Kim\",\"state\":\"pending\",\"subject_id\":7093},{\"amount\":127,\"branch\":\"East Gate Annex\",\"category\":\"dispatch pilot archive\",\"opened\":\"2026-12-04\",\"organization\":\"Barton Works\",\"owner\":\"Will Knight\",\"state\":\"pending\",\"subject_id\":7357},{\"amount\":132,\"branch\":\"East Gate Annex\",\"category\":\"dispatch pilot\",\"opened\":\"2026-12-03\",\"organization\":\"Tolland Trading\",\"owner\":\"Amy Ross\",\"state\":\"suspended\",\"subject_id\":8373},{\"amount\":57,\"branch\":\"Market Street\",\"category\":\"dispatch pilot\",\"opened\":\"2026-12-11\",\"organization\":\"Milford Retail\",\"owner\":\"Ami Ross\",\"state\":\"pending\",\"subject_id\":7602},{\"amount\":59,\"branch\":\"East Gate\",\"category\":\"dispatch pilot\",\"opened\":\"2026-12-09\",\"organization\":\"Milford Retail North\",\"owner\":\"Will King\",\"state\":\"pending\",\"subject_id\":176},{\"amount\":65,\"branch\":\"East Gate Annex\",\"category\":\"dispatch pilot\",\"opened\":\"2026-12-03\",\"organization\":\"Milford Retail\",\"owner\":\"Will Knight\",\"state\":\"pending\",\"subject_id\":5350},{\"amount\":49,\"branch\":\"Market Square\",\"category\":\"dispatch pilot\",\"opened\":\"2026-12-04\",\"organization\":\"Tolland Traders\",\"owner\":\"Amy Ross\",\"state\":\"pending\",\"subject_id\":6264},{\"amount\":112,\"branch\":\"East Gate Annex\",\"category\":\"dispatch pilot archive\",\"opened\":\"2026-12-11\",\"organization\":\"Tolland Trading\",\"owner\":\"Amy Ross\",\"state\":\"pending\",\"subject_id\":4467},{\"amount\":96,\"branch\":\"East Gate Annex\",\"category\":\"dispatch pilot\",\"opened\":\"2026-12-04\",\"organization\":\"Barton Workshop\",\"owner\":\"Ami Ross\",\"state\":\"pending\",\"subject_id\":619},{\"amount\":97,\"branch\":\"Market Street\",\"category\":\"dispatch pilot\",\"opened\":\"2026-12-04\",\"organization\":\"Milford Retail\",\"owner\":\"Amy Ross\",\"state\":\"pending\",\"subject_id\":1618},{\"amount\":89,\"branch\":\"East Gate Annex\",\"category\":\"dispatch pilot\",\"opened\":\"2026-12-12\",\"organization\":\"Tolland Trading\",\"owner\":\"Amy Ross\",\"state\":\"pending\",\"subject_id\":2977},{\"amount\":85,\"branch\":\"East Gate\",\"category\":\"dispatch pilot\",\"opened\":\"2026-12-13\",\"organization\":\"Tolland Traders\",\"owner\":\"Jean Kim\",\"state\":\"suspended\",\"subject_id\":5649},{\"amount\":154,\"branch\":\"Market Square\",\"category\":\"dispatch pilot\",\"opened\":\"2026-12-07\",\"organization\":\"Tolland Traders\",\"owner\":\"Will Knight\",\"state\":\"pending\",\"subject_id\":8751},{\"amount\":86,\"branch\":\"East Gate Annex\",\"category\":\"dispatch pilot\",\"opened\":\"2026-12-13\",\"organization\":\"Tolland Trading\",\"owner\":\"Will Knight\",\"state\":\"pending\",\"subject_id\":4465},{\"amount\":90,\"branch\":\"East Gate\",\"category\":\"dispatch pilot\",\"opened\":\"2026-12-03\",\"organization\":\"Barton Workshop\",\"owner\":\"Ami Ross\",\"state\":\"suspended\",\"subject_id\":2958},{\"amount\":142,\"branch\":\"Market Street\",\"category\":\"dispatch pilot\",\"opened\":\"2026-12-07\",\"organization\":\"Barton Works\",\"owner\":\"Will King\",\"state\":\"pending\",\"subject_id\":2047},{\"amount\":115,\"branch\":\"East Gate\",\"category\":\"dispatch pilot archive\",\"opened\":\"2026-12-06\",\"organization\":\"Barton Workshop\",\"owner\":\"Ami Ross\",\"state\":\"pending\",\"subject_id\":5466},{\"amount\":50,\"branch\":\"Market Square\",\"category\":\"dispatch pilot\",\"opened\":\"2026-12-12\",\"organization\":\"Barton Works\",\"owner\":\"Ami Ross\",\"state\":\"pending\",\"subject_id\":8675},{\"amount\":132,\"branch\":\"East Gate Annex\",\"category\":\"dispatch pilot archive\",\"opened\":\"2026-12-05\",\"organization\":\"Tolland Traders\",\"owner\":\"Ami Ross\",\"state\":\"pending\",\"subject_id\":7733},{\"amount\":136,\"branch\":\"Market Square\",\"category\":\"dispatch pilot\",\"opened\":\"2026-12-09\",\"organization\":\"Tolland Trading\",\"owner\":\"Will Knight\",\"state\":\"pending\",\"subject_id\":1451},{\"amount\":39,\"branch\":\"Market Street\",\"category\":\"dispatch pilot\",\"opened\":\"2026-12-07\",\"organization\":\"Milford Retail\",\"owner\":\"Amy Ross\",\"state\":\"suspended\",\"subject_id\":7526},{\"amount\":90,\"branch\":\"Market Square\",\"category\":\"dispatch pilot\",\"opened\":\"2026-12-06\",\"organization\":\"Barton Works\",\"owner\":\"Jean Kim\",\"state\":\"suspended\",\"subject_id\":1932},{\"amount\":66,\"branch\":\"East Gate Annex\",\"category\":\"dispatch pilot archive\",\"opened\":\"2026-12-06\",\"organization\":\"Barton Workshop\",\"owner\":\"Will King\",\"state\":\"pending\",\"subject_id\":8620},{\"amount\":149,\"branch\":\"East Gate Annex\",\"category\":\"dispatch pilot archive\",\"opened\":\"2026-12-05\",\"organization\":\"Milford Retail\",\"owner\":\"Will Knight\",\"state\":\"pending\",\"subject_id\":6657},{\"amount\":18,\"branch\":\"Market Square\",\"category\":\"dispatch pilot archive\",\"opened\":\"2026-12-13\",\"organization\":\"Barton Works\",\"owner\":\"Jean Kim\",\"state\":\"pending\",\"subject_id\":2920},{\"amount\":19,\"branch\":\"Market Square\",\"category\":\"dispatch pilot\",\"opened\":\"2026-12-08\",\"organization\":\"Barton Workshop\",\"owner\":\"Will Knight\",\"state\":\"pending\",\"subject_id\":9175},{\"amount\":87,\"branch\":\"Market Square\",\"category\":\"dispatch pilot\",\"opened\":\"2026-12-03\",\"organization\":\"Tolland Trading\",\"owner\":\"Jean Kim\",\"state\":\"pending\",\"subject_id\":9127},{\"amount\":38,\"branch\":\"Market Square\",\"category\":\"dispatch pilot archive\",\"opened\":\"2026-12-13\",\"organization\":\"Tolland Trading\",\"owner\":\"Jan Kim\",\"state\":\"pending\",\"subject_id\":3893},{\"amount\":118,\"branch\":\"Market Square\",\"category\":\"dispatch pilot\",\"opened\":\"2026-12-02\",\"organization\":\"Milford Retail\",\"owner\":\"Will King\",\"state\":\"pending\",\"subject_id\":6660},{\"amount\":120,\"branch\":\"East Gate Annex\",\"category\":\"dispatch pilot\",\"opened\":\"2026-12-12\",\"organization\":\"Milford Retail\",\"owner\":\"Will Knight\",\"state\":\"pending\",\"subject_id\":5102},{\"amount\":16,\"branch\":\"East Gate Annex\",\"category\":\"dispatch pilot\",\"opened\":\"2026-12-04\",\"organization\":\"Tolland Traders\",\"owner\":\"Ami Ross\",\"state\":\"suspended\",\"subject_id\":8794},{\"amount\":140,\"branch\":\"Market Square\",\"category\":\"dispatch pilot\",\"opened\":\"2026-12-09\",\"organization\":\"Barton Works\",\"owner\":\"Jean Kim\",\"state\":\"suspended\",\"subject_id\":2558},{\"amount\":113,\"branch\":\"Market Square\",\"category\":\"dispatch pilot\",\"opened\":\"2026-12-09\",\"organization\":\"Milford Retail\",\"owner\":\"Will King\",\"state\":\"pending\",\"subject_id\":8047},{\"amount\":127,\"branch\":\"Market Square\",\"category\":\"dispatch pilot archive\",\"opened\":\"2026-12-03\",\"organization\":\"Milford Retail\",\"owner\":\"Will King\",\"state\":\"pending\",\"subject_id\":9318},{\"amount\":21,\"branch\":\"East Gate Annex\",\"category\":\"dispatch pilot\",\"opened\":\"2026-12-11\",\"organization\":\"Tolland Traders\",\"owner\":\"Jean Kim\",\"state\":\"pending\",\"subject_id\":9646},{\"amount\":131,\"branch\":\"East Gate Annex\",\"category\":\"dispatch pilot archive\",\"opened\":\"2026-12-13\",\"organization\":\"Milford Retail\",\"owner\":\"Will Knight\",\"state\":\"pending\",\"subject_id\":7042},{\"amount\":123,\"branch\":\"Market Street\",\"category\":\"dispatch pilot\",\"opened\":\"2026-12-03\",\"organization\":\"Milford Retail North\",\"owner\":\"Will Knight\",\"state\":\"pending\",\"subject_id\":5567},{\"amount\":150,\"branch\":\"Market Square\",\"category\":\"dispatch pilot\",\"opened\":\"2026-12-08\",\"organization\":\"Tolland Trading\",\"owner\":\"Jan Kim\",\"state\":\"suspended\",\"subject_id\":7424},{\"amount\":71,\"branch\":\"Market Square\",\"category\":\"dispatch pilot\",\"opened\":\"2026-12-06\",\"organization\":\"Tolland Trading\",\"owner\":\"Jan Kim\",\"state\":\"suspended\",\"subject_id\":5960},{\"amount\":12,\"branch\":\"East Gate\",\"category\":\"dispatch pilot\",\"opened\":\"2026-12-02\",\"organization\":\"Tolland Traders\",\"owner\":\"Jean Kim\",\"state\":\"pending\",\"subject_id\":5807},{\"amount\":123,\"branch\":\"Market Square\",\"category\":\"dispatch pilot\",\"opened\":\"2026-12-13\",\"organization\":\"Milford Retail\",\"owner\":\"Will King\",\"state\":\"suspended\",\"subject_id\":8988},{\"amount\":59,\"branch\":\"East Gate Annex\",\"category\":\"dispatch pilot\",\"opened\":\"2026-12-02\",\"organization\":\"Milford Retail\",\"owner\":\"Will Knight\",\"state\":\"suspended\",\"subject_id\":8170},{\"amount\":40,\"branch\":\"Market Street\",\"category\":\"dispatch pilot\",\"opened\":\"2026-12-10\",\"organization\":\"Tolland Trading\",\"owner\":\"Jean Kim\",\"state\":\"pending\",\"subject_id\":8236},{\"amount\":53,\"branch\":\"East Gate Annex\",\"category\":\"dispatch pilot\",\"opened\":\"2026-12-13\",\"organization\":\"Barton Works\",\"owner\":\"Will Knight\",\"state\":\"pending\",\"subject_id\":6297},{\"amount\":19,\"branch\":\"East Gate Annex\",\"category\":\"dispatch pilot\",\"opened\":\"2026-12-10\",\"organization\":\"Tolland Trading\",\"owner\":\"Amy Ross\",\"state\":\"suspended\",\"subject_id\":834},{\"amount\":66,\"branch\":\"East Gate Annex\",\"category\":\"dispatch pilot\",\"opened\":\"2026-12-05\",\"organization\":\"Barton Works\",\"owner\":\"Will Knight\",\"state\":\"suspended\",\"subject_id\":612},{\"amount\":78,\"branch\":\"Market Square\",\"category\":\"dispatch pilot archive\",\"opened\":\"2026-12-06\",\"organization\":\"Barton Workshop\",\"owner\":\"Will Knight\",\"state\":\"pending\",\"subject_id\":8735},{\"amount\":151,\"branch\":\"East Gate\",\"category\":\"dispatch pilot\",\"opened\":\"2026-12-10\",\"organization\":\"Tolland Traders\",\"owner\":\"Jean Kim\",\"state\":\"pending\",\"subject_id\":4056},{\"amount\":120,\"branch\":\"East Gate Annex\",\"category\":\"dispatch pilot archive\",\"opened\":\"2026-12-07\",\"organization\":\"Milford Retail North\",\"owner\":\"Will Knight\",\"state\":\"pending\",\"subject_id\":3898},{\"amount\":129,\"branch\":\"Market Street\",\"category\":\"dispatch pilot\",\"opened\":\"2026-12-07\",\"organization\":\"Tolland Trading\",\"owner\":\"Will Knight\",\"state\":\"pending\",\"subject_id\":7739},{\"amount\":96,\"branch\":\"East Gate\",\"category\":\"dispatch pilot archive\",\"opened\":\"2026-12-12\",\"organization\":\"Tolland Traders\",\"owner\":\"Jean Kim\",\"state\":\"pending\",\"subject_id\":5073},{\"amount\":135,\"branch\":\"East Gate Annex\",\"category\":\"dispatch pilot\",\"opened\":\"2026-12-10\",\"organization\":\"Milford Retail North\",\"owner\":\"Will Knight\",\"state\":\"pending\",\"subject_id\":2477},{\"amount\":33,\"branch\":\"Market Square\",\"category\":\"dispatch pilot\",\"opened\":\"2026-12-06\",\"organization\":\"Tolland Traders\",\"owner\":\"Will Knight\",\"state\":\"suspended\",\"subject_id\":2638},{\"amount\":108,\"branch\":\"East Gate\",\"category\":\"dispatch pilot\",\"opened\":\"2026-12-04\",\"organization\":\"Milford Retail North\",\"owner\":\"Will King\",\"state\":\"pending\",\"subject_id\":2249},{\"amount\":33,\"branch\":\"Market Square\",\"category\":\"dispatch pilot\",\"opened\":\"2026-12-03\",\"organization\":\"Tolland Traders\",\"owner\":\"Jean Kim\",\"state\":\"pending\",\"subject_id\":9277},{\"amount\":118,\"branch\":\"East Gate\",\"category\":\"dispatch pilot\",\"opened\":\"2026-12-02\",\"organization\":\"Milford Retail North\",\"owner\":\"Will King\",\"state\":\"pending\",\"subject_id\":3319},{\"amount\":102,\"branch\":\"Market Street\",\"category\":\"dispatch pilot\",\"opened\":\"2026-12-04\",\"organization\":\"Tolland Trading\",\"owner\":\"Will Knight\",\"state\":\"suspended\",\"subject_id\":1361},{\"amount\":57,\"branch\":\"East Gate Annex\",\"category\":\"dispatch pilot archive\",\"opened\":\"2026-12-13\",\"organization\":\"Tolland Traders\",\"owner\":\"Ami Ross\",\"state\":\"pending\",\"subject_id\":6857},{\"amount\":143,\"branch\":\"East Gate\",\"category\":\"dispatch pilot\",\"opened\":\"2026-12-09\",\"organization\":\"Tolland Traders\",\"owner\":\"Will Knight\",\"state\":\"pending\",\"subject_id\":5301},{\"amount\":82,\"branch\":\"Market Square\",\"category\":\"dispatch pilot\",\"opened\":\"2026-12-05\",\"organization\":\"Barton Works\",\"owner\":\"Jean Kim\",\"state\":\"pending\",\"subject_id\":2368},{\"amount\":150,\"branch\":\"Market Square\",\"category\":\"dispatch pilot\",\"opened\":\"2026-12-03\",\"organization\":\"Barton Works\",\"owner\":\"Jean Kim\",\"state\":\"pending\",\"subject_id\":5328},{\"amount\":53,\"branch\":\"Market Street\",\"category\":\"dispatch pilot\",\"opened\":\"2026-12-08\",\"organization\":\"Barton Works\",\"owner\":\"Jean Kim\",\"state\":\"suspended\",\"subject_id\":9242},{\"amount\":68,\"branch\":\"Market Square\",\"category\":\"dispatch pilot\",\"opened\":\"2026-12-11\",\"organization\":\"Tolland Traders\",\"owner\":\"Will Knight\",\"state\":\"pending\",\"subject_id\":4893},{\"amount\":85,\"branch\":\"Market Square\",\"category\":\"dispatch pilot\",\"opened\":\"2026-12-11\",\"organization\":\"Barton Workshop\",\"owner\":\"Will Knight\",\"state\":\"pending\",\"subject_id\":1467},{\"amount\":77,\"branch\":\"Market Square\",\"category\":\"dispatch pilot archive\",\"opened\":\"2026-12-06\",\"organization\":\"Milford Retail\",\"owner\":\"Will King\",\"state\":\"pending\",\"subject_id\":1486},{\"amount\":158,\"branch\":\"East Gate Annex\",\"category\":\"dispatch pilot\",\"opened\":\"2026-12-06\",\"organization\":\"Milford Retail North\",\"owner\":\"Jan Kim\",\"state\":\"pending\",\"subject_id\":3021},{\"amount\":122,\"branch\":\"East Gate Annex\",\"category\":\"dispatch pilot\",\"opened\":\"2026-12-11\",\"organization\":\"Milford Retail North\",\"owner\":\"Amy Ross\",\"state\":\"pending\",\"subject_id\":1930},{\"amount\":126,\"branch\":\"East Gate Annex\",\"category\":\"dispatch pilot\",\"opened\":\"2026-12-06\",\"organization\":\"Tolland Traders\",\"owner\":\"Ami Ross\",\"state\":\"pending\",\"subject_id\":7637},{\"amount\":86,\"branch\":\"Market Street\",\"category\":\"dispatch pilot archive\",\"opened\":\"2026-12-06\",\"organization\":\"Milford Retail\",\"owner\":\"Amy Ross\",\"state\":\"pending\",\"subject_id\":3877},{\"amount\":94,\"branch\":\"Market Street\",\"category\":\"dispatch pilot\",\"opened\":\"2026-12-04\",\"organization\":\"Barton Works\",\"owner\":\"Jean Kim\",\"state\":\"pending\",\"subject_id\":3780},{\"amount\":102,\"branch\":\"East Gate Annex\",\"category\":\"dispatch pilot\",\"opened\":\"2026-12-09\",\"organization\":\"Tolland Trading\",\"owner\":\"Will Knight\",\"state\":\"pending\",\"subject_id\":2614},{\"amount\":52,\"branch\":\"Market Street\",\"category\":\"dispatch pilot\",\"opened\":\"2026-12-10\",\"organization\":\"Milford Retail North\",\"owner\":\"Will Knight\",\"state\":\"suspended\",\"subject_id\":9564},{\"amount\":93,\"branch\":\"Market Street\",\"category\":\"dispatch pilot\",\"opened\":\"2026-12-09\",\"organization\":\"Milford Retail North\",\"owner\":\"Jean Kim\",\"state\":\"pending\",\"subject_id\":6311},{\"amount\":116,\"branch\":\"Market Square\",\"category\":\"dispatch pilot\",\"opened\":\"2026-12-07\",\"organization\":\"Milford Retail\",\"owner\":\"Will King\",\"state\":\"suspended\",\"subject_id\":4103},{\"amount\":24,\"branch\":\"East Gate Annex\",\"category\":\"dispatch pilot\",\"opened\":\"2026-12-02\",\"organization\":\"Tolland Traders\",\"owner\":\"Ami Ross\",\"state\":\"suspended\",\"subject_id\":803},{\"amount\":123,\"branch\":\"East Gate\",\"category\":\"dispatch pilot\",\"opened\":\"2026-12-05\",\"organization\":\"Barton Workshop\",\"owner\":\"Ami Ross\",\"state\":\"suspended\",\"subject_id\":3742},{\"amount\":157,\"branch\":\"Market Street\",\"category\":\"dispatch pilot\",\"opened\":\"2026-12-12\",\"organization\":\"Tolland Trading\",\"owner\":\"Will Knight\",\"state\":\"pending\",\"subject_id\":6847},{\"amount\":17,\"branch\":\"East Gate\",\"category\":\"dispatch pilot\",\"opened\":\"2026-12-07\",\"organization\":\"Milford Retail North\",\"owner\":\"Will King\",\"state\":\"suspended\",\"subject_id\":3629},{\"amount\":13,\"branch\":\"East Gate Annex\",\"category\":\"dispatch pilot archive\",\"opened\":\"2026-12-11\",\"organization\":\"Barton Works\",\"owner\":\"Will Knight\",\"state\":\"pending\",\"subject_id\":8618},{\"amount\":131,\"branch\":\"Market Street\",\"category\":\"dispatch pilot archive\",\"opened\":\"2026-12-10\",\"organization\":\"Milford Retail\",\"owner\":\"Amy Ross\",\"state\":\"pending\",\"subject_id\":2724},{\"amount\":23,\"branch\":\"East Gate Annex\",\"category\":\"dispatch pilot\",\"opened\":\"2026-12-06\",\"organization\":\"Milford Retail\",\"owner\":\"Ami Ross\",\"state\":\"pending\",\"subject_id\":8940},{\"amount\":60,\"branch\":\"Market Street\",\"category\":\"dispatch pilot\",\"opened\":\"2026-12-06\",\"organization\":\"Barton Works\",\"owner\":\"Amy Ross\",\"state\":\"pending\",\"subject_id\":8696},{\"amount\":28,\"branch\":\"East Gate Annex\",\"category\":\"dispatch pilot\",\"opened\":\"2026-12-11\",\"organization\":\"Barton Workshop\",\"owner\":\"Will King\",\"state\":\"suspended\",\"subject_id\":5403},{\"amount\":101,\"branch\":\"East Gate\",\"category\":\"dispatch pilot archive\",\"opened\":\"2026-12-06\",\"organization\":\"Tolland Traders\",\"owner\":\"Jean Kim\",\"state\":\"pending\",\"subject_id\":7316},{\"amount\":155,\"branch\":\"Market Street\",\"category\":\"dispatch pilot\",\"opened\":\"2026-12-12\",\"organization\":\"Barton Works\",\"owner\":\"Jean Kim\",\"state\":\"suspended\",\"subject_id\":1593},{\"amount\":55,\"branch\":\"Market Square\",\"category\":\"dispatch pilot\",\"opened\":\"2026-12-08\",\"organization\":\"Milford Retail\",\"owner\":\"Jean Kim\",\"state\":\"pending\",\"subject_id\":3862},{\"amount\":63,\"branch\":\"Market Square\",\"category\":\"dispatch pilot archive\",\"opened\":\"2026-12-05\",\"organization\":\"Barton Workshop\",\"owner\":\"Will Knight\",\"state\":\"pending\",\"subject_id\":8726},{\"amount\":52,\"branch\":\"East Gate\",\"category\":\"dispatch pilot\",\"opened\":\"2026-12-05\",\"organization\":\"Tolland Traders\",\"owner\":\"Jean Kim\",\"state\":\"suspended\",\"subject_id\":4994},{\"amount\":57,\"branch\":\"East Gate Annex\",\"category\":\"dispatch pilot\",\"opened\":\"2026-12-05\",\"organization\":\"Milford Retail North\",\"owner\":\"Will Knight\",\"state\":\"pending\",\"subject_id\":3509},{\"amount\":149,\"branch\":\"Market Street\",\"category\":\"dispatch pilot\",\"opened\":\"2026-12-11\",\"organization\":\"Tolland Trading\",\"owner\":\"Will Knight\",\"state\":\"pending\",\"subject_id\":3793},{\"amount\":17,\"branch\":\"Market Square\",\"category\":\"dispatch pilot\",\"opened\":\"2026-12-07\",\"organization\":\"Tolland Trading\",\"owner\":\"Jan Kim\",\"state\":\"pending\",\"subject_id\":3591},{\"amount\":69,\"branch\":\"Market Square\",\"category\":\"dispatch pilot\",\"opened\":\"2026-12-13\",\"organization\":\"Barton Workshop\",\"owner\":\"Will King\",\"state\":\"pending\",\"subject_id\":2255},{\"amount\":13,\"branch\":\"East Gate Annex\",\"category\":\"dispatch pilot\",\"opened\":\"2026-12-07\",\"organization\":\"Barton Works\",\"owner\":\"Jean Kim\",\"state\":\"pending\",\"subject_id\":9838},{\"amount\":83,\"branch\":\"East Gate\",\"category\":\"dispatch pilot\",\"opened\":\"2026-12-10\",\"organization\":\"Barton Workshop\",\"owner\":\"Ami Ross\",\"state\":\"pending\",\"subject_id\":7021},{\"amount\":156,\"branch\":\"East Gate\",\"category\":\"dispatch pilot archive\",\"opened\":\"2026-12-10\",\"organization\":\"Milford Retail North\",\"owner\":\"Will King\",\"state\":\"pending\",\"subject_id\":8323},{\"amount\":121,\"branch\":\"East Gate Annex\",\"category\":\"dispatch pilot\",\"opened\":\"2026-12-12\",\"organization\":\"Barton Works\",\"owner\":\"Amy Ross\",\"state\":\"pending\",\"subject_id\":4217},{\"amount\":119,\"branch\":\"East Gate Annex\",\"category\":\"dispatch pilot\",\"opened\":\"2026-12-05\",\"organization\":\"Barton Workshop\",\"owner\":\"Will King\",\"state\":\"pending\",\"subject_id\":3567},{\"amount\":89,\"branch\":\"East Gate Annex\",\"category\":\"dispatch pilot\",\"opened\":\"2026-12-02\",\"organization\":\"Barton Works\",\"owner\":\"Will Knight\",\"state\":\"suspended\",\"subject_id\":7809},{\"amount\":142,\"branch\":\"Market Street\",\"category\":\"dispatch pilot\",\"opened\":\"2026-12-09\",\"organization\":\"Milford Retail\",\"owner\":\"Amy Ross\",\"state\":\"pending\",\"subject_id\":1223},{\"amount\":135,\"branch\":\"Market Street\",\"category\":\"dispatch pilot\",\"opened\":\"2026-12-06\",\"organization\":\"Milford Retail North\",\"owner\":\"Will Knight\",\"state\":\"suspended\",\"subject_id\":8030},{\"amount\":157,\"branch\":\"East Gate Annex\",\"category\":\"dispatch pilot\",\"opened\":\"2026-12-08\",\"organization\":\"Tolland Traders\",\"owner\":\"Ami Ross\",\"state\":\"pending\",\"subject_id\":7402},{\"amount\":34,\"branch\":\"East Gate\",\"category\":\"dispatch pilot archive\",\"opened\":\"2026-12-08\",\"organization\":\"Barton Workshop\",\"owner\":\"Ami Ross\",\"state\":\"pending\",\"subject_id\":7713},{\"amount\":111,\"branch\":\"East Gate Annex\",\"category\":\"dispatch pilot archive\",\"opened\":\"2026-12-13\",\"organization\":\"Barton Workshop\",\"owner\":\"Will King\",\"state\":\"pending\",\"subject_id\":5721},{\"amount\":151,\"branch\":\"East Gate Annex\",\"category\":\"dispatch pilot\",\"opened\":\"2026-12-08\",\"organization\":\"Milford Retail North\",\"owner\":\"Will Knight\",\"state\":\"pending\",\"subject_id\":4493},{\"amount\":47,\"branch\":\"East Gate Annex\",\"category\":\"dispatch pilot\",\"opened\":\"2026-12-09\",\"organization\":\"Milford Retail North\",\"owner\":\"Will Knight\",\"state\":\"suspended\",\"subject_id\":1813},{\"amount\":150,\"branch\":\"East Gate Annex\",\"category\":\"dispatch pilot archive\",\"opened\":\"2026-12-06\",\"organization\":\"Tolland Trading\",\"owner\":\"Amy Ross\",\"state\":\"pending\",\"subject_id\":1547},{\"amount\":32,\"branch\":\"Market Square\",\"category\":\"dispatch pilot\",\"opened\":\"2026-12-12\",\"organization\":\"Barton Workshop\",\"owner\":\"Will Knight\",\"state\":\"suspended\",\"subject_id\":9915},{\"amount\":46,\"branch\":\"Market Square\",\"category\":\"dispatch pilot archive\",\"opened\":\"2026-12-10\",\"organization\":\"Barton Works\",\"owner\":\"Jean Kim\",\"state\":\"pending\",\"subject_id\":1528},{\"amount\":113,\"branch\":\"East Gate Annex\",\"category\":\"dispatch pilot\",\"opened\":\"2026-12-06\",\"organization\":\"Barton Works\",\"owner\":\"Will Knight\",\"state\":\"pending\",\"subject_id\":7963},{\"amount\":92,\"branch\":\"East Gate\",\"category\":\"dispatch pilot archive\",\"opened\":\"2026-12-12\",\"organization\":\"Milford Retail North\",\"owner\":\"Will King\",\"state\":\"pending\",\"subject_id\":6113},{\"amount\":114,\"branch\":\"Market Square\",\"category\":\"dispatch pilot\",\"opened\":\"2026-12-11\",\"organization\":\"Barton Works\",\"owner\":\"Ami Ross\",\"state\":\"pending\",\"subject_id\":5054},{\"amount\":124,\"branch\":\"Market Square\",\"category\":\"dispatch pilot\",\"opened\":\"2026-12-10\",\"organization\":\"Barton Workshop\",\"owner\":\"Will Knight\",\"state\":\"pending\",\"subject_id\":7214},{\"amount\":64,\"branch\":\"Market Square\",\"category\":\"dispatch pilot\",\"opened\":\"2026-12-10\",\"organization\":\"Milford Retail\",\"owner\":\"Will King\",\"state\":\"pending\",\"subject_id\":6463},{\"amount\":123,\"branch\":\"Market Square\",\"category\":\"dispatch pilot\",\"opened\":\"2026-12-04\",\"organization\":\"Tolland Trading\",\"owner\":\"Jan Kim\",\"state\":\"pending\",\"subject_id\":6251},{\"amount\":82,\"branch\":\"Market Street\",\"category\":\"dispatch pilot archive\",\"opened\":\"2026-12-08\",\"organization\":\"Tolland Trading\",\"owner\":\"Will Knight\",\"state\":\"pending\",\"subject_id\":4657},{\"amount\":43,\"branch\":\"East Gate\",\"category\":\"dispatch pilot\",\"opened\":\"2026-12-12\",\"organization\":\"Barton Workshop\",\"owner\":\"Amy Ross\",\"state\":\"pending\",\"subject_id\":81},{\"amount\":80,\"branch\":\"East Gate Annex\",\"category\":\"dispatch pilot\",\"opened\":\"2026-12-04\",\"organization\":\"Milford Retail\",\"owner\":\"Ami Ross\",\"state\":\"pending\",\"subject_id\":7495},{\"amount\":39,\"branch\":\"Market Square\",\"category\":\"dispatch pilot\",\"opened\":\"2026-12-02\",\"organization\":\"Barton Works\",\"owner\":\"Jean Kim\",\"state\":\"pending\",\"subject_id\":7931},{\"amount\":59,\"branch\":\"Market Street\",\"category\":\"dispatch pilot archive\",\"opened\":\"2026-12-05\",\"organization\":\"Milford Retail North\",\"owner\":\"Will Knight\",\"state\":\"pending\",\"subject_id\":2623},{\"amount\":133,\"branch\":\"East Gate\",\"category\":\"dispatch pilot\",\"opened\":\"2026-12-11\",\"organization\":\"Milford Retail North\",\"owner\":\"Jan Kim\",\"state\":\"pending\",\"subject_id\":8550},{\"amount\":57,\"branch\":\"Market Street\",\"category\":\"dispatch pilot\",\"opened\":\"2026-12-04\",\"organization\":\"Milford Retail North\",\"owner\":\"Jean Kim\",\"state\":\"pending\",\"subject_id\":2461},{\"amount\":59,\"branch\":\"Market Street\",\"category\":\"dispatch pilot\",\"opened\":\"2026-12-03\",\"organization\":\"Tolland Trading\",\"owner\":\"Jan Kim\",\"state\":\"pending\",\"subject_id\":5877},{\"amount\":57,\"branch\":\"East Gate Annex\",\"category\":\"dispatch pilot\",\"opened\":\"2026-12-12\",\"organization\":\"Barton Workshop\",\"owner\":\"Will King\",\"state\":\"pending\",\"subject_id\":2067},{\"amount\":26,\"branch\":\"Market Square\",\"category\":\"dispatch pilot\",\"opened\":\"2026-12-03\",\"organization\":\"Barton Workshop\",\"owner\":\"Jan Kim\",\"state\":\"pending\",\"subject_id\":9880},{\"amount\":93,\"branch\":\"East Gate\",\"category\":\"dispatch pilot\",\"opened\":\"2026-12-03\",\"organization\":\"Milford Retail North\",\"owner\":\"Will King\",\"state\":\"suspended\",\"subject_id\":6245}]'::jsonb) AS x(subject_id int, organization text, branch text, owner text, category text, opened date, amount int, state text);",
+        "INSERT INTO public.register\nSELECT h.subject_id,\n       (ARRAY['Lake','Elm','Alder','Pine','Juniper','Ash','Aspen','Oak','Spruce','Laurel','Bay','Silver','Red','Maple','Birch'])[1+h.subject_id%15] || ' ' ||\n       (ARRAY['Orchard','Grove','Point','Fern','Harbor','Hill','Ridge','Bridge','Falls','Creek','Mills','Park','Springs'])[1+(h.subject_id/15)%13],\n       (ARRAY['East Gate','East Gate Annex','Market Square','Market Street'])[1+(h.subject_id/5)%4], (ARRAY['Ami Ross','Amy Ross','Jan Kim','Jean Kim','Will King','Will Knight'])[1+(h.subject_id/11)%6],\n       (ARRAY['dispatch pilot','dispatch pilot archive'])[1+(h.subject_id/17)%2], h.last_seen, h.volume,\n       (ARRAY['pending','suspended'])[1+(h.subject_id/7)%2], NULL\nFROM (\n    SELECT subject_id, max(occurred_on) AS last_seen, sum(units)::int AS volume\n    FROM public.history GROUP BY subject_id\n) h WHERE NOT EXISTS (SELECT 1 FROM public.register r WHERE r.subject_id=h.subject_id);",
+        "ANALYZE public.register;"
+      ]
+    }
+  },
+  "tags": [
+    "suite:argabench-v2",
+    "domain:ecommerce",
+    "content-sha256:c0fded18d577ee1862a56d09a8cf895d75a981c28fa74786ffea4b5850845d3c"
+  ],
+  "twins": [
+    "gmail",
+    "slack",
+    "supabase"
+  ]
+}

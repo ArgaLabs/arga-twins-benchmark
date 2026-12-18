@@ -86,6 +86,12 @@ def family(task: str) -> str:
             return "Synchronized job scheduling"
         if number <= 402:
             return "Replenishment trials"
+        if number <= 410:
+            return "Rights clearance"
+        if number <= 418:
+            return "Sequential quality monitoring"
+        if number <= 426:
+            return "Route planning"
     raise ValueError(f"Unclassified discovery workflow {task!r}")
 
 

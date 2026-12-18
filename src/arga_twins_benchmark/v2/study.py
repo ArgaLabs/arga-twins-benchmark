@@ -64,22 +64,25 @@ def pool() -> list[Fixture]:
     return fixtures
 
 
-def _delivery(c: Case) -> bool:
+def _workflow_mode(c: Case) -> str:
     if not c.discovery or c.number <= 298:
-        return False
+        return "standard"
     from .discovery import world
     from .discovery_evidence import LINK, ORDERED
 
     choices = world(c).choices
-    return choices == LINK or choices in ORDERED
+    if choices == LINK or choices in ORDERED:
+        return "delivery"
+    return "operations" if choices else "standard"
 
 
 def _interface(c: Case) -> tuple[str, dict[str, Any]]:
-    if _delivery(c):
+    mode = _workflow_mode(c)
+    if mode == "delivery":
         from .discovery_delivery import interface as delivery_interface
 
         return delivery_interface(c)
-    if c.discovery and c.number > 298:
+    if mode == "operations":
         from .discovery_operation_surface import interface as operations_interface
 
         return operations_interface(c)
@@ -346,11 +349,12 @@ async def attempt(f: Fixture, folder: Path, model: str, repeat: int, number: int
             try:
                 async with ProviderGateway(run.candidate_access(), timeout_seconds=90) as g:
                     surface: Surface
-                    if _delivery(c):
+                    mode = _workflow_mode(c)
+                    if mode == "delivery":
                         from .discovery_delivery import DeliverySurface
 
                         surface = DeliverySurface(g, docs, c)
-                    elif c.discovery and c.number > 298:
+                    elif mode == "operations":
                         from .discovery_operation_surface import OperationSurface
 
                         surface = OperationSurface(g, docs, c)

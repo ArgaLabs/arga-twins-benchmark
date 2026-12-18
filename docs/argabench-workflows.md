@@ -51,6 +51,9 @@ seed hash and cleanup receipts.
 | 379–386 | Reconcile symptoms with clean controls under every best explanation | Confidence in each suspected cause |
 | 387–394 | Coordinate dependent work across crews with different constraints | Synchronized crew orders |
 | 395–402 | Replay stock proposals with expiry, substitutions and lead times | Service impact of each intervention |
+| 403–410 | Trace rights in works assembled under several agreements | Decisions and notices to affected rights holders |
+| 411–418 | Recognize quality alerts and independent confirmations over time | Pilot outcomes and private audit reports |
+| 419–426 | Couple travel plans through shared handoffs, counted with 339–346 | Coordinated crew itineraries |
 
 Gmail, Slack and Supabase contain operating policy, history and nearby distractors.
 Only the brief and provider tools reach the agent. The labels below are runner
