@@ -7,6 +7,7 @@ import argparse
 import asyncio
 import json
 import re
+from collections import deque
 from pathlib import Path
 from typing import Any
 
@@ -16,8 +17,8 @@ from arga_twins_benchmark.v2.cases import ROOT, scenario
 from arga_twins_benchmark.v2.discovery import make_discovery
 from arga_twins_benchmark.v2.discovery_release import load_panel, release
 from arga_twins_benchmark.v2.discovery_snapshot import snapshot
-from arga_twins_benchmark.v2.selection import DOMAINS, MODELS
-from arga_twins_benchmark.v2.study import Fixture, read, report, run_wave
+from arga_twins_benchmark.v2.selection import DOMAINS, MODELS, REPEATS
+from arga_twins_benchmark.v2.study import VALID, Fixture, read, report, run_slot, run_wave, screen_only, slot
 from arga_twins_benchmark.v2.workflow_diversity import family
 
 SOURCE = ROOT / "discovery"
@@ -125,9 +126,60 @@ def validate_panel(manifest: dict[str, Any], group: list[Fixture]) -> None:
         raise ValueError("Unexpected identifier in task brief")
 
 
+async def explore(group: list[Fixture], root: Path, workers: int) -> None:
+    """Sample across families first, retiring a family on its first clean Astra candidate.
+
+    One worker owns a domain/family pair at a time. Unsuccessful pilots go to
+    the back of the queue so another workflow can be sampled before a variant.
+    Reopening the queue respects prior screens, outages and the retry budget.
+    """
+    from arga_twins_benchmark.v2.study import validate_astra_transport
+
+    validate_astra_transport(root)
+    lanes: dict[tuple[str, str], deque[Fixture]] = {}
+    for f in group:
+        key = (f.case.domain, family(f.case.id))
+        lanes.setdefault(key, deque()).append(f)
+    queue = deque(lanes.values())
+    failures: list[str] = []
+
+    async def sample(f: Fixture) -> bool:
+        if await run_slot(f, root, "reference", 0) != "pass":
+            raise ValueError("Failed reference")
+        for repeat in REPEATS:
+            status = await run_slot(f, root, "astra", repeat)
+            if status not in VALID or (repeat == 1 and status == "pass"):
+                return False
+            path = slot(f, root, "astra", repeat)
+            result = path / "2/result.json"
+            row = read(result if result.exists() else path / "1/result.json")
+            if screen_only(row, status):
+                return False
+        return True
+
+    async def worker() -> None:
+        while queue:
+            lane = queue.popleft()
+            f = lane.popleft()
+            try:
+                if await sample(f):
+                    print(f.case.id, "ready for comparison", flush=True)
+                elif lane:
+                    queue.append(lane)
+            except Exception as exc:
+                failures.append(f.case.id)
+                print(f.case.id, type(exc).__name__, flush=True)
+
+    await asyncio.gather(*(worker() for _ in range(workers)))
+    if failures:
+        raise RuntimeError("Incomplete workflows, resume after checking " + ", ".join(failures))
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=["build", "validate", "pilot", "screen", "report", "export", "replay"])
+    parser.add_argument(
+        "action", choices=["build", "validate", "pilot", "screen", "explore", "report", "export", "replay"]
+    )
     parser.add_argument("ids", nargs="*")
     parser.add_argument("--end", type=int)
     parser.add_argument("--output", type=Path, default=Path("runs/diversity"))
@@ -139,7 +191,7 @@ def main() -> None:
             parser.error("--end is required to grow the catalog")
         build(args.end if args.action == "build" else None)
         return
-    if args.workers < 1 or (args.action == "pilot" and args.model != "astra"):
+    if args.workers < 1 or (args.action in {"pilot", "explore"} and args.model != "astra"):
         parser.error("Expected positive workers and an Astra-only pilot")
     args.output.mkdir(mode=0o700, parents=True, exist_ok=True)
     if args.action in {"report", "export", "replay"} and args.ids:
@@ -161,6 +213,9 @@ def main() -> None:
     if args.model == "both":
         parser.error("Use one model for a screen, or both for replay")
     group = fixtures(args.ids)
+    if args.action == "explore":
+        asyncio.run(explore(group, args.output, args.workers))
+        return
     asyncio.run(run_wave(group, args.output, [args.model], args.workers, repeat_misses=args.action == "pilot"))
 
 

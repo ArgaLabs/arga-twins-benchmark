@@ -634,6 +634,13 @@ def report(fixtures: list[Fixture], root: Path, *, diverse: bool = False) -> dic
     return output
 
 
+def validate_astra_transport(root: Path) -> None:
+    requested = astra_transport()
+    for artifact in root.glob("*/astra-*/[12]/result.json"):
+        if _astra_endpoint(read(artifact)) != requested:
+            raise ValueError("Astra transport changed. Start a separate output directory for this profile.")
+
+
 async def run_wave(
     fixtures: list[Fixture],
     root: Path,
@@ -647,10 +654,7 @@ async def run_wave(
     if repeat_misses and (models != ["astra"] or repeats != REPEATS):
         raise ValueError("Repeating pilot misses requires the complete Astra schedule")
     if "astra" in models:
-        requested = astra_transport()
-        for artifact in root.glob("*/astra-*/[12]/result.json"):
-            if _astra_endpoint(read(artifact)) != requested:
-                raise ValueError("Astra transport changed. Start a separate output directory for this profile.")
+        validate_astra_transport(root)
     if "gemini" in models and not os.environ.get("GEMINI_API_KEY"):
         raise RuntimeError("Missing GEMINI_API_KEY")
     semaphore = asyncio.Semaphore(workers)
