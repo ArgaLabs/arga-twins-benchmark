@@ -120,7 +120,7 @@ def _subject_id(value: Any) -> int:
     return value
 
 
-def _entries(raw: Any) -> list[dict[str, Any]]:
+def _entries(raw: Any, choices: tuple[str, ...] = ("advance", "review")) -> list[dict[str, Any]]:
     if not isinstance(raw, list):
         raise ValueError
     items = cast(list[dict[str, Any]], raw)
@@ -128,7 +128,7 @@ def _entries(raw: Any) -> list[dict[str, Any]]:
         raise ValueError
     entries: list[dict[str, Any]] = []
     for item in items:
-        if item.keys() != _ENTRY.keys() or item["decision"] not in ("advance", "review", "clear"):
+        if item.keys() != _ENTRY.keys() or item["decision"] not in (*choices, "clear"):
             raise ValueError
         decision = None if item["decision"] == "clear" else item["decision"]
         entries.append({"subject_id": _subject_id(item["subject_id"]), "decision": decision})
@@ -142,6 +142,7 @@ class DiscoverySurface(Surface):
         super().__init__(gateway, docs)
         # Only candidate calls populate this cache. Direct snapshot reads always bypass it.
         self._mail: dict[str, dict[str, str]] = {}
+        self.choices: tuple[str, ...] = ("advance", "review")
 
     def instructions(self) -> str:
         return SYSTEM
@@ -196,7 +197,7 @@ class DiscoverySurface(Surface):
         return {"total": total, "rows": rows, "next_offset": end if end < total else None}
 
     async def _mark(self, raw: Any) -> list[dict[str, Any]]:
-        entries = _entries(raw)
+        entries = _entries(raw, self.choices)
         rows = await self.sql(MARK, canonical(entries), write=True)
         try:
             rows.sort(key=lambda r: _subject_id(r["subject_id"]))

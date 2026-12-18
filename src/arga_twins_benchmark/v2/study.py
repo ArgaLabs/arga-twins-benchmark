@@ -65,6 +65,10 @@ def pool() -> list[Fixture]:
 
 
 def _interface(c: Case) -> tuple[str, dict[str, Any]]:
+    if c.discovery and c.number > 298:
+        from .discovery_operation_surface import interface as operations_interface
+
+        return operations_interface(c)
     if c.discovery and c.number > 178:
         from .discovery_workspace import SYSTEM, TOOL
 
@@ -316,7 +320,11 @@ async def attempt(f: Fixture, folder: Path, model: str, repeat: int, number: int
             try:
                 async with ProviderGateway(run.candidate_access(), timeout_seconds=90) as g:
                     surface: Surface
-                    if c.discovery and c.number > 178:
+                    if c.discovery and c.number > 298:
+                        from .discovery_operation_surface import OperationSurface
+
+                        surface = OperationSurface(g, docs, c)
+                    elif c.discovery and c.number > 178:
                         from .discovery_workspace import WorkspaceDiscoverySurface
 
                         surface = WorkspaceDiscoverySurface(g, docs)
@@ -352,6 +360,7 @@ async def attempt(f: Fixture, folder: Path, model: str, repeat: int, number: int
                     print(c.id, model, repeat, "ready", before["warehouse"]["payload_bytes"], flush=True)
                     write_private_json(folder / "baseline.json", before)
                     g.clear_trace_records()
+                    started = asyncio.get_running_loop().time()
                     if model == "reference":
                         await reference(c, surface)
                     else:
@@ -395,6 +404,13 @@ async def attempt(f: Fixture, folder: Path, model: str, repeat: int, number: int
                     record["api"] = [r.to_dict() for r in g.trace_records]
                     record["docs"] = [r.to_dict() for r in docs.trace_records]
                     write_private_json(folder / "execution.json", record)
+                    # Full Gmail reads cost 60 units, with a 6,000-unit per-user
+                    # minute. Three scans (baseline, candidate and readback) can
+                    # exceed it. Delay only the verifier, outside model timing.
+                    if c.discovery and len(before.get("inbox", ())) >= 34:
+                        remaining = started + 61 - asyncio.get_running_loop().time()
+                        if remaining > 0:
+                            await asyncio.sleep(remaining)
                     record["after"] = await capture(c, surface)
                     record["grade"] = judge(model, c, record)
             finally:

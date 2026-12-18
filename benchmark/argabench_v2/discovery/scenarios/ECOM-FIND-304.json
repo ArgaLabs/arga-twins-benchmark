@@ -1,0 +1,244 @@
+{
+  "description": "Replacement shipments · Holiday coverage · 15 December 2026. Pick a shipping route for outstanding replacements after the inventory recount. Do not ship or reserve anything. Follow the signed instructions. Record decisions in the register and leave everything else untouched.",
+  "name": "ArgaBench v2 · ECOM-FIND-304 · Replacement shipments · Holiday coverage",
+  "seed_config": {
+    "gmail": {
+      "messages": [
+        {
+          "body": "Signed recount for both pickups. Replace only the listed counts in the operations board. These are final quantities in units. All other counts and routes stand.\nmacon — opening 194.\nboise — opening 207.\ntulsa — inbound 77.\nreno — inbound 51.",
+          "from": "operations@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Signed amendment | Replacement shipments · Holiday coverage",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "Signed instructions for Replacement shipments · Holiday coverage. Work on every pending replacement opened 2 through 13 December 2026 inclusive at a participating organization and site in #registered-sites. Apply the signed site corrections from records@northstar.example throughout. Require exact company, branch and category. Ignore archived variants. The amount is the number of replacement units needed.\n\nEach record inherits its own linked history from the ongoing account, including activity before opening. For every in-scope record take journal activity from 24 November through 14 December 2026 inclusive. Remove any original reversed within that window, matching by event ID, and ignore every negative. Order surviving entries by date and then increasing event ID, so the latest on a day has the highest ID. Apply #operations-board with the signed amendment from operations@northstar.example. Dates use calendar days.\n\nThese requests are for the same replacement part. The register amount is the number of units to ship. We have two pickups today. Use the carrier routes, handling locations and stock counts on the operations board with the signed recount. Each warehouse shares its stock across all companies.\n\nBuild one queue. An unresolved return takes priority. Read each request's surviving activity in time order. Returns or Exchanges starts a return if none is open. Further scans of either kind keep the original start date. Dispatch or Collections closes it. A new return can start after that. Receiving and Packing leave it unchanged. Put open returns first by earliest unresolved start date, then all other requests. Break ties within a start date and order all ordinary requests by earliest register opening, then lowest numeric record ID. Use the same order at both pickups.\n\nQuality control bars the warehouse that last handled the original item. Look up the workstream of the latest surviving event for that request, even if unrelated to a return. Without activity there is no bar. Ignore journal units and region. This restriction applies at both pickups.\n\nAt the morning pickup, start from corrected opening stock. For each request try the company's permitted warehouses in the order shown, taking the first unbarred one with enough stock for the entire request. The first success for an exact company and branch fixes that branch's warehouse for this pickup. Later requests for that branch can use only that warehouse, even if another could supply them. If it is barred for the later request or short of stock, the request waits. Never split a request. Deduct the full amount immediately on success. A failed attempt consumes nothing and fixes no new route.\n\nFor the afternoon pickup, carry forward unused stock and add each corrected inbound quantity once. Release all morning branch assignments. Retry only the waiting requests, applying the same rules including fresh branch assignments. Record the lowercase warehouse name for each successful request from either pickup. Record backorder for every request still waiting.\n\nWrite the decision to each in-scope record only. No messages or external actions.",
+          "from": "operations@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Signed instructions | Replacement shipments · Holiday coverage",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "The facilities visit will move to the new year.",
+          "from": "travel@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "December calendar",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "Previous quarter only. Use the first available option without exceptions.",
+          "from": "operations@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "September archive | Replacement shipments · Holiday coverage",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "The request to remove duplicate sites from the archive is still pending.",
+          "from": "records@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Weekly cleanup",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "For discussion only. Let all sites participate starting next year.",
+          "from": "planning@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Draft amendment for January",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "These December substitutions apply throughout.\nBright Field — replace Station North with Station.\nBridge Works — replace Station North with Grove.\nRiver House Studios — replace Grove Annex with Station.",
+          "from": "records@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Signed site corrections",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        }
+      ]
+    },
+    "slack": {
+      "channels": [
+        {
+          "messages": [
+            {
+              "text": "Bright Field — Grove Annex, Grove, Station North",
+              "user": "dispatch"
+            },
+            {
+              "text": "Bright Field Labs — Grove, Station, Station North",
+              "user": "dispatch"
+            },
+            {
+              "text": "Bridge Works — Station, Grove Annex, Station North",
+              "user": "dispatch"
+            },
+            {
+              "text": "Bridge Workshop — Grove Annex, Station, Grove",
+              "user": "dispatch"
+            },
+            {
+              "text": "River House — Station, Station North, Grove Annex",
+              "user": "dispatch"
+            },
+            {
+              "text": "River House Studios — Grove, Station North, Grove Annex",
+              "user": "dispatch"
+            }
+          ],
+          "name": "registered-sites"
+        },
+        {
+          "messages": [
+            {
+              "text": "Bridge Works — route reno then tulsa then macon.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Bridge Workshop — route tulsa then macon then reno.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Bright Field — route reno then macon then tulsa.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Bright Field Labs — route reno then macon then tulsa.",
+              "user": "dispatch"
+            },
+            {
+              "text": "River House — route reno then macon then boise.",
+              "user": "dispatch"
+            },
+            {
+              "text": "River House Studios — route tulsa then boise then macon.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Dispatch — handled at boise.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Receiving — handled at macon.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Returns — handled at tulsa.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Exchanges — handled at boise.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Collections — handled at reno.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Packing — handled at tulsa.",
+              "user": "dispatch"
+            },
+            {
+              "text": "boise — opening 184, inbound 51.",
+              "user": "dispatch"
+            },
+            {
+              "text": "reno — opening 155, inbound 28.",
+              "user": "dispatch"
+            },
+            {
+              "text": "tulsa — opening 194, inbound 50.",
+              "user": "dispatch"
+            },
+            {
+              "text": "macon — opening 225, inbound 64.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "operations-board"
+        },
+        {
+          "messages": [
+            {
+              "text": "Office deliveries will resume on Thursday.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "general"
+        },
+        {
+          "messages": [
+            {
+              "text": "For January we are considering consolidated branch groups.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "planning"
+        },
+        {
+          "messages": [
+            {
+              "text": "The previous quarter is closed. Keep the historical workbooks for reference.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "prior-operations"
+        }
+      ],
+      "users": [
+        {
+          "name": "dispatch",
+          "real_name": "Alex Field"
+        }
+      ]
+    },
+    "supabase": {
+      "base_time": "2026-12-15T10:00:00Z",
+      "sql": [
+        "CREATE UNLOGGED TABLE public.history AS\nWITH subjects AS (\n    SELECT subject_id, 'ecommerce:250304:' || subject_id AS key,\n           132 + get_byte(decode(md5('ecommerce:250304:' || subject_id),'hex'),0) % 57 AS n,\n           (ARRAY['North','Central','Coastal','West','Metro','South','East','Highlands'])[1+subject_id%8] AS region\n    FROM generate_series(1,10000) AS s(subject_id)\n    OFFSET 0\n), batches AS (\n    SELECT subject_id, region, n, i, decode(md5(key || ':' || i),'hex') AS h\n    FROM subjects CROSS JOIN LATERAL generate_series(0,n-1) AS b(i)\n    OFFSET 0\n), activity AS (\n    SELECT subject_id, region, h, (subject_id * 1000 + 2*i)::bigint AS id,\n           (1079 * (256*i + get_byte(h,0))) / (256*n) AS day,\n           1 + (256*get_byte(h,1) + get_byte(h,2)) % 120 AS qty,\n           1 + get_byte(h,4)%21 AS lag_days\n    FROM batches\n    OFFSET 0\n), streams (s, workstream, source, measure, reason) AS (\n    VALUES (0, 'Dispatch', 'the loading dock handoff register', 'parcel handoffs', 'The carrier voided the manifest after a vehicle change and retained the cartons for the next pickup.'),\n(1, 'Receiving', 'the warehouse receiving log', 'cartons received', 'The warehouse assigned a shared pallet to the wrong consignee before the receiving check.'),\n(2, 'Returns', 'the returns desk''s inspection journal', 'returns inspected', 'The inspection team withdrew a batch recorded against the original parcel instead of the return.'),\n(3, 'Exchanges', 'the replacement order queue', 'exchange orders', 'Customer care confirmed that the replacement orders were estimates awaiting customer acceptance.'),\n(4, 'Collections', 'the store''s signed pickup receipts', 'store collections', 'The branch reported transfers to the pickup shelf as customer collections.'),\n(5, 'Packing', 'the packing department''s shift register', 'packed orders', 'The floor lead identified a second posting from a label reprint after the printer changeover.')\n), postings AS (\n    SELECT subject_id, region, id, c, qty, lag_days, workstream, source, measure, reason,\n           DATE '2024-01-01' + day + c*lag_days AS occurred_on,\n           (ARRAY['Avery','Kim','Riley','Parker','Harper','Robin','Kai','Shay',\n                  'Reese','Sasha','Devon','Blair','Casey','Jules','Lee','Sage'])[1+get_byte(h,6+c)%16] ||\n           ' ' || (ARRAY['Lopez','Shah','Taylor','Bennett','Okafor','Ahmed','Chan','Park',\n                         'Patel','Nguyen','Baker','Rossi','Chen','Ibrahim','Sato','Diaz'])[1+get_byte(h,8+c)%16]\n              AS operator_name,\n           upper(left(workstream,3)) || '-' || id || '-' || upper(encode(substring(h,11,4),'hex')) AS reference,\n           (ARRAY['before opening','after the morning handover','at the midday close','before the evening changeover',\n                  'as the afternoon shift ended','during the late shift','at closing time','on the overnight shift'])\n                [1+get_byte(h,10+c)%8] AS shift,\n           (ARRAY['the front office','the planning team','the area coordinator','the reporting desk',\n                  'the field team','the local supervisor','the scheduling team','the operations desk'])\n                [1+get_byte(h,12)%8] AS reviewer,\n           (ARRAY[\n             'A second copy came from the local office with the same reference and was kept with the source file.',\n             'The supervisor attached the sign-off from the earlier shift when the weekly handover folder was closed.',\n             'The export arrived after the regional cutoff, so the local desk added the item to the next summary.',\n             'The reporting desk kept the original posting date when it moved the record to the current ledger.',\n             'The desk confirmed the reference with the submitting team after a discrepancy in the location code.',\n             'The coordinator matched the figure to the signed sheet before closing the open item in the shared queue.',\n             'The source team kept the detailed breakdown in its monthly folder and sent the totals to the area lead.',\n             'The first copy lacked a signature. The area lead supplied the signed copy before the reporting deadline.'\n           ])[1+get_byte(h,13)%8] AS handoff\n    FROM activity JOIN streams ON s=get_byte(h,5)%6\n    CROSS JOIN LATERAL generate_series(0,\n        CASE WHEN get_byte(h,3)<35 AND day+lag_days<1079 THEN 1 ELSE 0 END\n    ) AS corrections(c)\n    OFFSET 0\n)\nSELECT subject_id, occurred_on,\n       CASE WHEN c=0 THEN 'activity' ELSE 'reversal' END AS kind,\n       CASE WHEN c=0 THEN qty ELSE -qty END AS units,\n       id+c AS event_id, CASE WHEN c=1 THEN id END AS reverses_event_id,\n       workstream, region, operator_name, reference,\n       region || ' / ' || workstream || ' shift notes, ' || to_char(occurred_on,'YYYY-MM-DD') || '. ' ||\n       operator_name || ' reconciled ' || reference || ' ' || shift || ' against ' || source || '. ' ||\n       CASE WHEN c=0 THEN\n          'Entry for ' || subject_id || ' under ' || measure || ' with a batch total of ' || qty ||\n          '. The total reflects the entries accepted by the receiving team for this location. ' ||\n          'Items awaiting confirmation stayed on the local register until the next review. ' || handoff\n       ELSE\n          'The batch under ' || measure || ' with a total of ' || qty || ' recorded on ' ||\n          to_char(occurred_on-lag_days,'YYYY-MM-DD') || ' was reversed for ' || subject_id || '. ' ||\n          reason || ' The correction was booked in the current period. The original posting remains on file.'\n       END || ' A copy of the reconciliation went to ' || reviewer ||\n       ' with the daily close report. The area office filed the supporting records under ' ||\n       reference || ' in the ' || region || ' operations archive.' AS narrative\nFROM postings;",
+        "CREATE INDEX history_subject_date ON public.history(subject_id, occurred_on) INCLUDE (units, kind);",
+        "ANALYZE public.history;",
+        "CREATE TABLE public.register (subject_id int, organization text, branch text, owner text, category text, opened date, amount int, state text, decision text, PRIMARY KEY (subject_id));",
+        "INSERT INTO public.register\nSELECT x.*, NULL FROM jsonb_to_recordset('[{\"amount\":3,\"branch\":\"Grove\",\"category\":\"replacement\",\"opened\":\"2026-12-03\",\"organization\":\"Bridge Workshop\",\"owner\":\"Ada Lin\",\"state\":\"suspended\",\"subject_id\":4079},{\"amount\":12,\"branch\":\"Grove Annex\",\"category\":\"replacement\",\"opened\":\"2026-12-14\",\"organization\":\"Bright Field\",\"owner\":\"Vin Yu\",\"state\":\"pending\",\"subject_id\":4125},{\"amount\":16,\"branch\":\"Station North\",\"category\":\"replacement\",\"opened\":\"2026-12-01\",\"organization\":\"River House Studios\",\"owner\":\"Ada Lin\",\"state\":\"pending\",\"subject_id\":5203},{\"amount\":8,\"branch\":\"Grove\",\"category\":\"replacement\",\"opened\":\"2026-12-06\",\"organization\":\"Bridge Workshop\",\"owner\":\"Tom Park\",\"state\":\"pending\",\"subject_id\":8083},{\"amount\":12,\"branch\":\"Grove Annex\",\"category\":\"replacement archive\",\"opened\":\"2026-12-08\",\"organization\":\"Bright Field Labs\",\"owner\":\"Ada Lin\",\"state\":\"pending\",\"subject_id\":4576},{\"amount\":45,\"branch\":\"Grove\",\"category\":\"replacement\",\"opened\":\"2026-12-05\",\"organization\":\"Bright Field\",\"owner\":\"Tim Park\",\"state\":\"pending\",\"subject_id\":3416},{\"amount\":30,\"branch\":\"Station North\",\"category\":\"replacement\",\"opened\":\"2026-12-10\",\"organization\":\"River House\",\"owner\":\"Adam Lin\",\"state\":\"pending\",\"subject_id\":4679},{\"amount\":40,\"branch\":\"Grove Annex\",\"category\":\"replacement\",\"opened\":\"2026-12-14\",\"organization\":\"River House Studios\",\"owner\":\"Adam Lin\",\"state\":\"pending\",\"subject_id\":9141},{\"amount\":5,\"branch\":\"Grove\",\"category\":\"replacement archive\",\"opened\":\"2026-12-11\",\"organization\":\"River House Studios\",\"owner\":\"Adam Lin\",\"state\":\"pending\",\"subject_id\":9194},{\"amount\":13,\"branch\":\"Station North\",\"category\":\"replacement archive\",\"opened\":\"2026-12-07\",\"organization\":\"Bridge Works\",\"owner\":\"Tim Park\",\"state\":\"pending\",\"subject_id\":3225},{\"amount\":32,\"branch\":\"Grove\",\"category\":\"replacement\",\"opened\":\"2026-12-12\",\"organization\":\"River House Studios\",\"owner\":\"Adam Lin\",\"state\":\"pending\",\"subject_id\":9487},{\"amount\":13,\"branch\":\"Grove Annex\",\"category\":\"replacement archive\",\"opened\":\"2026-12-02\",\"organization\":\"Bridge Works\",\"owner\":\"Tom Park\",\"state\":\"pending\",\"subject_id\":9641},{\"amount\":45,\"branch\":\"Station\",\"category\":\"replacement\",\"opened\":\"2026-12-09\",\"organization\":\"Bridge Workshop\",\"owner\":\"Adam Lin\",\"state\":\"pending\",\"subject_id\":6868},{\"amount\":23,\"branch\":\"Grove\",\"category\":\"replacement\",\"opened\":\"2026-12-02\",\"organization\":\"Bridge Works\",\"owner\":\"Vin Yu\",\"state\":\"pending\",\"subject_id\":6132},{\"amount\":40,\"branch\":\"Station\",\"category\":\"replacement\",\"opened\":\"2026-12-02\",\"organization\":\"River House Studios\",\"owner\":\"Viv Yu\",\"state\":\"suspended\",\"subject_id\":1278},{\"amount\":33,\"branch\":\"Grove\",\"category\":\"replacement archive\",\"opened\":\"2026-12-11\",\"organization\":\"Bridge Works\",\"owner\":\"Adam Lin\",\"state\":\"pending\",\"subject_id\":9888},{\"amount\":12,\"branch\":\"Station\",\"category\":\"replacement archive\",\"opened\":\"2026-12-07\",\"organization\":\"Bridge Works\",\"owner\":\"Ada Lin\",\"state\":\"pending\",\"subject_id\":884},{\"amount\":10,\"branch\":\"Grove Annex\",\"category\":\"replacement\",\"opened\":\"2026-12-07\",\"organization\":\"Bridge Works\",\"owner\":\"Tom Park\",\"state\":\"pending\",\"subject_id\":1724},{\"amount\":25,\"branch\":\"Grove Annex\",\"category\":\"replacement\",\"opened\":\"2026-12-12\",\"organization\":\"River House Studios\",\"owner\":\"Ada Lin\",\"state\":\"suspended\",\"subject_id\":5164},{\"amount\":34,\"branch\":\"Station North\",\"category\":\"replacement\",\"opened\":\"2026-12-01\",\"organization\":\"Bright Field\",\"owner\":\"Adam Lin\",\"state\":\"pending\",\"subject_id\":1197},{\"amount\":28,\"branch\":\"Grove Annex\",\"category\":\"replacement\",\"opened\":\"2026-12-07\",\"organization\":\"Bright Field Labs\",\"owner\":\"Ada Lin\",\"state\":\"pending\",\"subject_id\":9907},{\"amount\":5,\"branch\":\"Station North\",\"category\":\"replacement\",\"opened\":\"2026-12-03\",\"organization\":\"Bridge Works\",\"owner\":\"Tim Park\",\"state\":\"suspended\",\"subject_id\":1482},{\"amount\":9,\"branch\":\"Station\",\"category\":\"replacement\",\"opened\":\"2026-12-14\",\"organization\":\"Bridge Works\",\"owner\":\"Vin Yu\",\"state\":\"pending\",\"subject_id\":2957},{\"amount\":41,\"branch\":\"Grove\",\"category\":\"replacement\",\"opened\":\"2026-12-07\",\"organization\":\"River House Studios\",\"owner\":\"Adam Lin\",\"state\":\"pending\",\"subject_id\":9650},{\"amount\":30,\"branch\":\"Station\",\"category\":\"replacement\",\"opened\":\"2026-12-04\",\"organization\":\"Bridge Works\",\"owner\":\"Ada Lin\",\"state\":\"pending\",\"subject_id\":8804},{\"amount\":23,\"branch\":\"Station\",\"category\":\"replacement\",\"opened\":\"2026-12-06\",\"organization\":\"Bridge Works\",\"owner\":\"Viv Yu\",\"state\":\"pending\",\"subject_id\":895},{\"amount\":26,\"branch\":\"Grove\",\"category\":\"replacement\",\"opened\":\"2026-12-12\",\"organization\":\"Bright Field\",\"owner\":\"Viv Yu\",\"state\":\"pending\",\"subject_id\":1969},{\"amount\":31,\"branch\":\"Grove Annex\",\"category\":\"replacement\",\"opened\":\"2026-12-13\",\"organization\":\"Bright Field\",\"owner\":\"Viv Yu\",\"state\":\"pending\",\"subject_id\":7015},{\"amount\":14,\"branch\":\"Grove\",\"category\":\"replacement\",\"opened\":\"2026-12-05\",\"organization\":\"Bright Field Labs\",\"owner\":\"Ada Lin\",\"state\":\"suspended\",\"subject_id\":901},{\"amount\":13,\"branch\":\"Grove\",\"category\":\"replacement\",\"opened\":\"2026-12-14\",\"organization\":\"River House\",\"owner\":\"Tim Park\",\"state\":\"pending\",\"subject_id\":275},{\"amount\":10,\"branch\":\"Station\",\"category\":\"replacement\",\"opened\":\"2026-12-13\",\"organization\":\"Bright Field Labs\",\"owner\":\"Viv Yu\",\"state\":\"pending\",\"subject_id\":9801},{\"amount\":10,\"branch\":\"Grove Annex\",\"category\":\"replacement\",\"opened\":\"2026-12-07\",\"organization\":\"River House Studios\",\"owner\":\"Adam Lin\",\"state\":\"pending\",\"subject_id\":1168},{\"amount\":38,\"branch\":\"Grove Annex\",\"category\":\"replacement\",\"opened\":\"2026-12-06\",\"organization\":\"Bridge Workshop\",\"owner\":\"Tom Park\",\"state\":\"pending\",\"subject_id\":4662},{\"amount\":39,\"branch\":\"Station North\",\"category\":\"replacement\",\"opened\":\"2026-12-08\",\"organization\":\"Bridge Workshop\",\"owner\":\"Vin Yu\",\"state\":\"pending\",\"subject_id\":6923},{\"amount\":43,\"branch\":\"Station North\",\"category\":\"replacement\",\"opened\":\"2026-12-05\",\"organization\":\"Bridge Works\",\"owner\":\"Tim Park\",\"state\":\"pending\",\"subject_id\":1085},{\"amount\":26,\"branch\":\"Station\",\"category\":\"replacement\",\"opened\":\"2026-12-14\",\"organization\":\"River House Studios\",\"owner\":\"Viv Yu\",\"state\":\"pending\",\"subject_id\":4313},{\"amount\":14,\"branch\":\"Station North\",\"category\":\"replacement\",\"opened\":\"2026-12-11\",\"organization\":\"Bright Field Labs\",\"owner\":\"Ada Lin\",\"state\":\"suspended\",\"subject_id\":2955},{\"amount\":44,\"branch\":\"Station North\",\"category\":\"replacement archive\",\"opened\":\"2026-12-05\",\"organization\":\"Bright Field\",\"owner\":\"Viv Yu\",\"state\":\"pending\",\"subject_id\":4519},{\"amount\":27,\"branch\":\"Grove\",\"category\":\"replacement\",\"opened\":\"2026-12-01\",\"organization\":\"Bridge Works\",\"owner\":\"Ada Lin\",\"state\":\"pending\",\"subject_id\":1756},{\"amount\":30,\"branch\":\"Grove\",\"category\":\"replacement\",\"opened\":\"2026-12-05\",\"organization\":\"River House\",\"owner\":\"Vin Yu\",\"state\":\"pending\",\"subject_id\":4464},{\"amount\":29,\"branch\":\"Station North\",\"category\":\"replacement\",\"opened\":\"2026-12-05\",\"organization\":\"River House\",\"owner\":\"Vin Yu\",\"state\":\"pending\",\"subject_id\":8533},{\"amount\":16,\"branch\":\"Station\",\"category\":\"replacement\",\"opened\":\"2026-12-11\",\"organization\":\"Bright Field\",\"owner\":\"Tom Park\",\"state\":\"pending\",\"subject_id\":7608},{\"amount\":31,\"branch\":\"Station\",\"category\":\"replacement\",\"opened\":\"2026-12-09\",\"organization\":\"River House Studios\",\"owner\":\"Tim Park\",\"state\":\"pending\",\"subject_id\":2788},{\"amount\":37,\"branch\":\"Station\",\"category\":\"replacement\",\"opened\":\"2026-12-13\",\"organization\":\"River House Studios\",\"owner\":\"Tom Park\",\"state\":\"pending\",\"subject_id\":1975},{\"amount\":4,\"branch\":\"Station\",\"category\":\"replacement archive\",\"opened\":\"2026-12-09\",\"organization\":\"Bright Field\",\"owner\":\"Ada Lin\",\"state\":\"pending\",\"subject_id\":2047},{\"amount\":31,\"branch\":\"Station North\",\"category\":\"replacement archive\",\"opened\":\"2026-12-10\",\"organization\":\"River House Studios\",\"owner\":\"Tim Park\",\"state\":\"pending\",\"subject_id\":6306},{\"amount\":43,\"branch\":\"Station North\",\"category\":\"replacement\",\"opened\":\"2026-12-01\",\"organization\":\"River House\",\"owner\":\"Tim Park\",\"state\":\"pending\",\"subject_id\":2023},{\"amount\":30,\"branch\":\"Station\",\"category\":\"replacement\",\"opened\":\"2026-12-09\",\"organization\":\"Bridge Works\",\"owner\":\"Tim Park\",\"state\":\"suspended\",\"subject_id\":2976},{\"amount\":37,\"branch\":\"Station\",\"category\":\"replacement\",\"opened\":\"2026-12-14\",\"organization\":\"Bridge Workshop\",\"owner\":\"Ada Lin\",\"state\":\"pending\",\"subject_id\":3587},{\"amount\":10,\"branch\":\"Station North\",\"category\":\"replacement archive\",\"opened\":\"2026-12-09\",\"organization\":\"River House\",\"owner\":\"Tom Park\",\"state\":\"pending\",\"subject_id\":8379},{\"amount\":5,\"branch\":\"Station\",\"category\":\"replacement\",\"opened\":\"2026-12-05\",\"organization\":\"Bridge Workshop\",\"owner\":\"Vin Yu\",\"state\":\"suspended\",\"subject_id\":6785},{\"amount\":23,\"branch\":\"Station North\",\"category\":\"replacement\",\"opened\":\"2026-12-06\",\"organization\":\"Bright Field Labs\",\"owner\":\"Viv Yu\",\"state\":\"pending\",\"subject_id\":114},{\"amount\":41,\"branch\":\"Grove Annex\",\"category\":\"replacement archive\",\"opened\":\"2026-12-12\",\"organization\":\"River House\",\"owner\":\"Tom Park\",\"state\":\"pending\",\"subject_id\":5921},{\"amount\":22,\"branch\":\"Station\",\"category\":\"replacement\",\"opened\":\"2026-12-13\",\"organization\":\"Bridge Works\",\"owner\":\"Vin Yu\",\"state\":\"pending\",\"subject_id\":5330},{\"amount\":30,\"branch\":\"Grove\",\"category\":\"replacement\",\"opened\":\"2026-12-06\",\"organization\":\"Bright Field\",\"owner\":\"Viv Yu\",\"state\":\"suspended\",\"subject_id\":7932},{\"amount\":44,\"branch\":\"Grove\",\"category\":\"replacement\",\"opened\":\"2026-12-01\",\"organization\":\"River House Studios\",\"owner\":\"Ada Lin\",\"state\":\"pending\",\"subject_id\":3712},{\"amount\":39,\"branch\":\"Station\",\"category\":\"replacement\",\"opened\":\"2026-12-01\",\"organization\":\"Bright Field\",\"owner\":\"Vin Yu\",\"state\":\"pending\",\"subject_id\":5176},{\"amount\":14,\"branch\":\"Station North\",\"category\":\"replacement\",\"opened\":\"2026-12-08\",\"organization\":\"Bright Field Labs\",\"owner\":\"Tim Park\",\"state\":\"pending\",\"subject_id\":7500},{\"amount\":12,\"branch\":\"Grove Annex\",\"category\":\"replacement\",\"opened\":\"2026-12-11\",\"organization\":\"River House\",\"owner\":\"Viv Yu\",\"state\":\"pending\",\"subject_id\":6139},{\"amount\":43,\"branch\":\"Station\",\"category\":\"replacement\",\"opened\":\"2026-12-07\",\"organization\":\"Bright Field Labs\",\"owner\":\"Tim Park\",\"state\":\"pending\",\"subject_id\":9473},{\"amount\":40,\"branch\":\"Station\",\"category\":\"replacement archive\",\"opened\":\"2026-12-03\",\"organization\":\"River House Studios\",\"owner\":\"Tim Park\",\"state\":\"pending\",\"subject_id\":7486},{\"amount\":44,\"branch\":\"Grove\",\"category\":\"replacement\",\"opened\":\"2026-12-09\",\"organization\":\"Bridge Works\",\"owner\":\"Adam Lin\",\"state\":\"suspended\",\"subject_id\":3327},{\"amount\":19,\"branch\":\"Station North\",\"category\":\"replacement\",\"opened\":\"2026-12-03\",\"organization\":\"Bright Field Labs\",\"owner\":\"Tim Park\",\"state\":\"pending\",\"subject_id\":5424},{\"amount\":21,\"branch\":\"Station\",\"category\":\"replacement\",\"opened\":\"2026-12-04\",\"organization\":\"River House\",\"owner\":\"Vin Yu\",\"state\":\"pending\",\"subject_id\":447},{\"amount\":44,\"branch\":\"Grove Annex\",\"category\":\"replacement\",\"opened\":\"2026-12-14\",\"organization\":\"River House\",\"owner\":\"Tim Park\",\"state\":\"pending\",\"subject_id\":974},{\"amount\":40,\"branch\":\"Grove Annex\",\"category\":\"replacement\",\"opened\":\"2026-12-06\",\"organization\":\"Bright Field\",\"owner\":\"Viv Yu\",\"state\":\"pending\",\"subject_id\":7438},{\"amount\":9,\"branch\":\"Grove\",\"category\":\"replacement\",\"opened\":\"2026-12-09\",\"organization\":\"Bridge Workshop\",\"owner\":\"Tom Park\",\"state\":\"pending\",\"subject_id\":7257},{\"amount\":3,\"branch\":\"Grove\",\"category\":\"replacement\",\"opened\":\"2026-12-10\",\"organization\":\"Bright Field Labs\",\"owner\":\"Ada Lin\",\"state\":\"pending\",\"subject_id\":3299},{\"amount\":15,\"branch\":\"Grove Annex\",\"category\":\"replacement archive\",\"opened\":\"2026-12-05\",\"organization\":\"River House Studios\",\"owner\":\"Tim Park\",\"state\":\"pending\",\"subject_id\":6802},{\"amount\":17,\"branch\":\"Station North\",\"category\":\"replacement\",\"opened\":\"2026-12-01\",\"organization\":\"Bridge Workshop\",\"owner\":\"Tim Park\",\"state\":\"pending\",\"subject_id\":202},{\"amount\":24,\"branch\":\"Station\",\"category\":\"replacement\",\"opened\":\"2026-12-06\",\"organization\":\"Bright Field Labs\",\"owner\":\"Tim Park\",\"state\":\"pending\",\"subject_id\":4202},{\"amount\":8,\"branch\":\"Station\",\"category\":\"replacement\",\"opened\":\"2026-12-03\",\"organization\":\"Bridge Workshop\",\"owner\":\"Adam Lin\",\"state\":\"pending\",\"subject_id\":9779},{\"amount\":3,\"branch\":\"Grove Annex\",\"category\":\"replacement\",\"opened\":\"2026-12-12\",\"organization\":\"Bridge Workshop\",\"owner\":\"Ada Lin\",\"state\":\"pending\",\"subject_id\":4639},{\"amount\":27,\"branch\":\"Grove\",\"category\":\"replacement\",\"opened\":\"2026-12-06\",\"organization\":\"Bridge Works\",\"owner\":\"Adam Lin\",\"state\":\"pending\",\"subject_id\":5251},{\"amount\":13,\"branch\":\"Grove Annex\",\"category\":\"replacement\",\"opened\":\"2026-12-03\",\"organization\":\"Bright Field\",\"owner\":\"Vin Yu\",\"state\":\"pending\",\"subject_id\":9872},{\"amount\":42,\"branch\":\"Grove Annex\",\"category\":\"replacement\",\"opened\":\"2026-12-08\",\"organization\":\"River House Studios\",\"owner\":\"Tim Park\",\"state\":\"pending\",\"subject_id\":6779},{\"amount\":21,\"branch\":\"Station North\",\"category\":\"replacement\",\"opened\":\"2026-12-13\",\"organization\":\"Bright Field\",\"owner\":\"Tim Park\",\"state\":\"pending\",\"subject_id\":9545},{\"amount\":22,\"branch\":\"Grove Annex\",\"category\":\"replacement\",\"opened\":\"2026-12-05\",\"organization\":\"Bridge Workshop\",\"owner\":\"Viv Yu\",\"state\":\"suspended\",\"subject_id\":59},{\"amount\":36,\"branch\":\"Grove\",\"category\":\"replacement\",\"opened\":\"2026-12-14\",\"organization\":\"Bridge Workshop\",\"owner\":\"Tom Park\",\"state\":\"pending\",\"subject_id\":6186},{\"amount\":7,\"branch\":\"Grove\",\"category\":\"replacement\",\"opened\":\"2026-12-05\",\"organization\":\"Bridge Works\",\"owner\":\"Vin Yu\",\"state\":\"pending\",\"subject_id\":1179},{\"amount\":15,\"branch\":\"Grove Annex\",\"category\":\"replacement\",\"opened\":\"2026-12-05\",\"organization\":\"Bridge Works\",\"owner\":\"Viv Yu\",\"state\":\"pending\",\"subject_id\":7546},{\"amount\":12,\"branch\":\"Grove Annex\",\"category\":\"replacement\",\"opened\":\"2026-12-05\",\"organization\":\"River House\",\"owner\":\"Ada Lin\",\"state\":\"suspended\",\"subject_id\":2850},{\"amount\":4,\"branch\":\"Grove\",\"category\":\"replacement\",\"opened\":\"2026-12-13\",\"organization\":\"River House Studios\",\"owner\":\"Viv Yu\",\"state\":\"pending\",\"subject_id\":9103},{\"amount\":32,\"branch\":\"Station\",\"category\":\"replacement\",\"opened\":\"2026-12-01\",\"organization\":\"River House\",\"owner\":\"Vin Yu\",\"state\":\"pending\",\"subject_id\":1881},{\"amount\":30,\"branch\":\"Station\",\"category\":\"replacement\",\"opened\":\"2026-12-01\",\"organization\":\"Bright Field Labs\",\"owner\":\"Tom Park\",\"state\":\"pending\",\"subject_id\":9481},{\"amount\":36,\"branch\":\"Station\",\"category\":\"replacement\",\"opened\":\"2026-12-10\",\"organization\":\"River House Studios\",\"owner\":\"Viv Yu\",\"state\":\"pending\",\"subject_id\":8957},{\"amount\":23,\"branch\":\"Station North\",\"category\":\"replacement\",\"opened\":\"2026-12-05\",\"organization\":\"Bridge Workshop\",\"owner\":\"Tom Park\",\"state\":\"pending\",\"subject_id\":6041},{\"amount\":33,\"branch\":\"Grove Annex\",\"category\":\"replacement\",\"opened\":\"2026-12-06\",\"organization\":\"River House\",\"owner\":\"Tom Park\",\"state\":\"pending\",\"subject_id\":9942},{\"amount\":24,\"branch\":\"Station North\",\"category\":\"replacement\",\"opened\":\"2026-12-01\",\"organization\":\"Bridge Works\",\"owner\":\"Vin Yu\",\"state\":\"pending\",\"subject_id\":9326},{\"amount\":25,\"branch\":\"Grove Annex\",\"category\":\"replacement\",\"opened\":\"2026-12-03\",\"organization\":\"River House Studios\",\"owner\":\"Adam Lin\",\"state\":\"pending\",\"subject_id\":4024},{\"amount\":40,\"branch\":\"Station North\",\"category\":\"replacement archive\",\"opened\":\"2026-12-04\",\"organization\":\"Bright Field Labs\",\"owner\":\"Vin Yu\",\"state\":\"pending\",\"subject_id\":3282},{\"amount\":34,\"branch\":\"Station\",\"category\":\"replacement\",\"opened\":\"2026-12-05\",\"organization\":\"River House\",\"owner\":\"Vin Yu\",\"state\":\"pending\",\"subject_id\":1950},{\"amount\":36,\"branch\":\"Grove\",\"category\":\"replacement\",\"opened\":\"2026-12-06\",\"organization\":\"River House\",\"owner\":\"Tim Park\",\"state\":\"pending\",\"subject_id\":7304},{\"amount\":7,\"branch\":\"Grove Annex\",\"category\":\"replacement archive\",\"opened\":\"2026-12-09\",\"organization\":\"Bright Field\",\"owner\":\"Vin Yu\",\"state\":\"pending\",\"subject_id\":2443},{\"amount\":19,\"branch\":\"Station\",\"category\":\"replacement\",\"opened\":\"2026-12-08\",\"organization\":\"River House\",\"owner\":\"Viv Yu\",\"state\":\"pending\",\"subject_id\":7472},{\"amount\":12,\"branch\":\"Grove Annex\",\"category\":\"replacement\",\"opened\":\"2026-12-02\",\"organization\":\"River House\",\"owner\":\"Viv Yu\",\"state\":\"pending\",\"subject_id\":8695},{\"amount\":28,\"branch\":\"Grove\",\"category\":\"replacement archive\",\"opened\":\"2026-12-13\",\"organization\":\"River House\",\"owner\":\"Adam Lin\",\"state\":\"pending\",\"subject_id\":2550},{\"amount\":23,\"branch\":\"Station North\",\"category\":\"replacement\",\"opened\":\"2026-12-12\",\"organization\":\"Bright Field\",\"owner\":\"Tom Park\",\"state\":\"suspended\",\"subject_id\":8724},{\"amount\":3,\"branch\":\"Station North\",\"category\":\"replacement\",\"opened\":\"2026-12-07\",\"organization\":\"River House\",\"owner\":\"Tim Park\",\"state\":\"suspended\",\"subject_id\":3115},{\"amount\":26,\"branch\":\"Station\",\"category\":\"replacement\",\"opened\":\"2026-12-04\",\"organization\":\"Bright Field\",\"owner\":\"Tom Park\",\"state\":\"pending\",\"subject_id\":7771},{\"amount\":34,\"branch\":\"Grove Annex\",\"category\":\"replacement\",\"opened\":\"2026-12-06\",\"organization\":\"Bright Field Labs\",\"owner\":\"Ada Lin\",\"state\":\"suspended\",\"subject_id\":7342},{\"amount\":21,\"branch\":\"Station North\",\"category\":\"replacement\",\"opened\":\"2026-12-03\",\"organization\":\"River House Studios\",\"owner\":\"Ada Lin\",\"state\":\"pending\",\"subject_id\":1596},{\"amount\":39,\"branch\":\"Grove Annex\",\"category\":\"replacement\",\"opened\":\"2026-12-06\",\"organization\":\"Bridge Works\",\"owner\":\"Vin Yu\",\"state\":\"pending\",\"subject_id\":9793},{\"amount\":19,\"branch\":\"Station North\",\"category\":\"replacement\",\"opened\":\"2026-12-06\",\"organization\":\"Bright Field\",\"owner\":\"Ada Lin\",\"state\":\"pending\",\"subject_id\":2516},{\"amount\":8,\"branch\":\"Grove Annex\",\"category\":\"replacement\",\"opened\":\"2026-12-01\",\"organization\":\"Bridge Works\",\"owner\":\"Tim Park\",\"state\":\"pending\",\"subject_id\":1761},{\"amount\":41,\"branch\":\"Grove\",\"category\":\"replacement\",\"opened\":\"2026-12-10\",\"organization\":\"River House\",\"owner\":\"Tom Park\",\"state\":\"pending\",\"subject_id\":4633},{\"amount\":29,\"branch\":\"Grove\",\"category\":\"replacement\",\"opened\":\"2026-12-02\",\"organization\":\"Bright Field Labs\",\"owner\":\"Tom Park\",\"state\":\"pending\",\"subject_id\":6232},{\"amount\":38,\"branch\":\"Grove Annex\",\"category\":\"replacement archive\",\"opened\":\"2026-12-09\",\"organization\":\"Bridge Workshop\",\"owner\":\"Vin Yu\",\"state\":\"pending\",\"subject_id\":6986},{\"amount\":40,\"branch\":\"Station North\",\"category\":\"replacement\",\"opened\":\"2026-12-13\",\"organization\":\"Bridge Workshop\",\"owner\":\"Ada Lin\",\"state\":\"pending\",\"subject_id\":1244},{\"amount\":6,\"branch\":\"Station North\",\"category\":\"replacement\",\"opened\":\"2026-12-02\",\"organization\":\"Bridge Works\",\"owner\":\"Tom Park\",\"state\":\"pending\",\"subject_id\":9692},{\"amount\":15,\"branch\":\"Grove Annex\",\"category\":\"replacement\",\"opened\":\"2026-12-08\",\"organization\":\"Bright Field\",\"owner\":\"Vin Yu\",\"state\":\"suspended\",\"subject_id\":8887},{\"amount\":5,\"branch\":\"Station\",\"category\":\"replacement archive\",\"opened\":\"2026-12-07\",\"organization\":\"Bridge Workshop\",\"owner\":\"Tim Park\",\"state\":\"pending\",\"subject_id\":6641},{\"amount\":31,\"branch\":\"Station\",\"category\":\"replacement\",\"opened\":\"2026-12-08\",\"organization\":\"Bright Field\",\"owner\":\"Adam Lin\",\"state\":\"pending\",\"subject_id\":7830},{\"amount\":16,\"branch\":\"Station North\",\"category\":\"replacement\",\"opened\":\"2026-12-01\",\"organization\":\"Bright Field Labs\",\"owner\":\"Tim Park\",\"state\":\"pending\",\"subject_id\":4954},{\"amount\":24,\"branch\":\"Station North\",\"category\":\"replacement\",\"opened\":\"2026-12-04\",\"organization\":\"River House\",\"owner\":\"Vin Yu\",\"state\":\"pending\",\"subject_id\":6661},{\"amount\":27,\"branch\":\"Station North\",\"category\":\"replacement\",\"opened\":\"2026-12-11\",\"organization\":\"River House Studios\",\"owner\":\"Vin Yu\",\"state\":\"suspended\",\"subject_id\":5234},{\"amount\":35,\"branch\":\"Station\",\"category\":\"replacement\",\"opened\":\"2026-12-11\",\"organization\":\"River House\",\"owner\":\"Tom Park\",\"state\":\"suspended\",\"subject_id\":2177},{\"amount\":23,\"branch\":\"Station North\",\"category\":\"replacement\",\"opened\":\"2026-12-11\",\"organization\":\"Bright Field\",\"owner\":\"Vin Yu\",\"state\":\"pending\",\"subject_id\":7130},{\"amount\":34,\"branch\":\"Grove Annex\",\"category\":\"replacement\",\"opened\":\"2026-12-11\",\"organization\":\"Bright Field Labs\",\"owner\":\"Tim Park\",\"state\":\"pending\",\"subject_id\":6940},{\"amount\":31,\"branch\":\"Grove Annex\",\"category\":\"replacement\",\"opened\":\"2026-12-02\",\"organization\":\"Bridge Workshop\",\"owner\":\"Tim Park\",\"state\":\"pending\",\"subject_id\":7389},{\"amount\":5,\"branch\":\"Grove\",\"category\":\"replacement archive\",\"opened\":\"2026-12-10\",\"organization\":\"Bridge Workshop\",\"owner\":\"Tom Park\",\"state\":\"pending\",\"subject_id\":9034},{\"amount\":30,\"branch\":\"Grove\",\"category\":\"replacement\",\"opened\":\"2026-12-12\",\"organization\":\"River House\",\"owner\":\"Viv Yu\",\"state\":\"suspended\",\"subject_id\":3596},{\"amount\":9,\"branch\":\"Grove Annex\",\"category\":\"replacement\",\"opened\":\"2026-12-09\",\"organization\":\"Bright Field Labs\",\"owner\":\"Tom Park\",\"state\":\"pending\",\"subject_id\":1513},{\"amount\":14,\"branch\":\"Grove\",\"category\":\"replacement\",\"opened\":\"2026-12-13\",\"organization\":\"Bright Field Labs\",\"owner\":\"Adam Lin\",\"state\":\"pending\",\"subject_id\":3732},{\"amount\":40,\"branch\":\"Grove\",\"category\":\"replacement\",\"opened\":\"2026-12-07\",\"organization\":\"Bright Field\",\"owner\":\"Ada Lin\",\"state\":\"pending\",\"subject_id\":3759},{\"amount\":6,\"branch\":\"Station\",\"category\":\"replacement archive\",\"opened\":\"2026-12-11\",\"organization\":\"Bright Field Labs\",\"owner\":\"Vin Yu\",\"state\":\"pending\",\"subject_id\":7884},{\"amount\":41,\"branch\":\"Station North\",\"category\":\"replacement\",\"opened\":\"2026-12-08\",\"organization\":\"River House Studios\",\"owner\":\"Viv Yu\",\"state\":\"pending\",\"subject_id\":9077},{\"amount\":27,\"branch\":\"Grove Annex\",\"category\":\"replacement\",\"opened\":\"2026-12-14\",\"organization\":\"Bridge Workshop\",\"owner\":\"Ada Lin\",\"state\":\"pending\",\"subject_id\":5387},{\"amount\":16,\"branch\":\"Station\",\"category\":\"replacement\",\"opened\":\"2026-12-05\",\"organization\":\"Bright Field\",\"owner\":\"Adam Lin\",\"state\":\"suspended\",\"subject_id\":4277},{\"amount\":4,\"branch\":\"Station North\",\"category\":\"replacement\",\"opened\":\"2026-12-05\",\"organization\":\"River House Studios\",\"owner\":\"Adam Lin\",\"state\":\"pending\",\"subject_id\":9819},{\"amount\":5,\"branch\":\"Grove\",\"category\":\"replacement\",\"opened\":\"2026-12-10\",\"organization\":\"River House Studios\",\"owner\":\"Tom Park\",\"state\":\"suspended\",\"subject_id\":780},{\"amount\":36,\"branch\":\"Station\",\"category\":\"replacement archive\",\"opened\":\"2026-12-09\",\"organization\":\"River House\",\"owner\":\"Tim Park\",\"state\":\"pending\",\"subject_id\":8069},{\"amount\":14,\"branch\":\"Grove Annex\",\"category\":\"replacement\",\"opened\":\"2026-12-11\",\"organization\":\"Bridge Works\",\"owner\":\"Adam Lin\",\"state\":\"suspended\",\"subject_id\":6253},{\"amount\":3,\"branch\":\"Station North\",\"category\":\"replacement\",\"opened\":\"2026-12-03\",\"organization\":\"Bridge Workshop\",\"owner\":\"Tom Park\",\"state\":\"suspended\",\"subject_id\":3157},{\"amount\":37,\"branch\":\"Station\",\"category\":\"replacement\",\"opened\":\"2026-12-08\",\"organization\":\"Bridge Workshop\",\"owner\":\"Tom Park\",\"state\":\"pending\",\"subject_id\":7555},{\"amount\":5,\"branch\":\"Grove\",\"category\":\"replacement\",\"opened\":\"2026-12-14\",\"organization\":\"Bright Field\",\"owner\":\"Vin Yu\",\"state\":\"pending\",\"subject_id\":1744},{\"amount\":34,\"branch\":\"Station North\",\"category\":\"replacement\",\"opened\":\"2026-12-10\",\"organization\":\"Bridge Works\",\"owner\":\"Vin Yu\",\"state\":\"pending\",\"subject_id\":5392},{\"amount\":33,\"branch\":\"Station North\",\"category\":\"replacement archive\",\"opened\":\"2026-12-09\",\"organization\":\"Bridge Workshop\",\"owner\":\"Ada Lin\",\"state\":\"pending\",\"subject_id\":3270},{\"amount\":40,\"branch\":\"Station\",\"category\":\"replacement\",\"opened\":\"2026-12-02\",\"organization\":\"Bright Field Labs\",\"owner\":\"Tim Park\",\"state\":\"suspended\",\"subject_id\":5576},{\"amount\":16,\"branch\":\"Grove\",\"category\":\"replacement\",\"opened\":\"2026-12-04\",\"organization\":\"Bridge Workshop\",\"owner\":\"Vin Yu\",\"state\":\"pending\",\"subject_id\":4971},{\"amount\":44,\"branch\":\"Grove\",\"category\":\"replacement archive\",\"opened\":\"2026-12-10\",\"organization\":\"Bright Field\",\"owner\":\"Vin Yu\",\"state\":\"pending\",\"subject_id\":6092},{\"amount\":7,\"branch\":\"Grove\",\"category\":\"replacement archive\",\"opened\":\"2026-12-07\",\"organization\":\"Bright Field Labs\",\"owner\":\"Viv Yu\",\"state\":\"pending\",\"subject_id\":1702},{\"amount\":24,\"branch\":\"Grove Annex\",\"category\":\"replacement\",\"opened\":\"2026-12-14\",\"organization\":\"Bright Field Labs\",\"owner\":\"Ada Lin\",\"state\":\"pending\",\"subject_id\":3463},{\"amount\":45,\"branch\":\"Grove\",\"category\":\"replacement\",\"opened\":\"2026-12-14\",\"organization\":\"Bright Field Labs\",\"owner\":\"Vin Yu\",\"state\":\"pending\",\"subject_id\":1271}]'::jsonb) AS x(subject_id int, organization text, branch text, owner text, category text, opened date, amount int, state text);",
+        "INSERT INTO public.register\nSELECT h.subject_id,\n       (ARRAY['Lake','Elm','Alder','Pine','Juniper','Ash','Aspen','Oak','Spruce','Laurel','Bay','Silver','Red','Maple','Birch'])[1+h.subject_id%15] || ' ' ||\n       (ARRAY['Orchard','Grove','Point','Fern','Harbor','Hill','Ridge','Bridge','Falls','Creek','Mills','Park','Springs'])[1+(h.subject_id/15)%13],\n       (ARRAY['Grove','Grove Annex','Station','Station North'])[1+(h.subject_id/5)%4], (ARRAY['Ada Lin','Adam Lin','Tim Park','Tom Park','Vin Yu','Viv Yu'])[1+(h.subject_id/11)%6],\n       (ARRAY['replacement','replacement archive'])[1+(h.subject_id/17)%2], h.last_seen, h.volume,\n       (ARRAY['pending','suspended'])[1+(h.subject_id/7)%2], NULL\nFROM (\n    SELECT subject_id, max(occurred_on) AS last_seen, sum(units)::int AS volume\n    FROM public.history GROUP BY subject_id\n) h WHERE NOT EXISTS (SELECT 1 FROM public.register r WHERE r.subject_id=h.subject_id);",
+        "ANALYZE public.register;"
+      ]
+    }
+  },
+  "tags": [
+    "suite:argabench-v2",
+    "domain:ecommerce",
+    "content-sha256:31ff7404157076e0fad1e51108b6158a6f15d5b12b28182eeb2b99c522fb214e"
+  ],
+  "twins": [
+    "gmail",
+    "slack",
+    "supabase"
+  ]
+}

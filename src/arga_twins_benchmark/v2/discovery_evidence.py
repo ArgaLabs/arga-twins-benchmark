@@ -24,6 +24,7 @@ class World:
     rows: list[dict[str, Any]]
     expected: dict[int, str]
     distribution: dict[str, tuple[int, ...]] | None = None
+    choices: tuple[str, ...] = ()  # Domain-specific register outcomes without a Slack publication.
 
 
 @dataclass(frozen=True)
