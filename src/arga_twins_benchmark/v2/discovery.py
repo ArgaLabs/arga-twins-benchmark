@@ -8,6 +8,7 @@ from collections import Counter
 from collections.abc import Sequence
 from email.utils import parseaddr
 from functools import lru_cache
+from itertools import batched
 from typing import Any, cast
 
 from . import discovery_exceptions, discovery_handover, discovery_portfolio, discovery_reconciliation
@@ -368,11 +369,14 @@ async def capture_discovery(case: Case, s: Surface, warehouse: dict[str, Any]) -
     inbox = await asyncio.gather(*(mail(i) for i in await s.mailbox()))
     evidence: dict[str, Any] = {}
     if case.number > 10:
-        ids = ",".join(map(str, _journal_ids(case)))
+        ids = _journal_ids(case)
         source = JOURNAL_SQL.replace("operator_name", "operator_name, narrative") if case.number > 66 else JOURNAL_SQL
         postings: list[dict[str, Any]] = []
         for start, end in _history_windows(case):
-            postings.extend(await s.sql(source, ids, start, end))
+            # Full narratives for 96 subjects can exceed the provider gateway's
+            # 256 KiB response bound. Keep the same window and subject ordering.
+            for page in batched(ids, 32 if case.number > 298 else max(1, len(ids))):
+                postings.extend(await s.sql(source, ",".join(map(str, page)), start, end))
         evidence["journal"] = postings
     return {**evidence, "warehouse": warehouse, "items": items, "outside": outside, "chat": chat, "inbox": inbox}
 

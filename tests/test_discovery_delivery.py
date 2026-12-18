@@ -8,7 +8,7 @@ from unittest.mock import AsyncMock, Mock
 
 import pytest
 
-from arga_twins_benchmark.v2.discovery import grade_discovery, make_discovery, world
+from arga_twins_benchmark.v2.discovery import capture_discovery, grade_discovery, make_discovery, world
 from arga_twins_benchmark.v2.discovery_delivery import DeliverySurface, interface
 from arga_twins_benchmark.v2.discovery_evidence import World
 from arga_twins_benchmark.v2.selection import DOMAINS
@@ -28,6 +28,27 @@ def test_study_exposes_only_the_relevant_operation(domain: str, number: int) -> 
     assert writes.intersection(allowed) == {expected}
     assert expected + "(" in system
     assert case.id not in system + case.prompt
+
+
+@pytest.mark.parametrize("number", [323, 371])
+def test_full_journal_is_paged_without_losing_or_reordering_subjects(number: int) -> None:
+    c = make_discovery("ecommerce", number)
+    w = world(c)
+    s = Mock()
+    s.mailbox = AsyncMock(return_value=[])
+    s.channel_index = AsyncMock(return_value=[])
+    s.sql = AsyncMock(
+        side_effect=[
+            w.rows,
+            [{"n": 10000 - len(w.rows)}],
+            *[[{"subject_id": i} for i in sorted(w.expected)[k : k + 32]] for k in range(0, len(w.expected), 32)],
+        ]
+    )
+    data = asyncio.run(capture_discovery(c, s, {}))
+    requested = [call.args[1].split(",") for call in s.sql.await_args_list[2:]]
+    assert len(requested) == 3 and max(map(len, requested)) <= 32
+    assert [int(i) for page in requested for i in page] == sorted(w.expected)
+    assert [e["subject_id"] for e in data["journal"]] == sorted(w.expected)
 
 
 def _state(w: World) -> dict[str, Any]:
