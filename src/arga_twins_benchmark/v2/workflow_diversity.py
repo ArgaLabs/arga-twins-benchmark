@@ -74,6 +74,12 @@ def family(task: str) -> str:
             return "Route planning"
         if number <= 354:
             return "Incident reconstruction"
+        if number <= 362:
+            return "Complementary suppression"
+        if number <= 370:
+            return "Network resilience"
+        if number <= 378:
+            return "Experiment analysis"
     raise ValueError(f"Unclassified discovery workflow {task!r}")
 
 

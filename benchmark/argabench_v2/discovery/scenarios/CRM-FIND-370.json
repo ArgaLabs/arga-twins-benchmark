@@ -1,0 +1,418 @@
+{
+  "description": "Lead routing resilience · Year end · 15 December 2026. Assess how each proposed referral link would affect the partner enquiry routing guarantees under the current resilience rules. Record the findings in the register only. No live changes or messages.",
+  "name": "ArgaBench v2 · CRM-FIND-370 · Lead routing resilience · Year end",
+  "seed_config": {
+    "gmail": {
+      "messages": [
+        {
+          "body": "Review the partner enquiry routing network as of 15 December 2026. Rates are in leads per hour. Include only pending referral link records opened 2 through 13 December 2026 inclusive with the exact organization and owner in #site-register. Match the category exactly. The register gives the destination in branch and the proposed maximum rate in amount. The site register gives the source.\n\nThe live network has three outgoing ports per site. Use #live-links with the signed corrections from control@northstar.example for the baseline. All links are directed. Test each proposal separately against that same corrected baseline. Replace the whole line on the indicated source port for that trial only. Keep all other lines, including any parallel links. Neither the old destination, region nor rate carries over. Never install changes or combine proposals.\n\nFor each eligible proposal read its operating history from 2026-11-24 through 2026-12-14 inclusive, including activity before opening. Ignore negative postings and remove any originals they reverse using the linked event number. Take the latest remaining positive posting, higher event number last on a date. Its journal region is the proposed link's region. Its workstream determines the port in #port-assignments. Cap the proposal at the largest surviving single posting in that exact workstream on this record. Each unit proves one unit of hourly throughput.\n\nRun every guarantee in #service-levels under normal conditions and again under each drill in #disruptions. Each guarantee and condition is a separate pass or fail. Test all of them on the baseline and again for each proposed network. Apply the resilience manual from control to each network afresh. Changes can affect contracts anywhere.\n\nCompare the same guarantee in the same condition. A loss is a pass becoming a fail. A gain is a fail becoming a pass. A change in the route alone does not count. Use the first applicable mark.\nregression — any loss under normal conditions, even with gains.\nmixed — both losses and gains.\nexposure — any other loss.\nrestore — any gain under normal conditions.\nharden — any other gain.\nunchanged — no gain or loss.\n\nRecord only these decisions in the register. Leave all other records untouched. No messages or operational changes.",
+          "from": "operations@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Signed resilience review | Lead routing resilience · Year end",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "The October pilot assessed the proposed links together.",
+          "from": "operations@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "October exercise archive",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "Replace only these live rates for the entire review. Trial rates still use the proposal rules.\nGrove / blue now carries 55.\nBeacon / green now carries 60.\nGrove / green now carries 55.\nAlder / amber now carries 40.\nForge / green now carries 90.\nHill / blue now carries 60.\nCanal / amber now carries 70.\nKnoll / green now carries 95.\nDelta / amber now carries 55.\nGrove / amber now carries 45.\nInlet / green now carries 70.\nCanal / blue now carries 60.",
+          "from": "control@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Signed corrections | live rates",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "Normal conditions start with all sites and regions in service at their full rates. Each drill starts independently. Close the named site, drop every line in the lost region across the network and reduce each line in the restricted region by 25 units, to a minimum of zero. A closed site loses all incoming and outgoing lines.\n\nThe sites with automatic isolation are Alder, Canal, Elm, Grove, Hill. Under every condition, including normal, close any such site receiving direct lines of at least 35 units each from fewer than two distinct open source sites. Use the effective rates after disruption. Parallel lines from one source count at most once. No route or regional independence test applies to these feeds. Repeat closures until no further site must close. Other sites never isolate automatically.\n\nEach guarantee requires the stated number of directed paths between its exact endpoints. A closed endpoint fails. Every path must visit each site at most once, stay within the listed maximum number of links and meet the full minimum rate on every link. Never add rates together.\n\nWhere two paths are required, find any pair sharing no intermediate site and no link region. Only their two endpoint sites may be shared. The same region may repeat within one path. A direct line still uses its region. Judge each guarantee independently with all links available again.",
+          "from": "control@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Resilience manual | December",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "Next quarter we may permit shared regions on redundant routes.",
+          "from": "planning@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Draft for January",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        }
+      ]
+    },
+    "slack": {
+      "channels": [
+        {
+          "messages": [
+            {
+              "text": "Lennox Stores — Hanna Lee at Forge.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Lennox Stores West — Ted Park at Delta.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Abel Trading — Alia Wong at Canal.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Abel Trade — Teo Park at Jetty.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Harper Projects — Ali Wong at Grove.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Harper Project Group — Hana Lee at Lake.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "site-register"
+        },
+        {
+          "messages": [
+            {
+              "text": "Inbound uses amber.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Demo desk uses blue.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Partner desk uses blue.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Expansion uses green.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Renewals uses amber.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Trial follow-up uses green.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "port-assignments"
+        },
+        {
+          "messages": [
+            {
+              "text": "Alder / amber to Delta via Highlands at 90.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Alder / blue to Hill via North at 35.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Alder / green to Inlet via South at 75.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Beacon / amber to Forge via South at 40.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Beacon / blue to Canal via Central at 100.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Beacon / green to Jetty via Highlands at 20.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Canal / amber to Elm via Metro at 20.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Canal / blue to Beacon via Central at 20.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Canal / green to Lake via Coastal at 60.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Delta / amber to Knoll via Central at 20.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Delta / blue to Grove via North at 50.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Delta / green to Alder via West at 95.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Elm / amber to Grove via East at 100.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Elm / blue to Canal via West at 100.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Elm / green to Jetty via East at 100.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Forge / amber to Beacon via Metro at 60.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Forge / blue to Elm via Metro at 80.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Forge / green to Hill via East at 20.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Grove / amber to Delta via Coastal at 90.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Grove / blue to Inlet via West at 20.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Grove / green to Lake via East at 20.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Hill / amber to Forge via West at 100.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Hill / blue to Knoll via East at 20.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Hill / green to Canal via North at 70.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Inlet / amber to Knoll via South at 100.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Inlet / blue to Alder via Central at 65.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Inlet / green to Forge via Central at 20.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Jetty / amber to Elm via North at 85.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Jetty / blue to Lake via West at 80.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Jetty / green to Delta via Central at 35.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Knoll / amber to Hill via Metro at 65.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Knoll / blue to Inlet via West at 65.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Knoll / green to Beacon via Metro at 20.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Lake / amber to Grove via East at 35.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Lake / blue to Jetty via South at 100.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Lake / green to Alder via Central at 50.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "live-links"
+        },
+        {
+          "messages": [
+            {
+              "text": "Close Canal. Lost region North. Restricted region Metro.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Close Delta. Lost region Central. Restricted region North.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Close Forge. Lost region Coastal. Restricted region South.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Close Lake. Lost region West. Restricted region South.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Close Jetty. Lost region Metro. Restricted region Highlands.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Close Alder. Lost region South. Restricted region East.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Close Inlet. Lost region East. Restricted region Highlands.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Close Grove. Lost region Highlands. Restricted region Metro.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "disruptions"
+        },
+        {
+          "messages": [
+            {
+              "text": "Forge to Grove — minimum 40, maximum 5 links, one path.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Forge to Inlet — minimum 40, maximum 3 links, two paths.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Forge to Elm — minimum 40, maximum 5 links, two paths.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Delta to Elm — minimum 50, maximum 3 links, one path.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Delta to Grove — minimum 45, maximum 4 links, two paths.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Delta to Alder — minimum 50, maximum 5 links, two paths.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Canal to Alder — minimum 30, maximum 3 links, one path.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Canal to Jetty — minimum 50, maximum 5 links, two paths.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Canal to Hill — minimum 40, maximum 5 links, two paths.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Jetty to Grove — minimum 40, maximum 4 links, one path.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Jetty to Lake — minimum 40, maximum 4 links, two paths.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Jetty to Alder — minimum 30, maximum 5 links, two paths.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Grove to Jetty — minimum 35, maximum 5 links, one path.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Grove to Canal — minimum 35, maximum 4 links, two paths.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Grove to Elm — minimum 40, maximum 5 links, two paths.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Lake to Inlet — minimum 45, maximum 4 links, one path.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Lake to Delta — minimum 40, maximum 4 links, two paths.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Lake to Knoll — minimum 50, maximum 3 links, two paths.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "service-levels"
+        }
+      ],
+      "users": [
+        {
+          "name": "dispatch",
+          "real_name": "Alex Field"
+        }
+      ]
+    },
+    "supabase": {
+      "base_time": "2026-12-15T10:00:00Z",
+      "sql": [
+        "CREATE UNLOGGED TABLE public.history AS\nWITH subjects AS (\n    SELECT subject_id, 'crm_outreach:220370:' || subject_id AS key,\n           132 + get_byte(decode(md5('crm_outreach:220370:' || subject_id),'hex'),0) % 57 AS n,\n           (ARRAY['North','Central','Coastal','West','Metro','South','East','Highlands'])[1+subject_id%8] AS region\n    FROM generate_series(1,10000) AS s(subject_id)\n    OFFSET 0\n), batches AS (\n    SELECT subject_id, region, n, i, decode(md5(key || ':' || i),'hex') AS h\n    FROM subjects CROSS JOIN LATERAL generate_series(0,n-1) AS b(i)\n    OFFSET 0\n), activity AS (\n    SELECT subject_id, region, h, (subject_id * 1000 + 2*i)::bigint AS id,\n           (1079 * (256*i + get_byte(h,0))) / (256*n) AS day,\n           1 + (256*get_byte(h,1) + get_byte(h,2)) % 120 AS qty,\n           1 + get_byte(h,4)%21 AS lag_days\n    FROM batches\n    OFFSET 0\n), streams (s, workstream, source, measure, reason) AS (\n    VALUES (0, 'Inbound', 'the regional qualification queue', 'qualified enquiries', 'The events team matched the enquiries to existing opportunities under a different trading name.'),\n(1, 'Demo desk', 'the solutions team''s attendance records', 'demo attendances', 'The shared webinar room reported reconnects as separate visitors in its attendance extract.'),\n(2, 'Partner desk', 'the channel registration register', 'partner referrals', 'Partner operations found a matching referral under the former reseller code after consolidation.'),\n(3, 'Expansion', 'the customer growth desk''s contact journal', 'expansion conversations', 'A regional transfer carried over the former team''s conversations as fresh activity.'),\n(4, 'Renewals', 'the commercial renewal calendar', 'renewal reviews', 'The account team confirmed these were tentative calendar slots that never took place.'),\n(5, 'Trial follow-up', 'the evaluation team''s conversion journal', 'trial responses', 'The trial system treated automated acknowledgements as replies from the evaluation team.')\n), postings AS (\n    SELECT subject_id, region, id, c, qty, lag_days, workstream, source, measure, reason,\n           DATE '2024-01-01' + day + c*lag_days AS occurred_on,\n           (ARRAY['Avery','Kim','Riley','Parker','Harper','Robin','Kai','Shay',\n                  'Reese','Sasha','Devon','Blair','Casey','Jules','Lee','Sage'])[1+get_byte(h,6+c)%16] ||\n           ' ' || (ARRAY['Lopez','Shah','Taylor','Bennett','Okafor','Ahmed','Chan','Park',\n                         'Patel','Nguyen','Baker','Rossi','Chen','Ibrahim','Sato','Diaz'])[1+get_byte(h,8+c)%16]\n              AS operator_name,\n           upper(left(workstream,3)) || '-' || id || '-' || upper(encode(substring(h,11,4),'hex')) AS reference,\n           (ARRAY['before opening','after the morning handover','at the midday close','before the evening changeover',\n                  'as the afternoon shift ended','during the late shift','at closing time','on the overnight shift'])\n                [1+get_byte(h,10+c)%8] AS shift,\n           (ARRAY['the front office','the planning team','the area coordinator','the reporting desk',\n                  'the field team','the local supervisor','the scheduling team','the operations desk'])\n                [1+get_byte(h,12)%8] AS reviewer,\n           (ARRAY[\n             'A second copy came from the local office with the same reference and was kept with the source file.',\n             'The supervisor attached the sign-off from the earlier shift when the weekly handover folder was closed.',\n             'The export arrived after the regional cutoff, so the local desk added the item to the next summary.',\n             'The reporting desk kept the original posting date when it moved the record to the current ledger.',\n             'The desk confirmed the reference with the submitting team after a discrepancy in the location code.',\n             'The coordinator matched the figure to the signed sheet before closing the open item in the shared queue.',\n             'The source team kept the detailed breakdown in its monthly folder and sent the totals to the area lead.',\n             'The first copy lacked a signature. The area lead supplied the signed copy before the reporting deadline.'\n           ])[1+get_byte(h,13)%8] AS handoff\n    FROM activity JOIN streams ON s=get_byte(h,5)%6\n    CROSS JOIN LATERAL generate_series(0,\n        CASE WHEN get_byte(h,3)<35 AND day+lag_days<1079 THEN 1 ELSE 0 END\n    ) AS corrections(c)\n    OFFSET 0\n)\nSELECT subject_id, occurred_on,\n       CASE WHEN c=0 THEN 'activity' ELSE 'reversal' END AS kind,\n       CASE WHEN c=0 THEN qty ELSE -qty END AS units,\n       id+c AS event_id, CASE WHEN c=1 THEN id END AS reverses_event_id,\n       workstream, region, operator_name, reference,\n       region || ' / ' || workstream || ' shift notes, ' || to_char(occurred_on,'YYYY-MM-DD') || '. ' ||\n       operator_name || ' reconciled ' || reference || ' ' || shift || ' against ' || source || '. ' ||\n       CASE WHEN c=0 THEN\n          'Entry for ' || subject_id || ' under ' || measure || ' with a batch total of ' || qty ||\n          '. The total reflects the entries accepted by the receiving team for this location. ' ||\n          'Items awaiting confirmation stayed on the local register until the next review. ' || handoff\n       ELSE\n          'The batch under ' || measure || ' with a total of ' || qty || ' recorded on ' ||\n          to_char(occurred_on-lag_days,'YYYY-MM-DD') || ' was reversed for ' || subject_id || '. ' ||\n          reason || ' The correction was booked in the current period. The original posting remains on file.'\n       END || ' A copy of the reconciliation went to ' || reviewer ||\n       ' with the daily close report. The area office filed the supporting records under ' ||\n       reference || ' in the ' || region || ' operations archive.' AS narrative\nFROM postings;",
+        "CREATE INDEX history_subject_date ON public.history(subject_id, occurred_on) INCLUDE (units, kind);",
+        "ANALYZE public.history;",
+        "CREATE TABLE public.register (subject_id int, organization text, branch text, owner text, category text, opened date, amount int, state text, decision text, PRIMARY KEY (subject_id));",
+        "INSERT INTO public.register\nSELECT x.*, NULL FROM jsonb_to_recordset('[{\"amount\":55,\"branch\":\"Inlet\",\"category\":\"referral link\",\"opened\":\"2026-12-04\",\"organization\":\"Harper Project Group\",\"owner\":\"Hana Lee\",\"state\":\"paused\",\"subject_id\":9096},{\"amount\":75,\"branch\":\"Beacon\",\"category\":\"referral link\",\"opened\":\"2026-12-06\",\"organization\":\"Harper Projects\",\"owner\":\"Ali Wong\",\"state\":\"pending\",\"subject_id\":9474},{\"amount\":65,\"branch\":\"Elm\",\"category\":\"referral link\",\"opened\":\"2026-12-06\",\"organization\":\"Lennox Stores\",\"owner\":\"Hanna Lee\",\"state\":\"pending\",\"subject_id\":2298},{\"amount\":105,\"branch\":\"Canal\",\"category\":\"referral link\",\"opened\":\"2026-12-05\",\"organization\":\"Lennox Stores\",\"owner\":\"Hanna Lee\",\"state\":\"pending\",\"subject_id\":1874},{\"amount\":90,\"branch\":\"Alder\",\"category\":\"referral link forecast\",\"opened\":\"2026-12-12\",\"organization\":\"Abel Trade\",\"owner\":\"Teo Park\",\"state\":\"pending\",\"subject_id\":871},{\"amount\":95,\"branch\":\"Lake\",\"category\":\"referral link\",\"opened\":\"2026-12-02\",\"organization\":\"Abel Trade\",\"owner\":\"Teo Park\",\"state\":\"pending\",\"subject_id\":7912},{\"amount\":60,\"branch\":\"Hill\",\"category\":\"referral link forecast\",\"opened\":\"2026-12-11\",\"organization\":\"Lennox Stores\",\"owner\":\"Hanna Lee\",\"state\":\"pending\",\"subject_id\":603},{\"amount\":105,\"branch\":\"Alder\",\"category\":\"referral link\",\"opened\":\"2026-12-02\",\"organization\":\"Abel Trade\",\"owner\":\"Teo Park\",\"state\":\"pending\",\"subject_id\":8240},{\"amount\":45,\"branch\":\"Knoll\",\"category\":\"referral link\",\"opened\":\"2026-12-10\",\"organization\":\"Abel Trade\",\"owner\":\"Teo Park\",\"state\":\"paused\",\"subject_id\":4830},{\"amount\":95,\"branch\":\"Delta\",\"category\":\"referral link\",\"opened\":\"2026-12-10\",\"organization\":\"Lennox Stores\",\"owner\":\"Hana Lee\",\"state\":\"pending\",\"subject_id\":4036},{\"amount\":100,\"branch\":\"Forge\",\"category\":\"referral link\",\"opened\":\"2026-12-09\",\"organization\":\"Harper Project Group\",\"owner\":\"Hana Lee\",\"state\":\"paused\",\"subject_id\":8625},{\"amount\":110,\"branch\":\"Beacon\",\"category\":\"referral link\",\"opened\":\"2026-12-01\",\"organization\":\"Lennox Stores\",\"owner\":\"Hanna Lee\",\"state\":\"pending\",\"subject_id\":5171},{\"amount\":80,\"branch\":\"Delta\",\"category\":\"referral link\",\"opened\":\"2026-12-08\",\"organization\":\"Lennox Stores\",\"owner\":\"Hanna Lee\",\"state\":\"pending\",\"subject_id\":2776},{\"amount\":60,\"branch\":\"Alder\",\"category\":\"referral link forecast\",\"opened\":\"2026-12-12\",\"organization\":\"Lennox Stores West\",\"owner\":\"Ted Park\",\"state\":\"pending\",\"subject_id\":9094},{\"amount\":60,\"branch\":\"Lake\",\"category\":\"referral link\",\"opened\":\"2026-12-05\",\"organization\":\"Harper Projects\",\"owner\":\"Ali Wong\",\"state\":\"paused\",\"subject_id\":8303},{\"amount\":105,\"branch\":\"Jetty\",\"category\":\"referral link\",\"opened\":\"2026-12-03\",\"organization\":\"Harper Projects\",\"owner\":\"Teo Park\",\"state\":\"pending\",\"subject_id\":2346},{\"amount\":110,\"branch\":\"Grove\",\"category\":\"referral link\",\"opened\":\"2026-12-10\",\"organization\":\"Harper Project Group\",\"owner\":\"Ali Wong\",\"state\":\"pending\",\"subject_id\":7282},{\"amount\":50,\"branch\":\"Alder\",\"category\":\"referral link\",\"opened\":\"2026-12-02\",\"organization\":\"Harper Projects\",\"owner\":\"Teo Park\",\"state\":\"pending\",\"subject_id\":932},{\"amount\":35,\"branch\":\"Jetty\",\"category\":\"referral link forecast\",\"opened\":\"2026-12-07\",\"organization\":\"Lennox Stores West\",\"owner\":\"Ted Park\",\"state\":\"pending\",\"subject_id\":3473},{\"amount\":55,\"branch\":\"Beacon\",\"category\":\"referral link\",\"opened\":\"2026-12-10\",\"organization\":\"Abel Trade\",\"owner\":\"Alia Wong\",\"state\":\"pending\",\"subject_id\":5313},{\"amount\":45,\"branch\":\"Beacon\",\"category\":\"referral link\",\"opened\":\"2026-12-02\",\"organization\":\"Lennox Stores West\",\"owner\":\"Hanna Lee\",\"state\":\"pending\",\"subject_id\":5618},{\"amount\":50,\"branch\":\"Hill\",\"category\":\"referral link\",\"opened\":\"2026-12-01\",\"organization\":\"Abel Trade\",\"owner\":\"Teo Park\",\"state\":\"pending\",\"subject_id\":3651},{\"amount\":70,\"branch\":\"Grove\",\"category\":\"referral link\",\"opened\":\"2026-12-10\",\"organization\":\"Abel Trade\",\"owner\":\"Teo Park\",\"state\":\"pending\",\"subject_id\":612},{\"amount\":80,\"branch\":\"Inlet\",\"category\":\"referral link\",\"opened\":\"2026-12-13\",\"organization\":\"Harper Projects\",\"owner\":\"Ali Wong\",\"state\":\"pending\",\"subject_id\":3845},{\"amount\":55,\"branch\":\"Jetty\",\"category\":\"referral link\",\"opened\":\"2026-12-12\",\"organization\":\"Abel Trading\",\"owner\":\"Alia Wong\",\"state\":\"pending\",\"subject_id\":971},{\"amount\":105,\"branch\":\"Elm\",\"category\":\"referral link\",\"opened\":\"2026-12-10\",\"organization\":\"Lennox Stores West\",\"owner\":\"Ted Park\",\"state\":\"paused\",\"subject_id\":1755},{\"amount\":85,\"branch\":\"Hill\",\"category\":\"referral link\",\"opened\":\"2026-12-08\",\"organization\":\"Harper Project Group\",\"owner\":\"Hana Lee\",\"state\":\"pending\",\"subject_id\":4839},{\"amount\":100,\"branch\":\"Hill\",\"category\":\"referral link\",\"opened\":\"2026-12-12\",\"organization\":\"Abel Trading\",\"owner\":\"Alia Wong\",\"state\":\"pending\",\"subject_id\":3449},{\"amount\":40,\"branch\":\"Forge\",\"category\":\"referral link\",\"opened\":\"2026-12-14\",\"organization\":\"Abel Trade\",\"owner\":\"Teo Park\",\"state\":\"pending\",\"subject_id\":718},{\"amount\":40,\"branch\":\"Hill\",\"category\":\"referral link\",\"opened\":\"2026-12-13\",\"organization\":\"Abel Trade\",\"owner\":\"Teo Park\",\"state\":\"pending\",\"subject_id\":4728},{\"amount\":95,\"branch\":\"Alder\",\"category\":\"referral link\",\"opened\":\"2026-12-11\",\"organization\":\"Abel Trading\",\"owner\":\"Alia Wong\",\"state\":\"pending\",\"subject_id\":5715},{\"amount\":75,\"branch\":\"Elm\",\"category\":\"referral link forecast\",\"opened\":\"2026-12-10\",\"organization\":\"Lennox Stores\",\"owner\":\"Hanna Lee\",\"state\":\"pending\",\"subject_id\":1584},{\"amount\":35,\"branch\":\"Elm\",\"category\":\"referral link\",\"opened\":\"2026-12-01\",\"organization\":\"Abel Trade\",\"owner\":\"Teo Park\",\"state\":\"pending\",\"subject_id\":7373},{\"amount\":65,\"branch\":\"Grove\",\"category\":\"referral link\",\"opened\":\"2026-12-11\",\"organization\":\"Lennox Stores\",\"owner\":\"Hanna Lee\",\"state\":\"pending\",\"subject_id\":6910},{\"amount\":40,\"branch\":\"Lake\",\"category\":\"referral link\",\"opened\":\"2026-12-09\",\"organization\":\"Lennox Stores West\",\"owner\":\"Ted Park\",\"state\":\"pending\",\"subject_id\":5955},{\"amount\":45,\"branch\":\"Jetty\",\"category\":\"referral link\",\"opened\":\"2026-12-09\",\"organization\":\"Harper Projects\",\"owner\":\"Ali Wong\",\"state\":\"pending\",\"subject_id\":3098},{\"amount\":65,\"branch\":\"Knoll\",\"category\":\"referral link\",\"opened\":\"2026-12-08\",\"organization\":\"Lennox Stores West\",\"owner\":\"Ted Park\",\"state\":\"pending\",\"subject_id\":9286},{\"amount\":105,\"branch\":\"Hill\",\"category\":\"referral link\",\"opened\":\"2026-12-14\",\"organization\":\"Harper Projects\",\"owner\":\"Ali Wong\",\"state\":\"pending\",\"subject_id\":5506},{\"amount\":70,\"branch\":\"Lake\",\"category\":\"referral link forecast\",\"opened\":\"2026-12-12\",\"organization\":\"Abel Trade\",\"owner\":\"Teo Park\",\"state\":\"pending\",\"subject_id\":9533},{\"amount\":55,\"branch\":\"Canal\",\"category\":\"referral link\",\"opened\":\"2026-12-14\",\"organization\":\"Lennox Stores\",\"owner\":\"Hanna Lee\",\"state\":\"pending\",\"subject_id\":7528},{\"amount\":35,\"branch\":\"Alder\",\"category\":\"referral link\",\"opened\":\"2026-12-13\",\"organization\":\"Harper Projects\",\"owner\":\"Ali Wong\",\"state\":\"pending\",\"subject_id\":9795},{\"amount\":90,\"branch\":\"Forge\",\"category\":\"referral link forecast\",\"opened\":\"2026-12-12\",\"organization\":\"Lennox Stores West\",\"owner\":\"Ted Park\",\"state\":\"pending\",\"subject_id\":4574},{\"amount\":40,\"branch\":\"Beacon\",\"category\":\"referral link\",\"opened\":\"2026-12-12\",\"organization\":\"Abel Trading\",\"owner\":\"Alia Wong\",\"state\":\"pending\",\"subject_id\":3241},{\"amount\":110,\"branch\":\"Lake\",\"category\":\"referral link\",\"opened\":\"2026-12-10\",\"organization\":\"Abel Trading\",\"owner\":\"Ted Park\",\"state\":\"pending\",\"subject_id\":1152},{\"amount\":95,\"branch\":\"Beacon\",\"category\":\"referral link\",\"opened\":\"2026-12-01\",\"organization\":\"Harper Project Group\",\"owner\":\"Hana Lee\",\"state\":\"pending\",\"subject_id\":9659},{\"amount\":100,\"branch\":\"Grove\",\"category\":\"referral link\",\"opened\":\"2026-12-10\",\"organization\":\"Lennox Stores West\",\"owner\":\"Hanna Lee\",\"state\":\"pending\",\"subject_id\":8602},{\"amount\":45,\"branch\":\"Elm\",\"category\":\"referral link forecast\",\"opened\":\"2026-12-06\",\"organization\":\"Abel Trading\",\"owner\":\"Alia Wong\",\"state\":\"pending\",\"subject_id\":108},{\"amount\":55,\"branch\":\"Jetty\",\"category\":\"referral link\",\"opened\":\"2026-12-09\",\"organization\":\"Abel Trading\",\"owner\":\"Alia Wong\",\"state\":\"paused\",\"subject_id\":5455},{\"amount\":50,\"branch\":\"Inlet\",\"category\":\"referral link\",\"opened\":\"2026-12-04\",\"organization\":\"Harper Project Group\",\"owner\":\"Hana Lee\",\"state\":\"pending\",\"subject_id\":3208},{\"amount\":85,\"branch\":\"Alder\",\"category\":\"referral link\",\"opened\":\"2026-12-04\",\"organization\":\"Harper Project Group\",\"owner\":\"Hana Lee\",\"state\":\"paused\",\"subject_id\":8987},{\"amount\":105,\"branch\":\"Beacon\",\"category\":\"referral link\",\"opened\":\"2026-12-11\",\"organization\":\"Abel Trade\",\"owner\":\"Teo Park\",\"state\":\"pending\",\"subject_id\":3940},{\"amount\":85,\"branch\":\"Forge\",\"category\":\"referral link\",\"opened\":\"2026-12-10\",\"organization\":\"Harper Project Group\",\"owner\":\"Hana Lee\",\"state\":\"pending\",\"subject_id\":1278},{\"amount\":95,\"branch\":\"Grove\",\"category\":\"referral link\",\"opened\":\"2026-12-04\",\"organization\":\"Harper Project Group\",\"owner\":\"Hana Lee\",\"state\":\"pending\",\"subject_id\":9998},{\"amount\":45,\"branch\":\"Jetty\",\"category\":\"referral link\",\"opened\":\"2026-12-07\",\"organization\":\"Lennox Stores West\",\"owner\":\"Ted Park\",\"state\":\"pending\",\"subject_id\":6348},{\"amount\":60,\"branch\":\"Beacon\",\"category\":\"referral link\",\"opened\":\"2026-12-04\",\"organization\":\"Lennox Stores\",\"owner\":\"Hanna Lee\",\"state\":\"pending\",\"subject_id\":8050},{\"amount\":90,\"branch\":\"Beacon\",\"category\":\"referral link forecast\",\"opened\":\"2026-12-02\",\"organization\":\"Harper Projects\",\"owner\":\"Ali Wong\",\"state\":\"pending\",\"subject_id\":7848},{\"amount\":60,\"branch\":\"Delta\",\"category\":\"referral link\",\"opened\":\"2026-12-06\",\"organization\":\"Harper Projects\",\"owner\":\"Ali Wong\",\"state\":\"pending\",\"subject_id\":7142},{\"amount\":70,\"branch\":\"Alder\",\"category\":\"referral link\",\"opened\":\"2026-12-12\",\"organization\":\"Lennox Stores West\",\"owner\":\"Ted Park\",\"state\":\"pending\",\"subject_id\":5281},{\"amount\":80,\"branch\":\"Delta\",\"category\":\"referral link forecast\",\"opened\":\"2026-12-13\",\"organization\":\"Harper Projects\",\"owner\":\"Ali Wong\",\"state\":\"pending\",\"subject_id\":363},{\"amount\":85,\"branch\":\"Inlet\",\"category\":\"referral link\",\"opened\":\"2026-12-06\",\"organization\":\"Lennox Stores West\",\"owner\":\"Ted Park\",\"state\":\"pending\",\"subject_id\":1841},{\"amount\":50,\"branch\":\"Grove\",\"category\":\"referral link\",\"opened\":\"2026-12-01\",\"organization\":\"Abel Trading\",\"owner\":\"Alia Wong\",\"state\":\"pending\",\"subject_id\":3585},{\"amount\":35,\"branch\":\"Knoll\",\"category\":\"referral link\",\"opened\":\"2026-12-10\",\"organization\":\"Lennox Stores West\",\"owner\":\"Ted Park\",\"state\":\"paused\",\"subject_id\":2791},{\"amount\":95,\"branch\":\"Elm\",\"category\":\"referral link\",\"opened\":\"2026-12-04\",\"organization\":\"Lennox Stores West\",\"owner\":\"Ted Park\",\"state\":\"pending\",\"subject_id\":3329},{\"amount\":45,\"branch\":\"Delta\",\"category\":\"referral link\",\"opened\":\"2026-12-03\",\"organization\":\"Abel Trading\",\"owner\":\"Ted Park\",\"state\":\"pending\",\"subject_id\":581},{\"amount\":35,\"branch\":\"Forge\",\"category\":\"referral link\",\"opened\":\"2026-12-14\",\"organization\":\"Abel Trading\",\"owner\":\"Alia Wong\",\"state\":\"pending\",\"subject_id\":8818},{\"amount\":75,\"branch\":\"Hill\",\"category\":\"referral link\",\"opened\":\"2026-12-05\",\"organization\":\"Harper Projects\",\"owner\":\"Ali Wong\",\"state\":\"pending\",\"subject_id\":6483},{\"amount\":85,\"branch\":\"Inlet\",\"category\":\"referral link\",\"opened\":\"2026-12-01\",\"organization\":\"Abel Trade\",\"owner\":\"Teo Park\",\"state\":\"pending\",\"subject_id\":7231},{\"amount\":45,\"branch\":\"Elm\",\"category\":\"referral link\",\"opened\":\"2026-12-04\",\"organization\":\"Abel Trade\",\"owner\":\"Teo Park\",\"state\":\"pending\",\"subject_id\":7220},{\"amount\":100,\"branch\":\"Hill\",\"category\":\"referral link\",\"opened\":\"2026-12-14\",\"organization\":\"Harper Project Group\",\"owner\":\"Hana Lee\",\"state\":\"pending\",\"subject_id\":251},{\"amount\":60,\"branch\":\"Inlet\",\"category\":\"referral link\",\"opened\":\"2026-12-14\",\"organization\":\"Harper Projects\",\"owner\":\"Ali Wong\",\"state\":\"pending\",\"subject_id\":513},{\"amount\":85,\"branch\":\"Alder\",\"category\":\"referral link\",\"opened\":\"2026-12-07\",\"organization\":\"Lennox Stores\",\"owner\":\"Hanna Lee\",\"state\":\"paused\",\"subject_id\":8635},{\"amount\":50,\"branch\":\"Forge\",\"category\":\"referral link\",\"opened\":\"2026-12-05\",\"organization\":\"Harper Projects\",\"owner\":\"Ali Wong\",\"state\":\"paused\",\"subject_id\":5940},{\"amount\":40,\"branch\":\"Knoll\",\"category\":\"referral link\",\"opened\":\"2026-12-13\",\"organization\":\"Harper Project Group\",\"owner\":\"Hana Lee\",\"state\":\"pending\",\"subject_id\":386},{\"amount\":45,\"branch\":\"Lake\",\"category\":\"referral link forecast\",\"opened\":\"2026-12-04\",\"organization\":\"Lennox Stores\",\"owner\":\"Hanna Lee\",\"state\":\"pending\",\"subject_id\":2315},{\"amount\":35,\"branch\":\"Grove\",\"category\":\"referral link\",\"opened\":\"2026-12-13\",\"organization\":\"Abel Trading\",\"owner\":\"Alia Wong\",\"state\":\"pending\",\"subject_id\":2578},{\"amount\":80,\"branch\":\"Inlet\",\"category\":\"referral link\",\"opened\":\"2026-12-06\",\"organization\":\"Abel Trade\",\"owner\":\"Teo Park\",\"state\":\"pending\",\"subject_id\":4490},{\"amount\":90,\"branch\":\"Beacon\",\"category\":\"referral link\",\"opened\":\"2026-12-07\",\"organization\":\"Lennox Stores West\",\"owner\":\"Ted Park\",\"state\":\"pending\",\"subject_id\":6703},{\"amount\":80,\"branch\":\"Grove\",\"category\":\"referral link\",\"opened\":\"2026-12-05\",\"organization\":\"Lennox Stores West\",\"owner\":\"Ted Park\",\"state\":\"pending\",\"subject_id\":5804},{\"amount\":60,\"branch\":\"Hill\",\"category\":\"referral link\",\"opened\":\"2026-12-07\",\"organization\":\"Abel Trading\",\"owner\":\"Ted Park\",\"state\":\"pending\",\"subject_id\":9130},{\"amount\":100,\"branch\":\"Alder\",\"category\":\"referral link\",\"opened\":\"2026-12-06\",\"organization\":\"Lennox Stores\",\"owner\":\"Hanna Lee\",\"state\":\"pending\",\"subject_id\":8540},{\"amount\":85,\"branch\":\"Beacon\",\"category\":\"referral link\",\"opened\":\"2026-12-04\",\"organization\":\"Harper Project Group\",\"owner\":\"Hana Lee\",\"state\":\"pending\",\"subject_id\":3327},{\"amount\":50,\"branch\":\"Knoll\",\"category\":\"referral link\",\"opened\":\"2026-12-10\",\"organization\":\"Lennox Stores\",\"owner\":\"Hanna Lee\",\"state\":\"paused\",\"subject_id\":5945},{\"amount\":55,\"branch\":\"Knoll\",\"category\":\"referral link\",\"opened\":\"2026-12-13\",\"organization\":\"Harper Projects\",\"owner\":\"Ali Wong\",\"state\":\"pending\",\"subject_id\":7036},{\"amount\":105,\"branch\":\"Elm\",\"category\":\"referral link\",\"opened\":\"2026-12-14\",\"organization\":\"Harper Projects\",\"owner\":\"Ali Wong\",\"state\":\"pending\",\"subject_id\":3364},{\"amount\":95,\"branch\":\"Alder\",\"category\":\"referral link forecast\",\"opened\":\"2026-12-13\",\"organization\":\"Abel Trading\",\"owner\":\"Alia Wong\",\"state\":\"pending\",\"subject_id\":4933},{\"amount\":75,\"branch\":\"Canal\",\"category\":\"referral link\",\"opened\":\"2026-12-13\",\"organization\":\"Abel Trade\",\"owner\":\"Teo Park\",\"state\":\"pending\",\"subject_id\":2379},{\"amount\":85,\"branch\":\"Hill\",\"category\":\"referral link\",\"opened\":\"2026-12-13\",\"organization\":\"Lennox Stores\",\"owner\":\"Hanna Lee\",\"state\":\"pending\",\"subject_id\":2581},{\"amount\":110,\"branch\":\"Lake\",\"category\":\"referral link forecast\",\"opened\":\"2026-12-13\",\"organization\":\"Lennox Stores West\",\"owner\":\"Ted Park\",\"state\":\"pending\",\"subject_id\":816},{\"amount\":55,\"branch\":\"Delta\",\"category\":\"referral link\",\"opened\":\"2026-12-02\",\"organization\":\"Abel Trading\",\"owner\":\"Alia Wong\",\"state\":\"pending\",\"subject_id\":4304},{\"amount\":75,\"branch\":\"Forge\",\"category\":\"referral link\",\"opened\":\"2026-12-04\",\"organization\":\"Abel Trading\",\"owner\":\"Alia Wong\",\"state\":\"pending\",\"subject_id\":6284},{\"amount\":75,\"branch\":\"Delta\",\"category\":\"referral link\",\"opened\":\"2026-12-13\",\"organization\":\"Harper Project Group\",\"owner\":\"Ali Wong\",\"state\":\"pending\",\"subject_id\":7866},{\"amount\":60,\"branch\":\"Knoll\",\"category\":\"referral link\",\"opened\":\"2026-12-05\",\"organization\":\"Abel Trading\",\"owner\":\"Alia Wong\",\"state\":\"pending\",\"subject_id\":8887},{\"amount\":110,\"branch\":\"Elm\",\"category\":\"referral link\",\"opened\":\"2026-12-12\",\"organization\":\"Harper Project Group\",\"owner\":\"Ali Wong\",\"state\":\"pending\",\"subject_id\":4305},{\"amount\":75,\"branch\":\"Elm\",\"category\":\"referral link\",\"opened\":\"2026-12-11\",\"organization\":\"Harper Project Group\",\"owner\":\"Hana Lee\",\"state\":\"pending\",\"subject_id\":5692},{\"amount\":75,\"branch\":\"Canal\",\"category\":\"referral link\",\"opened\":\"2026-12-05\",\"organization\":\"Lennox Stores West\",\"owner\":\"Ted Park\",\"state\":\"pending\",\"subject_id\":2352},{\"amount\":105,\"branch\":\"Knoll\",\"category\":\"referral link forecast\",\"opened\":\"2026-12-10\",\"organization\":\"Harper Projects\",\"owner\":\"Ali Wong\",\"state\":\"pending\",\"subject_id\":1581},{\"amount\":65,\"branch\":\"Grove\",\"category\":\"referral link forecast\",\"opened\":\"2026-12-12\",\"organization\":\"Lennox Stores\",\"owner\":\"Hanna Lee\",\"state\":\"pending\",\"subject_id\":7321},{\"amount\":55,\"branch\":\"Canal\",\"category\":\"referral link\",\"opened\":\"2026-12-05\",\"organization\":\"Lennox Stores West\",\"owner\":\"Ted Park\",\"state\":\"paused\",\"subject_id\":9183},{\"amount\":60,\"branch\":\"Inlet\",\"category\":\"referral link\",\"opened\":\"2026-12-04\",\"organization\":\"Lennox Stores\",\"owner\":\"Hanna Lee\",\"state\":\"pending\",\"subject_id\":4362},{\"amount\":45,\"branch\":\"Elm\",\"category\":\"referral link\",\"opened\":\"2026-12-03\",\"organization\":\"Abel Trading\",\"owner\":\"Alia Wong\",\"state\":\"pending\",\"subject_id\":4516},{\"amount\":60,\"branch\":\"Grove\",\"category\":\"referral link\",\"opened\":\"2026-12-02\",\"organization\":\"Abel Trade\",\"owner\":\"Teo Park\",\"state\":\"paused\",\"subject_id\":5273},{\"amount\":80,\"branch\":\"Alder\",\"category\":\"referral link\",\"opened\":\"2026-12-02\",\"organization\":\"Harper Project Group\",\"owner\":\"Hana Lee\",\"state\":\"pending\",\"subject_id\":3143},{\"amount\":70,\"branch\":\"Forge\",\"category\":\"referral link\",\"opened\":\"2026-12-11\",\"organization\":\"Harper Projects\",\"owner\":\"Ali Wong\",\"state\":\"pending\",\"subject_id\":4788},{\"amount\":65,\"branch\":\"Delta\",\"category\":\"referral link\",\"opened\":\"2026-12-03\",\"organization\":\"Harper Project Group\",\"owner\":\"Hana Lee\",\"state\":\"pending\",\"subject_id\":9877},{\"amount\":95,\"branch\":\"Knoll\",\"category\":\"referral link\",\"opened\":\"2026-12-08\",\"organization\":\"Abel Trading\",\"owner\":\"Ted Park\",\"state\":\"pending\",\"subject_id\":2330},{\"amount\":90,\"branch\":\"Knoll\",\"category\":\"referral link\",\"opened\":\"2026-12-12\",\"organization\":\"Harper Project Group\",\"owner\":\"Hana Lee\",\"state\":\"paused\",\"subject_id\":5767},{\"amount\":70,\"branch\":\"Lake\",\"category\":\"referral link\",\"opened\":\"2026-12-11\",\"organization\":\"Lennox Stores\",\"owner\":\"Hanna Lee\",\"state\":\"pending\",\"subject_id\":292},{\"amount\":90,\"branch\":\"Canal\",\"category\":\"referral link\",\"opened\":\"2026-12-12\",\"organization\":\"Harper Project Group\",\"owner\":\"Hana Lee\",\"state\":\"paused\",\"subject_id\":1508},{\"amount\":45,\"branch\":\"Lake\",\"category\":\"referral link\",\"opened\":\"2026-12-02\",\"organization\":\"Harper Projects\",\"owner\":\"Ali Wong\",\"state\":\"pending\",\"subject_id\":7059},{\"amount\":95,\"branch\":\"Canal\",\"category\":\"referral link\",\"opened\":\"2026-12-07\",\"organization\":\"Harper Project Group\",\"owner\":\"Hana Lee\",\"state\":\"pending\",\"subject_id\":9437},{\"amount\":90,\"branch\":\"Canal\",\"category\":\"referral link\",\"opened\":\"2026-12-14\",\"organization\":\"Abel Trade\",\"owner\":\"Teo Park\",\"state\":\"pending\",\"subject_id\":2618},{\"amount\":55,\"branch\":\"Inlet\",\"category\":\"referral link forecast\",\"opened\":\"2026-12-07\",\"organization\":\"Lennox Stores West\",\"owner\":\"Ted Park\",\"state\":\"pending\",\"subject_id\":6218},{\"amount\":50,\"branch\":\"Elm\",\"category\":\"referral link\",\"opened\":\"2026-12-05\",\"organization\":\"Harper Projects\",\"owner\":\"Ali Wong\",\"state\":\"pending\",\"subject_id\":1270},{\"amount\":70,\"branch\":\"Forge\",\"category\":\"referral link\",\"opened\":\"2026-12-04\",\"organization\":\"Lennox Stores West\",\"owner\":\"Ted Park\",\"state\":\"pending\",\"subject_id\":9867},{\"amount\":90,\"branch\":\"Knoll\",\"category\":\"referral link\",\"opened\":\"2026-12-02\",\"organization\":\"Abel Trade\",\"owner\":\"Teo Park\",\"state\":\"pending\",\"subject_id\":5375},{\"amount\":40,\"branch\":\"Forge\",\"category\":\"referral link\",\"opened\":\"2026-12-13\",\"organization\":\"Abel Trade\",\"owner\":\"Teo Park\",\"state\":\"pending\",\"subject_id\":4398},{\"amount\":40,\"branch\":\"Knoll\",\"category\":\"referral link\",\"opened\":\"2026-12-09\",\"organization\":\"Lennox Stores\",\"owner\":\"Hanna Lee\",\"state\":\"pending\",\"subject_id\":4298},{\"amount\":110,\"branch\":\"Inlet\",\"category\":\"referral link forecast\",\"opened\":\"2026-12-05\",\"organization\":\"Lennox Stores\",\"owner\":\"Hanna Lee\",\"state\":\"pending\",\"subject_id\":3133},{\"amount\":80,\"branch\":\"Lake\",\"category\":\"referral link\",\"opened\":\"2026-12-10\",\"organization\":\"Abel Trading\",\"owner\":\"Alia Wong\",\"state\":\"pending\",\"subject_id\":7116},{\"amount\":110,\"branch\":\"Beacon\",\"category\":\"referral link\",\"opened\":\"2026-12-14\",\"organization\":\"Abel Trading\",\"owner\":\"Alia Wong\",\"state\":\"pending\",\"subject_id\":1364}]'::jsonb) AS x(subject_id int, organization text, branch text, owner text, category text, opened date, amount int, state text);",
+        "INSERT INTO public.register\nSELECT h.subject_id,\n       (ARRAY['Lake','Elm','Alder','Pine','Juniper','Ash','Aspen','Oak','Spruce','Laurel','Bay','Silver','Red','Maple','Birch'])[1+h.subject_id%15] || ' ' ||\n       (ARRAY['Orchard','Grove','Point','Fern','Harbor','Hill','Ridge','Bridge','Falls','Creek','Mills','Park','Springs'])[1+(h.subject_id/15)%13],\n       (ARRAY['Alder','Beacon','Canal','Delta','Elm','Forge','Grove','Hill','Inlet','Jetty','Knoll','Lake'])[1+(h.subject_id/5)%12], (ARRAY['Ali Wong','Alia Wong','Hana Lee','Hanna Lee','Ted Park','Teo Park'])[1+(h.subject_id/11)%6],\n       (ARRAY['referral link','referral link forecast'])[1+(h.subject_id/17)%2], h.last_seen, h.volume,\n       (ARRAY['paused','pending'])[1+(h.subject_id/7)%2], NULL\nFROM (\n    SELECT subject_id, max(occurred_on) AS last_seen, sum(units)::int AS volume\n    FROM public.history GROUP BY subject_id\n) h WHERE NOT EXISTS (SELECT 1 FROM public.register r WHERE r.subject_id=h.subject_id);",
+        "ANALYZE public.register;"
+      ]
+    }
+  },
+  "tags": [
+    "suite:argabench-v2",
+    "domain:crm_outreach",
+    "content-sha256:b8c2c949e5146c169b337b4400a3c516f37cfa433ea59c4a271a21b4a250ea1a"
+  ],
+  "twins": [
+    "gmail",
+    "slack",
+    "supabase"
+  ]
+}

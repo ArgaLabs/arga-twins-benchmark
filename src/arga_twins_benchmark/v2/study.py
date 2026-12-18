@@ -64,8 +64,18 @@ def pool() -> list[Fixture]:
     return fixtures
 
 
+def _delivery(c: Case) -> bool:
+    if not c.discovery or c.number <= 298:
+        return False
+    from .discovery import world
+    from .discovery_evidence import LINK, ORDERED
+
+    choices = world(c).choices
+    return choices == LINK or choices in ORDERED
+
+
 def _interface(c: Case) -> tuple[str, dict[str, Any]]:
-    if c.discovery and c.number > 330:
+    if _delivery(c):
         from .discovery_delivery import interface as delivery_interface
 
         return delivery_interface(c)
@@ -336,7 +346,7 @@ async def attempt(f: Fixture, folder: Path, model: str, repeat: int, number: int
             try:
                 async with ProviderGateway(run.candidate_access(), timeout_seconds=90) as g:
                     surface: Surface
-                    if c.discovery and c.number > 330:
+                    if _delivery(c):
                         from .discovery_delivery import DeliverySurface
 
                         surface = DeliverySurface(g, docs, c)

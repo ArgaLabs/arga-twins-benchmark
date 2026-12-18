@@ -15,7 +15,10 @@ machine-readable suite is in
 
 ## ArgaBench v2
 
-The [40 selected tasks](benchmark/argabench_v2/SELECTED.md) cover eight workflows in
+The [workflow study](docs/argabench-workflows.md) requires eight distinct decision
+procedures in each domain and groups the shared-charge variants together.
+
+The [original 40 selected tasks](benchmark/argabench_v2/SELECTED.md) cover eight tasks in
 each of the same five domains. The [suite manifest](benchmark/argabench_v2/suite.json)
 binds the exact business briefs to frozen scenarios. Agents have to find the relevant
 records across Gmail, Slack and Supabase without batch names or record IDs in the
