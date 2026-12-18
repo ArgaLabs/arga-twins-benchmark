@@ -27,6 +27,18 @@ from .surface import InvalidEnvironment, Surface
 
 @lru_cache(maxsize=2048)
 def _build(domain: str, number: int) -> World:
+    if number > 442:
+        from . import discovery_lots
+
+        return discovery_lots.build(domain, number)
+    if number > 434:
+        from . import discovery_sampling
+
+        return discovery_sampling.build(domain, number)
+    if number > 426:
+        from . import discovery_stability
+
+        return discovery_stability.build(domain, number)
     if number > 418:
         from . import discovery_relays
 

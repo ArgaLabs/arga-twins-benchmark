@@ -92,6 +92,12 @@ def family(task: str) -> str:
             return "Sequential quality monitoring"
         if number <= 426:
             return "Route planning"
+        if number <= 434:
+            return "Deferred acceptance"
+        if number <= 442:
+            return "Audit sampling"
+        if number <= 450:
+            return "Component recalls"
     raise ValueError(f"Unclassified discovery workflow {task!r}")
 
 

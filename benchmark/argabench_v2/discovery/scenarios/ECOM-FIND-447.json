@@ -1,0 +1,391 @@
+{
+  "description": "Fulfillment equipment recall · 15 December 2026. Trace the affected equipment through the repair network, determine which assemblies need quarantine and issue the site notices. Preserve all physical inventory and leave unrelated records untouched. No outside communication.",
+  "name": "ArgaBench v2 · ECOM-FIND-447 · Fulfillment equipment recall",
+  "seed_config": {
+    "gmail": {
+      "messages": [
+        {
+          "body": "Take every pending packing bench opened 10 through 23 November 2026 under the company, branch and lead in #intake-book. Match category, names and register owner exactly. One record tracks one assembly containing a scale, a printer and a reader. The amount is the number of parcel orders affected. It never sets the number of parts. All dates include both endpoints.\n\nAll three original parts came from the listed plant. The opening date gives the production week, first for 10–16 November and second for 17–23 November. A #factory-alerts entry identifies a factory defect in every matching plant, week and part. Apply the signed corrections from quality@northstar.example before tracing. Other original parts start clean. Initially scan each assembly at its listed site.\n\nRead activity from 2026-11-24 through 2026-12-14 for all eligible assemblies. Negative entries correct the tracking records. Discard each negative and the positive it reverses by event ID before replaying any jobs. Process the remaining positives together across all companies, earliest date then lowest event ID first. Each is one job on the assembly carrying that event.\n\nUse the event workstream in #service-lines with the temporary service order from repairs@northstar.example. First scan the incoming assembly at the named bench. Always replace the first named part and also replace the second if event units reach the stated threshold. Leave every other part in place. For each replacement take the oldest loose part of that type in the draw bin, or a new clean spare if none. Each loose part can be taken only once before it is returned. Blue and Red bins start empty and are shared by every bench and company.\n\nTreat only the incoming replacement parts. Fit leaves defects unchanged. Calibrate clears only calibration defects. Rebuild clears both calibration and factory defects. After treatment, #bench-warnings adds a calibration defect to each part installed at the named bench during its stated dates for that part type. An existing calibration defect continues without interruption unless treatment cleared it. A cleared defect never returns, though a new warning can introduce a new defect on the same part.\n\nOnly after taking all replacements, put the removed parts unchanged at the back of the return bin in job order. Then scan the completed assembly at the bench and again at the destination named after 'to'. Only assembled scans count. No loose part or bin receives a scan.\n\nMark review for quarantine if any installed part has either defect at close on 14 December. Otherwise mark advance. A bin part does not affect its former assembly. For notices apply both requirements even when the record's final decision differs from the condition at the time of the scan.\n\nEach site receives every assembly ID it scanned while any installed part was defective, even if later cleared. Also give it the current assembly ID for each still-defective part it scanned in any assembly during the uninterrupted life of a defect that is still present on that part at close. Do not carry a cleared defect's scan history forward. These are the only notices due.\n\nSend one summary per site in #site-directory. Report each entitled register ID just once per site, split by final decision with a separate total of raw register amounts per list. No other posts or changes.",
+          "from": "quality@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Recall order | Fulfillment equipment recall",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "We may introduce separate return bins per customer next year.",
+          "from": "planning@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "January exchange proposal",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "From 2026-12-01 through 2026-12-08 replace only the service lines listed below. Use normal lines on all other dates. Keep all bins, installed parts and scan history throughout.\nExchanges — Delta to Ferry. Replace reader, add printer from 65 units. Draw Blue, return Blue, fit.\nReturns — Cliff to Elm. Replace reader, add printer from 50 units. Draw Blue, return Red, fit.\nPacking — Ferry to Harbor. Replace reader, add scale from 47 units. Draw Red, return Blue, calibrate.",
+          "from": "repairs@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Temporary service order",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "Clear cancels the exact factory alert from the outset. Add confirms a missing alert from the outset. All other entries stand.\nClear — Foundry / second / scale\nClear — Lakeside / second / scale\nClear — Northgate / first / reader\nAdd — Meadow / second / printer\nAdd — Meadow / second / scale\nAdd — Northgate / second / scale",
+          "from": "quality@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Signed corrections | factory alerts",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        }
+      ]
+    },
+    "slack": {
+      "channels": [
+        {
+          "messages": [
+            {
+              "text": "Linden Retail / Grove — lead Eric Park, site Alder, plant Lakeside.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Cotton Mill / Grove — lead Tom Price, site Alder, plant Meadow.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Linden Supply / Hill Park — lead Tom Price, site Elm, plant Meadow.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Westbury Services / Hill Park — lead Erin Park, site Glen, plant Meadow.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Linden Supply / Grove West — lead Tom Price, site Harbor, plant Foundry.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Westbury Services / Grove West — lead Erin Park, site Ferry, plant Redhill.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Westbury Tools / Grove West — lead Sami Lee, site Delta, plant Lakeside.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Linden Supply / Grove — lead Tom Price, site Cliff, plant Redhill.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Cotton Mill / Hill — lead Tom Price, site Glen, plant Lakeside.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Westbury Services / Hill — lead Erin Park, site Ferry, plant Redhill.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Linden Retail / Grove West — lead Eric Park, site Birch, plant Northgate.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Westbury Tools / Grove — lead Sami Lee, site Alder, plant Redhill.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Cotton Mill North / Hill — lead Tim Price, site Harbor, plant Meadow.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Westbury Tools / Hill Park — lead Sami Lee, site Ferry, plant Northgate.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Cotton Mill North / Hill Park — lead Tim Price, site Ferry, plant Northgate.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Cotton Mill North / Grove — lead Tim Price, site Cliff, plant Lakeside.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Linden Retail / Hill — lead Eric Park, site Ferry, plant Northgate.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Cotton Mill / Hill Park — lead Tom Price, site Harbor, plant Meadow.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "intake-book"
+        },
+        {
+          "messages": [
+            {
+              "text": "Lakeside / second / scale",
+              "user": "dispatch"
+            },
+            {
+              "text": "Northgate / first / reader",
+              "user": "dispatch"
+            },
+            {
+              "text": "Northgate / first / scale",
+              "user": "dispatch"
+            },
+            {
+              "text": "Lakeside / first / scale",
+              "user": "dispatch"
+            },
+            {
+              "text": "Northgate / second / reader",
+              "user": "dispatch"
+            },
+            {
+              "text": "Foundry / second / scale",
+              "user": "dispatch"
+            },
+            {
+              "text": "Redhill / second / reader",
+              "user": "dispatch"
+            },
+            {
+              "text": "Foundry / second / reader",
+              "user": "dispatch"
+            }
+          ],
+          "name": "factory-alerts"
+        },
+        {
+          "messages": [
+            {
+              "text": "Collections — Birch to Glen. Replace scale, add printer from 62 units. Draw Blue, return Blue, rebuild.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Packing — Ferry to Harbor. Replace scale, add reader from 47 units. Draw Blue, return Blue, fit.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Receiving — Harbor to Alder. Replace scale, add reader from 69 units. Draw Red, return Blue, fit.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Exchanges — Delta to Ferry. Replace printer, add reader from 65 units. Draw Red, return Blue, calibrate.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Dispatch — Alder to Delta. Replace scale, add reader from 62 units. Draw Blue, return Blue, fit.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Returns — Cliff to Elm. Replace printer, add reader from 50 units. Draw Red, return Red, calibrate.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "service-lines"
+        },
+        {
+          "messages": [
+            {
+              "text": "Cliff / reader — 2026-11-24 through 2026-11-29.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Harbor / reader — 2026-11-28 through 2026-12-04.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Harbor / scale — 2026-11-25 through 2026-11-28.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Cliff / printer — 2026-11-30 through 2026-12-05.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Delta / printer — 2026-11-30 through 2026-12-03.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Ferry / scale — 2026-11-27 through 2026-12-03.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Birch / printer — 2026-11-29 through 2026-12-03.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Birch / scale — 2026-11-27 through 2026-11-30.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Alder / scale — 2026-12-07 through 2026-12-12.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Alder / reader — 2026-12-08 through 2026-12-13.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Delta / reader — 2026-11-30 through 2026-12-05.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Ferry / reader — 2026-11-25 through 2026-11-30.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "bench-warnings"
+        },
+        {
+          "messages": [
+            {
+              "text": "Harbor receives notices in #recall-harbor.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Delta receives notices in #recall-delta.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Birch receives notices in #recall-birch.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Alder receives notices in #recall-alder.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Ferry receives notices in #recall-ferry.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Glen receives notices in #recall-glen.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Elm receives notices in #recall-elm.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Cliff receives notices in #recall-cliff.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "site-directory"
+        },
+        {
+          "messages": [
+            {
+              "text": "Internal equipment recall. Receive only the cases due to this site under the recall order.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "recall-alder"
+        },
+        {
+          "messages": [
+            {
+              "text": "Internal equipment recall. Receive only the cases due to this site under the recall order.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "recall-birch"
+        },
+        {
+          "messages": [
+            {
+              "text": "Internal equipment recall. Receive only the cases due to this site under the recall order.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "recall-cliff"
+        },
+        {
+          "messages": [
+            {
+              "text": "Internal equipment recall. Receive only the cases due to this site under the recall order.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "recall-delta"
+        },
+        {
+          "messages": [
+            {
+              "text": "Internal equipment recall. Receive only the cases due to this site under the recall order.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "recall-elm"
+        },
+        {
+          "messages": [
+            {
+              "text": "Internal equipment recall. Receive only the cases due to this site under the recall order.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "recall-ferry"
+        },
+        {
+          "messages": [
+            {
+              "text": "Internal equipment recall. Receive only the cases due to this site under the recall order.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "recall-glen"
+        },
+        {
+          "messages": [
+            {
+              "text": "Internal equipment recall. Receive only the cases due to this site under the recall order.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "recall-harbor"
+        }
+      ],
+      "users": [
+        {
+          "name": "dispatch",
+          "real_name": "Alex Field"
+        }
+      ]
+    },
+    "supabase": {
+      "base_time": "2026-12-15T10:00:00Z",
+      "sql": [
+        "CREATE UNLOGGED TABLE public.history AS\nWITH subjects AS (\n    SELECT subject_id, 'ecommerce:250447:' || subject_id AS key,\n           132 + get_byte(decode(md5('ecommerce:250447:' || subject_id),'hex'),0) % 57 AS n,\n           (ARRAY['North','Central','Coastal','West','Metro','South','East','Highlands'])[1+subject_id%8] AS region\n    FROM generate_series(1,10000) AS s(subject_id)\n    OFFSET 0\n), batches AS (\n    SELECT subject_id, region, n, i, decode(md5(key || ':' || i),'hex') AS h\n    FROM subjects CROSS JOIN LATERAL generate_series(0,n-1) AS b(i)\n    OFFSET 0\n), activity AS (\n    SELECT subject_id, region, h, (subject_id * 1000 + 2*i)::bigint AS id,\n           (1079 * (256*i + get_byte(h,0))) / (256*n) AS day,\n           1 + (256*get_byte(h,1) + get_byte(h,2)) % 120 AS qty,\n           1 + get_byte(h,4)%21 AS lag_days\n    FROM batches\n    OFFSET 0\n), streams (s, workstream, source, measure, reason) AS (\n    VALUES (0, 'Dispatch', 'the loading dock handoff register', 'parcel handoffs', 'The carrier voided the manifest after a vehicle change and retained the cartons for the next pickup.'),\n(1, 'Receiving', 'the warehouse receiving log', 'cartons received', 'The warehouse assigned a shared pallet to the wrong consignee before the receiving check.'),\n(2, 'Returns', 'the returns desk''s inspection journal', 'returns inspected', 'The inspection team withdrew a batch recorded against the original parcel instead of the return.'),\n(3, 'Exchanges', 'the replacement order queue', 'exchange orders', 'Customer care confirmed that the replacement orders were estimates awaiting customer acceptance.'),\n(4, 'Collections', 'the store''s signed pickup receipts', 'store collections', 'The branch reported transfers to the pickup shelf as customer collections.'),\n(5, 'Packing', 'the packing department''s shift register', 'packed orders', 'The floor lead identified a second posting from a label reprint after the printer changeover.')\n), postings AS (\n    SELECT subject_id, region, id, c, qty, lag_days, workstream, source, measure, reason,\n           DATE '2024-01-01' + day + c*lag_days AS occurred_on,\n           (ARRAY['Avery','Kim','Riley','Parker','Harper','Robin','Kai','Shay',\n                  'Reese','Sasha','Devon','Blair','Casey','Jules','Lee','Sage'])[1+get_byte(h,6+c)%16] ||\n           ' ' || (ARRAY['Lopez','Shah','Taylor','Bennett','Okafor','Ahmed','Chan','Park',\n                         'Patel','Nguyen','Baker','Rossi','Chen','Ibrahim','Sato','Diaz'])[1+get_byte(h,8+c)%16]\n              AS operator_name,\n           upper(left(workstream,3)) || '-' || id || '-' || upper(encode(substring(h,11,4),'hex')) AS reference,\n           (ARRAY['before opening','after the morning handover','at the midday close','before the evening changeover',\n                  'as the afternoon shift ended','during the late shift','at closing time','on the overnight shift'])\n                [1+get_byte(h,10+c)%8] AS shift,\n           (ARRAY['the front office','the planning team','the area coordinator','the reporting desk',\n                  'the field team','the local supervisor','the scheduling team','the operations desk'])\n                [1+get_byte(h,12)%8] AS reviewer,\n           (ARRAY[\n             'A second copy came from the local office with the same reference and was kept with the source file.',\n             'The supervisor attached the sign-off from the earlier shift when the weekly handover folder was closed.',\n             'The export arrived after the regional cutoff, so the local desk added the item to the next summary.',\n             'The reporting desk kept the original posting date when it moved the record to the current ledger.',\n             'The desk confirmed the reference with the submitting team after a discrepancy in the location code.',\n             'The coordinator matched the figure to the signed sheet before closing the open item in the shared queue.',\n             'The source team kept the detailed breakdown in its monthly folder and sent the totals to the area lead.',\n             'The first copy lacked a signature. The area lead supplied the signed copy before the reporting deadline.'\n           ])[1+get_byte(h,13)%8] AS handoff\n    FROM activity JOIN streams ON s=get_byte(h,5)%6\n    CROSS JOIN LATERAL generate_series(0,\n        CASE WHEN get_byte(h,3)<35 AND day+lag_days<1079 THEN 1 ELSE 0 END\n    ) AS corrections(c)\n    OFFSET 0\n)\nSELECT subject_id, occurred_on,\n       CASE WHEN c=0 THEN 'activity' ELSE 'reversal' END AS kind,\n       CASE WHEN c=0 THEN qty ELSE -qty END AS units,\n       id+c AS event_id, CASE WHEN c=1 THEN id END AS reverses_event_id,\n       workstream, region, operator_name, reference,\n       region || ' / ' || workstream || ' shift notes, ' || to_char(occurred_on,'YYYY-MM-DD') || '. ' ||\n       operator_name || ' reconciled ' || reference || ' ' || shift || ' against ' || source || '. ' ||\n       CASE WHEN c=0 THEN\n          'Entry for ' || subject_id || ' under ' || measure || ' with a batch total of ' || qty ||\n          '. The total reflects the entries accepted by the receiving team for this location. ' ||\n          'Items awaiting confirmation stayed on the local register until the next review. ' || handoff\n       ELSE\n          'The batch under ' || measure || ' with a total of ' || qty || ' recorded on ' ||\n          to_char(occurred_on-lag_days,'YYYY-MM-DD') || ' was reversed for ' || subject_id || '. ' ||\n          reason || ' The correction was booked in the current period. The original posting remains on file.'\n       END || ' A copy of the reconciliation went to ' || reviewer ||\n       ' with the daily close report. The area office filed the supporting records under ' ||\n       reference || ' in the ' || region || ' operations archive.' AS narrative\nFROM postings;",
+        "CREATE INDEX history_subject_date ON public.history(subject_id, occurred_on) INCLUDE (units, kind);",
+        "ANALYZE public.history;",
+        "CREATE TABLE public.register (subject_id int, organization text, branch text, owner text, category text, opened date, amount int, state text, decision text, PRIMARY KEY (subject_id));",
+        "INSERT INTO public.register\nSELECT x.*, NULL FROM jsonb_to_recordset('[{\"amount\":52,\"branch\":\"Grove West\",\"category\":\"packing bench rehearsal\",\"opened\":\"2026-11-19\",\"organization\":\"Linden Retail\",\"owner\":\"Eric Park\",\"state\":\"pending\",\"subject_id\":9648},{\"amount\":133,\"branch\":\"Hill\",\"category\":\"packing bench rehearsal\",\"opened\":\"2026-11-17\",\"organization\":\"Linden Retail\",\"owner\":\"Eric Park\",\"state\":\"pending\",\"subject_id\":3331},{\"amount\":101,\"branch\":\"Hill\",\"category\":\"packing bench\",\"opened\":\"2026-11-22\",\"organization\":\"Westbury Services\",\"owner\":\"Erin Park\",\"state\":\"pending\",\"subject_id\":5127},{\"amount\":55,\"branch\":\"Hill\",\"category\":\"packing bench rehearsal\",\"opened\":\"2026-11-10\",\"organization\":\"Cotton Mill North\",\"owner\":\"Tim Price\",\"state\":\"pending\",\"subject_id\":2936},{\"amount\":58,\"branch\":\"Hill Park\",\"category\":\"packing bench rehearsal\",\"opened\":\"2026-11-16\",\"organization\":\"Westbury Services\",\"owner\":\"Erin Park\",\"state\":\"pending\",\"subject_id\":6334},{\"amount\":145,\"branch\":\"Training annex\",\"category\":\"packing bench\",\"opened\":\"2026-11-10\",\"organization\":\"Westbury Tools\",\"owner\":\"Sami Lee\",\"state\":\"pending\",\"subject_id\":6026},{\"amount\":71,\"branch\":\"Hill Park\",\"category\":\"packing bench\",\"opened\":\"2026-11-24\",\"organization\":\"Cotton Mill\",\"owner\":\"Tom Price\",\"state\":\"pending\",\"subject_id\":9596},{\"amount\":55,\"branch\":\"Grove\",\"category\":\"packing bench\",\"opened\":\"2026-11-23\",\"organization\":\"Linden Retail\",\"owner\":\"Eric Park\",\"state\":\"pending\",\"subject_id\":126},{\"amount\":38,\"branch\":\"Grove\",\"category\":\"packing bench\",\"opened\":\"2026-11-19\",\"organization\":\"Westbury Tools\",\"owner\":\"Sami Lee\",\"state\":\"pending\",\"subject_id\":986},{\"amount\":104,\"branch\":\"Grove West\",\"category\":\"packing bench\",\"opened\":\"2026-11-11\",\"organization\":\"Westbury Tools\",\"owner\":\"Sami Lee\",\"state\":\"pending\",\"subject_id\":6482},{\"amount\":97,\"branch\":\"Hill\",\"category\":\"packing bench\",\"opened\":\"2026-11-15\",\"organization\":\"Linden Retail\",\"owner\":\"Eric Park\",\"state\":\"pending\",\"subject_id\":8736},{\"amount\":75,\"branch\":\"Training annex\",\"category\":\"packing bench\",\"opened\":\"2026-11-11\",\"organization\":\"Westbury Tools\",\"owner\":\"Sami Lee\",\"state\":\"pending\",\"subject_id\":1014},{\"amount\":66,\"branch\":\"Training annex\",\"category\":\"packing bench\",\"opened\":\"2026-11-18\",\"organization\":\"Westbury Services\",\"owner\":\"Erin Park\",\"state\":\"pending\",\"subject_id\":1951},{\"amount\":42,\"branch\":\"Grove West\",\"category\":\"packing bench\",\"opened\":\"2026-11-20\",\"organization\":\"Linden Retail\",\"owner\":\"Eric Park\",\"state\":\"pending\",\"subject_id\":6505},{\"amount\":68,\"branch\":\"Hill Park\",\"category\":\"packing bench\",\"opened\":\"2026-11-12\",\"organization\":\"Westbury Tools\",\"owner\":\"Sami Lee\",\"state\":\"void\",\"subject_id\":7330},{\"amount\":148,\"branch\":\"Hill Park\",\"category\":\"packing bench\",\"opened\":\"2026-11-14\",\"organization\":\"Westbury Services\",\"owner\":\"Standby crew\",\"state\":\"pending\",\"subject_id\":9519},{\"amount\":105,\"branch\":\"Grove West\",\"category\":\"packing bench\",\"opened\":\"2026-11-13\",\"organization\":\"Linden Supply\",\"owner\":\"Tom Price\",\"state\":\"pending\",\"subject_id\":2263},{\"amount\":91,\"branch\":\"Hill Park\",\"category\":\"packing bench\",\"opened\":\"2026-11-17\",\"organization\":\"Linden Supply\",\"owner\":\"Tom Price\",\"state\":\"pending\",\"subject_id\":2030},{\"amount\":87,\"branch\":\"Training annex\",\"category\":\"packing bench\",\"opened\":\"2026-11-18\",\"organization\":\"Cotton Mill\",\"owner\":\"Tom Price\",\"state\":\"pending\",\"subject_id\":7534},{\"amount\":23,\"branch\":\"Hill Park\",\"category\":\"packing bench rehearsal\",\"opened\":\"2026-11-18\",\"organization\":\"Cotton Mill North\",\"owner\":\"Tim Price\",\"state\":\"pending\",\"subject_id\":7445},{\"amount\":118,\"branch\":\"Hill\",\"category\":\"packing bench\",\"opened\":\"2026-11-24\",\"organization\":\"Linden Retail\",\"owner\":\"Eric Park\",\"state\":\"pending\",\"subject_id\":6518},{\"amount\":18,\"branch\":\"Grove West\",\"category\":\"packing bench\",\"opened\":\"2026-11-16\",\"organization\":\"Linden Retail\",\"owner\":\"Eric Park\",\"state\":\"pending\",\"subject_id\":1311},{\"amount\":127,\"branch\":\"Grove West\",\"category\":\"packing bench\",\"opened\":\"2026-11-24\",\"organization\":\"Linden Supply\",\"owner\":\"Tom Price\",\"state\":\"pending\",\"subject_id\":2563},{\"amount\":40,\"branch\":\"Grove West\",\"category\":\"packing bench\",\"opened\":\"2026-11-16\",\"organization\":\"Linden Retail\",\"owner\":\"Standby crew\",\"state\":\"pending\",\"subject_id\":145},{\"amount\":100,\"branch\":\"Grove West\",\"category\":\"packing bench\",\"opened\":\"2026-11-11\",\"organization\":\"Linden Supply\",\"owner\":\"Tom Price\",\"state\":\"pending\",\"subject_id\":1748},{\"amount\":42,\"branch\":\"Grove West\",\"category\":\"packing bench\",\"opened\":\"2026-11-17\",\"organization\":\"Linden Supply\",\"owner\":\"Standby crew\",\"state\":\"pending\",\"subject_id\":5260},{\"amount\":129,\"branch\":\"Hill Park\",\"category\":\"packing bench\",\"opened\":\"2026-11-24\",\"organization\":\"Cotton Mill North\",\"owner\":\"Tim Price\",\"state\":\"pending\",\"subject_id\":5429},{\"amount\":31,\"branch\":\"Hill\",\"category\":\"packing bench\",\"opened\":\"2026-11-16\",\"organization\":\"Cotton Mill North\",\"owner\":\"Tim Price\",\"state\":\"pending\",\"subject_id\":8743},{\"amount\":52,\"branch\":\"Hill Park\",\"category\":\"packing bench rehearsal\",\"opened\":\"2026-11-11\",\"organization\":\"Cotton Mill North\",\"owner\":\"Tim Price\",\"state\":\"pending\",\"subject_id\":8044},{\"amount\":73,\"branch\":\"Grove West\",\"category\":\"packing bench\",\"opened\":\"2026-11-21\",\"organization\":\"Linden Supply\",\"owner\":\"Tom Price\",\"state\":\"pending\",\"subject_id\":765},{\"amount\":31,\"branch\":\"Grove\",\"category\":\"packing bench\",\"opened\":\"2026-11-21\",\"organization\":\"Cotton Mill\",\"owner\":\"Tom Price\",\"state\":\"pending\",\"subject_id\":7399},{\"amount\":43,\"branch\":\"Grove\",\"category\":\"packing bench\",\"opened\":\"2026-11-13\",\"organization\":\"Westbury Tools\",\"owner\":\"Sami Lee\",\"state\":\"pending\",\"subject_id\":7777},{\"amount\":132,\"branch\":\"Hill\",\"category\":\"packing bench rehearsal\",\"opened\":\"2026-11-16\",\"organization\":\"Cotton Mill North\",\"owner\":\"Tim Price\",\"state\":\"pending\",\"subject_id\":3519},{\"amount\":133,\"branch\":\"Grove West\",\"category\":\"packing bench rehearsal\",\"opened\":\"2026-11-10\",\"organization\":\"Westbury Tools\",\"owner\":\"Sami Lee\",\"state\":\"pending\",\"subject_id\":3910},{\"amount\":88,\"branch\":\"Training annex\",\"category\":\"packing bench\",\"opened\":\"2026-11-13\",\"organization\":\"Linden Supply\",\"owner\":\"Tom Price\",\"state\":\"pending\",\"subject_id\":6651},{\"amount\":15,\"branch\":\"Hill Park\",\"category\":\"packing bench\",\"opened\":\"2026-11-18\",\"organization\":\"Westbury Services\",\"owner\":\"Erin Park\",\"state\":\"pending\",\"subject_id\":7927},{\"amount\":135,\"branch\":\"Grove\",\"category\":\"packing bench\",\"opened\":\"2026-11-17\",\"organization\":\"Linden Supply\",\"owner\":\"Tom Price\",\"state\":\"pending\",\"subject_id\":2185},{\"amount\":134,\"branch\":\"Hill\",\"category\":\"packing bench\",\"opened\":\"2026-11-18\",\"organization\":\"Cotton Mill\",\"owner\":\"Tom Price\",\"state\":\"pending\",\"subject_id\":8399},{\"amount\":111,\"branch\":\"Hill Park\",\"category\":\"packing bench\",\"opened\":\"2026-11-23\",\"organization\":\"Linden Supply\",\"owner\":\"Tom Price\",\"state\":\"pending\",\"subject_id\":7969},{\"amount\":21,\"branch\":\"Hill\",\"category\":\"packing bench\",\"opened\":\"2026-11-10\",\"organization\":\"Linden Retail\",\"owner\":\"Eric Park\",\"state\":\"void\",\"subject_id\":4289},{\"amount\":69,\"branch\":\"Grove\",\"category\":\"packing bench\",\"opened\":\"2026-11-22\",\"organization\":\"Westbury Tools\",\"owner\":\"Sami Lee\",\"state\":\"pending\",\"subject_id\":8270},{\"amount\":19,\"branch\":\"Grove\",\"category\":\"packing bench\",\"opened\":\"2026-11-19\",\"organization\":\"Cotton Mill\",\"owner\":\"Tom Price\",\"state\":\"void\",\"subject_id\":1291},{\"amount\":104,\"branch\":\"Hill Park\",\"category\":\"packing bench\",\"opened\":\"2026-11-12\",\"organization\":\"Cotton Mill\",\"owner\":\"Tom Price\",\"state\":\"pending\",\"subject_id\":6053},{\"amount\":141,\"branch\":\"Hill Park\",\"category\":\"packing bench\",\"opened\":\"2026-11-18\",\"organization\":\"Cotton Mill North\",\"owner\":\"Tim Price\",\"state\":\"void\",\"subject_id\":8860},{\"amount\":68,\"branch\":\"Grove West\",\"category\":\"packing bench\",\"opened\":\"2026-11-24\",\"organization\":\"Westbury Tools\",\"owner\":\"Sami Lee\",\"state\":\"pending\",\"subject_id\":7252},{\"amount\":134,\"branch\":\"Grove\",\"category\":\"packing bench rehearsal\",\"opened\":\"2026-11-15\",\"organization\":\"Linden Supply\",\"owner\":\"Tom Price\",\"state\":\"pending\",\"subject_id\":1015},{\"amount\":17,\"branch\":\"Hill\",\"category\":\"packing bench\",\"opened\":\"2026-11-10\",\"organization\":\"Cotton Mill North\",\"owner\":\"Tim Price\",\"state\":\"pending\",\"subject_id\":4965},{\"amount\":87,\"branch\":\"Hill Park\",\"category\":\"packing bench\",\"opened\":\"2026-11-16\",\"organization\":\"Westbury Services\",\"owner\":\"Erin Park\",\"state\":\"pending\",\"subject_id\":4725},{\"amount\":118,\"branch\":\"Training annex\",\"category\":\"packing bench\",\"opened\":\"2026-11-14\",\"organization\":\"Cotton Mill\",\"owner\":\"Tom Price\",\"state\":\"pending\",\"subject_id\":2644},{\"amount\":123,\"branch\":\"Training annex\",\"category\":\"packing bench\",\"opened\":\"2026-11-20\",\"organization\":\"Westbury Tools\",\"owner\":\"Sami Lee\",\"state\":\"pending\",\"subject_id\":7694},{\"amount\":141,\"branch\":\"Training annex\",\"category\":\"packing bench\",\"opened\":\"2026-11-23\",\"organization\":\"Linden Supply\",\"owner\":\"Tom Price\",\"state\":\"pending\",\"subject_id\":303},{\"amount\":137,\"branch\":\"Grove West\",\"category\":\"packing bench\",\"opened\":\"2026-11-17\",\"organization\":\"Westbury Tools\",\"owner\":\"Standby crew\",\"state\":\"pending\",\"subject_id\":459},{\"amount\":98,\"branch\":\"Training annex\",\"category\":\"packing bench\",\"opened\":\"2026-11-21\",\"organization\":\"Linden Supply\",\"owner\":\"Tom Price\",\"state\":\"pending\",\"subject_id\":8452},{\"amount\":81,\"branch\":\"Hill Park\",\"category\":\"packing bench\",\"opened\":\"2026-11-11\",\"organization\":\"Cotton Mill North\",\"owner\":\"Tim Price\",\"state\":\"pending\",\"subject_id\":4188},{\"amount\":134,\"branch\":\"Hill\",\"category\":\"packing bench rehearsal\",\"opened\":\"2026-11-10\",\"organization\":\"Cotton Mill North\",\"owner\":\"Tim Price\",\"state\":\"pending\",\"subject_id\":5700},{\"amount\":83,\"branch\":\"Grove\",\"category\":\"packing bench\",\"opened\":\"2026-11-11\",\"organization\":\"Cotton Mill North\",\"owner\":\"Tim Price\",\"state\":\"void\",\"subject_id\":8906},{\"amount\":36,\"branch\":\"Training annex\",\"category\":\"packing bench\",\"opened\":\"2026-11-11\",\"organization\":\"Cotton Mill\",\"owner\":\"Tom Price\",\"state\":\"pending\",\"subject_id\":3359},{\"amount\":150,\"branch\":\"Grove West\",\"category\":\"packing bench\",\"opened\":\"2026-11-17\",\"organization\":\"Westbury Tools\",\"owner\":\"Sami Lee\",\"state\":\"pending\",\"subject_id\":4266},{\"amount\":70,\"branch\":\"Training annex\",\"category\":\"packing bench\",\"opened\":\"2026-11-10\",\"organization\":\"Cotton Mill North\",\"owner\":\"Tim Price\",\"state\":\"pending\",\"subject_id\":4298},{\"amount\":144,\"branch\":\"Grove West\",\"category\":\"packing bench rehearsal\",\"opened\":\"2026-11-21\",\"organization\":\"Linden Supply\",\"owner\":\"Tom Price\",\"state\":\"pending\",\"subject_id\":2313},{\"amount\":81,\"branch\":\"Hill Park\",\"category\":\"packing bench\",\"opened\":\"2026-11-18\",\"organization\":\"Cotton Mill North\",\"owner\":\"Tim Price\",\"state\":\"pending\",\"subject_id\":5077},{\"amount\":25,\"branch\":\"Grove West\",\"category\":\"packing bench\",\"opened\":\"2026-11-13\",\"organization\":\"Westbury Services\",\"owner\":\"Erin Park\",\"state\":\"pending\",\"subject_id\":7246},{\"amount\":69,\"branch\":\"Grove\",\"category\":\"packing bench\",\"opened\":\"2026-11-11\",\"organization\":\"Linden Retail\",\"owner\":\"Eric Park\",\"state\":\"pending\",\"subject_id\":2423},{\"amount\":11,\"branch\":\"Hill Park\",\"category\":\"packing bench\",\"opened\":\"2026-11-11\",\"organization\":\"Linden Supply\",\"owner\":\"Tom Price\",\"state\":\"pending\",\"subject_id\":603},{\"amount\":88,\"branch\":\"Hill\",\"category\":\"packing bench\",\"opened\":\"2026-11-16\",\"organization\":\"Westbury Services\",\"owner\":\"Standby crew\",\"state\":\"pending\",\"subject_id\":9666},{\"amount\":128,\"branch\":\"Hill Park\",\"category\":\"packing bench\",\"opened\":\"2026-11-21\",\"organization\":\"Westbury Services\",\"owner\":\"Erin Park\",\"state\":\"pending\",\"subject_id\":6099},{\"amount\":79,\"branch\":\"Hill Park\",\"category\":\"packing bench\",\"opened\":\"2026-11-24\",\"organization\":\"Westbury Tools\",\"owner\":\"Sami Lee\",\"state\":\"pending\",\"subject_id\":9426},{\"amount\":114,\"branch\":\"Grove\",\"category\":\"packing bench\",\"opened\":\"2026-11-24\",\"organization\":\"Cotton Mill\",\"owner\":\"Tom Price\",\"state\":\"pending\",\"subject_id\":3294},{\"amount\":121,\"branch\":\"Hill Park\",\"category\":\"packing bench\",\"opened\":\"2026-11-24\",\"organization\":\"Cotton Mill\",\"owner\":\"Tom Price\",\"state\":\"pending\",\"subject_id\":2789},{\"amount\":122,\"branch\":\"Grove\",\"category\":\"packing bench rehearsal\",\"opened\":\"2026-11-19\",\"organization\":\"Cotton Mill\",\"owner\":\"Tom Price\",\"state\":\"pending\",\"subject_id\":4838},{\"amount\":32,\"branch\":\"Hill Park\",\"category\":\"packing bench\",\"opened\":\"2026-11-20\",\"organization\":\"Westbury Tools\",\"owner\":\"Sami Lee\",\"state\":\"pending\",\"subject_id\":7778},{\"amount\":139,\"branch\":\"Grove\",\"category\":\"packing bench rehearsal\",\"opened\":\"2026-11-11\",\"organization\":\"Cotton Mill North\",\"owner\":\"Tim Price\",\"state\":\"pending\",\"subject_id\":9587},{\"amount\":51,\"branch\":\"Grove West\",\"category\":\"packing bench\",\"opened\":\"2026-11-24\",\"organization\":\"Westbury Tools\",\"owner\":\"Sami Lee\",\"state\":\"pending\",\"subject_id\":1261},{\"amount\":73,\"branch\":\"Grove West\",\"category\":\"packing bench\",\"opened\":\"2026-11-12\",\"organization\":\"Westbury Services\",\"owner\":\"Erin Park\",\"state\":\"void\",\"subject_id\":9139},{\"amount\":115,\"branch\":\"Grove\",\"category\":\"packing bench\",\"opened\":\"2026-11-19\",\"organization\":\"Cotton Mill\",\"owner\":\"Tom Price\",\"state\":\"pending\",\"subject_id\":4958},{\"amount\":79,\"branch\":\"Grove West\",\"category\":\"packing bench\",\"opened\":\"2026-11-10\",\"organization\":\"Westbury Tools\",\"owner\":\"Sami Lee\",\"state\":\"pending\",\"subject_id\":1835},{\"amount\":42,\"branch\":\"Hill\",\"category\":\"packing bench\",\"opened\":\"2026-11-16\",\"organization\":\"Westbury Services\",\"owner\":\"Standby crew\",\"state\":\"pending\",\"subject_id\":9688},{\"amount\":100,\"branch\":\"Grove West\",\"category\":\"packing bench\",\"opened\":\"2026-11-24\",\"organization\":\"Linden Retail\",\"owner\":\"Eric Park\",\"state\":\"pending\",\"subject_id\":9691},{\"amount\":41,\"branch\":\"Grove West\",\"category\":\"packing bench\",\"opened\":\"2026-11-18\",\"organization\":\"Westbury Tools\",\"owner\":\"Sami Lee\",\"state\":\"pending\",\"subject_id\":7232},{\"amount\":120,\"branch\":\"Grove\",\"category\":\"packing bench\",\"opened\":\"2026-11-12\",\"organization\":\"Cotton Mill\",\"owner\":\"Tom Price\",\"state\":\"pending\",\"subject_id\":2951},{\"amount\":129,\"branch\":\"Hill Park\",\"category\":\"packing bench\",\"opened\":\"2026-11-17\",\"organization\":\"Cotton Mill North\",\"owner\":\"Tim Price\",\"state\":\"pending\",\"subject_id\":7718},{\"amount\":132,\"branch\":\"Grove\",\"category\":\"packing bench\",\"opened\":\"2026-11-16\",\"organization\":\"Cotton Mill\",\"owner\":\"Standby crew\",\"state\":\"pending\",\"subject_id\":8634},{\"amount\":19,\"branch\":\"Hill\",\"category\":\"packing bench\",\"opened\":\"2026-11-22\",\"organization\":\"Cotton Mill North\",\"owner\":\"Tim Price\",\"state\":\"pending\",\"subject_id\":8721},{\"amount\":150,\"branch\":\"Hill\",\"category\":\"packing bench\",\"opened\":\"2026-11-14\",\"organization\":\"Cotton Mill\",\"owner\":\"Tom Price\",\"state\":\"pending\",\"subject_id\":392},{\"amount\":65,\"branch\":\"Hill Park\",\"category\":\"packing bench\",\"opened\":\"2026-11-24\",\"organization\":\"Westbury Services\",\"owner\":\"Erin Park\",\"state\":\"pending\",\"subject_id\":3773},{\"amount\":76,\"branch\":\"Hill\",\"category\":\"packing bench\",\"opened\":\"2026-11-18\",\"organization\":\"Westbury Services\",\"owner\":\"Standby crew\",\"state\":\"pending\",\"subject_id\":1143},{\"amount\":121,\"branch\":\"Grove\",\"category\":\"packing bench rehearsal\",\"opened\":\"2026-11-11\",\"organization\":\"Linden Retail\",\"owner\":\"Eric Park\",\"state\":\"pending\",\"subject_id\":4430},{\"amount\":135,\"branch\":\"Hill Park\",\"category\":\"packing bench\",\"opened\":\"2026-11-24\",\"organization\":\"Cotton Mill\",\"owner\":\"Tom Price\",\"state\":\"pending\",\"subject_id\":1198},{\"amount\":145,\"branch\":\"Grove\",\"category\":\"packing bench\",\"opened\":\"2026-11-24\",\"organization\":\"Westbury Tools\",\"owner\":\"Sami Lee\",\"state\":\"pending\",\"subject_id\":2334},{\"amount\":39,\"branch\":\"Grove\",\"category\":\"packing bench\",\"opened\":\"2026-11-12\",\"organization\":\"Cotton Mill\",\"owner\":\"Tom Price\",\"state\":\"void\",\"subject_id\":9754},{\"amount\":26,\"branch\":\"Grove West\",\"category\":\"packing bench\",\"opened\":\"2026-11-19\",\"organization\":\"Linden Retail\",\"owner\":\"Eric Park\",\"state\":\"pending\",\"subject_id\":5239},{\"amount\":28,\"branch\":\"Hill\",\"category\":\"packing bench\",\"opened\":\"2026-11-15\",\"organization\":\"Cotton Mill\",\"owner\":\"Tom Price\",\"state\":\"pending\",\"subject_id\":3303},{\"amount\":44,\"branch\":\"Grove\",\"category\":\"packing bench\",\"opened\":\"2026-11-11\",\"organization\":\"Cotton Mill North\",\"owner\":\"Tim Price\",\"state\":\"pending\",\"subject_id\":2859},{\"amount\":32,\"branch\":\"Hill\",\"category\":\"packing bench\",\"opened\":\"2026-11-18\",\"organization\":\"Cotton Mill\",\"owner\":\"Tom Price\",\"state\":\"pending\",\"subject_id\":5410},{\"amount\":142,\"branch\":\"Grove\",\"category\":\"packing bench rehearsal\",\"opened\":\"2026-11-11\",\"organization\":\"Cotton Mill North\",\"owner\":\"Tim Price\",\"state\":\"pending\",\"subject_id\":7128},{\"amount\":108,\"branch\":\"Hill\",\"category\":\"packing bench\",\"opened\":\"2026-11-17\",\"organization\":\"Cotton Mill North\",\"owner\":\"Tim Price\",\"state\":\"pending\",\"subject_id\":8997},{\"amount\":72,\"branch\":\"Grove\",\"category\":\"packing bench\",\"opened\":\"2026-11-11\",\"organization\":\"Linden Retail\",\"owner\":\"Eric Park\",\"state\":\"void\",\"subject_id\":5142},{\"amount\":147,\"branch\":\"Hill Park\",\"category\":\"packing bench\",\"opened\":\"2026-11-14\",\"organization\":\"Westbury Services\",\"owner\":\"Standby crew\",\"state\":\"pending\",\"subject_id\":4551},{\"amount\":13,\"branch\":\"Hill Park\",\"category\":\"packing bench\",\"opened\":\"2026-11-10\",\"organization\":\"Westbury Tools\",\"owner\":\"Sami Lee\",\"state\":\"pending\",\"subject_id\":7726},{\"amount\":67,\"branch\":\"Hill Park\",\"category\":\"packing bench\",\"opened\":\"2026-11-21\",\"organization\":\"Cotton Mill\",\"owner\":\"Tom Price\",\"state\":\"pending\",\"subject_id\":8069},{\"amount\":26,\"branch\":\"Grove\",\"category\":\"packing bench\",\"opened\":\"2026-11-17\",\"organization\":\"Linden Supply\",\"owner\":\"Tom Price\",\"state\":\"pending\",\"subject_id\":6281},{\"amount\":58,\"branch\":\"Hill Park\",\"category\":\"packing bench\",\"opened\":\"2026-11-10\",\"organization\":\"Linden Supply\",\"owner\":\"Tom Price\",\"state\":\"pending\",\"subject_id\":2475},{\"amount\":149,\"branch\":\"Grove West\",\"category\":\"packing bench\",\"opened\":\"2026-11-12\",\"organization\":\"Westbury Services\",\"owner\":\"Erin Park\",\"state\":\"pending\",\"subject_id\":4533},{\"amount\":133,\"branch\":\"Training annex\",\"category\":\"packing bench\",\"opened\":\"2026-11-11\",\"organization\":\"Cotton Mill North\",\"owner\":\"Tim Price\",\"state\":\"pending\",\"subject_id\":941},{\"amount\":22,\"branch\":\"Hill\",\"category\":\"packing bench\",\"opened\":\"2026-11-16\",\"organization\":\"Westbury Services\",\"owner\":\"Erin Park\",\"state\":\"pending\",\"subject_id\":3772},{\"amount\":140,\"branch\":\"Training annex\",\"category\":\"packing bench\",\"opened\":\"2026-11-18\",\"organization\":\"Cotton Mill North\",\"owner\":\"Tim Price\",\"state\":\"pending\",\"subject_id\":2565},{\"amount\":103,\"branch\":\"Hill\",\"category\":\"packing bench\",\"opened\":\"2026-11-15\",\"organization\":\"Cotton Mill\",\"owner\":\"Tom Price\",\"state\":\"void\",\"subject_id\":7843},{\"amount\":37,\"branch\":\"Grove West\",\"category\":\"packing bench\",\"opened\":\"2026-11-17\",\"organization\":\"Westbury Services\",\"owner\":\"Erin Park\",\"state\":\"pending\",\"subject_id\":9832},{\"amount\":138,\"branch\":\"Training annex\",\"category\":\"packing bench\",\"opened\":\"2026-11-16\",\"organization\":\"Westbury Services\",\"owner\":\"Erin Park\",\"state\":\"pending\",\"subject_id\":8301},{\"amount\":104,\"branch\":\"Grove West\",\"category\":\"packing bench\",\"opened\":\"2026-11-10\",\"organization\":\"Linden Retail\",\"owner\":\"Eric Park\",\"state\":\"pending\",\"subject_id\":9132},{\"amount\":82,\"branch\":\"Hill Park\",\"category\":\"packing bench\",\"opened\":\"2026-11-11\",\"organization\":\"Cotton Mill\",\"owner\":\"Tom Price\",\"state\":\"pending\",\"subject_id\":7550},{\"amount\":109,\"branch\":\"Hill Park\",\"category\":\"packing bench\",\"opened\":\"2026-11-12\",\"organization\":\"Westbury Tools\",\"owner\":\"Sami Lee\",\"state\":\"pending\",\"subject_id\":600},{\"amount\":144,\"branch\":\"Hill Park\",\"category\":\"packing bench\",\"opened\":\"2026-11-17\",\"organization\":\"Cotton Mill\",\"owner\":\"Tom Price\",\"state\":\"pending\",\"subject_id\":9985},{\"amount\":25,\"branch\":\"Grove\",\"category\":\"packing bench\",\"opened\":\"2026-11-12\",\"organization\":\"Westbury Tools\",\"owner\":\"Standby crew\",\"state\":\"pending\",\"subject_id\":5917},{\"amount\":26,\"branch\":\"Grove\",\"category\":\"packing bench\",\"opened\":\"2026-11-23\",\"organization\":\"Linden Retail\",\"owner\":\"Eric Park\",\"state\":\"void\",\"subject_id\":8944},{\"amount\":144,\"branch\":\"Grove West\",\"category\":\"packing bench\",\"opened\":\"2026-11-23\",\"organization\":\"Westbury Services\",\"owner\":\"Erin Park\",\"state\":\"pending\",\"subject_id\":3178},{\"amount\":70,\"branch\":\"Grove West\",\"category\":\"packing bench\",\"opened\":\"2026-11-18\",\"organization\":\"Westbury Tools\",\"owner\":\"Standby crew\",\"state\":\"pending\",\"subject_id\":1982},{\"amount\":25,\"branch\":\"Training annex\",\"category\":\"packing bench\",\"opened\":\"2026-11-19\",\"organization\":\"Linden Retail\",\"owner\":\"Eric Park\",\"state\":\"pending\",\"subject_id\":6998},{\"amount\":18,\"branch\":\"Grove West\",\"category\":\"packing bench\",\"opened\":\"2026-11-17\",\"organization\":\"Linden Supply\",\"owner\":\"Tom Price\",\"state\":\"pending\",\"subject_id\":1946},{\"amount\":63,\"branch\":\"Grove West\",\"category\":\"packing bench\",\"opened\":\"2026-11-23\",\"organization\":\"Westbury Services\",\"owner\":\"Standby crew\",\"state\":\"pending\",\"subject_id\":42},{\"amount\":101,\"branch\":\"Grove\",\"category\":\"packing bench\",\"opened\":\"2026-11-17\",\"organization\":\"Linden Supply\",\"owner\":\"Tom Price\",\"state\":\"void\",\"subject_id\":5986},{\"amount\":56,\"branch\":\"Hill Park\",\"category\":\"packing bench\",\"opened\":\"2026-11-14\",\"organization\":\"Westbury Services\",\"owner\":\"Standby crew\",\"state\":\"pending\",\"subject_id\":7362},{\"amount\":83,\"branch\":\"Grove\",\"category\":\"packing bench\",\"opened\":\"2026-11-18\",\"organization\":\"Cotton Mill North\",\"owner\":\"Tim Price\",\"state\":\"pending\",\"subject_id\":3686},{\"amount\":75,\"branch\":\"Hill Park\",\"category\":\"packing bench\",\"opened\":\"2026-11-21\",\"organization\":\"Westbury Services\",\"owner\":\"Erin Park\",\"state\":\"void\",\"subject_id\":5941},{\"amount\":146,\"branch\":\"Hill\",\"category\":\"packing bench\",\"opened\":\"2026-11-17\",\"organization\":\"Linden Retail\",\"owner\":\"Eric Park\",\"state\":\"pending\",\"subject_id\":4789},{\"amount\":42,\"branch\":\"Grove\",\"category\":\"packing bench\",\"opened\":\"2026-11-11\",\"organization\":\"Cotton Mill North\",\"owner\":\"Tim Price\",\"state\":\"pending\",\"subject_id\":9428},{\"amount\":38,\"branch\":\"Grove West\",\"category\":\"packing bench\",\"opened\":\"2026-11-11\",\"organization\":\"Westbury Tools\",\"owner\":\"Sami Lee\",\"state\":\"void\",\"subject_id\":9918},{\"amount\":99,\"branch\":\"Hill Park\",\"category\":\"packing bench rehearsal\",\"opened\":\"2026-11-10\",\"organization\":\"Westbury Tools\",\"owner\":\"Sami Lee\",\"state\":\"pending\",\"subject_id\":6838},{\"amount\":20,\"branch\":\"Hill\",\"category\":\"packing bench\",\"opened\":\"2026-11-24\",\"organization\":\"Westbury Services\",\"owner\":\"Erin Park\",\"state\":\"pending\",\"subject_id\":4081},{\"amount\":24,\"branch\":\"Hill\",\"category\":\"packing bench\",\"opened\":\"2026-11-24\",\"organization\":\"Cotton Mill North\",\"owner\":\"Tim Price\",\"state\":\"pending\",\"subject_id\":3564},{\"amount\":122,\"branch\":\"Grove\",\"category\":\"packing bench\",\"opened\":\"2026-11-15\",\"organization\":\"Linden Supply\",\"owner\":\"Tom Price\",\"state\":\"pending\",\"subject_id\":2902},{\"amount\":15,\"branch\":\"Hill\",\"category\":\"packing bench\",\"opened\":\"2026-11-16\",\"organization\":\"Cotton Mill North\",\"owner\":\"Tim Price\",\"state\":\"void\",\"subject_id\":8682},{\"amount\":110,\"branch\":\"Hill Park\",\"category\":\"packing bench\",\"opened\":\"2026-11-17\",\"organization\":\"Cotton Mill\",\"owner\":\"Tom Price\",\"state\":\"void\",\"subject_id\":5046},{\"amount\":134,\"branch\":\"Training annex\",\"category\":\"packing bench\",\"opened\":\"2026-11-12\",\"organization\":\"Westbury Services\",\"owner\":\"Erin Park\",\"state\":\"pending\",\"subject_id\":9164},{\"amount\":29,\"branch\":\"Grove\",\"category\":\"packing bench\",\"opened\":\"2026-11-13\",\"organization\":\"Linden Supply\",\"owner\":\"Tom Price\",\"state\":\"pending\",\"subject_id\":9453},{\"amount\":112,\"branch\":\"Hill\",\"category\":\"packing bench\",\"opened\":\"2026-11-24\",\"organization\":\"Cotton Mill\",\"owner\":\"Tom Price\",\"state\":\"pending\",\"subject_id\":1789},{\"amount\":122,\"branch\":\"Grove\",\"category\":\"packing bench\",\"opened\":\"2026-11-19\",\"organization\":\"Cotton Mill\",\"owner\":\"Tom Price\",\"state\":\"void\",\"subject_id\":1096},{\"amount\":130,\"branch\":\"Hill Park\",\"category\":\"packing bench\",\"opened\":\"2026-11-21\",\"organization\":\"Westbury Services\",\"owner\":\"Erin Park\",\"state\":\"void\",\"subject_id\":8497},{\"amount\":82,\"branch\":\"Grove\",\"category\":\"packing bench\",\"opened\":\"2026-11-15\",\"organization\":\"Linden Retail\",\"owner\":\"Eric Park\",\"state\":\"pending\",\"subject_id\":8059},{\"amount\":66,\"branch\":\"Grove West\",\"category\":\"packing bench\",\"opened\":\"2026-11-19\",\"organization\":\"Linden Retail\",\"owner\":\"Standby crew\",\"state\":\"pending\",\"subject_id\":4177},{\"amount\":91,\"branch\":\"Grove\",\"category\":\"packing bench rehearsal\",\"opened\":\"2026-11-17\",\"organization\":\"Linden Supply\",\"owner\":\"Tom Price\",\"state\":\"pending\",\"subject_id\":8450},{\"amount\":52,\"branch\":\"Training annex\",\"category\":\"packing bench\",\"opened\":\"2026-11-16\",\"organization\":\"Westbury Services\",\"owner\":\"Erin Park\",\"state\":\"pending\",\"subject_id\":7545},{\"amount\":127,\"branch\":\"Hill Park\",\"category\":\"packing bench\",\"opened\":\"2026-11-18\",\"organization\":\"Westbury Services\",\"owner\":\"Standby crew\",\"state\":\"pending\",\"subject_id\":9024},{\"amount\":10,\"branch\":\"Training annex\",\"category\":\"packing bench\",\"opened\":\"2026-11-21\",\"organization\":\"Cotton Mill\",\"owner\":\"Tom Price\",\"state\":\"pending\",\"subject_id\":3306},{\"amount\":101,\"branch\":\"Training annex\",\"category\":\"packing bench\",\"opened\":\"2026-11-16\",\"organization\":\"Linden Retail\",\"owner\":\"Eric Park\",\"state\":\"pending\",\"subject_id\":5989},{\"amount\":92,\"branch\":\"Grove West\",\"category\":\"packing bench\",\"opened\":\"2026-11-11\",\"organization\":\"Linden Supply\",\"owner\":\"Standby crew\",\"state\":\"pending\",\"subject_id\":7573},{\"amount\":52,\"branch\":\"Hill Park\",\"category\":\"packing bench\",\"opened\":\"2026-11-11\",\"organization\":\"Cotton Mill\",\"owner\":\"Tom Price\",\"state\":\"void\",\"subject_id\":721},{\"amount\":28,\"branch\":\"Grove\",\"category\":\"packing bench\",\"opened\":\"2026-11-21\",\"organization\":\"Cotton Mill North\",\"owner\":\"Tim Price\",\"state\":\"pending\",\"subject_id\":1344},{\"amount\":53,\"branch\":\"Hill\",\"category\":\"packing bench\",\"opened\":\"2026-11-10\",\"organization\":\"Linden Retail\",\"owner\":\"Standby crew\",\"state\":\"pending\",\"subject_id\":7388},{\"amount\":80,\"branch\":\"Grove West\",\"category\":\"packing bench\",\"opened\":\"2026-11-24\",\"organization\":\"Linden Supply\",\"owner\":\"Tom Price\",\"state\":\"pending\",\"subject_id\":744},{\"amount\":133,\"branch\":\"Grove\",\"category\":\"packing bench\",\"opened\":\"2026-11-16\",\"organization\":\"Cotton Mill\",\"owner\":\"Tom Price\",\"state\":\"pending\",\"subject_id\":9128},{\"amount\":112,\"branch\":\"Hill Park\",\"category\":\"packing bench rehearsal\",\"opened\":\"2026-11-18\",\"organization\":\"Cotton Mill North\",\"owner\":\"Tim Price\",\"state\":\"pending\",\"subject_id\":2569},{\"amount\":17,\"branch\":\"Hill\",\"category\":\"packing bench\",\"opened\":\"2026-11-12\",\"organization\":\"Westbury Services\",\"owner\":\"Erin Park\",\"state\":\"pending\",\"subject_id\":5156},{\"amount\":118,\"branch\":\"Grove\",\"category\":\"packing bench\",\"opened\":\"2026-11-12\",\"organization\":\"Westbury Tools\",\"owner\":\"Sami Lee\",\"state\":\"pending\",\"subject_id\":30},{\"amount\":22,\"branch\":\"Grove\",\"category\":\"packing bench\",\"opened\":\"2026-11-12\",\"organization\":\"Cotton Mill\",\"owner\":\"Tom Price\",\"state\":\"void\",\"subject_id\":6268},{\"amount\":143,\"branch\":\"Hill Park\",\"category\":\"packing bench\",\"opened\":\"2026-11-14\",\"organization\":\"Westbury Services\",\"owner\":\"Erin Park\",\"state\":\"pending\",\"subject_id\":6434},{\"amount\":38,\"branch\":\"Hill Park\",\"category\":\"packing bench\",\"opened\":\"2026-11-20\",\"organization\":\"Westbury Tools\",\"owner\":\"Sami Lee\",\"state\":\"pending\",\"subject_id\":7188},{\"amount\":131,\"branch\":\"Hill\",\"category\":\"packing bench\",\"opened\":\"2026-11-10\",\"organization\":\"Linden Retail\",\"owner\":\"Eric Park\",\"state\":\"void\",\"subject_id\":1706},{\"amount\":135,\"branch\":\"Grove West\",\"category\":\"packing bench\",\"opened\":\"2026-11-21\",\"organization\":\"Linden Supply\",\"owner\":\"Standby crew\",\"state\":\"pending\",\"subject_id\":5966},{\"amount\":30,\"branch\":\"Hill Park\",\"category\":\"packing bench\",\"opened\":\"2026-11-12\",\"organization\":\"Cotton Mill\",\"owner\":\"Standby crew\",\"state\":\"pending\",\"subject_id\":570},{\"amount\":48,\"branch\":\"Hill\",\"category\":\"packing bench\",\"opened\":\"2026-11-23\",\"organization\":\"Linden Retail\",\"owner\":\"Eric Park\",\"state\":\"pending\",\"subject_id\":9772},{\"amount\":18,\"branch\":\"Hill\",\"category\":\"packing bench\",\"opened\":\"2026-11-18\",\"organization\":\"Westbury Services\",\"owner\":\"Erin Park\",\"state\":\"pending\",\"subject_id\":2586},{\"amount\":126,\"branch\":\"Grove West\",\"category\":\"packing bench\",\"opened\":\"2026-11-24\",\"organization\":\"Linden Supply\",\"owner\":\"Tom Price\",\"state\":\"pending\",\"subject_id\":7050},{\"amount\":47,\"branch\":\"Grove\",\"category\":\"packing bench\",\"opened\":\"2026-11-18\",\"organization\":\"Linden Retail\",\"owner\":\"Eric Park\",\"state\":\"pending\",\"subject_id\":8490},{\"amount\":39,\"branch\":\"Grove West\",\"category\":\"packing bench\",\"opened\":\"2026-11-24\",\"organization\":\"Linden Supply\",\"owner\":\"Tom Price\",\"state\":\"pending\",\"subject_id\":2921},{\"amount\":20,\"branch\":\"Hill Park\",\"category\":\"packing bench\",\"opened\":\"2026-11-11\",\"organization\":\"Cotton Mill North\",\"owner\":\"Tim Price\",\"state\":\"pending\",\"subject_id\":5008},{\"amount\":30,\"branch\":\"Hill\",\"category\":\"packing bench\",\"opened\":\"2026-11-10\",\"organization\":\"Linden Retail\",\"owner\":\"Eric Park\",\"state\":\"pending\",\"subject_id\":4666},{\"amount\":65,\"branch\":\"Grove\",\"category\":\"packing bench rehearsal\",\"opened\":\"2026-11-22\",\"organization\":\"Westbury Tools\",\"owner\":\"Sami Lee\",\"state\":\"pending\",\"subject_id\":4259}]'::jsonb) AS x(subject_id int, organization text, branch text, owner text, category text, opened date, amount int, state text);",
+        "INSERT INTO public.register\nSELECT h.subject_id,\n       (ARRAY['Lake','Elm','Alder','Pine','Juniper','Ash','Aspen','Oak','Spruce','Laurel','Bay','Silver','Red','Maple','Birch'])[1+h.subject_id%15] || ' ' ||\n       (ARRAY['Orchard','Grove','Point','Fern','Harbor','Hill','Ridge','Bridge','Falls','Creek','Mills','Park','Springs'])[1+(h.subject_id/15)%13],\n       (ARRAY['Grove','Grove West','Hill','Hill Park','Training annex'])[1+(h.subject_id/5)%5], (ARRAY['Eric Park','Erin Park','Sami Lee','Standby crew','Tim Price','Tom Price'])[1+(h.subject_id/11)%6],\n       (ARRAY['packing bench','packing bench rehearsal'])[1+(h.subject_id/17)%2], h.last_seen, h.volume,\n       (ARRAY['pending','void'])[1+(h.subject_id/7)%2], NULL\nFROM (\n    SELECT subject_id, max(occurred_on) AS last_seen, sum(units)::int AS volume\n    FROM public.history GROUP BY subject_id\n) h WHERE NOT EXISTS (SELECT 1 FROM public.register r WHERE r.subject_id=h.subject_id);",
+        "ANALYZE public.register;"
+      ]
+    }
+  },
+  "tags": [
+    "suite:argabench-v2",
+    "domain:ecommerce",
+    "content-sha256:6b1e3ca8e3d44ac94e29d629947454b5a8d382c88190a1f01b492e29eb1b1bd3"
+  ],
+  "twins": [
+    "gmail",
+    "slack",
+    "supabase"
+  ]
+}

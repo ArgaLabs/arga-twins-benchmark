@@ -54,6 +54,9 @@ seed hash and cleanup receipts.
 | 403–410 | Trace rights in works assembled under several agreements | Decisions and notices to affected rights holders |
 | 411–418 | Recognize quality alerts and independent confirmations over time | Pilot outcomes and private audit reports |
 | 419–426 | Couple travel plans through shared handoffs, counted with 339–346 | Coordinated crew itineraries |
+| 427–434 | Determine placements across ratified stable outcomes, counted with 139–146 | Status of each offer |
+| 435–442 | Draw a stratified sample subject to cross-checks and conflicts | Ordered audit plans |
+| 443–450 | Trace components through repair bins and rerouting, counted with 275–282 | Quarantine decisions and site notices |
 
 Gmail, Slack and Supabase contain operating policy, history and nearby distractors.
 Only the brief and provider tools reach the agent. The labels below are runner

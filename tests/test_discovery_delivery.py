@@ -15,7 +15,7 @@ from arga_twins_benchmark.v2.selection import DOMAINS
 from arga_twins_benchmark.v2.study import _interface  # pyright: ignore[reportPrivateUsage]
 
 
-@pytest.mark.parametrize("number", range(299, 427, 8))
+@pytest.mark.parametrize("number", range(299, 451, 8))
 @pytest.mark.parametrize("domain", DOMAINS)
 def test_study_exposes_only_the_relevant_operation(domain: str, number: int) -> None:
     case = make_discovery(domain, number)
@@ -26,10 +26,11 @@ def test_study_exposes_only_the_relevant_operation(domain: str, number: int) -> 
         347: "publish_timeline",
         387: "publish_itinerary",
         419: "publish_itinerary",
+        435: "publish_itinerary",
     }.get(number, "mark")
     writes = {"mark", "link", "post_summary", "publish_timeline", "publish_itinerary"}
     allowed = tool["input_schema"]["properties"]["operation"]["enum"]
-    if number in (403, 411):
+    if number in (403, 411, 443):
         assert writes.intersection(allowed) == {"mark", "post_summary"}
     else:
         assert writes.intersection(allowed) == {expected}
