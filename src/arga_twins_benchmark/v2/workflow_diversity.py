@@ -68,6 +68,12 @@ def family(task: str) -> str:
             return "Record retention"
         if number <= 330:
             return "Approval ballots"
+        if number <= 338:
+            return "Broken link reconciliation"
+        if number <= 346:
+            return "Route planning"
+        if number <= 354:
+            return "Incident reconstruction"
     raise ValueError(f"Unclassified discovery workflow {task!r}")
 
 

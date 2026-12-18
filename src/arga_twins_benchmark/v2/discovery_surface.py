@@ -196,8 +196,8 @@ class DiscoverySurface(Surface):
         end = offset + len(rows)
         return {"total": total, "rows": rows, "next_offset": end if end < total else None}
 
-    async def _mark(self, raw: Any) -> list[dict[str, Any]]:
-        entries = _entries(raw, self.choices)
+    async def _mark(self, raw: Any, *, choices: tuple[str, ...] | None = None) -> list[dict[str, Any]]:
+        entries = _entries(raw, self.choices if choices is None else choices)
         rows = await self.sql(MARK, canonical(entries), write=True)
         try:
             rows.sort(key=lambda r: _subject_id(r["subject_id"]))
@@ -215,10 +215,13 @@ class DiscoverySurface(Surface):
                 raise ValueError
             facts[key] = sorted(_subject_id(i) for i in cast(list[Any], ids))
             facts[key + "_total"] = total
+        return await self._publish(args["channel"], facts)
+
+    async def _publish(self, name: str, facts: dict[str, Any]) -> dict[str, str]:
         text = canonical(facts)
         if len(text) > 40000:
             raise ValueError
-        channel = args["channel"].removeprefix("#")
+        channel = name.removeprefix("#")
         if channel not in self.channels:
             await self.channel_index()
         response = await self.request(

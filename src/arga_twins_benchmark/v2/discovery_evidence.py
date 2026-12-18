@@ -13,6 +13,9 @@ from typing import Any
 
 from .selection import DOMAINS
 
+ORDERED: dict[tuple[str, ...], str] = {("itinerary",): "stops", ("timeline",): "sequence"}
+LINK = ("link",)
+
 
 @dataclass(frozen=True)
 class World:
@@ -24,7 +27,7 @@ class World:
     rows: list[dict[str, Any]]
     expected: dict[int, str]
     distribution: dict[str, tuple[int, ...]] | None = None
-    choices: tuple[str, ...] = ()  # Domain-specific register outcomes without a Slack publication.
+    choices: tuple[str, ...] = ()  # Register vocabulary or a specialized delivery mode.
 
 
 @dataclass(frozen=True)

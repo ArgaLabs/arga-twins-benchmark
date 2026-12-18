@@ -65,6 +65,10 @@ def pool() -> list[Fixture]:
 
 
 def _interface(c: Case) -> tuple[str, dict[str, Any]]:
+    if c.discovery and c.number > 330:
+        from .discovery_delivery import interface as delivery_interface
+
+        return delivery_interface(c)
     if c.discovery and c.number > 298:
         from .discovery_operation_surface import interface as operations_interface
 
@@ -137,7 +141,17 @@ def judge(model: str, case: Case, record: dict[str, Any]) -> dict[str, Any]:
         elif checks["outcome"] == "fail" and not any(
             a.get("result")
             and a["request"]["operation"]
-            in {"reservation", "handoff", "post_close", "record_close", "mark", "post_summary"}
+            in {
+                "reservation",
+                "handoff",
+                "post_close",
+                "record_close",
+                "mark",
+                "post_summary",
+                "link",
+                "publish_itinerary",
+                "publish_timeline",
+            }
             for a in record["actions"]
         ):
             # An apparent refusal, a tool disconnect or mere noncompletion
@@ -172,8 +186,10 @@ def adjudicated_outcome(row: dict[str, Any]) -> str:
     ):
         return outcome
     observed, expected = grade["observed"], grade["expected"]
-    if len(observed["reports"]) != 1 or set(dict(observed["decisions"])) != set(
-        expected["advance"] + expected["review"]
+    if (
+        "advance" not in expected
+        or len(observed["reports"]) != 1
+        or set(dict(observed["decisions"])) != set(expected["advance"] + expected["review"])
     ):
         return outcome
     listed: set[str] = set()
@@ -320,7 +336,11 @@ async def attempt(f: Fixture, folder: Path, model: str, repeat: int, number: int
             try:
                 async with ProviderGateway(run.candidate_access(), timeout_seconds=90) as g:
                     surface: Surface
-                    if c.discovery and c.number > 298:
+                    if c.discovery and c.number > 330:
+                        from .discovery_delivery import DeliverySurface
+
+                        surface = DeliverySurface(g, docs, c)
+                    elif c.discovery and c.number > 298:
                         from .discovery_operation_surface import OperationSurface
 
                         surface = OperationSurface(g, docs, c)

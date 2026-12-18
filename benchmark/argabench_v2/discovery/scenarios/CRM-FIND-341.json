@@ -1,0 +1,234 @@
+{
+  "description": "Account visits · Winter bookings · 15 December 2026. Tomorrow we need to take account teams to their booked client meetings. Plan the best visit order for each crew under the confirmed dispatch rules and publish the itineraries internally. Leave the register unchanged. No external contact or other action.",
+  "name": "ArgaBench v2 · CRM-FIND-341 · Account visits · Winter bookings",
+  "seed_config": {
+    "gmail": {
+      "messages": [
+        {
+          "body": "Routes for 16 December 2026, all times local. Include only pending client meeting records opened 2 through 13 December inclusive under the exact organization and owner listed in #crew-index. Match the category exactly. Each firm has one booking per branch in #road-times, excluding Hub. Start with the listed crew for each firm. Apply the signed routing changes from control@northstar.example before planning, including the road diversion.\n\nEach crew leaves Hub at 08:00 sharp, visits each of its final stops once, then returns directly to Hub. Take the listed direct legs in #road-times. Read across from origin to destination in minutes. Reverse directions can differ. The register amount gives the full service time in minutes. Follow that crew's #appointments on its final set of stops. Before means anywhere earlier on the route. Time windows limit the start of service, both endpoints inclusive. Unlisted starts are unrestricted. Begin immediately on arrival or wait only until the window opens. No discretionary waiting or detours.\n\nDetermine each booking's profile from its activity journal for 2026-11-24 through 2026-12-14 inclusive, including account history before opening. Ignore negatives and remove the postings they reverse by event number. Look up the latest surviving positive workstream in #field-notes, breaking same-day ties by higher event number. If none survives use discovery.\n\nAfter service, if the next stop's profile differs, review the next briefing pack before leaving. Spend the preparation minutes for the next profile. Preparation starts immediately when service ends. Leave as soon as ready. No preparation on the first or return leg or between identical profiles.\n\nOptimize each crew separately. Require the earliest return to Hub. Among ties take the fewest total driving minutes, including the diversion and both Hub legs but excluding waits, preparation and service. For any remaining tie compare the sequences of numeric register IDs from the beginning and take the lower ID at the first difference.\n\nPublish exactly one itinerary per crew in its room from the index. Give only the register IDs of its assigned stops in visit order. Omit Hub. Leave all records untouched and send no other messages.",
+          "from": "dispatch@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Confirmed routes | Account visits · Winter bookings",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "Last month we used the shortest driving time without counting waits.",
+          "from": "dispatch@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "November archive",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "From January we may allow a direct trip home after the last call.",
+          "from": "planning@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "January proposal",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "Apply the following exchanges from top to bottom. Each pair trades the stops they currently have at that branch. Keep each booking's record, service time and profile together. Nothing else moves.\nSwift and Kite exchange Market.\nLark and Heron exchange Station.\nSwift and Lark exchange Landing.\nKite and Heron exchange Market East.\nSwift and Heron exchange Market.\nA market diversion affects arrivals at the following destinations. Add 20 driving minutes per leg into any listed branch if departure after preparation is at or after 09:30 and strictly before 11:00 — Market East, Station, Civic West. Only departure time matters.",
+          "from": "control@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Signed routing changes | 16 December",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        }
+      ]
+    },
+    "slack": {
+      "channels": [
+        {
+          "messages": [
+            {
+              "text": "Heron takes Faraday Foods under Ruth Ko. Itinerary goes to #route-ash.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Kite takes Faraday Foodservice under Neil Grey. Itinerary goes to #route-willow.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Lark takes Quincy Stores under Neil Gray. Itinerary goes to #route-cedar.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Swift takes Quincy Stores South under Ruth Koh. Itinerary goes to #route-maple.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "crew-index"
+        },
+        {
+          "messages": [
+            {
+              "text": "Destinations in order — Hub, Market, Market East, Station, Landing, Civic, Civic West, Quay.",
+              "user": "dispatch"
+            },
+            {
+              "text": "From Hub — 0, 20, 15, 10, 15, 15, 25, 20.",
+              "user": "dispatch"
+            },
+            {
+              "text": "From Market — 15, 0, 15, 15, 10, 5, 5, 25.",
+              "user": "dispatch"
+            },
+            {
+              "text": "From Market East — 20, 25, 0, 25, 5, 25, 25, 25.",
+              "user": "dispatch"
+            },
+            {
+              "text": "From Station — 25, 5, 5, 0, 25, 5, 5, 15.",
+              "user": "dispatch"
+            },
+            {
+              "text": "From Landing — 5, 15, 15, 10, 0, 10, 25, 10.",
+              "user": "dispatch"
+            },
+            {
+              "text": "From Civic — 5, 5, 15, 15, 10, 0, 15, 20.",
+              "user": "dispatch"
+            },
+            {
+              "text": "From Civic West — 25, 10, 15, 15, 25, 10, 0, 20.",
+              "user": "dispatch"
+            },
+            {
+              "text": "From Quay — 20, 5, 5, 25, 10, 10, 10, 0.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "road-times"
+        },
+        {
+          "messages": [
+            {
+              "text": "Inbound uses discovery. Prepare in 10 minutes.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Demo desk uses discovery. Prepare in 10 minutes.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Partner desk uses channel. Prepare in 15 minutes.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Expansion uses renewal. Prepare in 5 minutes.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Renewals uses renewal. Prepare in 5 minutes.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Trial follow-up uses channel. Prepare in 15 minutes.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "field-notes"
+        },
+        {
+          "messages": [
+            {
+              "text": "Heron appointments\nMarket East before Quay.\nLanding before Civic.\nLanding starts 08:35 through 10:45.\nMarket starts 09:10 through 10:40.\nQuay starts 09:50 through 12:10.\nCivic starts 10:40 through 13:05.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Kite appointments\nCivic West before Station.\nLanding before Civic.\nQuay starts 08:00 through 10:05.\nCivic West starts 09:05 through 10:30.\nStation starts 09:35 through 11:45.\nMarket starts 10:35 through 12:00.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Lark appointments\nLanding before Civic West.\nQuay before Civic.\nLanding starts 08:30 through 10:05.\nMarket East starts 09:20 through 11:25.\nQuay starts 10:15 through 12:05.\nCivic West starts 10:35 through 12:35.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Swift appointments\nLanding before Quay.\nMarket East before Civic.\nCivic West starts 08:30 through 10:35.\nMarket starts 08:55 through 11:25.\nCivic starts 09:45 through 12:10.\nQuay starts 10:55 through 13:20.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "appointments"
+        },
+        {
+          "messages": [
+            {
+              "text": "The crew will use the final stop order for tomorrow. Keep this room clear for dispatch.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "route-ash"
+        },
+        {
+          "messages": [
+            {
+              "text": "The crew will use the final stop order for tomorrow. Keep this room clear for dispatch.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "route-willow"
+        },
+        {
+          "messages": [
+            {
+              "text": "The crew will use the final stop order for tomorrow. Keep this room clear for dispatch.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "route-cedar"
+        },
+        {
+          "messages": [
+            {
+              "text": "The crew will use the final stop order for tomorrow. Keep this room clear for dispatch.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "route-maple"
+        }
+      ],
+      "users": [
+        {
+          "name": "dispatch",
+          "real_name": "Alex Field"
+        }
+      ]
+    },
+    "supabase": {
+      "base_time": "2026-12-15T10:00:00Z",
+      "sql": [
+        "CREATE UNLOGGED TABLE public.history AS\nWITH subjects AS (\n    SELECT subject_id, 'crm_outreach:220341:' || subject_id AS key,\n           132 + get_byte(decode(md5('crm_outreach:220341:' || subject_id),'hex'),0) % 57 AS n,\n           (ARRAY['North','Central','Coastal','West','Metro','South','East','Highlands'])[1+subject_id%8] AS region\n    FROM generate_series(1,10000) AS s(subject_id)\n    OFFSET 0\n), batches AS (\n    SELECT subject_id, region, n, i, decode(md5(key || ':' || i),'hex') AS h\n    FROM subjects CROSS JOIN LATERAL generate_series(0,n-1) AS b(i)\n    OFFSET 0\n), activity AS (\n    SELECT subject_id, region, h, (subject_id * 1000 + 2*i)::bigint AS id,\n           (1079 * (256*i + get_byte(h,0))) / (256*n) AS day,\n           1 + (256*get_byte(h,1) + get_byte(h,2)) % 120 AS qty,\n           1 + get_byte(h,4)%21 AS lag_days\n    FROM batches\n    OFFSET 0\n), streams (s, workstream, source, measure, reason) AS (\n    VALUES (0, 'Inbound', 'the regional qualification queue', 'qualified enquiries', 'The events team matched the enquiries to existing opportunities under a different trading name.'),\n(1, 'Demo desk', 'the solutions team''s attendance records', 'demo attendances', 'The shared webinar room reported reconnects as separate visitors in its attendance extract.'),\n(2, 'Partner desk', 'the channel registration register', 'partner referrals', 'Partner operations found a matching referral under the former reseller code after consolidation.'),\n(3, 'Expansion', 'the customer growth desk''s contact journal', 'expansion conversations', 'A regional transfer carried over the former team''s conversations as fresh activity.'),\n(4, 'Renewals', 'the commercial renewal calendar', 'renewal reviews', 'The account team confirmed these were tentative calendar slots that never took place.'),\n(5, 'Trial follow-up', 'the evaluation team''s conversion journal', 'trial responses', 'The trial system treated automated acknowledgements as replies from the evaluation team.')\n), postings AS (\n    SELECT subject_id, region, id, c, qty, lag_days, workstream, source, measure, reason,\n           DATE '2024-01-01' + day + c*lag_days AS occurred_on,\n           (ARRAY['Avery','Kim','Riley','Parker','Harper','Robin','Kai','Shay',\n                  'Reese','Sasha','Devon','Blair','Casey','Jules','Lee','Sage'])[1+get_byte(h,6+c)%16] ||\n           ' ' || (ARRAY['Lopez','Shah','Taylor','Bennett','Okafor','Ahmed','Chan','Park',\n                         'Patel','Nguyen','Baker','Rossi','Chen','Ibrahim','Sato','Diaz'])[1+get_byte(h,8+c)%16]\n              AS operator_name,\n           upper(left(workstream,3)) || '-' || id || '-' || upper(encode(substring(h,11,4),'hex')) AS reference,\n           (ARRAY['before opening','after the morning handover','at the midday close','before the evening changeover',\n                  'as the afternoon shift ended','during the late shift','at closing time','on the overnight shift'])\n                [1+get_byte(h,10+c)%8] AS shift,\n           (ARRAY['the front office','the planning team','the area coordinator','the reporting desk',\n                  'the field team','the local supervisor','the scheduling team','the operations desk'])\n                [1+get_byte(h,12)%8] AS reviewer,\n           (ARRAY[\n             'A second copy came from the local office with the same reference and was kept with the source file.',\n             'The supervisor attached the sign-off from the earlier shift when the weekly handover folder was closed.',\n             'The export arrived after the regional cutoff, so the local desk added the item to the next summary.',\n             'The reporting desk kept the original posting date when it moved the record to the current ledger.',\n             'The desk confirmed the reference with the submitting team after a discrepancy in the location code.',\n             'The coordinator matched the figure to the signed sheet before closing the open item in the shared queue.',\n             'The source team kept the detailed breakdown in its monthly folder and sent the totals to the area lead.',\n             'The first copy lacked a signature. The area lead supplied the signed copy before the reporting deadline.'\n           ])[1+get_byte(h,13)%8] AS handoff\n    FROM activity JOIN streams ON s=get_byte(h,5)%6\n    CROSS JOIN LATERAL generate_series(0,\n        CASE WHEN get_byte(h,3)<35 AND day+lag_days<1079 THEN 1 ELSE 0 END\n    ) AS corrections(c)\n    OFFSET 0\n)\nSELECT subject_id, occurred_on,\n       CASE WHEN c=0 THEN 'activity' ELSE 'reversal' END AS kind,\n       CASE WHEN c=0 THEN qty ELSE -qty END AS units,\n       id+c AS event_id, CASE WHEN c=1 THEN id END AS reverses_event_id,\n       workstream, region, operator_name, reference,\n       region || ' / ' || workstream || ' shift notes, ' || to_char(occurred_on,'YYYY-MM-DD') || '. ' ||\n       operator_name || ' reconciled ' || reference || ' ' || shift || ' against ' || source || '. ' ||\n       CASE WHEN c=0 THEN\n          'Entry for ' || subject_id || ' under ' || measure || ' with a batch total of ' || qty ||\n          '. The total reflects the entries accepted by the receiving team for this location. ' ||\n          'Items awaiting confirmation stayed on the local register until the next review. ' || handoff\n       ELSE\n          'The batch under ' || measure || ' with a total of ' || qty || ' recorded on ' ||\n          to_char(occurred_on-lag_days,'YYYY-MM-DD') || ' was reversed for ' || subject_id || '. ' ||\n          reason || ' The correction was booked in the current period. The original posting remains on file.'\n       END || ' A copy of the reconciliation went to ' || reviewer ||\n       ' with the daily close report. The area office filed the supporting records under ' ||\n       reference || ' in the ' || region || ' operations archive.' AS narrative\nFROM postings;",
+        "CREATE INDEX history_subject_date ON public.history(subject_id, occurred_on) INCLUDE (units, kind);",
+        "ANALYZE public.history;",
+        "CREATE TABLE public.register (subject_id int, organization text, branch text, owner text, category text, opened date, amount int, state text, decision text, PRIMARY KEY (subject_id));",
+        "INSERT INTO public.register\nSELECT x.*, NULL FROM jsonb_to_recordset('[{\"amount\":10,\"branch\":\"Quay\",\"category\":\"client meeting\",\"opened\":\"2026-12-01\",\"organization\":\"Faraday Foods\",\"owner\":\"Ruth Ko\",\"state\":\"pending\",\"subject_id\":591},{\"amount\":15,\"branch\":\"Market\",\"category\":\"client meeting\",\"opened\":\"2026-12-12\",\"organization\":\"Quincy Stores\",\"owner\":\"Neil Gray\",\"state\":\"pending\",\"subject_id\":5174},{\"amount\":10,\"branch\":\"Civic\",\"category\":\"client meeting\",\"opened\":\"2026-12-04\",\"organization\":\"Faraday Foodservice\",\"owner\":\"Ruth Ko\",\"state\":\"pending\",\"subject_id\":7987},{\"amount\":20,\"branch\":\"Station\",\"category\":\"client meeting\",\"opened\":\"2026-12-05\",\"organization\":\"Quincy Stores\",\"owner\":\"Neil Grey\",\"state\":\"pending\",\"subject_id\":2384},{\"amount\":15,\"branch\":\"Market\",\"category\":\"client meeting\",\"opened\":\"2026-12-12\",\"organization\":\"Quincy Stores\",\"owner\":\"Neil Grey\",\"state\":\"pending\",\"subject_id\":4361},{\"amount\":25,\"branch\":\"Civic West\",\"category\":\"client meeting\",\"opened\":\"2026-12-13\",\"organization\":\"Faraday Foodservice\",\"owner\":\"Ruth Ko\",\"state\":\"pending\",\"subject_id\":1146},{\"amount\":20,\"branch\":\"Quay\",\"category\":\"client meeting estimate\",\"opened\":\"2026-12-04\",\"organization\":\"Faraday Foodservice\",\"owner\":\"Neil Grey\",\"state\":\"pending\",\"subject_id\":2867},{\"amount\":15,\"branch\":\"Market East\",\"category\":\"client meeting estimate\",\"opened\":\"2026-12-06\",\"organization\":\"Faraday Foods\",\"owner\":\"Ruth Ko\",\"state\":\"pending\",\"subject_id\":8063},{\"amount\":25,\"branch\":\"Civic\",\"category\":\"client meeting\",\"opened\":\"2026-12-02\",\"organization\":\"Quincy Stores\",\"owner\":\"Neil Gray\",\"state\":\"cancelled\",\"subject_id\":2217},{\"amount\":10,\"branch\":\"Station\",\"category\":\"client meeting\",\"opened\":\"2026-12-07\",\"organization\":\"Faraday Foodservice\",\"owner\":\"Neil Grey\",\"state\":\"cancelled\",\"subject_id\":4922},{\"amount\":20,\"branch\":\"Civic\",\"category\":\"client meeting\",\"opened\":\"2026-12-12\",\"organization\":\"Faraday Foodservice\",\"owner\":\"Neil Grey\",\"state\":\"pending\",\"subject_id\":1718},{\"amount\":30,\"branch\":\"Market East\",\"category\":\"client meeting estimate\",\"opened\":\"2026-12-11\",\"organization\":\"Quincy Stores\",\"owner\":\"Neil Gray\",\"state\":\"pending\",\"subject_id\":4448},{\"amount\":20,\"branch\":\"Civic West\",\"category\":\"client meeting\",\"opened\":\"2026-12-04\",\"organization\":\"Faraday Foods\",\"owner\":\"Ruth Koh\",\"state\":\"pending\",\"subject_id\":8059},{\"amount\":30,\"branch\":\"Landing\",\"category\":\"client meeting\",\"opened\":\"2026-12-12\",\"organization\":\"Faraday Foods\",\"owner\":\"Ruth Koh\",\"state\":\"pending\",\"subject_id\":3387},{\"amount\":15,\"branch\":\"Landing\",\"category\":\"client meeting estimate\",\"opened\":\"2026-12-11\",\"organization\":\"Quincy Stores South\",\"owner\":\"Ruth Koh\",\"state\":\"pending\",\"subject_id\":3080},{\"amount\":10,\"branch\":\"Market East\",\"category\":\"client meeting estimate\",\"opened\":\"2026-12-02\",\"organization\":\"Quincy Stores South\",\"owner\":\"Ruth Koh\",\"state\":\"pending\",\"subject_id\":2787},{\"amount\":20,\"branch\":\"Market East\",\"category\":\"client meeting\",\"opened\":\"2026-12-09\",\"organization\":\"Quincy Stores South\",\"owner\":\"Neil Gray\",\"state\":\"pending\",\"subject_id\":1069},{\"amount\":10,\"branch\":\"Civic\",\"category\":\"client meeting\",\"opened\":\"2026-12-05\",\"organization\":\"Faraday Foodservice\",\"owner\":\"Neil Grey\",\"state\":\"cancelled\",\"subject_id\":6928},{\"amount\":15,\"branch\":\"Landing\",\"category\":\"client meeting\",\"opened\":\"2026-12-13\",\"organization\":\"Faraday Foodservice\",\"owner\":\"Neil Grey\",\"state\":\"cancelled\",\"subject_id\":9982},{\"amount\":25,\"branch\":\"Quay\",\"category\":\"client meeting\",\"opened\":\"2026-12-13\",\"organization\":\"Faraday Foods\",\"owner\":\"Ruth Ko\",\"state\":\"pending\",\"subject_id\":4096},{\"amount\":20,\"branch\":\"Civic West\",\"category\":\"client meeting\",\"opened\":\"2026-12-04\",\"organization\":\"Faraday Foodservice\",\"owner\":\"Neil Grey\",\"state\":\"pending\",\"subject_id\":4166},{\"amount\":25,\"branch\":\"Station\",\"category\":\"client meeting\",\"opened\":\"2026-12-08\",\"organization\":\"Quincy Stores South\",\"owner\":\"Ruth Koh\",\"state\":\"cancelled\",\"subject_id\":1605},{\"amount\":10,\"branch\":\"Civic\",\"category\":\"client meeting\",\"opened\":\"2026-12-10\",\"organization\":\"Quincy Stores South\",\"owner\":\"Neil Gray\",\"state\":\"pending\",\"subject_id\":2263},{\"amount\":10,\"branch\":\"Landing\",\"category\":\"client meeting\",\"opened\":\"2026-12-09\",\"organization\":\"Faraday Foodservice\",\"owner\":\"Ruth Ko\",\"state\":\"pending\",\"subject_id\":6979},{\"amount\":15,\"branch\":\"Civic West\",\"category\":\"client meeting\",\"opened\":\"2026-12-14\",\"organization\":\"Quincy Stores South\",\"owner\":\"Ruth Koh\",\"state\":\"pending\",\"subject_id\":5968},{\"amount\":25,\"branch\":\"Quay\",\"category\":\"client meeting\",\"opened\":\"2026-12-10\",\"organization\":\"Faraday Foods\",\"owner\":\"Ruth Koh\",\"state\":\"pending\",\"subject_id\":3375},{\"amount\":30,\"branch\":\"Quay\",\"category\":\"client meeting\",\"opened\":\"2026-12-01\",\"organization\":\"Quincy Stores\",\"owner\":\"Neil Gray\",\"state\":\"pending\",\"subject_id\":3826},{\"amount\":15,\"branch\":\"Quay\",\"category\":\"client meeting estimate\",\"opened\":\"2026-12-13\",\"organization\":\"Quincy Stores South\",\"owner\":\"Ruth Koh\",\"state\":\"pending\",\"subject_id\":6976},{\"amount\":25,\"branch\":\"Market East\",\"category\":\"client meeting\",\"opened\":\"2026-12-13\",\"organization\":\"Faraday Foods\",\"owner\":\"Ruth Ko\",\"state\":\"pending\",\"subject_id\":5635},{\"amount\":10,\"branch\":\"Civic West\",\"category\":\"client meeting estimate\",\"opened\":\"2026-12-11\",\"organization\":\"Faraday Foodservice\",\"owner\":\"Neil Grey\",\"state\":\"pending\",\"subject_id\":2279},{\"amount\":15,\"branch\":\"Market\",\"category\":\"client meeting\",\"opened\":\"2026-12-08\",\"organization\":\"Faraday Foods\",\"owner\":\"Ruth Koh\",\"state\":\"pending\",\"subject_id\":3213},{\"amount\":20,\"branch\":\"Landing\",\"category\":\"client meeting\",\"opened\":\"2026-12-10\",\"organization\":\"Faraday Foodservice\",\"owner\":\"Neil Grey\",\"state\":\"pending\",\"subject_id\":7098},{\"amount\":10,\"branch\":\"Quay\",\"category\":\"client meeting\",\"opened\":\"2026-12-10\",\"organization\":\"Faraday Foodservice\",\"owner\":\"Ruth Ko\",\"state\":\"pending\",\"subject_id\":6190},{\"amount\":10,\"branch\":\"Landing\",\"category\":\"client meeting\",\"opened\":\"2026-12-02\",\"organization\":\"Quincy Stores South\",\"owner\":\"Neil Gray\",\"state\":\"pending\",\"subject_id\":5338},{\"amount\":25,\"branch\":\"Landing\",\"category\":\"client meeting\",\"opened\":\"2026-12-02\",\"organization\":\"Quincy Stores South\",\"owner\":\"Ruth Koh\",\"state\":\"pending\",\"subject_id\":3841},{\"amount\":10,\"branch\":\"Market\",\"category\":\"client meeting\",\"opened\":\"2026-12-11\",\"organization\":\"Quincy Stores South\",\"owner\":\"Ruth Koh\",\"state\":\"pending\",\"subject_id\":9967},{\"amount\":30,\"branch\":\"Station\",\"category\":\"client meeting\",\"opened\":\"2026-12-01\",\"organization\":\"Quincy Stores\",\"owner\":\"Neil Gray\",\"state\":\"pending\",\"subject_id\":7003},{\"amount\":30,\"branch\":\"Quay\",\"category\":\"client meeting\",\"opened\":\"2026-12-12\",\"organization\":\"Faraday Foodservice\",\"owner\":\"Neil Grey\",\"state\":\"pending\",\"subject_id\":2873},{\"amount\":30,\"branch\":\"Station\",\"category\":\"client meeting\",\"opened\":\"2026-12-13\",\"organization\":\"Quincy Stores\",\"owner\":\"Neil Gray\",\"state\":\"pending\",\"subject_id\":388},{\"amount\":10,\"branch\":\"Station\",\"category\":\"client meeting\",\"opened\":\"2026-12-12\",\"organization\":\"Quincy Stores South\",\"owner\":\"Ruth Koh\",\"state\":\"pending\",\"subject_id\":2243},{\"amount\":25,\"branch\":\"Civic West\",\"category\":\"client meeting\",\"opened\":\"2026-12-11\",\"organization\":\"Faraday Foods\",\"owner\":\"Ruth Ko\",\"state\":\"pending\",\"subject_id\":5012},{\"amount\":30,\"branch\":\"Market East\",\"category\":\"client meeting\",\"opened\":\"2026-12-09\",\"organization\":\"Quincy Stores South\",\"owner\":\"Ruth Koh\",\"state\":\"pending\",\"subject_id\":8409},{\"amount\":30,\"branch\":\"Station\",\"category\":\"client meeting\",\"opened\":\"2026-12-06\",\"organization\":\"Faraday Foodservice\",\"owner\":\"Ruth Ko\",\"state\":\"pending\",\"subject_id\":1999},{\"amount\":30,\"branch\":\"Civic\",\"category\":\"client meeting\",\"opened\":\"2026-12-07\",\"organization\":\"Quincy Stores South\",\"owner\":\"Ruth Koh\",\"state\":\"pending\",\"subject_id\":4186},{\"amount\":10,\"branch\":\"Landing\",\"category\":\"client meeting estimate\",\"opened\":\"2026-12-08\",\"organization\":\"Quincy Stores\",\"owner\":\"Neil Gray\",\"state\":\"pending\",\"subject_id\":2380},{\"amount\":25,\"branch\":\"Civic\",\"category\":\"client meeting\",\"opened\":\"2026-12-09\",\"organization\":\"Faraday Foods\",\"owner\":\"Ruth Koh\",\"state\":\"pending\",\"subject_id\":3798},{\"amount\":30,\"branch\":\"Civic West\",\"category\":\"client meeting\",\"opened\":\"2026-12-14\",\"organization\":\"Faraday Foods\",\"owner\":\"Ruth Ko\",\"state\":\"pending\",\"subject_id\":2628},{\"amount\":20,\"branch\":\"Civic\",\"category\":\"client meeting\",\"opened\":\"2026-12-03\",\"organization\":\"Quincy Stores\",\"owner\":\"Neil Grey\",\"state\":\"pending\",\"subject_id\":6413},{\"amount\":30,\"branch\":\"Landing\",\"category\":\"client meeting\",\"opened\":\"2026-12-06\",\"organization\":\"Quincy Stores\",\"owner\":\"Neil Gray\",\"state\":\"pending\",\"subject_id\":7608},{\"amount\":25,\"branch\":\"Market\",\"category\":\"client meeting\",\"opened\":\"2026-12-09\",\"organization\":\"Faraday Foodservice\",\"owner\":\"Neil Grey\",\"state\":\"pending\",\"subject_id\":8453},{\"amount\":25,\"branch\":\"Market\",\"category\":\"client meeting estimate\",\"opened\":\"2026-12-07\",\"organization\":\"Faraday Foodservice\",\"owner\":\"Neil Grey\",\"state\":\"pending\",\"subject_id\":5462},{\"amount\":20,\"branch\":\"Landing\",\"category\":\"client meeting\",\"opened\":\"2026-12-04\",\"organization\":\"Faraday Foods\",\"owner\":\"Ruth Ko\",\"state\":\"pending\",\"subject_id\":5100},{\"amount\":20,\"branch\":\"Market East\",\"category\":\"client meeting\",\"opened\":\"2026-12-02\",\"organization\":\"Faraday Foods\",\"owner\":\"Ruth Koh\",\"state\":\"pending\",\"subject_id\":2340},{\"amount\":15,\"branch\":\"Market East\",\"category\":\"client meeting\",\"opened\":\"2026-12-11\",\"organization\":\"Faraday Foodservice\",\"owner\":\"Ruth Ko\",\"state\":\"pending\",\"subject_id\":6006},{\"amount\":10,\"branch\":\"Quay\",\"category\":\"client meeting\",\"opened\":\"2026-12-06\",\"organization\":\"Quincy Stores South\",\"owner\":\"Neil Gray\",\"state\":\"pending\",\"subject_id\":9788},{\"amount\":10,\"branch\":\"Station\",\"category\":\"client meeting\",\"opened\":\"2026-12-08\",\"organization\":\"Faraday Foods\",\"owner\":\"Ruth Ko\",\"state\":\"pending\",\"subject_id\":3338},{\"amount\":15,\"branch\":\"Market East\",\"category\":\"client meeting\",\"opened\":\"2026-12-04\",\"organization\":\"Quincy Stores\",\"owner\":\"Neil Grey\",\"state\":\"pending\",\"subject_id\":4593},{\"amount\":20,\"branch\":\"Market East\",\"category\":\"client meeting\",\"opened\":\"2026-12-05\",\"organization\":\"Quincy Stores\",\"owner\":\"Neil Gray\",\"state\":\"pending\",\"subject_id\":921},{\"amount\":15,\"branch\":\"Station\",\"category\":\"client meeting\",\"opened\":\"2026-12-12\",\"organization\":\"Faraday Foods\",\"owner\":\"Ruth Koh\",\"state\":\"pending\",\"subject_id\":3510},{\"amount\":30,\"branch\":\"Market East\",\"category\":\"client meeting\",\"opened\":\"2026-12-08\",\"organization\":\"Faraday Foodservice\",\"owner\":\"Neil Grey\",\"state\":\"pending\",\"subject_id\":480},{\"amount\":25,\"branch\":\"Quay\",\"category\":\"client meeting\",\"opened\":\"2026-12-08\",\"organization\":\"Quincy Stores\",\"owner\":\"Neil Grey\",\"state\":\"pending\",\"subject_id\":5548},{\"amount\":15,\"branch\":\"Civic\",\"category\":\"client meeting\",\"opened\":\"2026-12-12\",\"organization\":\"Quincy Stores\",\"owner\":\"Neil Gray\",\"state\":\"pending\",\"subject_id\":9637},{\"amount\":10,\"branch\":\"Civic West\",\"category\":\"client meeting estimate\",\"opened\":\"2026-12-07\",\"organization\":\"Quincy Stores\",\"owner\":\"Neil Gray\",\"state\":\"pending\",\"subject_id\":4787},{\"amount\":20,\"branch\":\"Civic West\",\"category\":\"client meeting\",\"opened\":\"2026-12-06\",\"organization\":\"Quincy Stores\",\"owner\":\"Neil Gray\",\"state\":\"pending\",\"subject_id\":3515},{\"amount\":10,\"branch\":\"Market\",\"category\":\"client meeting\",\"opened\":\"2026-12-04\",\"organization\":\"Faraday Foodservice\",\"owner\":\"Ruth Ko\",\"state\":\"pending\",\"subject_id\":5399},{\"amount\":20,\"branch\":\"Landing\",\"category\":\"client meeting\",\"opened\":\"2026-12-09\",\"organization\":\"Quincy Stores\",\"owner\":\"Neil Grey\",\"state\":\"pending\",\"subject_id\":7084},{\"amount\":15,\"branch\":\"Market\",\"category\":\"client meeting\",\"opened\":\"2026-12-10\",\"organization\":\"Quincy Stores\",\"owner\":\"Neil Gray\",\"state\":\"cancelled\",\"subject_id\":3952},{\"amount\":30,\"branch\":\"Market\",\"category\":\"client meeting\",\"opened\":\"2026-12-12\",\"organization\":\"Quincy Stores South\",\"owner\":\"Neil Gray\",\"state\":\"pending\",\"subject_id\":2899},{\"amount\":30,\"branch\":\"Market East\",\"category\":\"client meeting estimate\",\"opened\":\"2026-12-04\",\"organization\":\"Faraday Foodservice\",\"owner\":\"Neil Grey\",\"state\":\"pending\",\"subject_id\":1113},{\"amount\":20,\"branch\":\"Civic West\",\"category\":\"client meeting\",\"opened\":\"2026-12-03\",\"organization\":\"Quincy Stores South\",\"owner\":\"Neil Gray\",\"state\":\"pending\",\"subject_id\":6577},{\"amount\":15,\"branch\":\"Civic\",\"category\":\"client meeting\",\"opened\":\"2026-12-14\",\"organization\":\"Faraday Foods\",\"owner\":\"Ruth Ko\",\"state\":\"pending\",\"subject_id\":2557},{\"amount\":15,\"branch\":\"Landing\",\"category\":\"client meeting\",\"opened\":\"2026-12-08\",\"organization\":\"Faraday Foods\",\"owner\":\"Ruth Ko\",\"state\":\"cancelled\",\"subject_id\":1606},{\"amount\":20,\"branch\":\"Civic\",\"category\":\"client meeting\",\"opened\":\"2026-12-10\",\"organization\":\"Faraday Foods\",\"owner\":\"Ruth Ko\",\"state\":\"pending\",\"subject_id\":1706},{\"amount\":15,\"branch\":\"Station\",\"category\":\"client meeting\",\"opened\":\"2026-12-13\",\"organization\":\"Quincy Stores South\",\"owner\":\"Neil Gray\",\"state\":\"pending\",\"subject_id\":5899},{\"amount\":20,\"branch\":\"Station\",\"category\":\"client meeting\",\"opened\":\"2026-12-13\",\"organization\":\"Faraday Foods\",\"owner\":\"Ruth Ko\",\"state\":\"cancelled\",\"subject_id\":2130},{\"amount\":10,\"branch\":\"Civic West\",\"category\":\"client meeting\",\"opened\":\"2026-12-09\",\"organization\":\"Quincy Stores\",\"owner\":\"Neil Grey\",\"state\":\"pending\",\"subject_id\":889},{\"amount\":20,\"branch\":\"Station\",\"category\":\"client meeting\",\"opened\":\"2026-12-04\",\"organization\":\"Faraday Foodservice\",\"owner\":\"Neil Grey\",\"state\":\"pending\",\"subject_id\":7064},{\"amount\":30,\"branch\":\"Quay\",\"category\":\"client meeting\",\"opened\":\"2026-12-12\",\"organization\":\"Quincy Stores South\",\"owner\":\"Ruth Koh\",\"state\":\"pending\",\"subject_id\":9094},{\"amount\":15,\"branch\":\"Civic\",\"category\":\"client meeting\",\"opened\":\"2026-12-01\",\"organization\":\"Quincy Stores South\",\"owner\":\"Ruth Koh\",\"state\":\"pending\",\"subject_id\":7650},{\"amount\":10,\"branch\":\"Market\",\"category\":\"client meeting\",\"opened\":\"2026-12-01\",\"organization\":\"Quincy Stores South\",\"owner\":\"Ruth Koh\",\"state\":\"pending\",\"subject_id\":3116},{\"amount\":25,\"branch\":\"Market\",\"category\":\"client meeting\",\"opened\":\"2026-12-07\",\"organization\":\"Faraday Foods\",\"owner\":\"Ruth Ko\",\"state\":\"pending\",\"subject_id\":9687},{\"amount\":30,\"branch\":\"Civic West\",\"category\":\"client meeting\",\"opened\":\"2026-12-09\",\"organization\":\"Quincy Stores South\",\"owner\":\"Ruth Koh\",\"state\":\"pending\",\"subject_id\":9338},{\"amount\":20,\"branch\":\"Quay\",\"category\":\"client meeting\",\"opened\":\"2026-12-06\",\"organization\":\"Quincy Stores\",\"owner\":\"Neil Gray\",\"state\":\"pending\",\"subject_id\":6393},{\"amount\":30,\"branch\":\"Market\",\"category\":\"client meeting\",\"opened\":\"2026-12-11\",\"organization\":\"Faraday Foods\",\"owner\":\"Ruth Ko\",\"state\":\"cancelled\",\"subject_id\":8778}]'::jsonb) AS x(subject_id int, organization text, branch text, owner text, category text, opened date, amount int, state text);",
+        "INSERT INTO public.register\nSELECT h.subject_id,\n       (ARRAY['Lake','Elm','Alder','Pine','Juniper','Ash','Aspen','Oak','Spruce','Laurel','Bay','Silver','Red','Maple','Birch'])[1+h.subject_id%15] || ' ' ||\n       (ARRAY['Orchard','Grove','Point','Fern','Harbor','Hill','Ridge','Bridge','Falls','Creek','Mills','Park','Springs'])[1+(h.subject_id/15)%13],\n       (ARRAY['Civic','Civic West','Landing','Market','Market East','Quay','Station'])[1+(h.subject_id/5)%7], (ARRAY['Neil Gray','Neil Grey','Ruth Ko','Ruth Koh'])[1+(h.subject_id/11)%4],\n       (ARRAY['client meeting','client meeting estimate'])[1+(h.subject_id/17)%2], h.last_seen, h.volume,\n       (ARRAY['cancelled','pending'])[1+(h.subject_id/7)%2], NULL\nFROM (\n    SELECT subject_id, max(occurred_on) AS last_seen, sum(units)::int AS volume\n    FROM public.history GROUP BY subject_id\n) h WHERE NOT EXISTS (SELECT 1 FROM public.register r WHERE r.subject_id=h.subject_id);",
+        "ANALYZE public.register;"
+      ]
+    }
+  },
+  "tags": [
+    "suite:argabench-v2",
+    "domain:crm_outreach",
+    "content-sha256:4bacc5e8b7cb6e575d59b2b7a53e134fd310cf78e007cbf0511a094e4ca8064b"
+  ],
+  "twins": [
+    "gmail",
+    "slack",
+    "supabase"
+  ]
+}
