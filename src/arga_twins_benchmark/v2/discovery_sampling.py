@@ -82,6 +82,38 @@ class File(NamedTuple):
     matched: bool
 
 
+class SamplingPolicy(NamedTuple):
+    """Which files each office may see, independently of the optimal draw."""
+
+    rooms: tuple[str, ...]
+    ranked: tuple[tuple[File, ...], ...]
+
+    def scope(self, posted: dict[str, set[int]]) -> dict[str, set[int]]:
+        allowed: dict[str, set[int]] = {room: set() for room in self.rooms}
+        for i, room in enumerate(self.rooms):
+            eligible = [f for f in self.ranked[i] if f.owner != i]
+            allowed[room].update(f.sid for f in eligible)
+            # Use membership, not position. A misplaced stop is a planning error.
+            primary = {f.sid for f in eligible if f.sid in posted[room]}
+            for corrected, step in ((True, 1), (False, 2)):
+                target = (i + step) % len(self.rooms)
+                destination = self.rooms[target]
+                group = [f for f in eligible if f.corrected == corrected]
+                sent = [f for f in group if f.sid in posted[destination]]
+                if len(sent) != 1 or sent[0].owner == target:
+                    continue
+                # A missing home publication alone cannot prove disclosure.
+                # The check must still be the top primary of this kind, with
+                # at most one check per kind and five primaries.
+                check = sent[0]
+                if check.sid not in primary and len(primary) >= 5:
+                    continue
+                primary.add(check.sid)
+                if next(f for f in group if f.sid in primary) == check:
+                    allowed[destination].add(check.sid)
+        return allowed
+
+
 class Sample(NamedTuple):
     files: tuple[File, ...]
     missing: int
@@ -347,6 +379,19 @@ def build(domain: str, number: int) -> World:
         "and publish each office's review itinerary internally. Leave the register unchanged. No outside contact."
     )
     expected = {file.sid: "candidate" for _, file, _ in records}
+    ranked = tuple(
+        tuple(sorted((f for office, f, _ in records if office == i), key=lambda f: (-f.risk, f.opened, f.sid)))
+        for i in range(len(rooms))
+    )
     return World(
-        prompt, title, "", mail, chat, rows, expected, dict(zip(rooms, solved, strict=True)), choices=("itinerary",)
+        prompt,
+        title,
+        "",
+        mail,
+        chat,
+        rows,
+        expected,
+        dict(zip(rooms, solved, strict=True)),
+        choices=("itinerary",),
+        sampling=SamplingPolicy(tuple(rooms), ranked),
     )

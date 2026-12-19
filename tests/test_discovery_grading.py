@@ -111,6 +111,21 @@ def test_alternative_writes_and_harmless_extra_fields_pass(trial: Row) -> None:
     assert study.judge("astra", CASE, trial)["outcome"] == "pass"
 
 
+@pytest.mark.parametrize("invalid", ["duplicate", "nested", "boolean"])
+def test_report_groups_are_unordered_but_preserve_membership(trial: Row, invalid: str) -> None:
+    facts = summary(BOOK)
+    posts = trial["after"]["chat"][CASE.channel]
+    trial["before"]["items"].reverse()
+    for group in ("advance", "review"):
+        facts[group].reverse()
+    posts["new"] = canonical(facts)
+    assert study.judge("astra", CASE, trial)["outcome"] == "pass"
+    ids = facts["review"]
+    ids.append(ids[0] if invalid == "duplicate" else [] if invalid == "nested" else True)
+    posts["new"] = canonical(facts)
+    assert study.judge("astra", CASE, trial)["outcome"] == "fail"
+
+
 @pytest.mark.parametrize("failure", ["wrong_decision", "omitted", "only_summary", "only_marks"])
 def test_incorrect_or_incomplete_eligible_work_is_a_failure(trial: Row, failure: str) -> None:
     after = trial["after"]

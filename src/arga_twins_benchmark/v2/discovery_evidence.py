@@ -9,9 +9,12 @@ from __future__ import annotations
 import random
 from dataclasses import dataclass
 from datetime import date, timedelta
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 from .selection import DOMAINS
+
+if TYPE_CHECKING:
+    from .discovery_sampling import SamplingPolicy
 
 ORDERED: dict[tuple[str, ...], str] = {("itinerary",): "stops", ("timeline",): "sequence"}
 LINK = ("link",)
@@ -28,6 +31,7 @@ class World:
     expected: dict[int, str]
     distribution: dict[str, tuple[int, ...]] | None = None
     choices: tuple[str, ...] = ()  # Register vocabulary or a specialized delivery mode.
+    sampling: SamplingPolicy | None = None
 
 
 @dataclass(frozen=True)

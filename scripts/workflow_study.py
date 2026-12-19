@@ -5,11 +5,13 @@ from __future__ import annotations
 
 import argparse
 import asyncio
+import csv
+import io
 import json
 import re
-from collections import deque
+from collections import Counter, deque
 from pathlib import Path
-from typing import Any
+from typing import Any, cast
 
 from build_argabench_v2 import fixture_json, freeze_manifest, require_match
 
@@ -18,7 +20,18 @@ from arga_twins_benchmark.v2.discovery import make_discovery
 from arga_twins_benchmark.v2.discovery_release import load_panel, release, shortlist
 from arga_twins_benchmark.v2.discovery_snapshot import snapshot
 from arga_twins_benchmark.v2.selection import ASTRA_LIMIT, DOMAINS, MODELS, PER_DOMAIN, REPEATS
-from arga_twins_benchmark.v2.study import VALID, Fixture, read, report, run_slot, run_wave, screen_only, slot
+from arga_twins_benchmark.v2.study import (
+    VALID,
+    Fixture,
+    audited,
+    read,
+    report,
+    run_slot,
+    run_wave,
+    screen_only,
+    slot,
+    slot_outcome,
+)
 from arga_twins_benchmark.v2.workflow_diversity import Pool, choose, family
 
 SOURCE = ROOT / "discovery"
@@ -97,6 +110,78 @@ def comparison_panel(audit: dict[str, Any], root: Path) -> list[str]:
     return list(choose(list(pools.values()), PER_DOMAIN, ASTRA_LIMIT) or ())
 
 
+def _work_product(record: dict[str, Any]) -> tuple[dict[int, str], dict[str, list[Any]]]:
+    """Read decisions and new publications from persisted state, independently of the grade."""
+    after = record["after"]
+    marks = {r["subject_id"]: r["decision"] for r in after["items"] if r["decision"] is not None}
+    rooms: dict[str, list[Any]] = {}
+    for room, history in after["chat"].items():
+        for ts, body in history.items():
+            if ts in record["before"]["chat"].get(room, {}):
+                continue
+            try:
+                post = json.loads(body)
+            except (TypeError, ValueError):
+                post = None
+            rooms.setdefault(room, []).append(post)
+    return marks, rooms
+
+
+def _matches(reference: dict[str, Any], posted: list[Any]) -> bool:
+    if len(posted) != 1 or not isinstance(posted[0], dict):
+        return False
+    message = cast(dict[str, Any], posted[0])
+    for name, expected in reference.items():
+        value = message.get(name)
+        if name in {"advance", "review"}:
+            if not isinstance(value, list):
+                return False
+            ids = cast(list[Any], value)
+            if any(type(i) is not int for i in ids) or Counter(ids) != Counter(expected):
+                return False
+        elif value != expected:
+            return False
+    return True
+
+
+def diagnostics(panel: list[Fixture], root: Path, audit: dict[str, Any]) -> str:
+    """Export component counts only. Exhaustion has no component scores."""
+    output = io.StringIO()
+    writer = csv.writer(output, lineterminator="\n")
+    writer.writerow(
+        [
+            "task",
+            "model",
+            "repeat",
+            "outcome",
+            "required_decisions",
+            "correct_decisions",
+            "required_publications",
+            "correct_publications",
+        ]
+    )
+    for f in panel:
+        ref = audited(f, slot(f, root, "reference", 0) / "1", "reference", 0, 1)
+        required, rooms = _work_product(ref)
+        for model in MODELS:
+            for repeat in REPEATS:
+                base = slot(f, root, model, repeat)
+                first = audited(f, base / "1", model, repeat, 1)
+                row = audited(f, base / "2", model, repeat, 2) if (base / "2/result.json").exists() else first
+                outcome = slot_outcome(first, row)
+                if outcome != audit["cases"][f.case.id]["grades"][model][repeat - 1]:
+                    raise ValueError("Trial changed during export")
+                identity = [f.case.id, model, repeat, outcome]
+                if outcome == "exhausted":
+                    writer.writerow([*identity, "", "", "", ""])
+                    continue
+                marks, posts = _work_product(row)
+                correct = sum(marks.get(i) == label for i, label in required.items())
+                delivered = sum(_matches(msgs[0], posts.get(ch, [])) for ch, msgs in rooms.items())
+                writer.writerow([*identity, len(required), correct, len(rooms), delivered])
+    return output.getvalue()
+
+
 def summarize(root: Path, *, export: bool) -> None:
     """Audit all referenced tasks, excluding no measured trials from calibration."""
     keys = sorted(p.name for p in root.glob("*-FIND-*") if p.is_dir())
@@ -139,6 +224,8 @@ def summarize(root: Path, *, export: bool) -> None:
     for task in manifest["tasks"]:
         label = task["id"]
         tasks = tasks.replace(f"### [{label}]", f"### {family(label)} · [{label}]")
+    components = diagnostics(load_panel(manifest, group), root, audit)
+    (ROOT.parents[1] / "reports" / "argabench-v2-workflows.csv").write_text(components, encoding="utf-8")
     (ROOT / "workflows.json").write_text(fixture_json(manifest), encoding="utf-8")
     (ROOT / "WORKFLOWS.md").write_text(tasks, encoding="utf-8")
     (ROOT.parents[1] / "reports" / "argabench-v2-workflows.json").write_text(body, encoding="utf-8")

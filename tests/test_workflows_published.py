@@ -1,5 +1,6 @@
 """Recheck the workflow release and calibration from public grades and checked-in Scenarios."""
 
+import csv
 import re
 from collections import Counter
 
@@ -59,3 +60,30 @@ def test_workflow_release_is_diverse_measured_and_reproducible() -> None:
     assert result["screening_statistics"] == published["screening_statistics"]
     assert result["statistics"]["astra"]["majority_passed"] <= 24
     assert all(r["valid"] == 40 and r["pass"] <= 24 for r in result["statistics"]["astra"]["repeats"])
+
+
+def test_audit_counts_align_with_the_frozen_trials() -> None:
+    reports = ROOT.parents[1] / "reports"
+    published = read(reports / "argabench-v2-workflows.json")
+    expected = {
+        (key, model, repeat): verdict
+        for key, case in published["cases"].items()
+        if case["status"] == "selected"
+        for model, grades in case["grades"].items()
+        for repeat, verdict in zip(REPEATS, grades, strict=True)
+    }
+    with (reports / "argabench-v2-workflows.csv").open(newline="", encoding="utf-8") as stream:
+        rows = list(csv.DictReader(stream))
+    assert len(rows) == len(expected) == 240
+    for row in rows:
+        verdict = expected.pop((row["task"], row["model"], int(row["repeat"])))
+        assert verdict == row["outcome"]
+        for component in ("decisions", "publications"):
+            required, correct = row["required_" + component], row["correct_" + component]
+            if verdict == "exhausted":
+                assert required == correct == ""
+            else:
+                assert 0 <= int(correct) <= int(required)
+                if verdict == "pass":
+                    assert correct == required
+    assert not expected

@@ -24,6 +24,8 @@ Each environment includes more than one GiB of synthetic operational history.
 
 Astra 6.3 passed 46/120 calibration trials and 14/40 tasks by majority. The three
 repeat pass counts were 0, 24 and 22. The pilot followed up first-repeat misses.
+The [verifier audit](reports/argabench-v2-workflows.md#verifier-audit) breaks down
+5,030 correct decisions out of 5,118 and 309 correct publications out of 417.
 Gemini 4 Neon produced 31 business decisions and exhausted both attempts in 89
 slots. Read the [calibration report](reports/argabench-v2-workflows.md) for
 selection effects and coverage, and the [runbook](docs/argabench-workflows.md)

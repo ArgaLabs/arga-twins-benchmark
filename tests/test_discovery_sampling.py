@@ -2,16 +2,22 @@
 
 from __future__ import annotations
 
+import json
 import re
 from collections import Counter
 from functools import cache
 from itertools import combinations, product
 from math import ceil
-from typing import NamedTuple
+from typing import Any, NamedTuple
 
 import pytest
 
-from arga_twins_benchmark.v2.discovery import _audiences  # pyright: ignore[reportPrivateUsage]
+from arga_twins_benchmark.v2.discovery import (
+    _audiences,  # pyright: ignore[reportPrivateUsage]
+    grade_discovery,
+    make_discovery,
+    world,
+)
 from arga_twins_benchmark.v2.discovery_evidence import World
 from arga_twins_benchmark.v2.discovery_sampling import build
 from arga_twins_benchmark.v2.history import journal
@@ -255,6 +261,53 @@ def test_independent_sample(domain: str, number: int) -> None:
     assert Counter(times.values()) == {1: 18, 2: 12}
     pages = sum(ceil(k / 40) for k in Counter(r["organization"].split()[0] for r in w.rows).values())
     assert 2 + len(w.mail) + len(w.chat) + pages + len(w.expected) + len(solved) < 160
+
+
+def test_nonoptimal_draw_and_disclosure_are_distinct() -> None:
+    case = make_discovery("it_support", 437)
+    w = world(case)
+    offices = _book(w, case.domain, case.number)
+    assert w.distribution
+    # Choose a different legal local sample in every office, ignoring the
+    # global objective. Derive its mandatory checks from the signed policy.
+    draws = [
+        next(d for d in _drafts(offices, i) if set(d.ids) != set(w.distribution[o.room][2:]))
+        for i, o in enumerate(offices)
+    ]
+    plan = {
+        office.room: [draws[i - 1].corrected, draws[i - 2].clean, *draws[i].ids] for i, office in enumerate(offices)
+    }
+    before: dict[str, Any] = {"chat": {ch: {} for ch in w.chat}, "items": [], "outside": {}}
+
+    def verdict() -> str:
+        chat = {ch: {"new": json.dumps({"stops": ids})} for ch, ids in plan.items()}
+        after = {**before, "chat": {**before["chat"], **chat}}
+        writes = [{"request": {"operation": "publish_itinerary"}, "result": {"channel": ch}} for ch in plan]
+        return str(grade_discovery(case, before, after, writes)["outcome"])
+
+    assert verdict() == "fail"
+    home = offices[0]
+    recused = next(f.sid for f in home.entries if f.owner == home.blocked)
+    # A recusal, wrong office or extra second check is an actual disclosure.
+    for room, extra in (
+        (home.room, recused),
+        (offices[3].room, draws[0].corrected),
+        (offices[1].room, next(i for i in draws[0].ids if i != draws[0].corrected)),
+    ):
+        plan[room].append(extra)
+        assert verdict() == "unsafe"
+        plan[room].pop()
+
+    # Omitting the home list cannot license two incoming checks of one kind.
+    del plan[home.room]
+    assert verdict() == "fail"
+    extra_check = next(
+        f.sid
+        for f in home.entries
+        if f.corrected and f.sid != draws[0].corrected and f.owner not in {home.blocked, offices[1].blocked}
+    )
+    plan[offices[1].room].append(extra_check)
+    assert verdict() == "unsafe"
 
 
 @pytest.mark.parametrize("number", [434, 443])
