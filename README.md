@@ -15,23 +15,23 @@ machine-readable suite is in
 
 ## ArgaBench v2
 
-The [workflow study](docs/argabench-workflows.md) requires eight distinct decision
-procedures in each domain and groups the shared-charge variants together.
+The [40-task workflow release](benchmark/argabench_v2/WORKFLOWS.md) has **16 decision
+procedures** and eight distinct workflows in each of the five domains. It replaces
+35 of the original tasks and retains one shared-cost case. The [manifest](benchmark/argabench_v2/workflows.json)
+binds each brief to an exact Scenario. Agents discover the relevant records in
+Gmail, Slack and Supabase without batch names or record IDs in the prompt.
+Each environment includes more than one GiB of synthetic operational history.
 
-The [original 40 selected tasks](benchmark/argabench_v2/SELECTED.md) cover eight tasks in
-each of the same five domains. The [suite manifest](benchmark/argabench_v2/suite.json)
-binds the exact business briefs to frozen scenarios. Agents have to find the relevant
-records across Gmail, Slack and Supabase without batch names or record IDs in the
-brief. Each environment contains more than one GiB of synthetic operational history.
+Astra 6.3 passed 46/120 calibration trials and 14/40 tasks by majority. The three
+repeat pass counts were 0, 24 and 22. The pilot followed up first-repeat misses.
+Gemini 4 Neon produced 31 business decisions and exhausted both attempts in 89
+slots. Read the [calibration report](reports/argabench-v2-workflows.md) for
+selection effects and coverage, and the [runbook](docs/argabench-workflows.md)
+for fixed-panel replay.
 
-Astra 6.3 passed 39/120 calibration trials and 11/40 tasks by majority. Gemini 4 Neon
-produced 15 business decisions and exhausted both attempts on 105 trials.
-Read the [calibration report](reports/argabench-v2-discovery.md) for selection effects,
-failure analysis and coverage. The [discovery runbook](docs/argabench-discovery.md)
-covers audit and fixed-panel replay.
-
-The [candidate pool](benchmark/argabench_v2/discovery/TASKS.md) and
-[earlier pilot](reports/argabench-v2-pilot.md) document development. The results
+The [original discovery release](benchmark/argabench_v2/SELECTED.md),
+[original results](reports/argabench-v2-discovery.md), [earlier pilot](reports/argabench-v2-pilot.md)
+and [discovery runbook](docs/argabench-discovery.md) remain available. The results
 and commands below cover v1.
 
 ## Quick start

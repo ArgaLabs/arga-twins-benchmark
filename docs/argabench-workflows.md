@@ -1,5 +1,7 @@
 # ArgaBench v2 workflow study
 
+[Workflow matrix](../benchmark/argabench_v2/WORKFLOWS.md) · [Frozen manifest](../benchmark/argabench_v2/workflows.json) · [Calibration report](../reports/argabench-v2-workflows.md)
+
 The [original discovery release](../benchmark/argabench_v2/SELECTED.md) contains
 40 different briefs. It uses the shared-charge algorithm in 26 of them. Four more
 correct earlier settlements and five settle layered insurance. This study counts
@@ -92,7 +94,8 @@ frozen additional scenarios and their manifest against the generator.
 
 `report` regrades attempted tasks, writes private evidence to `selection.json`
 and creates an allowlisted `screening.json`. The remaining quota counts distinct
-families. `export` requires a complete selection and checks the scenario hashes,
+families. When a feasible Astra panel is available, the report also writes
+`shortlist.json` and `SHORTLIST.md` to the study directory for comparison planning. `export` requires a complete selection and checks the scenario hashes,
 brief uniqueness, family quotas and absence of identifiers. Separate output files
 preserve the original release. Use a clean replay directory.
 
