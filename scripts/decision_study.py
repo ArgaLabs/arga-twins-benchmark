@@ -67,8 +67,8 @@ def results(summary: dict[str, Any], cases: Pool, keys: tuple[str, ...], *, join
     return {
         "protocol": "argabench-v2-decisions/1",
         "joint": joint,
-        "baseline": summarize(cases, baseline),
-        "panel": summarize(cases, keys),
+        "baseline": summarize(cases, baseline, historical=True),
+        "panel": summarize(cases, keys, historical=True),
         "statistics": statistics,
         "selected": list(keys),
         "cases": cases,
@@ -149,16 +149,57 @@ def extend_replay(root: Path, manifest: dict[str, Any], group: list[Fixture]) ->
     write_private_json(root / "panel.json", {"protocol": "argabench-v2-replay/1", "panel_sha256": digest(manifest)})
 
 
+def confirmation(root: Path, calibration: Path) -> None:
+    """Recheck independent Astra results against the frozen manifest before publication."""
+    manifest = read(ROOT / PANEL)
+    expected = {"protocol": "argabench-v2-replay/1", "panel_sha256": digest(manifest)}
+    if read(root / "panel.json") != expected or read(calibration / PANEL) != manifest:
+        raise ValueError("Confirmation and calibration must use the same frozen panel")
+    keys = tuple(t["id"] for t in manifest["tasks"])
+    group = fixtures(list(keys))
+    validate_panel(manifest, group)
+    if {p.name for p in root.glob("*-FIND-*")} != set(keys):
+        raise ValueError("Unexpected or missing confirmation cases")
+
+    # Include both attempts of retried slots, including references, in the separation check.
+    def run_ids(path: Path) -> set[str]:
+        return {read(p)["run_id"] for p in path.glob("*-FIND-*/*-[0-3]/[12]/result.json")}
+
+    if run_ids(calibration) & run_ids(root):
+        raise ValueError("Calibration and confirmation share evidence")
+    summary = report(group, root)
+    cases = annotate(group, root, summary)
+    trials = [Trial(**item) for item in summary["trials"]]
+    statistics = panel_statistics(summary["candidates"], trials, ("astra",))
+    measured = read(root / "replay.json")
+    if measured["panel_sha256"] != expected["panel_sha256"] or measured["statistics"]["astra"] != statistics["astra"]:
+        raise ValueError("Confirmation statistics changed")
+    result = {
+        "protocol": "argabench-v2-confirmation/1",
+        "panel_sha256": expected["panel_sha256"],
+        "panel": summarize(cases, keys),
+        "statistics": statistics,
+        "cases": cases,
+    }
+    table = diagnostics(group, root, result, models=("astra",))
+    (RESULTS / f"{STEM}-confirmation.csv").write_text(table, encoding="utf-8")
+    (RESULTS / f"{STEM}-confirmation.json").write_text(fixture_json(result))
+    print("Confirmation", result["panel"])
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=["audit", "export", "retained", "replay"])
+    parser.add_argument("action", choices=["audit", "export", "retained", "replay", "confirmation"])
     parser.add_argument("--output", type=Path)
+    parser.add_argument("--calibration", type=Path, default=Path("runs/decisions"))
     parser.add_argument("--model", choices=["astra", "gemini", "both"], default="astra")
     parser.add_argument("--workers", type=int, default=3)
     args = parser.parse_args()
     if args.workers < 1:
         parser.error("Choose a positive worker count")
-    if args.action == "retained":
+    if args.action == "confirmation":
+        confirmation(args.output or Path("runs/decision-replay"), args.calibration)
+    elif args.action == "retained":
         if args.model != "astra":
             parser.error("The early confirmation cohort is Astra-only")
         root = args.output or Path("runs/decision-replay")

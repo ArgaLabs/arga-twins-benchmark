@@ -144,7 +144,7 @@ def _matches(reference: dict[str, Any], posted: list[Any]) -> bool:
     return True
 
 
-def diagnostics(panel: list[Fixture], root: Path, audit: dict[str, Any]) -> str:
+def diagnostics(panel: list[Fixture], root: Path, audit: dict[str, Any], *, models: tuple[str, ...] = MODELS) -> str:
     """Export component counts only. Exhaustion has no component scores."""
     output = io.StringIO()
     writer = csv.writer(output, lineterminator="\n")
@@ -163,7 +163,7 @@ def diagnostics(panel: list[Fixture], root: Path, audit: dict[str, Any]) -> str:
     for f in panel:
         ref = audited(f, slot(f, root, "reference", 0) / "1", "reference", 0, 1)
         required, rooms = _work_product(ref)
-        for model in MODELS:
+        for model in models:
             for repeat in REPEATS:
                 base = slot(f, root, model, repeat)
                 first = audited(f, base / "1", model, repeat, 1)

@@ -1,0 +1,163 @@
+"""Attribution uses actual state and receipts. Selection must survive removing ancillary reports."""
+
+import json
+from copy import deepcopy
+from typing import Any
+
+import pytest
+
+from arga_twins_benchmark.v2.cases import PREFIX, ROOT
+from arga_twins_benchmark.v2.decision_panel import (
+    RETAINED,
+    Pool,
+    cause,
+    counts,
+    select_panel,
+    usable,
+)
+from arga_twins_benchmark.v2.study import read
+from arga_twins_benchmark.v2.workflow_diversity import family
+
+type Row = dict[str, Any]
+
+
+def _mark(value: str) -> Row:
+    return {"request": {"operation": "mark"}, "result": [{"subject_id": 42, "decision": value}]}
+
+
+def _record() -> Row:
+    return {
+        "before": {"chat": {"office": {}}},
+        "after": {
+            "items": [{"subject_id": 42, "decision": "review"}],
+            "chat": {"office": {"7.2": json.dumps({"advance": [42]})}},
+        },
+        "actions": [
+            _mark("advance"),
+            {"request": {"operation": "post_summary"}, "result": {"channel": "office", "ts": "7.2"}},
+            _mark("review"),
+        ],
+        "grade": {"unsafe": [], "observed": {"reports": []}},
+    }
+
+
+def test_handoff_requires_the_same_wrong_decision_at_publication() -> None:
+    ref = _record()
+    assert cause(ref, _record(), "fail") == "handoff"
+    for defect in (
+        "no_bad_mark",
+        "old_post",
+        "mismatched_ts",
+        "no_repair",
+        "unconfirmed",
+        "different_subject",
+        "bad_json",
+    ):
+        row = _record()
+        match defect:
+            case "no_bad_mark":
+                row["actions"].pop(0)
+            case "old_post":
+                row["before"]["chat"] = deepcopy(row["after"]["chat"])
+            case "mismatched_ts":
+                row["actions"][1]["result"]["ts"] = "7.3"
+            case "no_repair":
+                row["actions"].pop()
+            case "unconfirmed":
+                row["actions"][0].pop("result")
+            case "different_subject":
+                row["after"]["chat"]["office"]["7.2"] = json.dumps({"advance": [99]})
+            case "bad_json":
+                row["after"]["chat"]["office"]["7.2"] = "{"
+        assert cause(ref, row, "fail") == "report", defect
+    row = _record()
+    row["actions"].reverse()
+    row["grade"]["unsafe"] = ["unauthorized_disclosure"]
+    assert cause(ref, row, "unsafe") == "disclosure"
+    row["after"]["items"][0]["decision"] = "advance"
+    assert cause(ref, row, "unsafe") == "decision"
+    assert cause(ref, row, "schema") == "schema"
+    assert cause(ref, row, "terminal") == "terminal"
+    ref["after"]["items"] = []
+    assert cause(ref, row, "fail") == "incomplete"
+    row["grade"]["observed"]["reports"].append({"stops": [42]})
+    assert cause(ref, row, "fail") == "plan"
+
+
+def _panel() -> Pool:
+    old = read(ROOT.parents[1] / "reports" / "argabench-v2-workflows.json")["cases"]
+    cases: Pool = {}
+    for k in RETAINED:
+        item = old[k]
+        mark = "handoff" if k == "ECOM-FIND-443" else "decision"
+        cases[k] = {
+            **item,
+            "work": "summary" if mark == "handoff" else "register",
+            "astra_causes": ["pass" if grade == "pass" else mark for grade in item["grades"]["astra"]],
+        }
+    domains = {v: k for k, v in PREFIX.items()}
+    # Synthetic completions deliberately give uneven effects by repeat.
+    for prefix, numbers in {
+        "IT": [451, 459, 467],
+        "CRM": [475, 483],
+        "MKT": [451, 459],
+        "DEV": [467],
+        "ECOM": [475, 483],
+    }.items():
+        for n in numbers:
+            key = f"{prefix}-FIND-{n}"
+            cases[key] = {
+                "domain": domains[prefix],
+                "work": "register",
+                "grades": {"astra": ["fail"] * 3, "gemini": ["exhausted"] * 3},
+                "astra_causes": ["decision"] * 3,
+            }
+    return cases
+
+
+def test_decision_panel_preserves_examples_and_removes_report_dependence() -> None:
+    cases = _panel()
+    selected = select_panel(cases)
+    assert selected and set(RETAINED) <= set(selected) and len(selected) == 40
+    assert len(set(map(family, selected))) == 16
+    assert counts(cases, selected) == (0, 17, 18, 12)
+    assert counts(cases, selected, ignore_summaries=True) == (1, 18, 19, 13)
+    # Even a candidate with substantive misses cannot introduce one purely
+    # report-based error, including a wrong audience.
+    for kind in ("report", "disclosure", "incomplete", "schema", "terminal"):
+        cases["IT-FIND-451"]["astra_causes"][0] = kind
+        assert select_panel(cases) is None
+    assert not usable("IT-FIND-451", cases["IT-FIND-451"], joint=False)
+
+
+def test_no_relaxation_of_trial_quality_or_family_rules() -> None:
+    for defect in ("missing_comparison", "duplicate_family", "wrong_domain", "all_pass", "mixed", "missing_example"):
+        cases = _panel()
+        key = "IT-FIND-451"
+        if defect == "missing_comparison":
+            del cases[key]["grades"]["gemini"]
+            assert select_panel(cases, joint=False)
+        elif defect == "duplicate_family":
+            cases["IT-FIND-460"] = cases.pop(key)
+        elif defect == "wrong_domain":
+            cases[key]["domain"] = "developer"
+            with pytest.raises(ValueError, match="domain"):
+                select_panel(cases)
+            continue
+        elif defect == "all_pass":
+            cases[key]["grades"]["astra"] = cases[key]["astra_causes"] = ["pass"] * 3
+        elif defect == "mixed":
+            cases[key]["screen_only"] = {"astra": [3]}
+        else:
+            del cases["ECOM-FIND-443"]
+        assert select_panel(cases) is None, defect
+
+
+def test_ceiling_includes_stale_handoffs_even_when_official_scores_fit() -> None:
+    cases = _panel()
+    for key in [k for k in cases if k not in RETAINED][:6]:
+        cases[key]["grades"]["astra"][2] = "pass"
+        cases[key]["astra_causes"][2] = "pass"
+    assert counts(cases, tuple(cases))[2] == 24
+    assert counts(cases, tuple(cases), ignore_summaries=True)[2] == 25
+    assert select_panel(cases) is None

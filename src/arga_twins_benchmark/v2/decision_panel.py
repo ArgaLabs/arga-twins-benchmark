@@ -214,15 +214,17 @@ def select_panel(cases: Pool, *, joint: bool = True) -> tuple[str, ...] | None:
     return None
 
 
-def summarize(cases: Pool, keys: tuple[str, ...]) -> Row:
+def summarize(cases: Pool, keys: tuple[str, ...], *, historical: bool = False) -> Row:
     by_cause = Counter(c for k in keys for c in cases[k]["astra_causes"])
-    return {
+    result: Row = {
         "families": len({family(k) for k in keys}),
         "work": dict(Counter(cases[k]["work"] for k in keys)),
         "causes": dict(sorted(by_cause.items())),
         "passes": list(counts(cases, keys)),
         "passes_ignoring_summaries": list(counts(cases, keys, ignore_summaries=True)),
-        "passes_ignoring_summaries_and_reviewed_ties": list(
-            counts(cases, keys, ignore_summaries=True, ignore_id_ties=True)
-        ),
     }
+    if historical:
+        result["passes_ignoring_summaries_and_reviewed_ties"] = list(
+            counts(cases, keys, ignore_summaries=True, ignore_id_ties=True)
+        )
+    return result

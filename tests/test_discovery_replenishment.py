@@ -213,3 +213,30 @@ def test_replenishment_from_public_evidence(domain: str, number: int) -> None:
 def test_replenishment_range(number: int) -> None:
     with pytest.raises(ValueError, match="Replenishment cases"):
         build(DOMAINS[0], number)
+
+
+@pytest.mark.parametrize(
+    ("domain", "number", "changes", "label"),
+    [
+        ("developer", 400, {(12, 0): (12, 13), (13, 0): (14, 13)}, "tie"),
+        ("ecommerce", 397, {(12, 0): (14, 13), (13, 0): (None, 14)}, "improve"),
+    ],
+)
+def test_replay_branch_examples(
+    domain: str, number: int, changes: dict[OrderKey, tuple[int | None, int | None]], label: str
+) -> None:
+    world = build(domain, number)
+    accounts, terms, _ = _read(world, domain, number)
+    matches: list[str] = []
+    for account in accounts:
+        before = _simulate(account, terms, None, "")
+        for lot in account.shipments:
+            after = _simulate(account, terms, lot.sid, "")
+            delta = {k: (before.get(k), after.get(k)) for k in account.orders if before.get(k) != after.get(k)}
+            if delta == changes:
+                left, right = _scores(before), _scores(after)
+                assert left[1] == right[1]
+                assert left[0][0] == right[0][0] and left[0][2] == right[0][2]
+                assert right[0][1] - left[0][1] == int(label == "improve")
+                matches.append(world.expected[lot.sid])
+    assert matches and set(matches) == {label}

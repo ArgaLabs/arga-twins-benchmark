@@ -222,3 +222,15 @@ def test_disruption_trials_need_recursive_closures_and_disjoint_sites(domain: st
 def test_resilience_range(number: int) -> None:
     with pytest.raises(ValueError, match="Unknown resilience"):
         build(DOMAINS[0], number)
+
+
+def test_one_contingency_lost_and_another_restored() -> None:
+    w = build("ecommerce", 364)
+    terms = _intake(w, "ecommerce", 364)
+    before = _evaluate(terms, terms.corrected)
+    changed = ("Delta", "green"), ("Beacon", "Highlands", 43)
+    after = _evaluate(terms, terms.corrected | {changed[0]: changed[1]})
+    assert before[0] == after[0]
+    assert [(i, terms.promises[j][:2]) for i, b in enumerate(before) for j in b - after[i]] == [(3, ("Delta", "Elm"))]
+    assert [(i, terms.promises[j][:2]) for i, a in enumerate(after) for j in a - before[i]] == [(6, ("Forge", "Grove"))]
+    assert {w.expected[i] for i, proposal in terms.proposals.items() if proposal == changed} == {"mixed"}
