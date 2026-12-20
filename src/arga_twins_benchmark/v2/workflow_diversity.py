@@ -98,6 +98,14 @@ def family(task: str) -> str:
             return "Audit sampling"
         if number <= 450:
             return "Component recalls"
+        if number <= 458:
+            return "Courier transfer disruptions"
+        if number <= 466:
+            return "Standby portfolios"
+        if number <= 474:
+            return "Transfer chronology"
+        if number <= 482:
+            return "Staffing under uncertain demand"
     raise ValueError(f"Unclassified discovery workflow {task!r}")
 
 

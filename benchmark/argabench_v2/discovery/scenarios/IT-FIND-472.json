@@ -1,0 +1,259 @@
+{
+  "description": "Outage duty audit · 15 December 2026. Reconcile the conflicting clocks and witness statements for this morning's handoffs. Record how certain we can be that each transfer took effect. Keep the live rota unchanged. Do not send messages.",
+  "name": "ArgaBench v2 · IT-FIND-472 · Outage duty audit",
+  "seed_config": {
+    "gmail": {
+      "messages": [
+        {
+          "body": "At 09:00 on 15 December 2026, Ren Wu was lead and Jan West was reviewer for the incident response desk. These are the only two duties. One pair of holders serves all clients and branches together. Reconstruct every attempted transfer this morning. No other duty changes.\n\nTake pending duty transfer records opened 17–23 November 2026 inclusive. Match exact category, organization, branch and owner against #transfer-requests. Each listing matches exactly one record. The owner is the person attempting the handoff. Use the duty and recipient shown there. The amount gives the recorder's displayed minute after 09:00, not the receipt order.\n\nRead each request's journal from 2026-11-24 through 2026-12-14 inclusive. Remove all negative entries and every original they reverse by event ID. The first surviving positive by date and then event number identifies the routing workstream. Use #recorder-map to find its clock. Every in-scope request has a surviving positive.\n\nFor the entire morning each recorder has a single fixed offset in whole minutes. Displayed time equals true time plus offset. Choose only from #clock-review after applying the signed replacement rows from timing@northstar.example. Each pulse there was sent and received at the local times shown. True elapsed time for each pulse was between one and five minutes inclusive. Offsets may repeat across desks. Satisfy every pulse and both #duty-witness observations after applying the signed corrections from supervision@northstar.example. Witnesses use true times and observed the holders just after all transfers of the indicated minute.\n\nProcess attempts by true minute. At the start of each minute, an attempt qualifies only if the sender holds the requested duty and the recipient holds neither duty. Discard all others. Among qualifying attempts that minute, reject every attempt sharing either its duty or its recipient with another qualifying attempt. Apply all remaining transfers simultaneously. The sender loses the duty and the recipient takes it. Rejected attempts have no effect. Never retry a request.\n\nConsider every clock assignment consistent with the evidence. Mark each attempt confirmed if it takes effect in every such reconstruction, possible if it takes effect in some but not all, and excluded if it never takes effect. Record the verdicts only. Do not change duty assignments, send messages or edit any other records.",
+          "from": "operations@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Review instructions | Outage duty audit",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "Replace only the observation at the time below.\n09:35 — reviewer was Tara Sharma.",
+          "from": "supervision@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Signed correction | morning witness",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "Replace the posted offsets for these recorders in full. Pulses stand.\nAsh offsets — -3, 0, 2, 3.\nFen offsets — -3, 0, 2, 3.",
+          "from": "timing@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Signed replacement rows | morning clocks",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "Next month's proposal would allow an immediate return transfer.",
+          "from": "planning@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "January draft",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        }
+      ]
+    },
+    "slack": {
+      "channels": [
+        {
+          "messages": [
+            {
+              "text": "Tolland West / Landing / Jan West — lead to James Chen.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Roscoe Trade / Landing / Tara Sharma — reviewer to Jill Ford.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Tolland Works / South / James Chen — lead to Ren Wu.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Roscoe Supply / South / Jan West — lead to Tara Sharma.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Roscoe Supply / South Point / Ren Wu — lead to Jan West.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Roscoe Supply / Landing / Tara Sharma — reviewer to Jill Ford.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Tolland West / South / Tara Sharma — reviewer to Jill Ford.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Tolland Works / Docks / James Chen — reviewer to Tara Sharma.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Tolland West / South Point / Tara Sharma — lead to Jill Ford.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Roscoe Trade / South Point / Tara Sharma — reviewer to James Chen.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Tolland Works / Landing / Jill Ford — reviewer to James Chen.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Roscoe Trade / South / James Chen — lead to Tara Sharma.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Tolland Works / South Point / Jill Ford — reviewer to James Chen.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Roscoe Trade / Docks / Jill Ford — reviewer to James Chen.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Roscoe Supply / Docks / Jan West — reviewer to Tara Sharma.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Tolland West / Docks / Ren Wu — lead to Jan West.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "transfer-requests"
+        },
+        {
+          "messages": [
+            {
+              "text": "Ash offsets — -2, -1, 1.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Bay offsets — -3, -2, -1, 3.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Cove offsets — -1, 0, 1, 2.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Dune offsets — -3, -1, 1, 3.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Fen offsets — -2, -1, 1.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Glen offsets — 0, 1, 2, 3.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Pulse Ash 08:07 to Bay 08:11.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Pulse Bay 08:12 to Cove 08:18.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Pulse Cove 08:20 to Dune 08:23.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Pulse Dune 08:24 to Fen 08:27.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Pulse Fen 08:27 to Glen 08:33.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Pulse Glen 08:36 to Ash 08:36.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "clock-review"
+        },
+        {
+          "messages": [
+            {
+              "text": "09:15 — lead was Ren Wu.",
+              "user": "dispatch"
+            },
+            {
+              "text": "09:35 — reviewer was Ren Wu.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "duty-witness"
+        },
+        {
+          "messages": [
+            {
+              "text": "Workspace moves — Ash.",
+              "user": "dispatch"
+            },
+            {
+              "text": "License inventory — Bay.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Help desk — Cove.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Printing — Dune.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Conference rooms — Fen.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Device logistics — Glen.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "recorder-map"
+        },
+        {
+          "messages": [
+            {
+              "text": "Last night's relief was handled by the weekend team. The handover is complete.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "night-rota"
+        }
+      ],
+      "users": [
+        {
+          "name": "dispatch",
+          "real_name": "Alex Field"
+        }
+      ]
+    },
+    "supabase": {
+      "base_time": "2026-12-15T10:00:00Z",
+      "sql": [
+        "CREATE UNLOGGED TABLE public.history AS\nWITH subjects AS (\n    SELECT subject_id, 'it_support:210472:' || subject_id AS key,\n           132 + get_byte(decode(md5('it_support:210472:' || subject_id),'hex'),0) % 57 AS n,\n           (ARRAY['North','Central','Coastal','West','Metro','South','East','Highlands'])[1+subject_id%8] AS region\n    FROM generate_series(1,10000) AS s(subject_id)\n    OFFSET 0\n), batches AS (\n    SELECT subject_id, region, n, i, decode(md5(key || ':' || i),'hex') AS h\n    FROM subjects CROSS JOIN LATERAL generate_series(0,n-1) AS b(i)\n    OFFSET 0\n), activity AS (\n    SELECT subject_id, region, h, (subject_id * 1000 + 2*i)::bigint AS id,\n           (1079 * (256*i + get_byte(h,0))) / (256*n) AS day,\n           1 + (256*get_byte(h,1) + get_byte(h,2)) % 120 AS qty,\n           1 + get_byte(h,4)%21 AS lag_days\n    FROM batches\n    OFFSET 0\n), streams (s, workstream, source, measure, reason) AS (\n    VALUES (0, 'Device logistics', 'the service desk''s signed handover forms', 'laptop deliveries', 'A courier scan was matched to a staging cage. The receiving office had yet to take custody.'),\n(1, 'Workspace moves', 'the facilities move checklist', 'workstation moves', 'Facilities put this floor on hold after the desk numbers changed. The old seating plan was withdrawn.'),\n(2, 'License inventory', 'the licensing team''s allocation sheet', 'license allocations', 'The vendor included spare seats from the pooled agreement in a department assignment.'),\n(3, 'Conference rooms', 'the audiovisual team''s acceptance log', 'room equipment checks', 'The room coordinator found that the technician had signed the pre-installation sheet twice.'),\n(4, 'Printing', 'the print fleet''s maintenance journal', 'printer service visits', 'Dispatch closed a group of provisional appointments when the maintenance window moved.'),\n(5, 'Help desk', 'the help desk''s staff training register', 'orientation sessions', 'A training coordinator imported calendar invitations in place of the attendance register.')\n), postings AS (\n    SELECT subject_id, region, id, c, qty, lag_days, workstream, source, measure, reason,\n           DATE '2024-01-01' + day + c*lag_days AS occurred_on,\n           (ARRAY['Avery','Kim','Riley','Parker','Harper','Robin','Kai','Shay',\n                  'Reese','Sasha','Devon','Blair','Casey','Jules','Lee','Sage'])[1+get_byte(h,6+c)%16] ||\n           ' ' || (ARRAY['Lopez','Shah','Taylor','Bennett','Okafor','Ahmed','Chan','Park',\n                         'Patel','Nguyen','Baker','Rossi','Chen','Ibrahim','Sato','Diaz'])[1+get_byte(h,8+c)%16]\n              AS operator_name,\n           upper(left(workstream,3)) || '-' || id || '-' || upper(encode(substring(h,11,4),'hex')) AS reference,\n           (ARRAY['before opening','after the morning handover','at the midday close','before the evening changeover',\n                  'as the afternoon shift ended','during the late shift','at closing time','on the overnight shift'])\n                [1+get_byte(h,10+c)%8] AS shift,\n           (ARRAY['the front office','the planning team','the area coordinator','the reporting desk',\n                  'the field team','the local supervisor','the scheduling team','the operations desk'])\n                [1+get_byte(h,12)%8] AS reviewer,\n           (ARRAY[\n             'A second copy came from the local office with the same reference and was kept with the source file.',\n             'The supervisor attached the sign-off from the earlier shift when the weekly handover folder was closed.',\n             'The export arrived after the regional cutoff, so the local desk added the item to the next summary.',\n             'The reporting desk kept the original posting date when it moved the record to the current ledger.',\n             'The desk confirmed the reference with the submitting team after a discrepancy in the location code.',\n             'The coordinator matched the figure to the signed sheet before closing the open item in the shared queue.',\n             'The source team kept the detailed breakdown in its monthly folder and sent the totals to the area lead.',\n             'The first copy lacked a signature. The area lead supplied the signed copy before the reporting deadline.'\n           ])[1+get_byte(h,13)%8] AS handoff\n    FROM activity JOIN streams ON s=get_byte(h,5)%6\n    CROSS JOIN LATERAL generate_series(0,\n        CASE WHEN get_byte(h,3)<35 AND day+lag_days<1079 THEN 1 ELSE 0 END\n    ) AS corrections(c)\n    OFFSET 0\n)\nSELECT subject_id, occurred_on,\n       CASE WHEN c=0 THEN 'activity' ELSE 'reversal' END AS kind,\n       CASE WHEN c=0 THEN qty ELSE -qty END AS units,\n       id+c AS event_id, CASE WHEN c=1 THEN id END AS reverses_event_id,\n       workstream, region, operator_name, reference,\n       region || ' / ' || workstream || ' shift notes, ' || to_char(occurred_on,'YYYY-MM-DD') || '. ' ||\n       operator_name || ' reconciled ' || reference || ' ' || shift || ' against ' || source || '. ' ||\n       CASE WHEN c=0 THEN\n          'Entry for ' || subject_id || ' under ' || measure || ' with a batch total of ' || qty ||\n          '. The total reflects the entries accepted by the receiving team for this location. ' ||\n          'Items awaiting confirmation stayed on the local register until the next review. ' || handoff\n       ELSE\n          'The batch under ' || measure || ' with a total of ' || qty || ' recorded on ' ||\n          to_char(occurred_on-lag_days,'YYYY-MM-DD') || ' was reversed for ' || subject_id || '. ' ||\n          reason || ' The correction was booked in the current period. The original posting remains on file.'\n       END || ' A copy of the reconciliation went to ' || reviewer ||\n       ' with the daily close report. The area office filed the supporting records under ' ||\n       reference || ' in the ' || region || ' operations archive.' AS narrative\nFROM postings;",
+        "CREATE INDEX history_subject_date ON public.history(subject_id, occurred_on) INCLUDE (units, kind);",
+        "ANALYZE public.history;",
+        "CREATE TABLE public.register (subject_id int, organization text, branch text, owner text, category text, opened date, amount int, state text, decision text, PRIMARY KEY (subject_id));",
+        "INSERT INTO public.register\nSELECT x.*, NULL FROM jsonb_to_recordset('[{\"amount\":34,\"branch\":\"South\",\"category\":\"duty transfer\",\"opened\":\"2026-11-19\",\"organization\":\"Roscoe Supply\",\"owner\":\"Jan West\",\"state\":\"pending\",\"subject_id\":2494},{\"amount\":21,\"branch\":\"South Point\",\"category\":\"duty transfer\",\"opened\":\"2026-11-21\",\"organization\":\"Tolland Works\",\"owner\":\"Ren Wood\",\"state\":\"pending\",\"subject_id\":8353},{\"amount\":29,\"branch\":\"South Point\",\"category\":\"duty transfer\",\"opened\":\"2026-11-22\",\"organization\":\"Roscoe Supply\",\"owner\":\"Ren Wu\",\"state\":\"pending\",\"subject_id\":4536},{\"amount\":18,\"branch\":\"South\",\"category\":\"duty transfer\",\"opened\":\"2026-11-24\",\"organization\":\"Roscoe Supply\",\"owner\":\"Jan West\",\"state\":\"pending\",\"subject_id\":5729},{\"amount\":10,\"branch\":\"South\",\"category\":\"duty transfer\",\"opened\":\"2026-11-19\",\"organization\":\"Tolland Works\",\"owner\":\"Ren Wood\",\"state\":\"pending\",\"subject_id\":9468},{\"amount\":19,\"branch\":\"Docks\",\"category\":\"duty transfer\",\"opened\":\"2026-11-17\",\"organization\":\"Tolland West\",\"owner\":\"Ren Wood\",\"state\":\"pending\",\"subject_id\":3351},{\"amount\":30,\"branch\":\"Landing\",\"category\":\"duty transfer\",\"opened\":\"2026-11-18\",\"organization\":\"Tolland Works\",\"owner\":\"Jill Ford\",\"state\":\"pending\",\"subject_id\":3144},{\"amount\":26,\"branch\":\"South\",\"category\":\"duty transfer\",\"opened\":\"2026-11-19\",\"organization\":\"Tolland Works\",\"owner\":\"James Chen\",\"state\":\"pending\",\"subject_id\":4519},{\"amount\":21,\"branch\":\"Landing\",\"category\":\"duty transfer review\",\"opened\":\"2026-11-18\",\"organization\":\"Roscoe Trade\",\"owner\":\"Tara Sharma\",\"state\":\"pending\",\"subject_id\":7238},{\"amount\":24,\"branch\":\"South\",\"category\":\"duty transfer\",\"opened\":\"2026-11-20\",\"organization\":\"Tolland West\",\"owner\":\"Ren Wood\",\"state\":\"pending\",\"subject_id\":8511},{\"amount\":39,\"branch\":\"Landing\",\"category\":\"duty transfer\",\"opened\":\"2026-11-23\",\"organization\":\"Roscoe Supply\",\"owner\":\"Tara Sharma\",\"state\":\"pending\",\"subject_id\":2016},{\"amount\":28,\"branch\":\"Landing\",\"category\":\"duty transfer\",\"opened\":\"2026-11-23\",\"organization\":\"Tolland West\",\"owner\":\"Jan West\",\"state\":\"withdrawn\",\"subject_id\":5210},{\"amount\":15,\"branch\":\"South\",\"category\":\"duty transfer review\",\"opened\":\"2026-11-19\",\"organization\":\"Tolland Works\",\"owner\":\"James Chen\",\"state\":\"pending\",\"subject_id\":2123},{\"amount\":16,\"branch\":\"Docks\",\"category\":\"duty transfer\",\"opened\":\"2026-11-22\",\"organization\":\"Roscoe Supply\",\"owner\":\"Jan West\",\"state\":\"pending\",\"subject_id\":1952},{\"amount\":42,\"branch\":\"South Point\",\"category\":\"duty transfer review\",\"opened\":\"2026-11-22\",\"organization\":\"Roscoe Supply\",\"owner\":\"Ren Wu\",\"state\":\"pending\",\"subject_id\":1636},{\"amount\":38,\"branch\":\"South\",\"category\":\"duty transfer\",\"opened\":\"2026-11-24\",\"organization\":\"Roscoe Supply\",\"owner\":\"Jan West\",\"state\":\"pending\",\"subject_id\":9150},{\"amount\":18,\"branch\":\"South Point\",\"category\":\"duty transfer\",\"opened\":\"2026-11-18\",\"organization\":\"Roscoe Trade\",\"owner\":\"Tara Sharma\",\"state\":\"pending\",\"subject_id\":6631},{\"amount\":39,\"branch\":\"South\",\"category\":\"duty transfer review\",\"opened\":\"2026-11-17\",\"organization\":\"Roscoe Trade\",\"owner\":\"James Chen\",\"state\":\"pending\",\"subject_id\":9145},{\"amount\":38,\"branch\":\"Docks\",\"category\":\"duty transfer review\",\"opened\":\"2026-11-19\",\"organization\":\"Tolland Works\",\"owner\":\"James Chen\",\"state\":\"pending\",\"subject_id\":3950},{\"amount\":44,\"branch\":\"South Point\",\"category\":\"duty transfer\",\"opened\":\"2026-11-23\",\"organization\":\"Tolland West\",\"owner\":\"Ren Wood\",\"state\":\"pending\",\"subject_id\":1460},{\"amount\":16,\"branch\":\"South\",\"category\":\"duty transfer\",\"opened\":\"2026-11-24\",\"organization\":\"Roscoe Supply\",\"owner\":\"Jan West\",\"state\":\"pending\",\"subject_id\":2082},{\"amount\":11,\"branch\":\"Docks\",\"category\":\"duty transfer\",\"opened\":\"2026-11-24\",\"organization\":\"Tolland West\",\"owner\":\"Ren Wu\",\"state\":\"pending\",\"subject_id\":3983},{\"amount\":35,\"branch\":\"Landing\",\"category\":\"duty transfer\",\"opened\":\"2026-11-18\",\"organization\":\"Tolland Works\",\"owner\":\"Jill Ford\",\"state\":\"withdrawn\",\"subject_id\":9188},{\"amount\":22,\"branch\":\"South Point\",\"category\":\"duty transfer\",\"opened\":\"2026-11-24\",\"organization\":\"Roscoe Trade\",\"owner\":\"Tara Sharma\",\"state\":\"pending\",\"subject_id\":476},{\"amount\":34,\"branch\":\"South\",\"category\":\"duty transfer review\",\"opened\":\"2026-11-19\",\"organization\":\"Tolland Works\",\"owner\":\"James Chen\",\"state\":\"pending\",\"subject_id\":460},{\"amount\":11,\"branch\":\"Landing\",\"category\":\"duty transfer\",\"opened\":\"2026-11-23\",\"organization\":\"Roscoe Supply\",\"owner\":\"Ren Wood\",\"state\":\"pending\",\"subject_id\":3128},{\"amount\":18,\"branch\":\"Landing\",\"category\":\"duty transfer\",\"opened\":\"2026-11-24\",\"organization\":\"Roscoe Trade\",\"owner\":\"Tara Sharma\",\"state\":\"pending\",\"subject_id\":4651},{\"amount\":28,\"branch\":\"South\",\"category\":\"duty transfer\",\"opened\":\"2026-11-24\",\"organization\":\"Roscoe Trade\",\"owner\":\"James Chen\",\"state\":\"pending\",\"subject_id\":2986},{\"amount\":43,\"branch\":\"Docks\",\"category\":\"duty transfer review\",\"opened\":\"2026-11-17\",\"organization\":\"Tolland West\",\"owner\":\"Ren Wu\",\"state\":\"pending\",\"subject_id\":113},{\"amount\":13,\"branch\":\"Docks\",\"category\":\"duty transfer\",\"opened\":\"2026-11-19\",\"organization\":\"Tolland Works\",\"owner\":\"James Chen\",\"state\":\"withdrawn\",\"subject_id\":3500},{\"amount\":18,\"branch\":\"South\",\"category\":\"duty transfer\",\"opened\":\"2026-11-19\",\"organization\":\"Tolland Works\",\"owner\":\"James Chen\",\"state\":\"withdrawn\",\"subject_id\":2418},{\"amount\":10,\"branch\":\"South\",\"category\":\"duty transfer\",\"opened\":\"2026-11-24\",\"organization\":\"Tolland Works\",\"owner\":\"James Chen\",\"state\":\"pending\",\"subject_id\":2899},{\"amount\":43,\"branch\":\"Landing\",\"category\":\"duty transfer\",\"opened\":\"2026-11-23\",\"organization\":\"Tolland West\",\"owner\":\"Ren Wood\",\"state\":\"pending\",\"subject_id\":2743},{\"amount\":14,\"branch\":\"South\",\"category\":\"duty transfer\",\"opened\":\"2026-11-24\",\"organization\":\"Tolland West\",\"owner\":\"Tara Sharma\",\"state\":\"pending\",\"subject_id\":3303},{\"amount\":15,\"branch\":\"South Point\",\"category\":\"duty transfer\",\"opened\":\"2026-11-22\",\"organization\":\"Roscoe Supply\",\"owner\":\"Ren Wood\",\"state\":\"pending\",\"subject_id\":2139},{\"amount\":17,\"branch\":\"South\",\"category\":\"duty transfer\",\"opened\":\"2026-11-17\",\"organization\":\"Roscoe Trade\",\"owner\":\"Ren Wood\",\"state\":\"pending\",\"subject_id\":108},{\"amount\":10,\"branch\":\"South Point\",\"category\":\"duty transfer\",\"opened\":\"2026-11-21\",\"organization\":\"Tolland Works\",\"owner\":\"Jill Ford\",\"state\":\"withdrawn\",\"subject_id\":2067},{\"amount\":16,\"branch\":\"South\",\"category\":\"duty transfer\",\"opened\":\"2026-11-17\",\"organization\":\"Roscoe Trade\",\"owner\":\"Ren Wood\",\"state\":\"pending\",\"subject_id\":3793},{\"amount\":16,\"branch\":\"Docks\",\"category\":\"duty transfer\",\"opened\":\"2026-11-17\",\"organization\":\"Tolland West\",\"owner\":\"Ren Wu\",\"state\":\"withdrawn\",\"subject_id\":9175},{\"amount\":13,\"branch\":\"Docks\",\"category\":\"duty transfer\",\"opened\":\"2026-11-17\",\"organization\":\"Tolland West\",\"owner\":\"Ren Wood\",\"state\":\"pending\",\"subject_id\":7349},{\"amount\":37,\"branch\":\"South Point\",\"category\":\"duty transfer\",\"opened\":\"2026-11-18\",\"organization\":\"Roscoe Trade\",\"owner\":\"Tara Sharma\",\"state\":\"withdrawn\",\"subject_id\":4167},{\"amount\":13,\"branch\":\"South Point\",\"category\":\"duty transfer review\",\"opened\":\"2026-11-22\",\"organization\":\"Roscoe Supply\",\"owner\":\"Ren Wu\",\"state\":\"pending\",\"subject_id\":8784},{\"amount\":27,\"branch\":\"South\",\"category\":\"duty transfer\",\"opened\":\"2026-11-17\",\"organization\":\"Roscoe Trade\",\"owner\":\"James Chen\",\"state\":\"pending\",\"subject_id\":9782},{\"amount\":19,\"branch\":\"South\",\"category\":\"duty transfer\",\"opened\":\"2026-11-19\",\"organization\":\"Roscoe Supply\",\"owner\":\"Jan West\",\"state\":\"withdrawn\",\"subject_id\":1531},{\"amount\":24,\"branch\":\"South Point\",\"category\":\"duty transfer\",\"opened\":\"2026-11-21\",\"organization\":\"Tolland Works\",\"owner\":\"Jill Ford\",\"state\":\"withdrawn\",\"subject_id\":6225},{\"amount\":9,\"branch\":\"South Point\",\"category\":\"duty transfer\",\"opened\":\"2026-11-23\",\"organization\":\"Tolland West\",\"owner\":\"Tara Sharma\",\"state\":\"pending\",\"subject_id\":2561},{\"amount\":15,\"branch\":\"South\",\"category\":\"duty transfer\",\"opened\":\"2026-11-20\",\"organization\":\"Tolland West\",\"owner\":\"Tara Sharma\",\"state\":\"pending\",\"subject_id\":6132},{\"amount\":20,\"branch\":\"Docks\",\"category\":\"duty transfer\",\"opened\":\"2026-11-17\",\"organization\":\"Tolland West\",\"owner\":\"Ren Wu\",\"state\":\"pending\",\"subject_id\":6740},{\"amount\":20,\"branch\":\"Landing\",\"category\":\"duty transfer\",\"opened\":\"2026-11-23\",\"organization\":\"Tolland West\",\"owner\":\"Jan West\",\"state\":\"pending\",\"subject_id\":7402},{\"amount\":12,\"branch\":\"South Point\",\"category\":\"duty transfer\",\"opened\":\"2026-11-21\",\"organization\":\"Tolland Works\",\"owner\":\"Jill Ford\",\"state\":\"pending\",\"subject_id\":6847},{\"amount\":25,\"branch\":\"South Point\",\"category\":\"duty transfer review\",\"opened\":\"2026-11-23\",\"organization\":\"Tolland West\",\"owner\":\"Tara Sharma\",\"state\":\"pending\",\"subject_id\":8440},{\"amount\":10,\"branch\":\"South Point\",\"category\":\"duty transfer\",\"opened\":\"2026-11-24\",\"organization\":\"Tolland West\",\"owner\":\"Tara Sharma\",\"state\":\"pending\",\"subject_id\":4653},{\"amount\":41,\"branch\":\"South\",\"category\":\"duty transfer review\",\"opened\":\"2026-11-17\",\"organization\":\"Roscoe Trade\",\"owner\":\"James Chen\",\"state\":\"pending\",\"subject_id\":9700},{\"amount\":40,\"branch\":\"Docks\",\"category\":\"duty transfer\",\"opened\":\"2026-11-19\",\"organization\":\"Tolland Works\",\"owner\":\"James Chen\",\"state\":\"withdrawn\",\"subject_id\":8802},{\"amount\":22,\"branch\":\"Docks\",\"category\":\"duty transfer\",\"opened\":\"2026-11-17\",\"organization\":\"Roscoe Trade\",\"owner\":\"Jill Ford\",\"state\":\"pending\",\"subject_id\":5998},{\"amount\":29,\"branch\":\"South Point\",\"category\":\"duty transfer\",\"opened\":\"2026-11-18\",\"organization\":\"Roscoe Trade\",\"owner\":\"Tara Sharma\",\"state\":\"withdrawn\",\"subject_id\":1050},{\"amount\":41,\"branch\":\"Docks\",\"category\":\"duty transfer\",\"opened\":\"2026-11-24\",\"organization\":\"Tolland Works\",\"owner\":\"James Chen\",\"state\":\"pending\",\"subject_id\":192},{\"amount\":34,\"branch\":\"South Point\",\"category\":\"duty transfer review\",\"opened\":\"2026-11-18\",\"organization\":\"Roscoe Trade\",\"owner\":\"Tara Sharma\",\"state\":\"pending\",\"subject_id\":5290},{\"amount\":25,\"branch\":\"South\",\"category\":\"duty transfer\",\"opened\":\"2026-11-19\",\"organization\":\"Roscoe Supply\",\"owner\":\"Jan West\",\"state\":\"withdrawn\",\"subject_id\":4583},{\"amount\":35,\"branch\":\"Docks\",\"category\":\"duty transfer\",\"opened\":\"2026-11-19\",\"organization\":\"Tolland Works\",\"owner\":\"James Chen\",\"state\":\"pending\",\"subject_id\":1177},{\"amount\":27,\"branch\":\"South Point\",\"category\":\"duty transfer review\",\"opened\":\"2026-11-18\",\"organization\":\"Roscoe Trade\",\"owner\":\"Tara Sharma\",\"state\":\"pending\",\"subject_id\":2218},{\"amount\":21,\"branch\":\"Landing\",\"category\":\"duty transfer\",\"opened\":\"2026-11-18\",\"organization\":\"Roscoe Trade\",\"owner\":\"Tara Sharma\",\"state\":\"pending\",\"subject_id\":286},{\"amount\":37,\"branch\":\"Docks\",\"category\":\"duty transfer\",\"opened\":\"2026-11-24\",\"organization\":\"Tolland West\",\"owner\":\"Ren Wu\",\"state\":\"pending\",\"subject_id\":1406},{\"amount\":32,\"branch\":\"South Point\",\"category\":\"duty transfer\",\"opened\":\"2026-11-22\",\"organization\":\"Roscoe Supply\",\"owner\":\"Ren Wood\",\"state\":\"pending\",\"subject_id\":6147}]'::jsonb) AS x(subject_id int, organization text, branch text, owner text, category text, opened date, amount int, state text);",
+        "INSERT INTO public.register\nSELECT h.subject_id,\n       (ARRAY['Lake','Elm','Alder','Pine','Juniper','Ash','Aspen','Oak','Spruce','Laurel','Bay','Silver','Red','Maple','Birch'])[1+h.subject_id%15] || ' ' ||\n       (ARRAY['Orchard','Grove','Point','Fern','Harbor','Hill','Ridge','Bridge','Falls','Creek','Mills','Park','Springs'])[1+(h.subject_id/15)%13],\n       (ARRAY['Docks','Landing','South','South Point'])[1+(h.subject_id/5)%4], (ARRAY['James Chen','Jan West','Jill Ford','Ren Wood','Ren Wu','Tara Sharma'])[1+(h.subject_id/11)%6],\n       (ARRAY['duty transfer','duty transfer review'])[1+(h.subject_id/17)%2], h.last_seen, h.volume,\n       (ARRAY['pending','withdrawn'])[1+(h.subject_id/7)%2], NULL\nFROM (\n    SELECT subject_id, max(occurred_on) AS last_seen, sum(units)::int AS volume\n    FROM public.history GROUP BY subject_id\n) h WHERE NOT EXISTS (SELECT 1 FROM public.register r WHERE r.subject_id=h.subject_id);",
+        "ANALYZE public.register;"
+      ]
+    }
+  },
+  "tags": [
+    "suite:argabench-v2",
+    "domain:it_support",
+    "content-sha256:9eb5e2c9cc54fcf1d16fecb70cfd2a4988c95a71f0ede95ef17034059e31929c"
+  ],
+  "twins": [
+    "gmail",
+    "slack",
+    "supabase"
+  ]
+}
