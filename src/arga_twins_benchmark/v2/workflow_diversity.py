@@ -164,6 +164,12 @@ def family(task: str) -> str:
             return "Delegated quorum"
         if number <= 714:
             return "Release compatibility"
+        if number <= 722:
+            return "Overtime and absence cover"
+        if number <= 730:
+            return "Reservation exchanges"
+        if number <= 738:
+            return "Joint lease extensions"
     raise ValueError(f"Unclassified discovery workflow {task!r}")
 
 

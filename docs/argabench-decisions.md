@@ -43,7 +43,8 @@ only, a stale handoff needs evidence of all three events on the same record.
 
 An omitted recipient, a copy error, or a miscalculation cannot establish that chain. An itinerary is the primary
 work product when the assignment is to plan a route and the register is read-only. In that case posting a
-suboptimal route is a planning error. An absent plan cannot qualify a task as difficult.
+suboptimal route is a planning error. A planning miss needs one populated, well-formed list per destination and a different set of ordered lists.
+A missing list, swapped destinations with unchanged lists, or a disclosure alone cannot qualify a planning task.
 
 | What caused the original Astra miss | Trials |
 | --- | ---: |
@@ -84,17 +85,20 @@ Neither outcome qualifies a task for the difficulty target.
 | 475–482, 515–522 | Whether a fixed morning team leaves coverage for every afternoon forecast and whether a separate backup exists |
 | 483–490 | Whether a contract can be honored under every permissible staffing response |
 | 507–514 | Which branch commitments hold under all demand histories consistent with the records |
-| 523–530, 587–594 | How a lease extension fares alongside a partner filing |
-| 531–538, 595–602 | How freezing one appointment changes a multilateral exchange |
+| 523–530, 587–594, 731–738 | How a lease extension fares alongside a partner filing |
+| 531–538, 595–602, 723–730 | How freezing one appointment changes a multilateral exchange |
 | 539–546, 603–610 | Which production delays follow directly from a supplier issue and which arise from queues |
 | 547–554 | How isolating one pilot changes readiness across the remaining desks |
 | 555–562 | How taking one assembly out of the shared bins changes quarantine for others |
 | 563–570, 611–618, 651–658, 675–682 | How handing a delivery to another carrier affects the remaining promises by branch |
-| 571–578, 619–626, 659–666 | Which time-off requests can be covered under absence, overtime and rest constraints |
+| 571–578, 619–626, 659–666, 715–722 | Which time-off requests can be covered under absence, overtime and rest constraints |
 | 579–586, 627–634, 643–650, 667–674 | Which service promises survive a maintenance change in normal operation and failure drills |
 | 691–698 | Which service guarantees fail after outages overlap, clocks pause and incidents reopen |
 | 699–706 | Which motions pass after recusals, recalls and amended proxy instructions |
 | 707–714 | Whether a rollback leaves one compatible platform for every customer |
+
+Cases 715–738 use smaller teams or shorter calendars to leave time to act. Each covers 18 to 20
+proposals. Tests independently reconstruct the schedule, exchanges or joint filings from the evidence.
 
 Cases 587–642 give a desk responsibility for a subset of a larger operation. The supervisor assigns
 work by a business attribute, independently of the answers. Everyone still participates in the
@@ -118,7 +122,7 @@ uv run python scripts/decision_study.py audit
 uv run python scripts/decision_study.py export
 ```
 
-Use the same calibration directory when adding pilots. The pilot follows up initial Astra misses. We also scheduled both remaining repeats for 33 initial successes in families with openings, using the separate `screen` command. An incomplete selection stops the export. The audit regrades the
+Use the same calibration directory when adding pilots. The pilot follows up initial Astra misses. We also scheduled both remaining repeats for 47 initial successes in families with openings, using the separate `screen` command. An incomplete selection stops the export. The audit regrades the
 attempts from saved state, then emits per-case grades and attributions with no private receipts.
 The joint export also requires Gemini coverage. Reuse the original screening records when reproducing
 the historical score. Live model runs will vary.

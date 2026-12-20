@@ -15,7 +15,7 @@ from arga_twins_benchmark.v2.selection import DOMAINS
 from arga_twins_benchmark.v2.study import _interface  # pyright: ignore[reportPrivateUsage]
 
 
-@pytest.mark.parametrize("number", range(299, 715, 8))
+@pytest.mark.parametrize("number", range(299, 739, 8))
 @pytest.mark.parametrize("domain", DOMAINS)
 def test_study_exposes_only_the_relevant_operation(domain: str, number: int) -> None:
     case = make_discovery(domain, number)

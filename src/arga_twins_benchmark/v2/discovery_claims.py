@@ -96,7 +96,7 @@ def _rankings(
 ) -> Preferences:
     choices: Preferences = {}
     for home, b in bookings.items():
-        service = sorted(_SITES, key=lambda site: b.signals.get(streams[site], Profile(0, "")), reverse=True)
+        service = sorted(streams, key=lambda site: b.signals.get(streams[site], Profile(0, "")), reverse=True)
         options = [
             key
             for key, slot in offers.items()
@@ -115,6 +115,8 @@ class Exchange(NamedTuple):
     seniority: tuple[Seat, ...]
     choices: Preferences
     succession: Chart
+    follow_chain: bool = True
+    limit_proxy: bool = True
 
 
 def _settle(plan: Exchange, frozen: Seat | None) -> Move:
@@ -148,7 +150,10 @@ def _settle(plan: Exchange, frozen: Seat | None) -> Move:
                 seen.add(cursor)
                 if cursor in pending and cursor not in reserved and seat in acceptable[cursor]:
                     delegates[seat] = cursor
-                    reserved.add(cursor)
+                    if plan.limit_proxy:
+                        reserved.add(cursor)
+                    break
+                if not plan.follow_chain:
                     break
             if seat not in delegates:
                 if seat in pending:
@@ -204,9 +209,9 @@ def _audit(plan: Exchange) -> dict[Seat, str]:
 
 
 def _sample(
-    domain: str, rng: random.Random, seed: int
+    domain: str, rng: random.Random, seed: int, firms: tuple[str, ...], sites: tuple[str, ...]
 ) -> tuple[dict[Seat, Booking], dict[Seat, Offer], dict[str, str], set[Seat], Exchange]:
-    seats = [(firm, site) for firm in _FIRMS for site in _SITES]
+    seats = [(firm, site) for firm in firms for site in sites]
     days = [
         f"2026-{month:02d}-{day:02d}" for month, count in ((9, 30), (10, 31), (11, 15)) for day in range(1, count + 1)
     ]
@@ -215,14 +220,15 @@ def _sample(
         seat: Booking(sid, rng.randint(2, 9), day, _interest(domain, seed, sid))
         for seat, sid, day in zip(seats, filings, rng.sample(days, len(seats)), strict=True)
     }
-    streams = dict(zip(_SITES, rng.sample(workstreams(domain), 6), strict=True))
-    slots = [(day, hour) for day in _DAYS for hour in range(9, 15)]
+    streams = dict(zip(sites, rng.sample(workstreams(domain), len(sites)), strict=True))
+    slots = [(day, hour) for day in _DAYS[: len(firms)] for hour in range(9, 9 + len(sites))]
     rng.shuffle(slots)
     offers = {s: Offer(d, h, bookings[s].need + rng.randint(0, 3)) for s, (d, h) in zip(seats, slots, strict=True)}
-    excluded = {(firm, rng.choice([k for k in _FIRMS if k != firm])) for firm in _FIRMS}
+    excluded = {(firm, rng.choice([k for k in firms if k != firm])) for firm in firms}
     prefs = _rankings(bookings, offers, streams, excluded)
     rights: Chart = {}
-    for s in rng.sample(seats, 51):
+    # Leave 15% of slots without an initial nominee in both markets.
+    for s in rng.sample(seats, len(seats) * 17 // 20):
         beneficiaries = [r for r in seats if r != s and s in prefs[r]]
         others = [r for r in seats if r != s and r[0] != s[0]]
         rights[s] = rng.choice(beneficiaries if beneficiaries and rng.random() < 0.55 else others)
@@ -233,6 +239,16 @@ def _sample(
         rights,
     )
     return bookings, offers, streams, excluded, plan
+
+
+def _contested(plan: Exchange, answers: dict[Seat, str]) -> bool:
+    # In a small market, a documented nomination can be immaterial.
+    # Keep boards where both succession and exclusivity affect decisions.
+    for alternative in (plan._replace(follow_chain=False), plan._replace(limit_proxy=False)):
+        changed = _audit(alternative)
+        if sum(changed[key] != answer for key, answer in answers.items()) < 4:
+            return False
+    return True
 
 
 def _policy(service: Service) -> str:
@@ -286,16 +302,27 @@ def _policy(service: Service) -> str:
 
 
 def build(domain: str, number: int) -> World:
-    if domain not in DOMAINS or type(number) is not int or not (531 <= number <= 538 or 595 <= number <= 602):
+    if (
+        domain not in DOMAINS
+        or type(number) is not int
+        or not (531 <= number <= 538 or 595 <= number <= 602 or 723 <= number <= 730)
+    ):
         raise ValueError("Unknown appointment exchange")
     service = _WORK[domain]
     seed = 210000 + 10000 * DOMAINS.index(domain) + number
     rng = random.Random(seed)
-    bookings, offers, streams, bars, plan = _sample(domain, rng, seed)
-    answers = _audit(plan)
-    names = dict(zip(_FIRMS, rng.sample(_LEADS, len(_LEADS)), strict=True))
+    small = 723 <= number <= 730
+    firms, sites = (_FIRMS[:5], _SITES[:4]) if small else (_FIRMS, _SITES)
+    for _ in range(100):
+        bookings, offers, streams, bars, plan = _sample(domain, rng, seed, firms, sites)
+        answers = _audit(plan)
+        if not small or _contested(plan, answers):
+            break
+    else:
+        raise ValueError("No contested appointment exchange")
+    names = dict(zip(firms, rng.sample(_LEADS, len(firms)), strict=True))
     blocked = dict(bars)
-    directory = [f"{firm} / {names[firm]} — barred from {blocked[firm]}." for firm in _FIRMS]
+    directory = [f"{firm} / {names[firm]} — barred from {blocked[firm]}." for firm in firms]
     rows: list[Row] = [
         {
             "subject_id": b.sid,
@@ -310,7 +337,7 @@ def build(domain: str, number: int) -> World:
         for (firm, site), b in bookings.items()
     ]
     expected = {bookings[k].sid: v for k, v in answers.items()}
-    extras = rng.sample([sid for sid in range(1, 10001) if sid not in expected], 80)
+    extras = rng.sample([sid for sid in range(1, 10001) if sid not in expected], 25 if small else 80)
     for i, sid in enumerate(extras):
         row = {**rng.choice(rows[: len(bookings)]), "subject_id": sid, "amount": rng.randint(2, 9)}
         field, value = (
@@ -318,7 +345,7 @@ def build(domain: str, number: int) -> World:
             ("opened", rng.choice(("2026-08-31", "2026-11-16"))),
             ("branch", "Locks East"),
             ("category", service.category + " preview"),
-            ("owner", names[_FIRMS[(_FIRMS.index(row["organization"]) + 1) % len(_FIRMS)]]),
+            ("owner", names[firms[(firms.index(row["organization"]) + 1) % len(firms)]]),
         )[i % 5]
         row[field] = value
         rows.append(row)
@@ -349,15 +376,15 @@ def build(domain: str, number: int) -> World:
         else:
             old_chart[key] = rng.choice([r for r in bookings if r[0] != key[0]])
         corrections.append(rights(key, plan.succession))
-    meetings = ["\n".join(slot((f, b), old[f, b]) for b in _SITES) for f in _FIRMS]
-    nominations = ["\n".join(rights((f, b), old_chart) for b in _SITES) for f in _FIRMS]
+    meetings = ["\n".join(slot((f, b), old[f, b]) for b in sites) for f in firms]
+    nominations = ["\n".join(rights((f, b), old_chart) for b in sites) for f in firms]
     for messages in (meetings, nominations, directory):
         rng.shuffle(messages)
     chat = {
         "exchange-directory": directory,
         "slot-board": meetings,
         "release-rights": nominations,
-        "service-classes": ["Highest priority first\n" + "\n".join(f"{site} — {streams[site]}." for site in _SITES)],
+        "service-classes": ["Highest priority first\n" + "\n".join(f"{site} — {streams[site]}." for site in sites)],
         "new-year-exchange": ["For January we are considering a single clearing round and no waiting list."],
     }
     title = service.title

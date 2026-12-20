@@ -161,6 +161,11 @@ def confirmation(root: Path, calibration: Path) -> None:
     if {p.name for p in root.glob("*-FIND-*")} != set(keys):
         raise ValueError("Unexpected or missing confirmation cases")
 
+    # Check the actual selected calibration slots, not just the copied manifest.
+    calibrated = read(calibration / "decisions-audit.json")
+    if not calibrated["joint"] or set(calibrated["selected"]) != set(keys):
+        raise ValueError("Missing joint calibration")
+    diagnostics(group, calibration, calibrated)
     # Include both attempts of retried slots, including references, in the separation check.
     def run_ids(path: Path) -> set[str]:
         return {read(p)["run_id"] for p in path.glob("*-FIND-*/*-[0-3]/[12]/result.json")}

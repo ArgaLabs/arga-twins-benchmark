@@ -40,6 +40,22 @@ _UNITS = ("Orchid", "Tulip", "Cedar", "Walnut", "Azalea", "Elm", "Iris", "Rose",
 _GRADES = ("standard", "premium")
 
 
+class Market(NamedTuple):
+    partners: tuple[tuple[int, ...], ...]
+    days: int
+    max_gap: int
+    grades: tuple[int, ...]
+    start: str
+
+    @property
+    def clients(self) -> int:
+        return len(self.partners)
+
+
+_REGIONAL = Market(tuple(((i - 1) % 6, (i + 1) % 6) for i in range(6)), 10, 9, (0,) * 6 + (1,) * 4, HISTORY_START)
+_LOCAL = Market(((2,), (3,), (0,), (1,)), 5, 1, (0,) * 5 + (1,) * 3, "2026-12-01")
+
+
 class Request(NamedTuple):
     sid: int
     firm: int
@@ -71,8 +87,8 @@ class Lease(NamedTuple):
     fallback: tuple[int, ...]
 
 
-def _loads(domain: str, seed: int, sid: int) -> tuple[str, str] | None:
-    history = [e for e in journal(domain, seed, sid) if HISTORY_START <= e["occurred_on"] <= HISTORY_END]
+def _loads(domain: str, seed: int, sid: int, start: str) -> tuple[str, str] | None:
+    history = [e for e in journal(domain, seed, sid) if start <= e["occurred_on"] <= HISTORY_END]
     reversed_ids = {e["reverses_event_id"] for e in history if e["units"] < 0}
     streams = [e["workstream"] for e in history if e["units"] > 0 and e["event_id"] not in reversed_ids]
     return (streams[0], streams[-1]) if streams else None
@@ -81,7 +97,9 @@ def _loads(domain: str, seed: int, sid: int) -> tuple[str, str] | None:
 class Dispatch:
     """Intake order is fixed. A proposed extension changes only the length of one or two leases."""
 
-    def __init__(self, requests: list[Request], terms: dict[str, Terms], units: list[Unit]) -> None:
+    def __init__(self, requests: list[Request], terms: dict[str, Terms], units: list[Unit], market: Market) -> None:
+        self.market = market
+        self.requests = requests
         standard = tuple(i for i, u in enumerate(units) if not u.grade)
         premium = tuple(i for i, u in enumerate(units) if u.grade)
         self.size = len(units)
@@ -101,7 +119,7 @@ class Dispatch:
 
     def calendar(self, extra: int, partner: int = -1) -> Scores:
         busy = [0] * self.size
-        own = [[0] * self.size for _ in range(6)]
+        own = [[0] * self.size for _ in range(self.market.clients)]
         scores = [0] * len(self.jobs)
 
         def reserve(i: int, second: bool) -> None:
@@ -144,8 +162,10 @@ def _assess(dispatch: Dispatch) -> tuple[list[str], int, int]:
     alone = [_safe(normal, after, i) for i, after in enumerate(singles)]
     switched = [0] * len(jobs)
     cascade = 0
+    market = dispatch.market
     for i, j in combinations(range(len(jobs)), 2):
-        if (jobs[i].firm - jobs[j].firm) % 6 not in (1, 5):
+        first, second = dispatch.requests[i], dispatch.requests[j]
+        if second.firm not in market.partners[first.firm] or abs(first.opened - second.opened) > market.max_gap:
             continue
         # Each joint replay serves two different comparisons: A added to B, and B added to A.
         both = dispatch.calendar(i, j)
@@ -161,9 +181,10 @@ def _assess(dispatch: Dispatch) -> tuple[list[str], int, int]:
 
 
 def _draw(
-    rng: random.Random, requests: list[Request], streams: tuple[str, ...]
+    rng: random.Random, requests: list[Request], streams: tuple[str, ...], market: Market
 ) -> tuple[dict[str, Terms], dict[str, Terms], list[Unit], list[str]]:
-    for _ in range(80):
+    minimum, min_cascade, single_swings, corrections = (2, 4, 3, 5) if market == _LOCAL else (3, 6, 4, 10)
+    for _ in range(400 if market == _LOCAL else 80):
         grade = rng.sample([0, 0, 0, 0, 1, 1], 6)
         lead = rng.sample([0, 0, 1, 1, 2, 2], 6)
         grace = rng.sample([0, 1, 1, 2, 2, 2], 6)
@@ -172,43 +193,58 @@ def _draw(
         low, high = (rng.choice([s for s in streams if terms[s].grade == g]) for g in (0, 1))
         posted[low], posted[high] = posted[high], posted[low]
         units: list[Unit] = []
-        grades = rng.sample([0] * 6 + [1] * 4, 10)
-        for name, g in zip(rng.sample(_UNITS, 10), grades, strict=True):
-            closure, hold = rng.sample(range(15, 29), 2)
+        grades = rng.sample(market.grades, len(market.grades))
+        for name, g in zip(rng.sample(_UNITS, len(grades)), grades, strict=True):
+            closure, hold = rng.sample(range(15, 19 + market.days), 2)
             units.append(Unit(name, g, closure, hold))
-        labels, cascade, edges = _assess(Dispatch(requests, terms, units))
+        labels, cascade, edges = _assess(Dispatch(requests, terms, units, market))
         counts = Counter(labels)
-        if min(counts[v] for v in _LABELS) < 3 or cascade < 6 or edges < 4:
+        if market == _LOCAL and max(counts.values()) > 11:
             continue
-        stale, _, _ = _assess(Dispatch(requests, posted, units))
-        if sum(a != b for a, b in zip(labels, stale, strict=True)) >= 10:
+        if min(counts[v] for v in _LABELS) < minimum or cascade < min_cascade or edges < single_swings:
+            continue
+        stale, _, _ = _assess(Dispatch(requests, posted, units, market))
+        if sum(a != b for a, b in zip(labels, stale, strict=True)) >= corrections:
             return terms, posted, units, labels
     raise ValueError("Insufficient counterfactual interactions")
 
 
-def _book(domain: str, number: int) -> tuple[list[Request], random.Random, list[int]]:
+def _book(domain: str, number: int, market: Market) -> tuple[list[Request], random.Random, list[int]]:
     seed = 210000 + 10000 * DOMAINS.index(domain) + number
     rng = random.Random(seed)
     ids = iter(rng.sample(range(1, 10001), 200))
     requests: list[Request] = []
     for sid in ids:
-        pair = _loads(domain, seed, sid)
+        pair = _loads(domain, seed, sid, market.start)
         if pair:
-            requests.append(Request(sid, len(requests) % 6, len(requests) // 6 + 1, rng.randint(1, 3), *pair))
-        if len(requests) == 60:
+            requests.append(
+                Request(
+                    sid, len(requests) % market.clients, len(requests) // market.clients + 1, rng.randint(1, 3), *pair
+                )
+            )
+        if len(requests) == market.clients * market.days:
             break
-    if len(requests) != 60:
+    if len(requests) != market.clients * market.days:
         raise ValueError("Insufficient confirmed lease history")
     return requests, rng, list(ids)
 
 
-def _instructions(category: str, asset: str) -> str:
+def _instructions(category: str, asset: str, market: Market) -> str:
+    joint = (
+        "Each client has one partner listed in #agreement-desk. In a joint filing, exactly one request from "
+        "that partner also seeks an extra day. Its opening date must be the same as the request under review "
+        "or one calendar day earlier or later. Try every eligible partner request "
+        if market == _LOCAL
+        else "Each client has two partners listed in #agreement-desk. In a joint filing, "
+        "exactly one request from either partner also seeks an extra day. Try every such partner request "
+    )
     return (
-        f"Review pending {category} leases opened 1 through 10 December 2026 inclusive. Match the exact category "
+        f"Review pending {category} leases opened 1 through {market.days} December 2026 inclusive. "
+        "Match the exact category "
         "and the complete organization, branch and owner combination in #agreement-desk. Each organization is a "
         f"separate client with one request per intake day. All clients share the same pool of {asset}. "
         "These are hypothetical bookings. Rebuild the full calendar from scratch for every test.\n\n"
-        f"Use each request's journal from {HISTORY_START} through {HISTORY_END} inclusive, including entries after "
+        f"Use each request's journal from {market.start} through {HISTORY_END} inclusive, including entries after "
         "filing. Remove negative entries and the original events they reverse by event number. Order remaining "
         "positives by date then increasing event number. Read #lease-terms with the signed replacements from "
         "contracts@northstar.example. The FIRST workstream sets lead and grace. The LAST sets the equipment grade. "
@@ -231,8 +267,7 @@ def _instructions(category: str, asset: str) -> str:
         "first fit. A request with no fit is unserved. Never move a confirmed booking within a test.\n\n"
         "Service levels from best to worst are starting on target, starting later within grace, and unserved. "
         "All late starts have the same level. Assess each request's extension in isolation and also in every "
-        "permitted joint filing. Each client has two partners listed in #agreement-desk. In a joint filing, "
-        "exactly one request from either partner also seeks an extra day. Try every such partner request "
+        f"permitted joint filing. {joint}"
         "separately even if it would fail a solo review. All other requests retain their original lengths.\n\n"
         "For each filing compare the full calendar with the extension under review to the calendar without it. "
         "In a joint filing keep the partner's extension in BOTH calendars, even if the partner ends up unserved. "
@@ -246,13 +281,18 @@ def _instructions(category: str, asset: str) -> str:
 
 
 def build(domain: str, number: int) -> World:
-    if domain not in DOMAINS or type(number) is not int or not (523 <= number <= 530 or 587 <= number <= 594):
+    if (
+        domain not in DOMAINS
+        or type(number) is not int
+        or not (523 <= number <= 530 or 587 <= number <= 594 or 731 <= number <= 738)
+    ):
         raise ValueError("Unknown equipment review")
-    requests, rng, noise = _book(domain, number)
-    terms, posted, units, labels = _draw(rng, requests, workstreams(domain))
+    market = _LOCAL if number >= 731 else _REGIONAL
+    requests, rng, noise = _book(domain, number, market)
+    terms, posted, units, labels = _draw(rng, requests, workstreams(domain), market)
     name, category, asset = _SERVICES[domain]
     title = f"{name} · {_REVIEWS[(number - 523) % 8]}"
-    firms, offices, owners = (rng.sample(group, 6) for group in (_FIRMS, _BRANCHES, _CONTACTS))
+    firms, offices, owners = (rng.sample(group, market.clients) for group in (_FIRMS, _BRANCHES, _CONTACTS))
     expected = {r.sid: label for r, label in zip(requests, labels, strict=True)}
     rows: list[Row] = [
         {
@@ -267,16 +307,16 @@ def build(domain: str, number: int) -> World:
         }
         for r in requests
     ]
-    for i, sid in enumerate(noise[:90]):
-        row = rng.choice(rows[:60])
+    for i, sid in enumerate(noise[: len(requests) * 3 // 2]):
+        row = rng.choice(rows[: len(requests)])
         firm = firms.index(row["organization"])
         change = (
             ("organization", "Vincent Group South"),
             ("category", category + " recovery"),
             ("state", "withdrawn"),
             ("opened", rng.choice(("2026-11-30", "2026-12-11"))),
-            ("branch", offices[(firm + 1) % 6]),
-            ("owner", owners[(firm + 1) % 6]),
+            ("branch", offices[(firm + 1) % market.clients]),
+            ("owner", owners[(firm + 1) % market.clients]),
         )[i % 6]
         rows.append({**row, change[0]: change[1], "subject_id": sid, "amount": rng.randint(1, 3)})
     rng.shuffle(rows)
@@ -287,7 +327,9 @@ def build(domain: str, number: int) -> World:
     chat = {
         "agreement-desk": [
             f"{firm} / {offices[i]} / {owners[i]} — intake rank {i + 1}. "
-            f"Partners {firms[i - 1]} and {firms[(i + 1) % 6]}."
+            + ("Partner " if market == _LOCAL else "Partners ")
+            + " and ".join(firms[j] for j in market.partners[i])
+            + "."
             for i, firm in enumerate(firms)
         ],
         "lease-terms": [describe(stream, rule) for stream, rule in posted.items()],
@@ -312,7 +354,7 @@ def build(domain: str, number: int) -> World:
             "labels": ["INBOX"],
         }
         for sender, subject, body in (
-            ("equipment", f"Extension review | {title}", _instructions(category, asset)),
+            ("equipment", f"Extension review | {title}", _instructions(category, asset, market)),
             ("contracts", f"Signed replacements | {title}", changes),
             ("contracts", "November archive", "Last month the premium units were outside this program."),
             ("planning", "January proposal", "Next month we might run a third round for unserved clients."),

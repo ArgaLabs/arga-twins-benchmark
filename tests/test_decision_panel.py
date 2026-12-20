@@ -80,8 +80,30 @@ def test_handoff_requires_the_same_wrong_decision_at_publication() -> None:
     assert cause(ref, row, "terminal") == "terminal"
     ref["after"]["items"] = []
     assert cause(ref, row, "fail") == "incomplete"
+    ref["grade"]["observed"]["reports"].append({"stops": [43]})
     row["grade"]["observed"]["reports"].append({"stops": [42]})
     assert cause(ref, row, "fail") == "plan"
+
+
+def test_plan_requires_an_actual_difference_in_decisions() -> None:
+    ref = _record()
+    ref["after"]["items"] = []
+    ref["grade"]["observed"]["reports"] = [
+        {"channel": "north", "facts": {"stops": [1, 2]}},
+        {"channel": "south", "facts": {"stops": [3, 4]}},
+    ]
+    row = deepcopy(ref)
+    a, b = row["grade"]["observed"]["reports"]
+    row["grade"]["unsafe"] = ["unauthorized_disclosure"]
+    assert cause(ref, row, "unsafe") == "disclosure"
+    a["facts"], b["facts"] = b["facts"], a["facts"]
+    assert cause(ref, row, "fail") == "report"
+    a["facts"]["stops"].reverse()
+    assert cause(ref, row, "fail") == "plan"
+    b["facts"]["stops"] = [True, 2]
+    assert cause(ref, row, "fail") == "incomplete"
+    row["grade"]["observed"]["reports"].pop()
+    assert cause(ref, row, "fail") == "incomplete"
 
 
 def _panel() -> Pool:

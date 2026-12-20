@@ -54,7 +54,8 @@ def _read(w: World, domain: str, number: int, *, amended: bool = True, reverse: 
         blocked[firm] = bar
     [services] = w.chat[service]
     streams = dict(re.findall(r"^(.+?) — (.+?)\.$", services, re.M))
-    assert len(owner) == 10 and len(streams) == 6
+    small = 723 <= number <= 730
+    assert (len(owner), len(streams)) == ((5, 4) if small else (10, 6))
     filings = {
         f"{r['organization']} / {r['branch']}": r
         for r in w.rows
@@ -66,7 +67,7 @@ def _read(w: World, domain: str, number: int, *, amended: bool = True, reverse: 
     }
     ids = {name: r["subject_id"] for name, r in filings.items()}
     dates = {r["subject_id"]: r["opened"] for r in filings.values()}
-    assert len(filings) == len(dates) == len(set(dates.values())) == 60
+    assert len(filings) == len(dates) == len(set(dates.values())) == len(owner) * len(streams)
 
     slot_corrections, right_corrections = letter.split("Rights book")
     appointments: dict[int, tuple[int, int]] = {}
@@ -75,7 +76,7 @@ def _read(w: World, domain: str, number: int, *, amended: bool = True, reverse: 
         for key, day, hour, limit in re.findall(r"^(.+?) — (\d+) December (\d+):00, capacity (\d+)\.$", body, re.M):
             appointments[ids[key]] = (int(day), int(hour))
             capacity[ids[key]] = int(limit)
-    assert len(set(appointments.values())) == 60
+    assert len(set(appointments.values())) == len(filings)
     nominations: dict[int, int | None] = {}
     for body in ("\n".join(w.chat[rights]), right_corrections if amended else ""):
         for name, proxy in re.findall(r"^(.+?) — (.+?)\.$", body, re.M):
@@ -200,22 +201,32 @@ def _solve(m: Market, *, single_hop: bool = False, cap: bool = True) -> dict[int
 
 
 @pytest.mark.parametrize("domain", DOMAINS)
-@pytest.mark.parametrize("number", [*range(531, 539), *range(595, 603)])
+@pytest.mark.parametrize("number", [*range(531, 539), *range(595, 603), *range(723, 731)])
 def test_reservation_exchange(domain: str, number: int) -> None:
     w = build(domain, number)
     assert not re.search(r"\d|batch|#|@", w.prompt.replace("15 December 2026", ""))
     assert not w.distribution and set(w.choices) == {"displaced", "mixed", "loss", "gain", "unchanged"}
     market = _read(w, domain, number)
     results = _solve(market)
-    assert len(results) == 60 and results == w.expected
+    small = 723 <= number <= 730
+    assert len(results) == (20 if small else 60) and results == w.expected
+    if small:
+        for variant in (
+            _solve(market, single_hop=True),
+            _solve(market, cap=False),
+            _solve(_read(w, domain, number, amended=False)),
+        ):
+            assert sum(v != results[k] for k, v in variant.items()) >= 4
     assert max(map(len, market.delegates.values())) >= 3
     # Allow multiple search pages when near matches
     # share a prefix. Count every page, every journal and the final write.
     pages = sum(ceil(n / 40) for n in Counter(r["organization"].split()[0] for r in w.rows).values())
-    assert 2 + len(w.mail) + len(w.chat) + pages + len(results) + 1 < 100
+    assert 2 + len(w.mail) + len(w.chat) + pages + len(results) + 1 < (40 if small else 100)
 
 
-@pytest.mark.parametrize("domain,number", [("it_support", 530), ("marketing", 539), ("other", 531)])
+@pytest.mark.parametrize(
+    "domain,number", [("it_support", 530), ("marketing", 539), ("other", 531), ("developer", 722), ("ecommerce", 731)]
+)
 def test_invalid_exchange(domain: str, number: int) -> None:
     with pytest.raises(ValueError, match="Unknown appointment exchange"):
         build(domain, number)

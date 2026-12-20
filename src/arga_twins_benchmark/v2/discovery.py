@@ -25,8 +25,20 @@ from .selection import DOMAINS
 from .surface import InvalidEnvironment, Surface
 
 
-@lru_cache(maxsize=2048)
+@lru_cache(maxsize=4096)
 def _build(domain: str, number: int) -> World:
+    if number > 730:
+        from . import discovery_leases
+
+        return discovery_leases.build(domain, number)
+    if number > 722:
+        from . import discovery_claims
+
+        return discovery_claims.build(domain, number)
+    if number > 714:
+        from . import discovery_standdown
+
+        return discovery_standdown.build(domain, number)
     if number > 706:
         from . import discovery_freeze
 

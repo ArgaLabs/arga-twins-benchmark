@@ -70,11 +70,15 @@ def _read(w: World, domain: str, number: int) -> tuple[Book, list[Contract]]:
         r"Review each pending (.+?) booking opened 1 through (\d+) December 2026 inclusive", policy
     )
     count = int(date_str)
-    assert count == (7 if number >= 659 else 14)
+    assert count == (6 if number >= 715 else 7 if number >= 659 else 14)
     [sender] = re.findall(r"signed dispatch manual from (\S+)\.", policy)
     [manual] = [m["body"] for m in w.mail if m["subject"] == "Signed dispatch manual" and m["from"] == sender]
     assert f"Signed dispatch manual for 15 through {14 + count} December inclusive" in manual
-    if count == 7:
+    if count == 6:
+        assert "one booking a day from its part-time team" in policy
+        assert "In each of the two scenarios" in policy
+        assert "Treat all six days as one service week" in manual
+    elif count == 7:
         assert "Civic Park supplies one per day" in policy
         assert "fortnight" not in policy and "fortnight" not in w.prompt
         assert "22nd" not in manual
@@ -95,7 +99,9 @@ def _read(w: World, domain: str, number: int) -> tuple[Book, list[Contract]]:
         "two days after original arrival",
         "even if they skipped regular work",
         "An evening assignment rules out the next morning",
-        "40 regular hours, eight evening hours and 44 hours combined",
+        "40 regular hours, eight evening hours and 44 hours combined"
+        if count > 6
+        else "24 regular hours, eight evening hours and 28 hours combined",
         "Evening covers only stages and single jobs due that day",
         "second stages before other nonurgent work",
         "The evening shuttle permits a fresh choice",
@@ -113,7 +119,7 @@ def _read(w: World, domain: str, number: int) -> tuple[Book, list[Contract]]:
         offices.add((name, firm, site))
         sites[site] = int(index)
         staff[name] = Member(int(rank), int(index), core)
-    assert {m.rank for m in staff.values()} == set(range(1, 10))
+    assert {m.rank for m in staff.values()} == set(range(1, 7 if count == 6 else 10))
     assert set(sites.values()) == {1, 2, 3}
     demand = _workbook(w.chat[book], sites, 14 + count)
     seed = 210000 + 10000 * DOMAINS.index(domain) + number
@@ -140,8 +146,8 @@ def _read(w: World, domain: str, number: int) -> tuple[Book, list[Contract]]:
         # Earlier ranks win if multiple endorsements name the same skill.
         skills = {handovers[sid]: 3, opening["workstream"]: 2, person.core: 1}
         scheduled[date][sid] = Post(person, row["amount"] == 12, skills)
-    assert (len(handovers), len(w.rows)) == ((35, 71) if count == 7 else (84, 156))
-    daily_staff = {1: 2, 2: 2, 3: 1 if count == 7 else 2}
+    assert (len(handovers), len(w.rows)) == {6: (18, 36), 7: (35, 71), 14: (84, 156)}[count]
+    daily_staff = {1: 1, 2: 1, 3: 1} if count == 6 else {1: 2, 2: 2, 3: 1 if count == 7 else 2}
     for roster in scheduled.values():
         assert len({p.member for p in roster.values()}) == sum(daily_staff.values())
         assert Counter(p.member.site for p in roster.values()) == daily_staff
@@ -160,7 +166,7 @@ def _read(w: World, domain: str, number: int) -> tuple[Book, list[Contract]]:
                 assert reserve not in {p.member for p in daily.values()}
                 daily[slot] = Post(reserve, False, {handovers[slot]: 2, reserve.core: 1})
         scenarios.append(revised)
-    assert len(scenarios) == 3
+    assert len(scenarios) == (2 if count == 6 else 3)
     return demand, scenarios
 
 
@@ -208,6 +214,7 @@ def _day(
     dropped: int,
     compliance: bool,
 ) -> Snapshot:
+    max_regular, max_total = (24, 28) if len(book) == 6 else (40, 44)
     hours = [0] * 10 if day == 22 else before.regular.copy()
     paid = [0] * 10 if day == 22 else before.evenings.copy()
     pending = sorted([*before.waiting, *book[day]])
@@ -231,7 +238,7 @@ def _day(
                 if rank in locations and locations[rank] != job.site:
                     continue
                 total = hours[rank] + paid[rank]
-                if compliance and (total >= 44 or (paid[rank] >= 8 if extra else hours[rank] >= 40)):
+                if compliance and (total >= max_total or (paid[rank] >= 8 if extra else hours[rank] >= max_regular)):
                     continue
                 ranked.append((visiting, preference, total, rank))
             if not ranked:
@@ -287,25 +294,38 @@ def _replay(book: Book, scenarios: list[Contract], *, compliance: bool = True) -
 
 
 @pytest.mark.parametrize("domain", DOMAINS)
-@pytest.mark.parametrize("number", [*range(571, 579), *range(619, 627), *range(659, 667)])
+@pytest.mark.parametrize("number", [*range(571, 579), *range(619, 627), *range(659, 667), *range(715, 723)])
 def test_standdown_from_visible_evidence(domain: str, number: int) -> None:
     w = build(domain, number)
     book, rosters = _read(w, domain, number)
     actual, distant = _replay(book, rosters)
     assert actual == w.expected
-    assert distant >= (3 if number >= 659 else 1)
+    min_spillover, min_count, min_impact, limit = {
+        6: (2, 1, 2, 36),
+        7: (3, 2, 1, 55),
+        14: (1, 3, 14, 120),
+    }[len(book)]
+    assert distant >= min_spillover
     assert not w.channel and w.distribution is None
     assert set(w.choices) == set(actual.values()) == {"approve", "overtime", "replace", "conditional", "decline"}
-    assert min(Counter(actual.values()).values()) >= (2 if number >= 659 else 3)
+    assert min(Counter(actual.values()).values()) >= min_count
     unrestricted, _ = _replay(book, rosters, compliance=False)
-    assert sum(actual[k] != v for k, v in unrestricted.items()) >= (1 if number >= 659 else 14)
+    assert sum(actual[k] != v for k, v in unrestricted.items()) >= min_impact
     pages = sum(ceil(n / 40) for n in Counter(r["organization"].split()[0] for r in w.rows).values())
-    assert len(actual) + len(w.mail) + len(w.chat) + pages + 3 < (55 if number >= 659 else 120)
+    assert len(actual) + len(w.mail) + len(w.chat) + pages + 3 < limit
 
 
 @pytest.mark.parametrize(
     ("domain", "number"),
-    [("other", 571), ("developer", 570), ("ecommerce", 579), ("crm_outreach", 658), ("marketing", 667)],
+    [
+        ("other", 571),
+        ("developer", 570),
+        ("ecommerce", 579),
+        ("crm_outreach", 658),
+        ("marketing", 667),
+        ("ecommerce", 714),
+        ("it_support", 723),
+    ],
 )
 def test_rejects_out_of_scope_standdowns(domain: str, number: int) -> None:
     with pytest.raises(ValueError, match="Stand-down cases"):

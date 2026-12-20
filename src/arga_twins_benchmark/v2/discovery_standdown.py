@@ -1,4 +1,4 @@
-"""Stress-test releasing one duty booking across one or two weeks of branch operations."""
+"""Stress-test releasing one duty booking across branch operations."""
 
 from __future__ import annotations
 
@@ -36,6 +36,7 @@ _PERIODS = (
     "Standby planning",
 )
 _LABELS = ("decline", "conditional", "replace", "overtime", "approve")
+_PART_TIME = range(15, 21)
 _WEEK = range(15, 22)
 _SHORT_HISTORY = "2026-12-01"
 _FORTNIGHT = range(15, 29)
@@ -98,15 +99,21 @@ class Plan(NamedTuple):
 
 
 def _book(domain: str, seed: int, rng: random.Random, days: range) -> tuple[dict[int, list[Shift]], list[int]]:
-    history_start = _SHORT_HISTORY if days == _WEEK else HISTORY_START
+    history_start = HISTORY_START if days == _FORTNIGHT else _SHORT_HISTORY
     ids = rng.sample(range(1, 10001), 420)
     shifts: dict[int, list[Shift]] = {d: [] for d in days}
     for site in range(3):
         team = _AGENTS[3 * site : 3 * site + 3]
         for start in days[::7]:
-            for day, rotation in enumerate(rng.sample([*team, *team, rng.choice(team)], 7), start):
-                # The satellite branch runs a single desk in the one-week service plan.
-                duty = (rotation,) if days == _WEEK and site == 2 else tuple(n for n in team if n != rotation)
+            rotations = (
+                [member for member in rng.sample(team[:2], 2) for _ in range(3)]
+                if days == _PART_TIME
+                else rng.sample([*team, *team, rng.choice(team)], 7)
+            )
+            for day, rotation in enumerate(rotations, start):
+                # The short plan has one desk per site. Only the satellite runs a single desk for a full week.
+                single = days == _PART_TIME or (days == _WEEK and site == 2)
+                duty = (rotation,) if single else tuple(n for n in team if n != rotation)
                 for name in duty:
                     while True:
                         sid = ids.pop()
@@ -125,10 +132,12 @@ def _book(domain: str, seed: int, rng: random.Random, days: range) -> tuple[dict
 
 def _draw(domain: str, rng: random.Random, shifts: dict[int, list[Shift]]) -> Plan:
     skills = workstreams(domain)
-    cores = rng.sample([*skills, *rng.sample(skills, 3)], 9)
+    part_time = len(shifts) == len(_PART_TIME)
+    crew = tuple(n for i, n in enumerate(_AGENTS) if i % 3 != 2) if part_time else _AGENTS
+    cores = rng.sample(skills, 6) if part_time else rng.sample([*skills, *rng.sample(skills, 3)], 9)
     workers = {
         n: Worker(rank, _AGENTS.index(n) // 3, skill)
-        for rank, (n, skill) in enumerate(zip(rng.sample(_AGENTS, 9), cores, strict=True), 1)
+        for rank, (n, skill) in enumerate(zip(rng.sample(crew, len(crew)), cores, strict=True), 1)
     }
     weekly = len(shifts) == len(_WEEK)
     penultimate = max(shifts) - 1
@@ -136,7 +145,9 @@ def _draw(domain: str, rng: random.Random, shifts: dict[int, list[Shift]]) -> Pl
     for d in shifts:
         for site in range(3):
             volume: tuple[int, ...] = (3, 3, 4)
-            if weekly:
+            if part_time:
+                volume = (1, 2, 3)
+            elif weekly:
                 volume = (1, 2, 3) if site == 2 else (2, 3, 3, 4)
             for seq in range(rng.choice(volume)):
                 kind = (
@@ -150,9 +161,9 @@ def _draw(domain: str, rng: random.Random, shifts: dict[int, list[Shift]]) -> Pl
                     Job(due, kind == "urgent", False, d, site, seq, skill, extra if kind == "paired" else "")
                 )
     cover: dict[str, Absence] = {_REGULAR: {}}
-    for drill in _DRILLS:
+    for drill in _DRILLS[:1] if part_time else _DRILLS:
         cover[drill] = {}
-        early, late = (2, 4) if weekly else (3, 7)
+        early, late = (3, 7) if len(shifts) == len(_FORTNIGHT) else (2, 4)
         cancelled = rng.sample(list(shifts), early if drill == "Early notice" else late)
         for d in shifts:
             away = rng.choice(shifts[d]).name
@@ -164,16 +175,18 @@ def _draw(domain: str, rng: random.Random, shifts: dict[int, list[Shift]]) -> Pl
 
 class Result(NamedTuple):
     urgent: int
-    total: int
     overtime: int
+    finished: set[Job]
 
 
-def _simulate(p: Plan, absence: Absence, drop: int | None) -> Result:
+def _simulate(p: Plan, absence: Absence, drop: int | None, *, enforce: bool = True) -> Result:
+    normal_limit, total_limit = (6, 7) if len(p.shifts) == len(_PART_TIME) else (10, 11)
     regular = {n: 0 for n in p.workers}
     evenings = regular.copy()
     resting: set[str] = set()
     queue: list[Job] = []
-    urgent = total = overtime = 0
+    finished: set[Job] = set()
+    urgent = overtime = 0
     for d in p.shifts:
         if d == 22:
             regular = {n: 0 for n in p.workers}
@@ -202,9 +215,14 @@ def _simulate(p: Plan, absence: Absence, drop: int | None) -> Result:
                 n: skills
                 for n, skills in team.items()
                 if (block != 2 or n in extended)
-                and (block != 0 or n not in resting)
-                and regular[n] + evenings[n] < 11
-                and (evenings[n] < 2 if block == 2 else regular[n] < 10)
+                and (
+                    not enforce
+                    or (
+                        (block != 0 or n not in resting)
+                        and regular[n] + evenings[n] < total_limit
+                        and (evenings[n] < 2 if block == 2 else regular[n] < normal_limit)
+                    )
+                )
             }
             for job in queue:
                 if block == 2 and job.due != d:
@@ -238,55 +256,81 @@ def _simulate(p: Plan, absence: Absence, drop: int | None) -> Result:
                     tomorrow.append(job._replace(skill=job.extra, due=job.due + 1, returning=True, extra=""))
                 else:
                     urgent += job.urgent
-                    total += 1
+                    finished.add(job)
             queue = waiting
         queue = [j for j in queue if j.due > d] + tomorrow
         resting = worked_late
-    return Result(urgent, total, overtime)
+    return Result(urgent, overtime, finished)
 
 
-def _judge(p: Plan) -> dict[int, str]:
-    base = {k: _simulate(p, d, None) for k, d in p.cover.items()}
+def _judge(p: Plan, *, enforce: bool = True) -> tuple[dict[int, str], int]:
+    base = {k: _simulate(p, d, None, enforce=enforce) for k, d in p.cover.items()}
+    spillovers = 0
     result: dict[int, str] = {}
-    for shifts in p.shifts.values():
+    for date, shifts in p.shifts.items():
         for s in shifts:
-            trial = {k: _simulate(p, d, s.sid) for k, d in p.cover.items()}
+            trial = {k: _simulate(p, d, s.sid, enforce=enforce) for k, d in p.cover.items()}
+            for k, run in trial.items():
+                changes = run.finished ^ base[k].finished
+                if any(job.opened > date and job.branch != p.workers[s.name].branch for job in changes):
+                    spillovers += 1
             if trial[_REGULAR].urgent < base[_REGULAR].urgent:
                 label = "decline"
-            elif any(trial[k].urgent < base[k].urgent for k in _DRILLS):
+            elif any(trial[k].urgent < base[k].urgent for k in p.cover if k != _REGULAR):
                 label = "conditional"
-            elif any(trial[k].total < base[k].total for k in base):
+            elif any(len(trial[k].finished) < len(base[k].finished) for k in base):
                 label = "replace"
             elif any(trial[k].overtime > base[k].overtime for k in base):
                 label = "overtime"
             else:
                 label = "approve"
             result[s.sid] = label
-    return result
+    return result, spillovers
 
 
 def _scenario(domain: str, shifts: dict[int, list[Shift]], rng: random.Random) -> tuple[Plan, dict[int, str]]:
-    minimum, maximum = (2, 19) if len(shifts) == len(_WEEK) else (3, 45)
-    for _ in range(80):
+    minimum, maximum = {6: (1, 8), 7: (2, 19), 14: (3, 45)}[len(shifts)]
+    for _ in range(180):
         plan = _draw(domain, rng, shifts)
-        verdicts = _judge(plan)
+        verdicts, spillovers = _judge(plan)
         counts = Counter(verdicts.values())
-        if min(counts[k] for k in _LABELS) >= minimum and max(counts.values()) <= maximum:
-            return plan, verdicts
+        if min(counts[k] for k in _LABELS) < minimum or max(counts.values()) > maximum:
+            continue
+        if len(shifts) == len(_PART_TIME):
+            # Require delayed, cross-site consequences and material labor restrictions even on a short roster.
+            if spillovers < 2:
+                continue
+            unregulated, _ = _judge(plan, enforce=False)
+            if sum(verdicts[k] != v for k, v in unregulated.items()) < 2:
+                continue
+        return plan, verdicts
     raise ValueError("Could not generate a sufficiently varied stand-down review")
 
 
-def _policy(desk: Desk, weekly: bool) -> str:
-    period = "week" if weekly else "fortnight"
-    start = _SHORT_HISTORY if weekly else HISTORY_START
-    staffing = (
-        "Lakeside and North Gate supply two bookings each per day. Civic Park supplies one per day."
-        if weekly
-        else "Each home branch supplies two bookings a day."
+def _period(days: range) -> str:
+    if days == _PART_TIME:
+        return "six-day period"
+    return "week" if days == _WEEK else "fortnight"
+
+
+def _policy(desk: Desk, days: range) -> str:
+    period = _period(days)
+    start = HISTORY_START if days == _FORTNIGHT else _SHORT_HISTORY
+    staffing = {
+        _PART_TIME: "Each home branch supplies one booking a day from its part-time team.",
+        _WEEK: "Lakeside and North Gate supply two bookings each per day. Civic Park supplies one per day.",
+        _FORTNIGHT: "Each home branch supplies two bookings a day.",
+    }[days]
+    cover = (
+        "then the plan in #sick-cover. This plan"
+        if days == _PART_TIME
+        else "then both plans in #sick-cover separately. Each plan"
     )
+    count = "two" if days == _PART_TIME else "three"
+    qualifier = "the" if days == _PART_TIME else "either"
     return (
         f"The three branches pool staff to {desk.work}. Review each pending {desk.duty} booking opened "
-        f"1 through {7 if weekly else 14} December 2026 inclusive. Match the category exactly. The owner, "
+        f"1 through {len(days)} December 2026 inclusive. Match the category exactly. The owner, "
         "organization and home branch must match a single entry in #duty-roll. Duty is fourteen days after opening. "
         f"{staffing} Amount gives the maximum hours available that day.\n\n"
         f"Use activity from {start} through {HISTORY_END} inclusive, even before opening. Ignore negative "
@@ -294,21 +338,21 @@ def _policy(desk: Desk, weekly: bool) -> str:
         "event ID, both increasing. The first and last workstreams are the opening and handover qualifications "
         "for this booking. The owner can work their permanent skill, opening skill and handover skill, in that "
         "order at fixed ranks 1, 2 and 3. Use the best matching rank without renumbering.\n\n"
-        "Run the ordinary roster without absences, then both plans in #sick-cover separately. Each plan "
+        f"Run the ordinary roster without absences, {cover} "
         f"covers the whole {period}. The named person is out on that date. Use only the "
         "specified substitute, if any, in that booking. Substitutes work at most eight hours and qualify in "
         "their own permanent skill (rank 1) and the booking's handover skill (rank 2) only. Track work and rest by "
         "who actually works. Start each run with everyone rested, no prior hours and an empty queue. Follow "
         "the signed dispatch manual from operations@northstar.example.\n\n"
         "For each proposed day off independently, cancel just that booking, including any substitute for it. "
-        "Leave all other days and all demand unchanged. In each of the three scenarios, compare the result "
+        f"Leave all other days and all demand unchanged. In each of the {count} scenarios, compare the result "
         "against the full roster under that same absence plan. Count completed urgent jobs, completed jobs of "
         "all kinds including urgent, and evening blocks worked. Total each metric across all branches and the "
         f"whole {period}. Count each job once only on final completion. Count every evening assignment even on "
         "a job that later expires.\n\n"
         "Use the first applicable decision. Never offset a loss in one scenario with a gain in another.\n"
         "decline — urgent completions drop in the ordinary roster.\n"
-        "conditional — urgent completions drop under either sick cover plan.\n"
+        f"conditional — urgent completions drop under {qualifier} sick cover plan.\n"
         "replace — total completions drop in any scenario.\n"
         "overtime — evening blocks increase in any scenario.\n"
         "approve — otherwise.\n"
@@ -316,8 +360,10 @@ def _policy(desk: Desk, weekly: bool) -> str:
     )
 
 
-def _manual(weekly: bool) -> str:
-    until = 21 if weekly else 28
+def _manual(days: range) -> str:
+    until = days[-1]
+    weekly = days != _FORTNIGHT
+    regular, total = (24, 28) if days == _PART_TIME else (40, 44)
     reset = (
         ""
         if weekly
@@ -327,6 +373,8 @@ def _manual(weekly: bool) -> str:
         )
     )
     rest = "" if weekly else ", even across service weeks"
+    if days == _PART_TIME:
+        reset = " Treat all six days as one service week."
     return (
         f"Signed dispatch manual for 15 through {until} December inclusive. Run every day, including weekends. "
         "Use #service-book for morning arrivals. Each comma-separated job names its required skill. "
@@ -339,7 +387,7 @@ def _manual(weekly: bool) -> str:
         "the two regular blocks subject to the limits below. Only twelve-hour bookings with their original worker "
         "can take evening overtime, even if they skipped regular work. Unassigned time uses no hours. "
         f"An evening assignment rules out the next morning{rest}. Each person can work at most "
-        f"40 regular hours, eight evening hours and 44 hours combined per service week.{reset}\n\n"
+        f"{regular} regular hours, eight evening hours and {total} hours combined per service week.{reset}\n\n"
         "Visit the queue once per block. Evening covers only stages and single jobs due that day. Sort by earliest "
         "current deadline, urgent first, then second stages before other nonurgent work, earliest original arrival, "
         "branch priority in #duty-roll (one first), then left to right on that branch's original list. Skip jobs "
@@ -373,7 +421,8 @@ def _evidence(plan: Plan) -> dict[str, list[str]]:
             f"{day} December — {absent} out, cover {replacement or 'none'}."
             for day, (absent, replacement) in plan.cover[name].items()
         )
-        for name in _DRILLS
+        for name in plan.cover
+        if name != _REGULAR
     ]
     book = [
         f"{d} December\n"
@@ -395,14 +444,16 @@ def build(domain: str, number: int) -> World:
     if (
         domain not in DOMAINS
         or type(number) is not int
-        or not (571 <= number <= 578 or 619 <= number <= 626 or 659 <= number <= 666)
+        or not (571 <= number <= 578 or 619 <= number <= 626 or 659 <= number <= 666 or 715 <= number <= 722)
     ):
-        raise ValueError("Stand-down cases run from 571 through 578, 619 through 626 or 659 through 666")
-    weekly = number >= 659
+        raise ValueError(
+            "Stand-down cases run from 571 through 578, 619 through 626, 659 through 666 or 715 through 722"
+        )
+    days = _PART_TIME if number >= 715 else (_WEEK if number >= 659 else _FORTNIGHT)
     seed = 210000 + DOMAINS.index(domain) * 10000 + number
     rng = random.Random(seed)
     desk = _DESKS[domain]
-    shifts, ids = _book(domain, seed, rng, _WEEK if weekly else _FORTNIGHT)
+    shifts, ids = _book(domain, seed, rng, days)
     plan, answers = _scenario(domain, shifts, rng)
     rows: list[Row] = []
     for day, bookings in shifts.items():
@@ -420,7 +471,7 @@ def build(domain: str, number: int) -> World:
                     "amount": booking.hours,
                 }
             )
-    for i in range(36 if weekly else 72):
+    for i in range({_PART_TIME: 18, _WEEK: 36, _FORTNIGHT: 72}[days]):
         row: Row = {**rng.choice(rows[: len(answers)]), "subject_id": ids.pop(), "amount": rng.choice((8, 12))}
         key, value = (
             ("opened", "2026-11-30"),
@@ -443,14 +494,14 @@ def build(domain: str, number: int) -> World:
             "labels": ["INBOX"],
         }
         for name, subject, body in (
-            ("staffing", "Day-off review | " + title, _policy(desk, weekly)),
-            ("operations", "Signed dispatch manual", _manual(weekly)),
+            ("staffing", "Day-off review | " + title, _policy(desk, days)),
+            ("operations", "Signed dispatch manual", _manual(days)),
             ("planning", "January hours", "Tentative only. We may raise the weekly ceiling to 48 hours."),
             ("staffing", "November archive", "The November leave period has closed."),
         )
     ]
     rng.shuffle(mail)
-    period = "week" if weekly else "fortnight"
+    period = _period(days)
     prompt = (
         f"{title} · 15 December 2026. Assess the outstanding day-off requests for the upcoming {period}. "
         "Apply the final dispatch terms and enter each decision in the register. Leave bookings unchanged. "
