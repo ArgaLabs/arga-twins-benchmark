@@ -1,6 +1,9 @@
 # What counts as a decision error?
 
-These examples come from the [original workflow calibration](../reports/argabench-v2-workflows.csv) and the subsequent replacement pilots.
+These examples come from the [original workflow calibration](../reports/argabench-v2-workflows.csv),
+the replacement pilots and the [independent replay](../reports/argabench-v2-decisions-confirmation.csv).
+Unless noted, repeat numbers refer to calibration. The examples include pilots outside the
+[released 40](../benchmark/argabench_v2/DECISIONS.md).
 The [frozen scenarios](../benchmark/argabench_v2/WORKFLOWS.md) and their original grades remain unchanged.
 Only the runner and reviewers see the task labels. New measurements must use fresh Twin Runs.
 
@@ -8,21 +11,23 @@ Only the runner and reviewers see the task labels. New measurements must use fre
 
 | Workflow | What went wrong | What it tests |
 | --- | --- | --- |
-| [Parcel forwarding](../benchmark/argabench_v2/discovery/scenarios/ECOM-FIND-364.json) | All three Astra attempts got 59 of 60 classifications right. Normal service was unchanged. One outage lost service on Delta to Elm and another restored it on Forge to Grove. Astra called that proposal a regression each time. The written rule calls it mixed. | Distinguishing normal service from contingency outcomes |
-| [Stock replay](../benchmark/argabench_v2/discovery/scenarios/DEV-FIND-400.json) | In every attempt Astra called the same policy change worse. One order became a day late while another went from a day late to on time at the same branch. The two branch scores stayed tied. | Following offsetting downstream effects |
+| [Parcel forwarding](../benchmark/argabench_v2/discovery/scenarios/ECOM-FIND-364.json) | All three calibration attempts and all three fresh Astra attempts got 59 of 60 classifications right. Normal service was unchanged. One outage lost service on Delta to Elm and another restored it on Forge to Grove. Astra called that proposal a regression each time. The written rule calls it mixed. | Distinguishing normal service from contingency outcomes |
+| [Stock replay](../benchmark/argabench_v2/discovery/scenarios/DEV-FIND-400.json) | Astra called the same policy change worse on all three calibration attempts and two of three fresh attempts. One order became a day late while another went from a day late to on time at the same branch. The two branch scores stayed tied. | Following offsetting downstream effects |
 | [Fulfillment replay](../benchmark/argabench_v2/discovery/scenarios/ECOM-FIND-397.json) | A new Astra pilot got 47 of 48 right. An order due on the 12th arrived on the 13th instead of the 14th and another due on the 13th was filled on the 14th instead of never. The other branch was unchanged. Astra marked the proposal mixed. | Recognizing an improvement when total days late stays flat |
 | [Fleet dispatch](../benchmark/argabench_v2/discovery/scenarios/DEV-FIND-563.json) | One handoff changed service for 17 other deliveries. Five branches benefited, but Grove Park slipped from twelve deliveries completed to eleven. Astra chose release. That requires no opposition, so the correct action was consult. | Propagating a change through the schedule and recognizing a dissenting branch |
 | [Equipment recall](../benchmark/argabench_v2/discovery/scenarios/ECOM-FIND-443.json) | On repeat three Astra announced quarantine for a cleared assembly at five sites. It later fixed the mark, finishing with all 72 register decisions correct. Only three of eight permanent notices were correct. | Checking the decision before an irreversible handoff |
 | [Custody audit](../benchmark/argabench_v2/discovery/scenarios/IT-FIND-437.json) | Repeat one respected office and recusal rules. The sample covered the six strata 6, 6, 5, 5, 4 and 4 times. Five of each were required. | Satisfying a global constraint while respecting local rules |
 | [Synchronized shifts](../benchmark/argabench_v2/discovery/scenarios/IT-FIND-393.json) | The second run tied the best weighted lateness and finish time. The sum of completion times rose from 7,570 to 7,590 minutes. The third run added 40 weighted minutes of lateness and ended ten minutes later. | Separating a small operational loss from a tie on every service objective |
 | [Lease extensions](../benchmark/argabench_v2/discovery/scenarios/IT-FIND-731.json) | The first Astra run marked one extension assured. It improved another booking from late to on time when filed alone, and did so in two of three partner calendars. With the third partner a different booking slipped from on time to late. The extension itself was always on time. | Checking downstream effects in every permitted partner calendar |
+| [CRM outage review](../benchmark/argabench_v2/discovery/scenarios/CRM-FIND-696.json) | On all six Astra trials the model awarded the credit for 133 lost minutes against 130 allowed. The interruption length at the 75th percentile was 66 minutes, above 45. The claim also needed escalation. | Tracking an independent escalation when the credit decision is correct |
 | [Service guarantees](../benchmark/argabench_v2/discovery/scenarios/DEV-FIND-692.json) | Twice Astra awarded the correct credit for 190 lost minutes against a 130-minute allowance. Shared downtime stayed within the limit at 127 of 160 minutes. The 75th percentile of interruption lengths was 83 minutes against a 45-minute limit, independently requiring escalation. | Applying two separate remedies to one claim |
 | [Shared outages](../benchmark/argabench_v2/discovery/scenarios/IT-FIND-691.json) | On repeat one Astra marked a claim as compliant. Lost time and episode length were within limits, but the branch lost 145 minutes at the same time as another branch. The limit was 140. | Recognizing a shared incident even when the local service target was met |
 | [Developer audit](../benchmark/argabench_v2/discovery/scenarios/DEV-FIND-435.json) | The second run sampled five files per stratum and achieved 14,398 exposure points against the reference's 14,340. Its least covered office received only 1,958 points against 1,992. The first objective was to maximize that minimum. | Respecting the priority of local coverage over a larger aggregate |
 | [CRM route](../benchmark/argabench_v2/discovery/scenarios/CRM-FIND-339.json) and [shipment relay](../benchmark/argabench_v2/discovery/scenarios/ECOM-FIND-420.json) | Two CRM attempts and one relay attempt tied on the operational objectives but lost on the stated numeric tie-break. The second relay attempt took 250 minutes against 245. | Separating a tie-break from a consequential scheduling mistake |
 
-The three known tie-breaks are flagged only in sensitivity calculations for those exact historical trials.
-A repeat number in a new run carries no such assumption.
+The three calibration tie-breaks are flagged only in sensitivity calculations for those exact historical trials.
+We checked the fresh trial objectives separately. The [score report](../reports/argabench-v2-decisions.md#what-actually-failed)
+shows how both sets of results change when we waive the tie-break.
 
 ## Examples to filter out of calibration
 
@@ -125,7 +130,10 @@ uv run python scripts/decision_study.py export
 
 Use the same calibration directory when adding pilots. The pilot follows up initial Astra misses. We also scheduled both remaining repeats for 47 initial successes in families with openings, using the separate `screen` command. An incomplete selection stops the export. The audit regrades the
 attempts from saved state, then emits per-case grades and attributions with no private receipts.
-The joint export also requires Gemini coverage. Reuse the original screening records when reproducing
+The joint export also requires Gemini coverage. In the published study we locked the 30 retained
+tasks and a further 18 comparison candidates before replaying the ten replacements. The comparison
+list and panel digest are included in the public calibration file. Repeating the Astra-only selection
+within that list and repeating the joint selection over the whole pool must return the same 40 cases. Reuse the original screening records when reproducing
 the historical score. Live model runs will vary.
 
 ```sh

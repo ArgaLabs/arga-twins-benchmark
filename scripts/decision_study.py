@@ -19,7 +19,7 @@ from arga_twins_benchmark.v2.decision_panel import RETAINED, Pool, cause, replay
 from arga_twins_benchmark.v2.discovery import world
 from arga_twins_benchmark.v2.discovery_evidence import ORDERED
 from arga_twins_benchmark.v2.discovery_release import load_panel, shortlist
-from arga_twins_benchmark.v2.discovery_snapshot import snapshot
+from arga_twins_benchmark.v2.discovery_snapshot import snapshot, warehouse_ranges
 from arga_twins_benchmark.v2.selection import MODELS, REPEATS, Trial, panel_statistics
 from arga_twins_benchmark.v2.study import Fixture, audited, read, report, run_wave, slot, slot_outcome
 from arga_twins_benchmark.v2.workflow_diversity import family
@@ -71,6 +71,7 @@ def results(summary: dict[str, Any], cases: Pool, keys: tuple[str, ...], *, join
         "baseline": summarize(cases, baseline, historical=True),
         "panel": summarize(cases, keys, historical=True),
         "statistics": statistics,
+        "warehouse": warehouse_ranges({k: summary["references"][k] for k in keys}),
         "selected": list(keys),
         "cases": cases,
     }
@@ -95,6 +96,16 @@ def audit(root: Path, *, export: bool) -> None:
     manifest = candidate["manifest"]
     validate_panel(manifest, panel)
     detail = results(summary, cases, selected, joint=export)
+    lock = root / "comparison-lock.json"
+    if export and lock.is_file():
+        frozen = read(lock)
+        if frozen["manifest"] != manifest or frozen["metrics"] != detail["panel"]:
+            raise ValueError("The joint export differs from the panel locked before replay")
+        comparison = sorted(set(RETAINED) | set(frozen["comparison_candidates"]))
+        if select_panel({k: cases[k] for k in comparison}, joint=False) != selected:
+            raise ValueError("The locked Astra comparison cannot be reproduced")
+        detail["comparison"] = comparison
+        detail["panel_sha256"] = digest(manifest)
     print("Decision panel", detail["panel"])
     print("Replacements", sorted(set(selected) - set(RETAINED)))
     (root / "decisions-audit.json").write_text(fixture_json(detail))
@@ -185,6 +196,7 @@ def confirmation(root: Path, calibration: Path) -> None:
         "panel_sha256": expected["panel_sha256"],
         "panel": replay_summary(cases, keys),
         "statistics": statistics,
+        "warehouse": warehouse_ranges({k: summary["references"][k] for k in keys}),
         "cases": cases,
     }
     table = diagnostics(group, root, result, models=("astra",))

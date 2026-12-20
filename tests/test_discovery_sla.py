@@ -231,6 +231,7 @@ def test_service_guarantees(domain: str, number: int) -> None:
     [
         ("developer", 692, 500, (190, 130, 127, 160, 83, 45), "both"),
         ("it_support", 691, 5563, (156, 170, 145, 140, 37, 45), "escalate"),
+        ("crm_outreach", 696, 5883, (133, 130, 133, 180, 66, 45), "both"),
         ("ecommerce", 697, 3933, (190, 190, 180, 180, 50, 55), "met"),
     ],
 )

@@ -66,7 +66,7 @@ def _models(candidates: dict[str, str], grades: dict[str, dict[str, Grades]]) ->
     return models
 
 
-def _warehouse(refs: dict[str, Any]) -> dict[str, dict[str, int]]:
+def warehouse_ranges(refs: dict[str, Any]) -> dict[str, dict[str, int]]:
     ranges: dict[str, dict[str, int]] = {}
     for metric in ("subjects", "records", "payload_bytes"):
         values = [ref["warehouse"][metric] for ref in refs.values()]
@@ -147,7 +147,7 @@ def snapshot(summary: dict[str, Any]) -> dict[str, Any]:
         "complete": audit["complete"],
         "blocked_by_cap": audit["blocked_by_cap"],
         "needed": audit["needed"],
-        "warehouse": _warehouse(refs),
+        "warehouse": warehouse_ranges(refs),
         "models": _models(candidates, grades),
         "screening_statistics": audit["screening_statistics"],
         "selected_statistics": audit["statistics"],

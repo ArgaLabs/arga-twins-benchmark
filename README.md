@@ -15,6 +15,12 @@ machine-readable suite is in
 
 ## ArgaBench v2
 
+The [40-task decision release](benchmark/argabench_v2/DECISIONS.md) covers 18 procedures and eight distinct workflows in each of five domains. The [fixed manifest](benchmark/argabench_v2/decisions.json) contains 28 register-only tasks, ten primary plans and two tasks with secondary notices. Every brief requires discovery across service twins.
+
+On a fresh replay Astra 6.3 passed **58/117 scored trials (49.6%)**. Three slots timed out twice. Of 59 scored misses, one was solely about a secondary communication. The calibration score was 46/120, matching the earlier release. Gemini 4 Neon passed 40/41 scored trials, all on register-only tasks. The other 79 slots were unscored, leaving too little coverage for a ranking. See the [results and sensitivity checks](reports/argabench-v2-decisions.md) and [runbook with worked examples](docs/argabench-decisions.md).
+
+### Earlier workflows
+
 The [40-task workflow release](benchmark/argabench_v2/WORKFLOWS.md) has **16 decision
 procedures** and eight distinct workflows in each of the five domains. It replaces
 35 of the original tasks and retains one shared-cost case. The [manifest](benchmark/argabench_v2/workflows.json)

@@ -14,7 +14,7 @@ from arga_twins_benchmark.v2.discovery_evidence import ORDERED
 from arga_twins_benchmark.v2.study import read
 
 type Row = dict[str, Any]
-TASKS = {t["id"]: t["domain"] for t in read(ROOT / "workflows.json")["tasks"]}
+TASKS = {t["id"]: t["domain"] for name in ("workflows.json", "decisions.json") for t in read(ROOT / name)["tasks"]}
 
 
 @pytest.mark.parametrize("key", TASKS)
