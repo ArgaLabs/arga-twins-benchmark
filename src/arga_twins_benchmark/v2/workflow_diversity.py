@@ -106,6 +106,8 @@ def family(task: str) -> str:
             return "Transfer chronology"
         if number <= 482:
             return "Staffing under uncertain demand"
+        if number <= 490:
+            return "Contingent staffing rights"
     raise ValueError(f"Unclassified discovery workflow {task!r}")
 
 
