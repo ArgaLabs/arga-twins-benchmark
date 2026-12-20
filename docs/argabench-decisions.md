@@ -85,15 +85,16 @@ Neither outcome qualifies a task for the difficulty target.
 | 539–546, 603–610 | Which production delays follow directly from a supplier issue and which arise from queues |
 | 547–554 | How isolating one pilot changes readiness across the remaining desks |
 | 555–562 | How taking one assembly out of the shared bins changes quarantine for others |
-| 563–570, 611–618 | How handing a delivery to another carrier affects the remaining promises by branch |
-| 571–578, 619–626 | Which time-off requests can be covered under absence, overtime and rest constraints |
-| 579–586, 627–634 | Which service promises survive a maintenance change in normal operation and failure drills |
+| 563–570, 611–618, 651–658 | How handing a delivery to another carrier affects the remaining promises by branch |
+| 571–578, 619–626, 659–666 | Which time-off requests can be covered under absence, overtime and rest constraints |
+| 579–586, 627–634, 643–650 | Which service promises survive a maintenance change in normal operation and failure drills |
 
 Cases 587–642 give a desk responsibility for a subset of a larger operation. The supervisor assigns
 work by a business attribute, independently of the answers. Everyone still participates in the
 simulation. The reference checks every participant's journal. The verifier treats the other desks'
 records as read-only. The smaller assignments use separate seeds and share the original procedure
-for diversity counts. No change was made to a measured task, model deadline or retry allowance.
+for diversity counts. Cases 643–666 instead model a smaller operation with a full assignment of
+30 to 35 decisions. No change was made to a measured task, model deadline or retry allowance.
 
 ## Reproducing the analysis
 
@@ -110,8 +111,7 @@ uv run python scripts/decision_study.py audit
 uv run python scripts/decision_study.py export
 ```
 
-Use the same calibration directory when adding pilots. The first repeat is a screen. Only initial
-misses go on to further Astra trials. An incomplete selection stops the export. The audit regrades the
+Use the same calibration directory when adding pilots. The pilot follows up initial Astra misses. We also ran both remaining repeats for 18 initial successes in families with openings, using the separate `screen` command. An incomplete selection stops the export. The audit regrades the
 attempts from saved state, then emits per-case grades and attributions with no private receipts.
 The joint export also requires Gemini coverage. Reuse the original screening records when reproducing
 the historical score. Live model runs will vary.

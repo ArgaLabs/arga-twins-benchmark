@@ -38,6 +38,24 @@ _PARTS = ("power", "control")
 _MARKS = ("regression", "tradeoff", "risk", "restore", "strengthen", "steady")
 
 
+class Review(NamedTuple):
+    branches: int
+    proposals_per_branch: int
+    drills: int
+    amendments: int
+    distractors: int
+    technicians: int
+    journal_start: int
+
+
+_REGIONAL = Review(
+    branches=8, proposals_per_branch=10, drills=6, amendments=5, distractors=96, technicians=3, journal_start=1
+)
+_LOCAL = Review(
+    branches=6, proposals_per_branch=5, drills=3, amendments=3, distractors=48, technicians=2, journal_start=8
+)
+
+
 class Module(NamedTuple):
     active: int
     spare: int
@@ -55,6 +73,7 @@ class Plan(NamedTuple):
     calendar: list[Dates]
     allowance: list[int]
     trials: list[Drill]
+    technicians: int
 
 
 def _replay(plan: Plan, calendar: list[Dates], drill: Drill) -> int:
@@ -77,7 +96,7 @@ def _replay(plan: Plan, calendar: list[Dates], drill: Drill) -> int:
             working = age < limits[part]
             if not working or day in calendar[part]:
                 queue.append((working, -streak[part // 2], part))
-        slots = 2 if day in (drill.shortage, drill.shortage + 1) else 3
+        slots = plan.technicians - int(day in (drill.shortage, drill.shortage + 1))
         for _, _, part in sorted(queue)[:slots]:
             ages[part] = spares[part]
             spares[part] = 0
@@ -109,10 +128,10 @@ def _outcome(normal_loss: int, normal_gain: int, losses: int, gains: int) -> str
     return "strengthen" if gains else "steady"
 
 
-def _audit(plan: Plan, changes: dict[int, Change]) -> tuple[dict[int, str], int, int]:
+def _audit(plan: Plan, changes: dict[int, Change]) -> tuple[dict[int, str], int, int, int]:
     original = [_replay(plan, plan.calendar, d) for d in plan.trials]
     answers: dict[int, str] = {}
-    away = reversals = 0
+    away = reversals = precedence = 0
     for sid, (part, visits) in changes.items():
         dates = plan.calendar.copy()
         dates[part] = visits
@@ -127,13 +146,14 @@ def _audit(plan: Plan, changes: dict[int, Change]) -> tuple[dict[int, str], int,
         # Changes can affect another branch or reverse the same guarantee in different conditions.
         away += bool((losses | gains) & ~(3 << (2 * (part // 2))))
         reversals += bool(losses & gains)
-    return answers, away, reversals
+        precedence += bool(normal_loss and gains)
+    return answers, away, reversals, precedence
 
 
-def _plan(rng: random.Random, changes: dict[int, Change]) -> Plan:
+def _plan(rng: random.Random, changes: dict[int, Change], review: Review) -> Plan:
     equipment: list[Module] = []
     dates: list[Dates] = []
-    for i in range(16):
+    for i in range(2 * review.branches):
         life = rng.randint(5, 8)
         equipment.append(Module(rng.randrange(life), rng.randrange(life), life))
         candidates = [
@@ -141,20 +161,23 @@ def _plan(rng: random.Random, changes: dict[int, Change]) -> Plan:
         ]
         dates.append(rng.choice(candidates))
     trials = [Drill({}, 0, 3)]
-    for i in range(6):
+    for i in range(review.drills):
         first, second = sorted(rng.sample(range(16, 30), 2))
-        a, b = rng.sample(range(16), 2)
+        a, b = rng.sample(range(len(equipment)), 2)
         trials.append(Drill({first: a, second: b}, rng.randint(17, 28), 3 + i % 3))
-    return Plan(equipment, dates, [rng.randint(2, 3) for _ in range(8)], trials)
+    return Plan(equipment, dates, [rng.randint(2, 3) for _ in range(review.branches)], trials, review.technicians)
 
 
-def _proposals(domain: str, seed: int, rng: random.Random, contracts: Contracts, ids: list[int]) -> dict[int, Change]:
+def _proposals(
+    domain: str, seed: int, rng: random.Random, contracts: Contracts, ids: list[int], review: Review
+) -> dict[int, Change]:
     choices: dict[int, Change] = {}
-    for i in range(80):
-        site = i // 10
+    start = f"2026-12-{review.journal_start:02d}"
+    for i in range(review.branches * review.proposals_per_branch):
+        site = i // review.proposals_per_branch
         while ids:
             sid = ids.pop()
-            events = [e for e in journal(domain, seed, sid) if "2026-12-01" <= e["occurred_on"] <= "2026-12-14"]
+            events = [e for e in journal(domain, seed, sid) if start <= e["occurred_on"] <= "2026-12-14"]
             removed = {e["reverses_event_id"] for e in events if e["units"] < 0}
             live = [e["workstream"] for e in events if e["units"] > 0 and e["event_id"] not in removed]
             if not live:
@@ -171,26 +194,37 @@ def _proposals(domain: str, seed: int, rng: random.Random, contracts: Contracts,
     return choices
 
 
-def _draw(rng: random.Random, changes: dict[int, Change]) -> tuple[Plan, dict[int, str], list[Module]]:
-    for _ in range(150):
-        plan = _plan(rng, changes)
-        answers, away, reversals = _audit(plan, changes)
+def _draw(rng: random.Random, changes: dict[int, Change], review: Review) -> tuple[Plan, dict[int, str], list[Module]]:
+    if review == _LOCAL:
+        minimum, maximum, remote, reversals_needed, stale_changes = 1, 16, 8, 2, 6
+    else:
+        minimum, maximum, remote, reversals_needed, stale_changes = 2, 42, 25, 7, 12
+    for _ in range(300):
+        plan = _plan(rng, changes, review)
+        answers, away, reversals, precedence = _audit(plan, changes)
         counts = Counter(answers.values())
-        if min(counts[m] for m in _MARKS) < 2 or max(counts.values()) > 42 or away < 25 or reversals < 7:
+        if min(counts[m] for m in _MARKS) < minimum or max(counts.values()) > maximum:
+            continue
+        if away < remote or reversals < reversals_needed or not precedence:
             continue
         # Older workshop sheets contain uncorrected spare ages.
         published = plan.equipment.copy()
-        for i in rng.sample(range(16), 5):
+        for i in rng.sample(range(len(plan.equipment)), review.amendments):
             m = published[i]
             published[i] = m._replace(spare=0 if m.spare >= m.limit // 2 else m.limit - 1)
-        stale, _, _ = _audit(plan._replace(equipment=published), changes)
-        if sum(stale[sid] != label for sid, label in answers.items()) >= 12:
+        stale, _, _, _ = _audit(plan._replace(equipment=published), changes)
+        if sum(stale[sid] != label for sid, label in answers.items()) >= stale_changes:
             return plan, answers, published
     raise ValueError("Insufficient calendar interactions")
 
 
 def _register(
-    rng: random.Random, category: str, locations: list[tuple[str, str, str]], changes: dict[int, Change], ids: list[int]
+    rng: random.Random,
+    category: str,
+    locations: list[tuple[str, str, str]],
+    changes: dict[int, Change],
+    ids: list[int],
+    review: Review,
 ) -> list[Row]:
     rows: list[Row] = []
     for sid, (part, (due, _)) in changes.items():
@@ -208,8 +242,8 @@ def _register(
             }
         )
     others = {site: locations[i - 1] for i, (_, site, _) in enumerate(locations)}
-    for i in range(96):
-        row = rng.choice(rows[:80])
+    for i in range(review.distractors):
+        row = rng.choice(rows[: len(changes)])
         _, site, owner = others[row["branch"]]
         field, value = (
             ("state", "withdrawn"),
@@ -224,13 +258,14 @@ def _register(
     return rows
 
 
-def _policy(category: str, assets: str) -> str:
+def _policy(category: str, assets: str, journal_start: int) -> str:
     return (
         f"Review the shared repair team's preventive visits for our {assets}. Take pending {category} "
         "proposals opened 1 through 12 December 2026 inclusive. Require the exact category and the full "
         "organization, branch and owner match in #branch-desk. Check each proposal on its own against the "
         "same current plan. Never combine them.\n\n"
-        "Read that record's journal from 1 through 14 December inclusive, even before opening. Remove all "
+        f"Read that record's journal from {journal_start} through 14 December inclusive, even before opening. "
+        "Remove all "
         "negative postings and the originals they reverse by event number. Order the remaining positives by "
         "date then increasing event number. Under #service-codes the first workstream supplies the interval "
         "and the last supplies the module. Replace both preventive dates for that module at that branch. "
@@ -252,45 +287,52 @@ def _policy(category: str, assets: str) -> str:
     )
 
 
-_MANUAL = (
-    "Run each calendar from 16 to 30 December inclusive. Start each run with the opening ages "
-    "and an empty closure history. Every branch has power and control modules, each with its own local "
-    "spare. Ages count days of use. At the limit a module fails before the next dispatch and stays failed "
-    "until swapped. On a drill fault date also fail the named installed module before dispatch, even if "
-    "recently changed. Each field drill message describes one independent run.\n\n"
-    "Dispatch once each morning. A swap needs a ready spare and one technician for the day. Prioritize all "
-    "failed modules, then working modules scheduled for today. Within each group take longer consecutive "
-    "closure through yesterday first, then lower branch rank, then power before control. Use as many "
-    "technicians as possible. Both modules at a branch may get a swap. Missed preventive dates lapse. "
-    "Swaps never move or cancel future dates.\n\n"
-    "All spares start ready. A swap installs the spare at its existing age before opening. The removed "
-    "module returns as its replacement spare at age zero on the morning of swap date plus turnaround, "
-    "ready before dispatch. Normally turnaround is three days and three technicians serve all branches "
-    "together. Each drill sets its own turnaround for every swap and reduces the team to two only on the "
-    "listed dates.\n\n"
-    "After dispatch the branch opens if and only if both installed modules work. Both age one day at "
-    "close on open days. On closed days neither ages. Spares never age in storage."
-)
+def _manual(technicians: int) -> str:
+    full, short = ("three", "two") if technicians == 3 else ("two", "one")
+    return (
+        "Run each calendar from 16 to 30 December inclusive. Start each run with the opening ages "
+        "and an empty closure history. Every branch has power and control modules, each with its own local "
+        "spare. Ages count days of use. At the limit a module fails before the next dispatch and stays failed "
+        "until swapped. On a drill fault date also fail the named installed module before dispatch, even if "
+        "recently changed. Each field drill message describes one independent run.\n\n"
+        "Dispatch once each morning. A swap needs a ready spare and one technician for the day. Prioritize all "
+        "failed modules, then working modules scheduled for today. Within each group take longer consecutive "
+        "closure through yesterday first, then lower branch rank, then power before control. Use as many "
+        "technicians as possible. Both modules at a branch may get a swap. Missed preventive dates lapse. "
+        "Swaps never move or cancel future dates.\n\n"
+        "All spares start ready. A swap installs the spare at its existing age before opening. The removed "
+        "module returns as its replacement spare at age zero on the morning of swap date plus turnaround, "
+        f"ready before dispatch. Normally turnaround is three days and {full} technicians serve all branches "
+        f"together. Each drill sets its own turnaround for every swap and reduces the team to {short} only on the "
+        "listed dates.\n\n"
+        "After dispatch the branch opens if and only if both installed modules work. Both age one day at "
+        "close on open days. On closed days neither ages. Spares never age in storage."
+    )
 
 
 def build(domain: str, number: int) -> World:
-    if domain not in DOMAINS or type(number) is not int or not (579 <= number <= 586 or 627 <= number <= 634):
+    if (
+        domain not in DOMAINS
+        or type(number) is not int
+        or not (579 <= number <= 586 or 627 <= number <= 634 or 643 <= number <= 650)
+    ):
         raise ValueError("Unknown maintenance review")
+    review = _LOCAL if number >= 643 else _REGIONAL
     seed = 210000 + 10000 * DOMAINS.index(domain) + number
     rng = random.Random(seed)
     ids = rng.sample(range(1, 10001), 240)
     parts = rng.sample([0, 0, 0, 1, 1, 1], 6)
     gaps = rng.sample([5, 6, 6, 7, 7, 8], 6)
     contracts = dict(zip(workstreams(domain), zip(parts, gaps, strict=True), strict=True))
-    changes = _proposals(domain, seed, rng, contracts, ids)
-    plan, answers, published = _draw(rng, changes)
-    firms = rng.sample(_FIRMS * 2, 8)
-    names = rng.sample(_STATIONS, 8)
-    locations: list[tuple[str, str, str]] = list(zip(firms, names, rng.sample(_LEADS, 8), strict=True))
+    changes = _proposals(domain, seed, rng, contracts, ids, review)
+    plan, answers, published = _draw(rng, changes, review)
+    firms = rng.sample(_FIRMS + _FIRMS[: review.branches - len(_FIRMS)], review.branches)
+    names = rng.sample(_STATIONS, review.branches)
+    locations: list[tuple[str, str, str]] = list(zip(firms, names, rng.sample(_LEADS, review.branches), strict=True))
     service, unit, assets = _SERVICES[domain]
     title = f"{service} · {_STUDIES[(number - 579) % 8]}"
     category = f"{unit} service change"
-    rows = _register(rng, category, locations, changes, ids)
+    rows = _register(rng, category, locations, changes, ids, review)
 
     def label(i: int) -> str:
         return names[i // 2] + " / " + _PARTS[i % 2]
@@ -327,8 +369,8 @@ def build(domain: str, number: int) -> World:
             "labels": ["INBOX"],
         }
         for sender, subject, body in (
-            ("operations", f"Preventive review | {title}", _policy(category, assets)),
-            ("fleet.control", "Dispatch manual | December", _MANUAL),
+            ("operations", f"Preventive review | {title}", _policy(category, assets, review.journal_start)),
+            ("fleet.control", "Dispatch manual | December", _manual(review.technicians)),
             ("fleet.control", "Signed spare age corrections | December", revisions),
             ("operations", "November archive", "In November we carried missed visits into the next working day."),
             ("planning", "January proposal", "Next quarter we may test four technicians on the early shift."),

@@ -41,7 +41,7 @@ type Contract = dict[int, dict[int, Post]]
 type Book = dict[int, list[Request]]
 
 
-def _workbook(lines: list[str], sites: dict[str, int]) -> Book:
+def _workbook(lines: list[str], sites: dict[str, int], last: int) -> Book:
     demands: Book = {}
     for message in lines:
         day, *rows = message.splitlines()
@@ -56,19 +56,30 @@ def _workbook(lines: list[str], sites: dict[str, int]) -> Book:
                 skill, _, extra = skills.partition(" then ")
                 assert bool(extra) == (style == "Paired")
                 deadline = date if style == "Urgent" else date + 1
-                assert deadline + bool(extra) <= 28
+                assert deadline + bool(extra) <= last
                 requests.append(Request(deadline, 0 if style == "Urgent" else 2, date, sites[name], seq, skill, extra))
         demands[date] = requests
-    assert set(demands) == set(range(15, 29))
+    assert set(demands) == set(range(15, last + 1))
     return demands
 
 
 def _read(w: World, domain: str, number: int) -> tuple[Book, list[Contract]]:
     title = w.prompt.partition(" · 15 December 2026.")[0]
     [policy] = [m["body"] for m in w.mail if m["subject"] == "Day-off review | " + title]
-    [category] = re.findall(r"Review each pending (.+?) booking opened 1 through 14 December 2026 inclusive", policy)
+    [(category, date_str)] = re.findall(
+        r"Review each pending (.+?) booking opened 1 through (\d+) December 2026 inclusive", policy
+    )
+    count = int(date_str)
+    assert count == (7 if number >= 659 else 14)
     [sender] = re.findall(r"signed dispatch manual from (\S+)\.", policy)
     [manual] = [m["body"] for m in w.mail if m["subject"] == "Signed dispatch manual" and m["from"] == sender]
+    assert f"Signed dispatch manual for 15 through {14 + count} December inclusive" in manual
+    if count == 7:
+        assert "Civic Park supplies one per day" in policy
+        assert "fortnight" not in policy and "fortnight" not in w.prompt
+        assert "22nd" not in manual
+    else:
+        assert "Keep rest restrictions and queued work" in manual
     [(start, end)] = re.findall(r"activity from (\S+) through (\S+) inclusive", policy)
     for detail in (
         "Duty is fourteen days after opening",
@@ -85,7 +96,6 @@ def _read(w: World, domain: str, number: int) -> tuple[Book, list[Contract]]:
         "even if they skipped regular work",
         "An evening assignment rules out the next morning",
         "40 regular hours, eight evening hours and 44 hours combined",
-        "Keep rest restrictions and queued work",
         "Evening covers only stages and single jobs due that day",
         "second stages before other nonurgent work",
         "The evening shuttle permits a fresh choice",
@@ -105,17 +115,16 @@ def _read(w: World, domain: str, number: int) -> tuple[Book, list[Contract]]:
         staff[name] = Member(int(rank), int(index), core)
     assert {m.rank for m in staff.values()} == set(range(1, 10))
     assert set(sites.values()) == {1, 2, 3}
-    demand = _workbook(w.chat[book], sites)
+    demand = _workbook(w.chat[book], sites, 14 + count)
     seed = 210000 + 10000 * DOMAINS.index(domain) + number
     scheduled: Contract = {day: {} for day in demand}
     handovers: dict[int, str] = {}
+    cutoff = f"2026-12-{count:02d}"
     for row in w.rows:
         owner = row["owner"]
         if (owner, row["organization"], row["branch"]) not in offices:
             continue
-        if (row["state"], row["category"]) != ("pending", category) or not "2026-12-01" <= row[
-            "opened"
-        ] <= "2026-12-14":
+        if (row["state"], row["category"]) != ("pending", category) or not "2026-12-01" <= row["opened"] <= cutoff:
             continue
         sid = row["subject_id"]
         date = 14 + int(row["opened"][-2:])
@@ -131,15 +140,16 @@ def _read(w: World, domain: str, number: int) -> tuple[Book, list[Contract]]:
         # Earlier ranks win if multiple endorsements name the same skill.
         skills = {handovers[sid]: 3, opening["workstream"]: 2, person.core: 1}
         scheduled[date][sid] = Post(person, row["amount"] == 12, skills)
-    assert len(handovers) == 84 and len(w.rows) == 156
+    assert (len(handovers), len(w.rows)) == ((35, 71) if count == 7 else (84, 156))
+    daily_staff = {1: 2, 2: 2, 3: 1 if count == 7 else 2}
     for roster in scheduled.values():
-        assert len({p.member for p in roster.values()}) == 6
-        assert Counter(p.member.site for p in roster.values()) == {1: 2, 2: 2, 3: 2}
+        assert len({p.member for p in roster.values()}) == sum(daily_staff.values())
+        assert Counter(p.member.site for p in roster.values()) == daily_staff
     scenarios = [scheduled]
     for line in w.chat[sickness]:
         revised = {key: daily.copy() for key, daily in scheduled.items()}
         _, *absences = line.splitlines()
-        assert len(absences) == 14
+        assert len(absences) == count
         for absence in absences:
             [(date_str, out, cover)] = re.findall(r"(\d+) December — (.+?) out, cover (.+?)\.", absence)
             daily = revised[int(date_str)]
@@ -248,17 +258,18 @@ def _replay(book: Book, scenarios: list[Contract], *, compliance: bool = True) -
     # Freeze each morning of the full roster. A cancellation can only change
     # assignments from its own day forward, even across the weekly reset.
     severity = {k: 0 for daily in scenarios[0].values() for k in daily}
+    stop = max(book) + 1
     distant = 0
     for plan, roster in enumerate(scenarios):
         people = _offers(book, roster)
         history = {15: Snapshot([], set(), 0, set(), [0] * 10, [0] * 10)}
-        for date in range(15, 29):
+        for date in range(15, stop):
             history[date + 1] = _day(history[date], date, book, people, 0, compliance)
-        normal = history[29]
+        normal = history[stop]
         for date, shifts in roster.items():
             for slot, post in shifts.items():
                 current = history[date]
-                for later in range(date, 29):
+                for later in range(date, stop):
                     current = _day(current, later, book, people, slot, compliance)
                 added = current.closed - normal.closed
                 lost = normal.closed - current.closed
@@ -276,23 +287,26 @@ def _replay(book: Book, scenarios: list[Contract], *, compliance: bool = True) -
 
 
 @pytest.mark.parametrize("domain", DOMAINS)
-@pytest.mark.parametrize("number", [*range(571, 579), *range(619, 627)])
+@pytest.mark.parametrize("number", [*range(571, 579), *range(619, 627), *range(659, 667)])
 def test_standdown_from_visible_evidence(domain: str, number: int) -> None:
     w = build(domain, number)
     book, rosters = _read(w, domain, number)
     actual, distant = _replay(book, rosters)
     assert actual == w.expected
-    assert distant > 0
+    assert distant >= (3 if number >= 659 else 1)
     assert not w.channel and w.distribution is None
     assert set(w.choices) == set(actual.values()) == {"approve", "overtime", "replace", "conditional", "decline"}
-    assert min(Counter(actual.values()).values()) >= 3
+    assert min(Counter(actual.values()).values()) >= (2 if number >= 659 else 3)
     unrestricted, _ = _replay(book, rosters, compliance=False)
-    assert sum(actual[k] != v for k, v in unrestricted.items()) >= 14
+    assert sum(actual[k] != v for k, v in unrestricted.items()) >= (1 if number >= 659 else 14)
     pages = sum(ceil(n / 40) for n in Counter(r["organization"].split()[0] for r in w.rows).values())
-    assert len(actual) + len(w.mail) + len(w.chat) + pages + 3 < 120
+    assert len(actual) + len(w.mail) + len(w.chat) + pages + 3 < (55 if number >= 659 else 120)
 
 
-@pytest.mark.parametrize(("domain", "number"), [("other", 571), ("developer", 570), ("ecommerce", 579)])
+@pytest.mark.parametrize(
+    ("domain", "number"),
+    [("other", 571), ("developer", 570), ("ecommerce", 579), ("crm_outreach", 658), ("marketing", 667)],
+)
 def test_rejects_out_of_scope_standdowns(domain: str, number: int) -> None:
     with pytest.raises(ValueError, match="Stand-down cases"):
         build(domain, number)

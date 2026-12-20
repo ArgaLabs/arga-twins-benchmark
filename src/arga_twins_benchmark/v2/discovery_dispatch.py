@@ -192,14 +192,23 @@ def _audit(plan: Plan) -> dict[int, str]:
     return decisions
 
 
-def _sample(domain: str, seed: int, rng: random.Random) -> tuple[Plan, dict[str, Route], dict[Pair, Job]]:
+def _sample(
+    domain: str, seed: int, rng: random.Random, *, compact: bool = False
+) -> tuple[Plan, dict[str, Route], dict[Pair, Job]]:
+    firms, sites = (_FIRMS[:8], _SITES[:4]) if compact else (_FIRMS, _SITES)
     streams = rng.sample(workstreams(domain), 6)
-    hubs = rng.sample(_SITES, 6)
+    hubs = rng.sample(sites, len(sites))
+    # In the four-depot network, the two hubs carrying a second workstream
+    # take one return route and one drop route each.
+    if compact:
+        modes = rng.sample([False, True], 2) + rng.sample([False, True], 2)
+        modes.extend([not modes[0], not modes[1]])
+    else:
+        modes = rng.sample([False, True] * 3, 6)
     routes = {
-        stream: Route(hubs[i], hubs[(i + 1) % len(hubs)], back)
-        for i, (stream, back) in enumerate(zip(streams, rng.sample([False, True] * 3, 6), strict=True))
+        stream: Route(hubs[i % len(hubs)], hubs[(i + 1) % len(hubs)], modes[i]) for i, stream in enumerate(streams)
     }
-    keys = [(firm, site) for firm in _FIRMS for site in _SITES]
+    keys = [(firm, site) for firm in firms for site in sites]
     ids = rng.sample(range(1, 10001), len(keys))
     dates = rng.sample(range(91), len(keys))
     # One filing per client and receiving branch. Release dates can coincide.
@@ -209,10 +218,11 @@ def _sample(domain: str, seed: int, rng: random.Random) -> tuple[Plan, dict[str,
         opened = (date(2026, 9, 1) + timedelta(days=offset)).isoformat()
         route = routes[_stream(domain, seed, sid, streams)]
         jobs[key] = Job(sid, key[1], opened, rng.randint(1, 4), ready, ready + rng.randint(2, 4), route)
-    depots = {s: Depot(rng.randint(8, 12), rng.choice((1, 1, 2))) for s in _SITES}
-    roads = {(a, b): 1 if a == b else rng.choice((1, 2, 2, 3)) for a in _SITES for b in _SITES}
-    checks = iter(rng.sample(range(1, 31), 24))
-    fleet = [Van(next(checks), capacity, s) for s in _SITES for capacity in (2, 3, 4, 4)]
+    depots = {s: Depot(rng.randint(5, 7) if compact else rng.randint(8, 12), rng.choice((1, 1, 2))) for s in sites}
+    roads = {(a, b): 1 if a == b else rng.choice((1, 2, 2, 3)) for a in sites for b in sites}
+    capacities = (3, 4) if compact else (2, 3, 4, 4)
+    checks = iter(rng.sample(range(1, 31), len(sites) * len(capacities)))
+    fleet = [Van(next(checks), capacity, s) for s in sites for capacity in capacities]
     return Plan(list(jobs.values()), depots, roads, fleet), routes, jobs
 
 
@@ -296,14 +306,14 @@ def _boards(
         "customer-desk": [f"{firm} — {name}." for firm, name in owners.items()],
         "depot-board": [f"{s} — rolling limit {d.limit}, cleaning bays {d.bays}." for s, d in plan.depots.items()],
         "routing-guide": ["First preference down\n" + "\n".join(route_line(s, r) for s, r in previous.items())],
-        "delivery-windows": ["\n".join(schedule((f, s), windows[f, s]) for s in _SITES) for f in _FIRMS],
+        "delivery-windows": ["\n".join(schedule((f, s), windows[f, s]) for s in plan.depots) for f in owners],
         "fleet-checks": [
             "\n".join(
                 f"{v.start} — capacity {v.capacity}, inspected {v.check} November." for v in plan.fleet if v.start == s
             )
-            for s in _SITES
+            for s in plan.depots
         ],
-        "road-times": ["\n".join(road((a, b), roads[a, b]) for b in _SITES) for a in _SITES],
+        "road-times": ["\n".join(road((a, b), roads[a, b]) for b in plan.depots) for a in plan.depots],
         "next-quarter": ["In January the new carrier may clean returning vans overnight at no charge."],
     }
     for posts in chat.values():
@@ -312,14 +322,20 @@ def _boards(
 
 
 def build(domain: str, number: int) -> World:
-    if domain not in DOMAINS or type(number) is not int or not (563 <= number <= 570 or 611 <= number <= 618):
+    if (
+        domain not in DOMAINS
+        or type(number) is not int
+        or not (563 <= number <= 570 or 611 <= number <= 618 or 651 <= number <= 658)
+    ):
         raise ValueError("Unknown carrier handoff")
     seed = 210000 + 10000 * DOMAINS.index(domain) + number
     rng = random.Random(seed)
     service = _WORK[domain]
-    plan, routes, jobs = _sample(domain, seed, rng)
+    compact = 651 <= number <= 658
+    plan, routes, jobs = _sample(domain, seed, rng, compact=compact)
+    firms = tuple(dict.fromkeys(firm for firm, _ in jobs))
     answers = _audit(plan)
-    owners = dict(zip(_FIRMS, rng.sample(_NAMES, len(_FIRMS)), strict=True))
+    owners = dict(zip(firms, rng.sample(_NAMES, len(firms)), strict=True))
     rows: list[Row] = [
         {
             "subject_id": j.sid,
@@ -333,7 +349,7 @@ def build(domain: str, number: int) -> World:
         }
         for (firm, _), j in jobs.items()
     ]
-    extra = rng.sample([sid for sid in range(1, 10001) if sid not in answers], 80)
+    extra = rng.sample([sid for sid in range(1, 10001) if sid not in answers], 35 if compact else 80)
     for i, sid in enumerate(extra):
         row = {**rng.choice(rows[: len(jobs)]), "subject_id": sid}
         field, value = (
@@ -341,7 +357,7 @@ def build(domain: str, number: int) -> World:
             ("opened", rng.choice(("2026-08-31", "2026-12-01"))),
             ("branch", "Wharf East"),
             ("category", service.category + " draft"),
-            ("owner", owners[_FIRMS[(_FIRMS.index(row["organization"]) + 1) % len(_FIRMS)]]),
+            ("owner", owners[firms[(firms.index(row["organization"]) + 1) % len(firms)]]),
         )[i % 5]
         row[field] = value
         rows.append(row)

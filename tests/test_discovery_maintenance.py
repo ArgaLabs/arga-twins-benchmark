@@ -35,6 +35,7 @@ class Book(NamedTuple):
     calendar: dict[Asset, Dates]
     conditions: list[Condition]
     filings: dict[int, tuple[Asset, Dates]]
+    technicians: int
 
 
 def _read(w: World, domain: str, number: int) -> Book:
@@ -43,8 +44,13 @@ def _read(w: World, domain: str, number: int) -> Book:
     [category] = re.findall(r"Take pending (.+?) proposals opened 1 through 12 December 2026 inclusive", policy)
     notes = {m["subject"]: m["body"] for m in w.mail if m["from"] == "fleet.control@northstar.example"}
     manual = notes["Dispatch manual | December"]
+    local = 643 <= number <= 650
+    [first] = re.findall(r"journal from (\d+) through 14 December inclusive", policy)
+    assert int(first) == (8 if local else 1)
+    [(normal, short)] = re.findall(r"three days and (\w+) technicians.*reduces the team to (\w+) only", manual)
+    assert (normal, short) == (("two", "one") if local else ("three", "two"))
+    technicians = {"two": 2, "three": 3}[normal]
     for clause in (
-        "1 through 14 December inclusive",
         "first workstream supplies the interval and the last supplies the module",
         "opening",
         "Replace both preventive dates",
@@ -67,8 +73,6 @@ def _read(w: World, domain: str, number: int) -> Book:
         "Missed preventive dates lapse",
         "spare at its existing age",
         "at age zero",
-        "three days and three technicians",
-        "reduces the team to two",
         "On closed days neither ages",
     ):
         assert clause in manual
@@ -83,7 +87,8 @@ def _read(w: World, domain: str, number: int) -> Book:
         rank[site] = int(order)
         allowance[site] = int(days)
         scope.add((firm, site, owner))
-    assert len(rank) == len(scope) == 8 and set(rank.values()) == set(range(1, 9))
+    assert len(rank) == len(scope) == (6 if local else 8)
+    assert set(rank.values()) == set(range(1, len(rank) + 1))
     rules: dict[str, tuple[str, int]] = {}
     for line in w.chat[codes]:
         [(stream, kind, gap)] = re.findall(r"^(.+?) — (power|control), interval (\d+) days\.$", line)
@@ -106,7 +111,7 @@ def _read(w: World, domain: str, number: int) -> Book:
         spares[asset] = int(spare)
         calendar[asset] = (int(a), int(b))
         assert 16 <= int(a) < int(b) <= 30 and max(installed[asset], spares[asset]) < life[asset]
-    assert len(w.chat[workshop]) == 16
+    assert len(w.chat[workshop]) == 2 * len(rank)
     assert set(life) == {(site, kind) for site in rank for kind in ("power", "control")}
     amendments: dict[Asset, int] = {}
     pattern = r"^(.+?) / (power|control) — spare (\d+)\.$"
@@ -114,7 +119,7 @@ def _read(w: World, domain: str, number: int) -> Book:
         asset = (site, kind)
         assert int(age) != spares[asset] and int(age) < life[asset]
         amendments[asset] = int(age)
-    assert len(amendments) == 5
+    assert len(amendments) == (3 if local else 5)
     conditions = [Condition({}, set(), 3)]
     for line in w.chat[drills]:
         pattern = (
@@ -125,10 +130,11 @@ def _read(w: World, domain: str, number: int) -> Book:
         faults = {int(d): (one, m), int(e): (two, n)}
         assert len(faults) == 2 and set(faults.values()) < set(life)
         conditions.append(Condition(faults, {int(u), int(v)}, int(delay)))
-    assert len(conditions) == 7
+    assert len(conditions) == (4 if local else 7)
 
     filings: dict[int, tuple[Asset, Dates]] = {}
     seed = 210000 + 10000 * DOMAINS.index(domain) + number
+    journal_start = f"2026-12-{int(first):02d}"
     for r in w.rows:
         if (
             r["state"] != "pending"
@@ -139,7 +145,7 @@ def _read(w: World, domain: str, number: int) -> Book:
         if not "2026-12-01" <= r["opened"] <= "2026-12-12":
             continue
         sid = r["subject_id"]
-        entries = [e for e in journal(domain, seed, sid) if "2026-12-01" <= e["occurred_on"] <= "2026-12-14"]
+        entries = [e for e in journal(domain, seed, sid) if journal_start <= e["occurred_on"] <= "2026-12-14"]
         assert 0 < len(entries) <= 40
         valid = {e["event_id"]: (e["occurred_on"], e["event_id"], e["workstream"]) for e in entries if e["units"] > 0}
         for e in entries:
@@ -150,9 +156,9 @@ def _read(w: World, domain: str, number: int) -> Book:
         dates = (r["amount"], r["amount"] + gap)
         assert 16 <= dates[0] < dates[1] <= 30 and dates != calendar[asset]
         filings[sid] = (asset, dates)
-    assert len(filings) == len(set(filings.values())) == 80
-    assert Counter(a[0] for a, _ in filings.values()) == dict.fromkeys(rank, 10)
-    return Book(rank, allowance, life, installed, spares, amendments, calendar, conditions, filings)
+    assert len(filings) == len(set(filings.values())) == (30 if local else 80)
+    assert Counter(a[0] for a, _ in filings.values()) == dict.fromkeys(rank, 5 if local else 10)
+    return Book(rank, allowance, life, installed, spares, amendments, calendar, conditions, filings, technicians)
 
 
 def _breaches(book: Book, dates: dict[Asset, Dates], spare_ages: dict[Asset, int]) -> set[Promise]:
@@ -174,7 +180,7 @@ def _breaches(book: Book, dates: dict[Asset, Dates], spare_ages: dict[Asset, int
             if day in condition.faults:
                 running[condition.faults[day]] = 0
             dead = {a for a, remaining in running.items() if not remaining}
-            for _ in range(2 if day in condition.short else 3):
+            for _ in range(book.technicians - 1 if day in condition.short else book.technicians):
                 eligible = (dead | scheduled[day]) & stores.keys()
                 if not eligible:
                     break
@@ -222,28 +228,36 @@ def _solve(book: Book, spares: dict[Asset, int]) -> tuple[dict[int, str], int, i
 
 
 @pytest.mark.parametrize("domain", DOMAINS)
-@pytest.mark.parametrize("number", [*range(579, 587), *range(627, 635)])
+@pytest.mark.parametrize("number", [*range(579, 587), *range(627, 635), *range(643, 651)])
 def test_preventive_service(domain: str, number: int) -> None:
     w = build(domain, number)
     assert not re.search(r"\d|#|batch|@", w.prompt.replace("15 December 2026", ""), re.I)
     assert not w.channel and w.distribution is None
-    assert len(w.rows) == len({r["subject_id"] for r in w.rows}) == 176
+    local = 643 <= number <= 650
+    assert len(w.rows) == len({r["subject_id"] for r in w.rows}) == (78 if local else 176)
     book = _read(w, domain, number)
     answers, remote, reversals, precedence = _solve(book, book.spares | book.amendments)
     assert answers == w.expected
     counts = Counter(answers.values())
-    assert set(counts) == set(w.choices) and min(counts.values()) >= 2 and max(counts.values()) <= 42
-    assert remote >= 25 and reversals >= 7 and precedence > 0
+    assert set(counts) == set(w.choices) and precedence > 0
+    if local:
+        assert max(counts.values()) <= 16 and remote >= 8 and reversals >= 2
+        assert (1 + len(answers)) * len(book.conditions) == 124
+    else:
+        assert min(counts.values()) >= 2 and max(counts.values()) <= 42
+        assert remote >= 25 and reversals >= 7
     stale, _, _, _ = _solve(book, book.spares)
-    assert sum(stale[sid] != decision for sid, decision in answers.items()) >= 12
+    assert sum(stale[sid] != decision for sid, decision in answers.items()) >= (6 if local else 12)
     # Search by each listed firm so ordinary warehouse rows do not crowd the pages.
     firms = {line.split(" / ")[0] for line in w.chat["branch-desk"]}
     assert len(firms) == 4
     pages = sum(ceil(sum(firm in row["organization"] for row in w.rows) / 40) for firm in firms)
-    assert 2 + len(w.chat) + len(w.mail) + pages + len(answers) + 1 <= 100
+    assert 2 + len(w.chat) + len(w.mail) + pages + len(answers) + 1 <= (48 if local else 100)
 
 
-@pytest.mark.parametrize("domain,number", [("marketing", 578), ("developer", 587), ("unknown", 579)])
+@pytest.mark.parametrize(
+    "domain,number", [("marketing", 578), ("developer", 587), ("unknown", 579), ("marketing", 642), ("it_support", 651)]
+)
 def test_invalid_maintenance_case(domain: str, number: int) -> None:
     with pytest.raises(ValueError, match="Unknown maintenance review"):
         build(domain, number)

@@ -71,7 +71,8 @@ def _read(w: World, domain: str, number: int, *, amended: bool = True, undo: boo
     for s, limit, rooms in re.findall(r"^(.+?) — rolling limit (\d+), cleaning bays (\d+)\.$", board(depots), re.M):
         limits[s] = int(limit)
         bays[s] = int(rooms)
-    assert len(pairs) == 13 and len(limits) == 6
+    compact = 651 <= number <= 658
+    assert (len(pairs), len(limits)) == ((8, 4) if compact else (13, 6))
     records = [
         r
         for r in w.rows
@@ -88,7 +89,7 @@ def _read(w: World, domain: str, number: int, *, amended: bool = True, undo: boo
         assert int(check) not in capacity
         capacity[int(check)] = int(cap)
         origin[int(check)] = s
-    assert len(capacity) == 24
+    assert len(capacity) == (8 if compact else 24)
     road = {(a, b): int(n) for a, b, n in re.findall(r"^(.+?) to (.+?) — (\d+)\.$", board(distances), re.M)}
     assert set(road) == {(a, b) for a in limits for b in limits}
     windows = {
@@ -217,7 +218,7 @@ def _solve(net: Network, *, span: int = 3, reverse_trip: bool = True) -> tuple[d
 
 
 @pytest.mark.parametrize("domain", DOMAINS)
-@pytest.mark.parametrize("number", [*range(563, 571), *range(611, 619)])
+@pytest.mark.parametrize("number", [*range(563, 571), *range(611, 619), *range(651, 659)])
 def test_dispatch_handoffs(domain: str, number: int) -> None:
     world = build(domain, number)
     assert not re.search(r"[\d#@]|batch", world.prompt.replace("15 December 2026", ""))
@@ -225,22 +226,30 @@ def test_dispatch_handoffs(domain: str, number: int) -> None:
     assert set(world.choices) == {"consult", "release", "retain", "split", "neutral"}
     net = _read(world, domain, number)
     answers, effects = _solve(net)
-    assert len(answers) == 78 and answers == world.expected
-    assert max(effects) >= 15 and sum(n >= 10 for n in effects) >= 5
+    assert answers == world.expected
+    compact = 651 <= number <= 658
+    if compact:
+        assert len(answers) == 32 and len(set(answers.values())) >= 3
+        assert max(effects) >= 9 and sum(n >= 5 for n in effects) >= 7
+    else:
+        assert len(answers) == 78
+        assert max(effects) >= 15 and sum(n >= 10 for n in effects) >= 5
     prefixes = Counter(r["organization"].split()[0] for r in world.rows)
     pages = sum(ceil(n / 40) for n in prefixes.values())
-    assert 2 + len(world.mail) + len(world.chat) + pages + len(net.orders) + 1 < 120
+    assert 2 + len(world.mail) + len(world.chat) + pages + len(net.orders) + 1 < (55 if compact else 120)
 
 
-@pytest.mark.parametrize("domain,number", [("other", 563), ("it_support", 562), ("ecommerce", 571)])
+@pytest.mark.parametrize(
+    "domain,number", [("other", 563), ("it_support", 562), ("ecommerce", 571), ("developer", 650), ("marketing", 659)]
+)
 def test_dispatch_unknown(domain: str, number: int) -> None:
     with pytest.raises(ValueError, match="Unknown carrier handoff"):
         build(domain, number)
 
 
 @pytest.mark.parametrize("domain", DOMAINS)
-def test_rolling_limits_returns_and_corrections_change_decisions(domain: str) -> None:
-    number = 563
+@pytest.mark.parametrize("number", [563, 658])
+def test_rolling_limits_returns_and_corrections_change_decisions(domain: str, number: int) -> None:
     world = build(domain, number)
     network = _read(world, domain, number)
     for wrong, _ in (

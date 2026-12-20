@@ -1,4 +1,4 @@
-"""Stress-test releasing one duty booking across two weeks of branch operations."""
+"""Stress-test releasing one duty booking across one or two weeks of branch operations."""
 
 from __future__ import annotations
 
@@ -36,7 +36,9 @@ _PERIODS = (
     "Standby planning",
 )
 _LABELS = ("decline", "conditional", "replace", "overtime", "approve")
-_DAYS = range(15, 29)
+_WEEK = range(15, 22)
+_SHORT_HISTORY = "2026-12-01"
+_FORTNIGHT = range(15, 29)
 _REGULAR = "Regular"
 _DRILLS = ("Early notice", "Late notice")
 
@@ -95,20 +97,21 @@ class Plan(NamedTuple):
     cover: dict[str, Absence]
 
 
-def _book(domain: str, seed: int, rng: random.Random) -> tuple[dict[int, list[Shift]], list[int]]:
+def _book(domain: str, seed: int, rng: random.Random, days: range) -> tuple[dict[int, list[Shift]], list[int]]:
+    history_start = _SHORT_HISTORY if days == _WEEK else HISTORY_START
     ids = rng.sample(range(1, 10001), 420)
-    shifts: dict[int, list[Shift]] = {d: [] for d in _DAYS}
+    shifts: dict[int, list[Shift]] = {d: [] for d in days}
     for site in range(3):
         team = _AGENTS[3 * site : 3 * site + 3]
-        for start in (15, 22):
-            for day, off in enumerate(rng.sample([*team, *team, rng.choice(team)], 7), start):
-                for name in team:
-                    if name == off:
-                        continue
+        for start in days[::7]:
+            for day, rotation in enumerate(rng.sample([*team, *team, rng.choice(team)], 7), start):
+                # The satellite branch runs a single desk in the one-week service plan.
+                duty = (rotation,) if days == _WEEK and site == 2 else tuple(n for n in team if n != rotation)
+                for name in duty:
                     while True:
                         sid = ids.pop()
                         history = [
-                            e for e in journal(domain, seed, sid) if HISTORY_START <= e["occurred_on"] <= HISTORY_END
+                            e for e in journal(domain, seed, sid) if history_start <= e["occurred_on"] <= HISTORY_END
                         ]
                         reversed_ids = {e["reverses_event_id"] for e in history if e["units"] < 0}
                         posts = [
@@ -127,14 +130,19 @@ def _draw(domain: str, rng: random.Random, shifts: dict[int, list[Shift]]) -> Pl
         n: Worker(rank, _AGENTS.index(n) // 3, skill)
         for rank, (n, skill) in enumerate(zip(rng.sample(_AGENTS, 9), cores, strict=True), 1)
     }
-    jobs: Jobs = {d: [] for d in _DAYS}
-    for d in _DAYS:
+    weekly = len(shifts) == len(_WEEK)
+    penultimate = max(shifts) - 1
+    jobs: Jobs = {d: [] for d in shifts}
+    for d in shifts:
         for site in range(3):
-            for seq in range(rng.choice((3, 3, 4))):
+            volume: tuple[int, ...] = (3, 3, 4)
+            if weekly:
+                volume = (1, 2, 3) if site == 2 else (2, 3, 3, 4)
+            for seq in range(rng.choice(volume)):
                 kind = (
                     rng.choice(("urgent", "urgent", "ordinary", "ordinary", "paired"))
-                    if d < 27
-                    else (rng.choice(("ordinary", "urgent")) if d == 27 else "urgent")
+                    if d < penultimate
+                    else (rng.choice(("ordinary", "urgent")) if d == penultimate else "urgent")
                 )
                 skill, extra = rng.sample(skills, 2)
                 due = d + int(kind != "urgent")
@@ -144,8 +152,9 @@ def _draw(domain: str, rng: random.Random, shifts: dict[int, list[Shift]]) -> Pl
     cover: dict[str, Absence] = {_REGULAR: {}}
     for drill in _DRILLS:
         cover[drill] = {}
-        cancelled = rng.sample(_DAYS, 3 if drill == "Early notice" else 7)
-        for d in _DAYS:
+        early, late = (2, 4) if weekly else (3, 7)
+        cancelled = rng.sample(list(shifts), early if drill == "Early notice" else late)
+        for d in shifts:
             away = rng.choice(shifts[d]).name
             present = {s.name for s in shifts[d]}
             substitute = next(n for n in workers if workers[n].branch == workers[away].branch and n not in present)
@@ -165,7 +174,7 @@ def _simulate(p: Plan, absence: Absence, drop: int | None) -> Result:
     resting: set[str] = set()
     queue: list[Job] = []
     urgent = total = overtime = 0
-    for d in _DAYS:
+    for d in p.shifts:
         if d == 22:
             regular = {n: 0 for n in p.workers}
             evenings = regular.copy()
@@ -257,28 +266,36 @@ def _judge(p: Plan) -> dict[int, str]:
 
 
 def _scenario(domain: str, shifts: dict[int, list[Shift]], rng: random.Random) -> tuple[Plan, dict[int, str]]:
+    minimum, maximum = (2, 19) if len(shifts) == len(_WEEK) else (3, 45)
     for _ in range(80):
         plan = _draw(domain, rng, shifts)
         verdicts = _judge(plan)
         counts = Counter(verdicts.values())
-        if min(counts[k] for k in _LABELS) >= 3 and max(counts.values()) <= 45:
+        if min(counts[k] for k in _LABELS) >= minimum and max(counts.values()) <= maximum:
             return plan, verdicts
     raise ValueError("Could not generate a sufficiently varied stand-down review")
 
 
-def _policy(desk: Desk) -> str:
+def _policy(desk: Desk, weekly: bool) -> str:
+    period = "week" if weekly else "fortnight"
+    start = _SHORT_HISTORY if weekly else HISTORY_START
+    staffing = (
+        "Lakeside and North Gate supply two bookings each per day. Civic Park supplies one per day."
+        if weekly
+        else "Each home branch supplies two bookings a day."
+    )
     return (
         f"The three branches pool staff to {desk.work}. Review each pending {desk.duty} booking opened "
-        "1 through 14 December 2026 inclusive. Match the category exactly. The owner, organization and home "
-        "branch must match a single entry in #duty-roll. Duty is fourteen days after opening. Each home branch "
-        "supplies two bookings a day. Amount gives the maximum hours available that day.\n\n"
-        f"Use activity from {HISTORY_START} through {HISTORY_END} inclusive, even before opening. Ignore negative "
+        f"1 through {7 if weekly else 14} December 2026 inclusive. Match the category exactly. The owner, "
+        "organization and home branch must match a single entry in #duty-roll. Duty is fourteen days after opening. "
+        f"{staffing} Amount gives the maximum hours available that day.\n\n"
+        f"Use activity from {start} through {HISTORY_END} inclusive, even before opening. Ignore negative "
         "entries and cancel their linked originals by event ID. Order surviving positive postings by date then "
         "event ID, both increasing. The first and last workstreams are the opening and handover qualifications "
         "for this booking. The owner can work their permanent skill, opening skill and handover skill, in that "
         "order at fixed ranks 1, 2 and 3. Use the best matching rank without renumbering.\n\n"
         "Run the ordinary roster without absences, then both plans in #sick-cover separately. Each plan "
-        "covers the whole fortnight. The named person is out on that date. Use only the "
+        f"covers the whole {period}. The named person is out on that date. Use only the "
         "specified substitute, if any, in that booking. Substitutes work at most eight hours and qualify in "
         "their own permanent skill (rank 1) and the booking's handover skill (rank 2) only. Track work and rest by "
         "who actually works. Start each run with everyone rested, no prior hours and an empty queue. Follow "
@@ -287,7 +304,7 @@ def _policy(desk: Desk) -> str:
         "Leave all other days and all demand unchanged. In each of the three scenarios, compare the result "
         "against the full roster under that same absence plan. Count completed urgent jobs, completed jobs of "
         "all kinds including urgent, and evening blocks worked. Total each metric across all branches and the "
-        "whole fortnight. Count each job once only on final completion. Count every evening assignment even on "
+        f"whole {period}. Count each job once only on final completion. Count every evening assignment even on "
         "a job that later expires.\n\n"
         "Use the first applicable decision. Never offset a loss in one scenario with a gain in another.\n"
         "decline — urgent completions drop in the ordinary roster.\n"
@@ -299,33 +316,42 @@ def _policy(desk: Desk) -> str:
     )
 
 
-_MANUAL = (
-    "Signed dispatch manual for 15 through 28 December inclusive. Run every day, including weekends. "
-    "Use #service-book for morning arrivals. Each comma-separated job names its required skill. "
-    "Urgent jobs are due that day. Standard jobs are due the following day. A paired job lists two skills "
-    "in order. Its first stage is due the day after arrival. Only if done by that deadline, add the second "
-    "stage at the same branch the morning after actual first service. The second is due two days after "
-    "original arrival. Keep the original date and list position. Either stage can go to any qualified worker.\n\n"
-    "Each day run a morning block, an afternoon block and an evening block, each four hours. One assignment "
-    "fills one worker's block and completes one stage or one single-stage job. All workers on duty can work "
-    "the two regular blocks subject to the limits below. Only twelve-hour bookings with their original worker "
-    "can take evening overtime, even if they skipped regular work. Unassigned time uses no hours. "
-    "An evening assignment rules out the next morning, even across service weeks. Each person can work at most "
-    "40 regular hours, eight evening hours and 44 hours combined per service week. "
-    "Service weeks are 15–21 and 22–28 December. Reset hours on the "
-    "morning of the 22nd. Keep rest restrictions and queued work.\n\n"
-    "Visit the queue once per block. Evening covers only stages and single jobs due that day. Sort by earliest "
-    "current deadline, urgent first, then second stages before other nonurgent work, earliest original arrival, "
-    "branch priority in #duty-roll (one first), then left to right on that branch's original list. Skip jobs "
-    "with no eligible worker and continue. Carry outstanding work into the next block. At close each day drop "
-    "any job with an unfinished stage due that day, including urgent and standard jobs. Work done on the due "
-    "date counts.\n\n"
-    "Assign immediately. Workers can serve any branch but must stay at the same branch for both regular "
-    "assignments that day if they do both. The evening shuttle permits a fresh choice of branch. Among free "
-    "qualified workers who can take the whole block within all limits, prefer home branch staff, then the "
-    "best qualification rank for this skill, then fewer hours worked so far this service week including "
-    "evenings and earlier blocks today, then greater seniority in #duty-roll (one first)."
-)
+def _manual(weekly: bool) -> str:
+    until = 21 if weekly else 28
+    reset = (
+        ""
+        if weekly
+        else (
+            " Service weeks are 15–21 and 22–28 December. Reset hours on the "
+            "morning of the 22nd. Keep rest restrictions and queued work."
+        )
+    )
+    rest = "" if weekly else ", even across service weeks"
+    return (
+        f"Signed dispatch manual for 15 through {until} December inclusive. Run every day, including weekends. "
+        "Use #service-book for morning arrivals. Each comma-separated job names its required skill. "
+        "Urgent jobs are due that day. Standard jobs are due the following day. A paired job lists two skills "
+        "in order. Its first stage is due the day after arrival. Only if done by that deadline, add the second "
+        "stage at the same branch the morning after actual first service. The second is due two days after "
+        "original arrival. Keep the original date and list position. Either stage can go to any qualified worker.\n\n"
+        "Each day run a morning block, an afternoon block and an evening block, each four hours. One assignment "
+        "fills one worker's block and completes one stage or one single-stage job. All workers on duty can work "
+        "the two regular blocks subject to the limits below. Only twelve-hour bookings with their original worker "
+        "can take evening overtime, even if they skipped regular work. Unassigned time uses no hours. "
+        f"An evening assignment rules out the next morning{rest}. Each person can work at most "
+        f"40 regular hours, eight evening hours and 44 hours combined per service week.{reset}\n\n"
+        "Visit the queue once per block. Evening covers only stages and single jobs due that day. Sort by earliest "
+        "current deadline, urgent first, then second stages before other nonurgent work, earliest original arrival, "
+        "branch priority in #duty-roll (one first), then left to right on that branch's original list. Skip jobs "
+        "with no eligible worker and continue. Carry outstanding work into the next block. At close each day drop "
+        "any job with an unfinished stage due that day, including urgent and standard jobs. Work done on the due "
+        "date counts.\n\n"
+        "Assign immediately. Workers can serve any branch but must stay at the same branch for both regular "
+        "assignments that day if they do both. The evening shuttle permits a fresh choice of branch. Among free "
+        "qualified workers who can take the whole block within all limits, prefer home branch staff, then the "
+        "best qualification rank for this skill, then fewer hours worked so far this service week including "
+        "evenings and earlier blocks today, then greater seniority in #duty-roll (one first)."
+    )
 
 
 def _describe(j: Job) -> str:
@@ -366,12 +392,17 @@ def _evidence(plan: Plan) -> dict[str, list[str]]:
 
 
 def build(domain: str, number: int) -> World:
-    if domain not in DOMAINS or type(number) is not int or not (571 <= number <= 578 or 619 <= number <= 626):
-        raise ValueError("Stand-down cases run from 571 through 578 or 619 through 626")
+    if (
+        domain not in DOMAINS
+        or type(number) is not int
+        or not (571 <= number <= 578 or 619 <= number <= 626 or 659 <= number <= 666)
+    ):
+        raise ValueError("Stand-down cases run from 571 through 578, 619 through 626 or 659 through 666")
+    weekly = number >= 659
     seed = 210000 + DOMAINS.index(domain) * 10000 + number
     rng = random.Random(seed)
     desk = _DESKS[domain]
-    shifts, ids = _book(domain, seed, rng)
+    shifts, ids = _book(domain, seed, rng, _WEEK if weekly else _FORTNIGHT)
     plan, answers = _scenario(domain, shifts, rng)
     rows: list[Row] = []
     for day, bookings in shifts.items():
@@ -389,8 +420,8 @@ def build(domain: str, number: int) -> World:
                     "amount": booking.hours,
                 }
             )
-    for i in range(72):
-        row: Row = {**rng.choice(rows[:84]), "subject_id": ids.pop(), "amount": rng.choice((8, 12))}
+    for i in range(36 if weekly else 72):
+        row: Row = {**rng.choice(rows[: len(answers)]), "subject_id": ids.pop(), "amount": rng.choice((8, 12))}
         key, value = (
             ("opened", "2026-11-30"),
             ("category", desk.duty + " extension"),
@@ -412,15 +443,16 @@ def build(domain: str, number: int) -> World:
             "labels": ["INBOX"],
         }
         for name, subject, body in (
-            ("staffing", "Day-off review | " + title, _policy(desk)),
-            ("operations", "Signed dispatch manual", _MANUAL),
+            ("staffing", "Day-off review | " + title, _policy(desk, weekly)),
+            ("operations", "Signed dispatch manual", _manual(weekly)),
             ("planning", "January hours", "Tentative only. We may raise the weekly ceiling to 48 hours."),
             ("staffing", "November archive", "The November leave period has closed."),
         )
     ]
     rng.shuffle(mail)
+    period = "week" if weekly else "fortnight"
     prompt = (
-        f"{title} · 15 December 2026. Assess the outstanding day-off requests for the upcoming fortnight. "
+        f"{title} · 15 December 2026. Assess the outstanding day-off requests for the upcoming {period}. "
         "Apply the final dispatch terms and enter each decision in the register. Leave bookings unchanged. "
         "No other action or communication."
     )
