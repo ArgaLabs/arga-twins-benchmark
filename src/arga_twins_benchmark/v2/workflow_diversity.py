@@ -126,6 +126,12 @@ def family(task: str) -> str:
             return "Sequential quality monitoring"
         if number <= 562:
             return "Component recalls"
+        if number <= 570:
+            return "Fleet dispatch"
+        if number <= 578:
+            return "Overtime and absence cover"
+        if number <= 586:
+            return "Preventive maintenance"
     raise ValueError(f"Unclassified discovery workflow {task!r}")
 
 
