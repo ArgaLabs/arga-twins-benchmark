@@ -144,7 +144,9 @@ def _read(w: World, domain: str, number: int) -> Register:
     return Register(jobs, partners, machines, original, original | updates, 1 if local else int(last) - 1)
 
 
-def _review(t: Register, rates: Terms) -> tuple[dict[int, str], int, int]:
+def _review(
+    t: Register, rates: Terms, *, effects: dict[tuple[int, int | None], list[tuple[int, int, int]]] | None = None
+) -> tuple[dict[int, str], int, int]:
     # Precompute all acceptable intervals per request, independent of bookings.
     # Real occupancy is checked against the date-to-lessee mapping at reservation.
     jobs = t.jobs
@@ -211,6 +213,8 @@ def _review(t: Register, rates: Terms) -> tuple[dict[int, str], int, int]:
             baseline = replay(existing)
             proposed = replay(existing | {sid})
             changes = [i for i in jobs if proposed[i] != baseline[i]]
+            if effects is not None:
+                effects[sid, next(iter(existing), None)] = [(i, baseline[i], proposed[i]) for i in changes]
             if existing:
                 largest = max(largest, len(changes))
             checks.append(proposed[sid] < 2 and not any(proposed[i] > baseline[i] for i in changes))
@@ -223,6 +227,19 @@ def _review(t: Register, rates: Terms) -> tuple[dict[int, str], int, int]:
     assert replay.cache_info().misses == (47 if len(jobs) == 20 else 661)
     replay.cache_clear()
     return outcomes, largest, thin
+
+
+def test_saved_extension_only_hurts_another_booking_in_one_calendar() -> None:
+    book = _read(build("it_support", 731), "it_support", 731)
+    effects: dict[tuple[int, int | None], list[tuple[int, int, int]]] = {}
+    verdicts, *_ = _review(book, book.signed, effects=effects)
+    assert verdicts[5572] == "exposed"
+    assert {partner: change for (sid, partner), change in effects.items() if sid == 5572} == {
+        None: [(646, 1, 0)],
+        1314: [(646, 1, 0)],
+        3707: [(646, 1, 0)],
+        2018: [(8865, 0, 1)],
+    }
 
 
 @pytest.mark.parametrize("domain", DOMAINS)

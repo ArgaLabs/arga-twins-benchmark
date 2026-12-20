@@ -250,8 +250,30 @@ async def screen(group: list[Fixture], scope: list[Fixture], root: Path, models:
             check_availability(work, root, model, REPEATS)
 
 
+def replay_statistics(
+    summary: dict[str, Any], models: tuple[str, ...], root: Path, *, report_gaps: bool
+) -> dict[str, Any]:
+    """Include only audited, finished slots. A double terminal never earns a business grade."""
+    trials = [Trial(**item) for item in summary["trials"]]
+    if report_gaps:
+        # report() has already checked run identity, provenance, reset, state and cleanup.
+        for t in trials:
+            if t.model not in models or t.outcome != "terminal":
+                continue
+            retry = root / t.task_id / f"{t.model}-{t.repeat}" / "2/result.json"
+            if not retry.is_file() or read(retry)["run_id"] != t.evidence:
+                raise ValueError("An unfinished retry cannot be reported as a gap")
+    return panel_statistics(summary["candidates"], trials, models, report_gaps=report_gaps)
+
+
 async def replay(
-    group: list[Fixture], root: Path, models: list[str], workers: int, *, filename: str = "suite.json"
+    group: list[Fixture],
+    root: Path,
+    models: list[str],
+    workers: int,
+    *,
+    filename: str = "suite.json",
+    report_gaps: bool = False,
 ) -> int:
     """Run the fixed release without screening or replacing solved tasks."""
     from arga_twins_benchmark.v2.discovery_release import load_panel
@@ -277,8 +299,7 @@ async def replay(
     summary = report(work, root)
     if set(summary["references"]) != set(summary["candidates"]):
         raise ValueError("Missing replay references")
-    trials = [Trial(**item) for item in summary["trials"]]
-    statistics = panel_statistics(summary["candidates"], trials, tuple(models))
+    statistics = replay_statistics(summary, tuple(models), root, report_gaps=report_gaps)
     write_private_json(root / "replay.json", {**signature, "statistics": statistics})
     print(json.dumps(statistics, indent=2), flush=True)
     return 0

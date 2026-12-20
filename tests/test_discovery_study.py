@@ -271,6 +271,35 @@ def test_fixed_panel_treats_verified_limits_separately() -> None:
         panel_statistics({}, [], ("gemini",))
 
 
+def test_unscored_replay_requires_completed_retry(tmp_path: Path, driver: Any) -> None:
+    from arga_twins_benchmark.v2.cases import PREFIX
+
+    cases = {f"{p}-FIND-{i:03}": d for d, p in PREFIX.items() for i in range(1, 9)}
+    trials = [
+        {"task_id": k, "model": "astra", "repeat": r, "outcome": "pass", "evidence": f"{k}/{r}"}
+        for k in cases
+        for r in (1, 2, 3)
+    ]
+    summary = {"candidates": cases, "trials": trials}
+    trials[0]["outcome"] = "terminal"
+    with pytest.raises(ValueError, match="unusable"):
+        driver.replay_statistics(summary, ("astra",), tmp_path, report_gaps=False)
+    with pytest.raises(ValueError, match="unfinished"):
+        driver.replay_statistics(summary, ("astra",), tmp_path, report_gaps=True)
+    retry = tmp_path / str(trials[0]["task_id"]) / "astra-1/2/result.json"
+    retry.parent.mkdir(parents=True)
+    import json
+
+    retry.write_text(json.dumps({"run_id": trials[0]["evidence"]}))
+    stats = driver.replay_statistics(summary, ("astra",), tmp_path, report_gaps=True)["astra"]
+    first = stats["repeats"][0]
+    assert first["terminal"] == 1 and first["valid"] == 39 and first["pass_rate"] == 1
+    assert stats["majority_tasks"] == stats["majority_passed"] == 39
+    trials[0]["outcome"] = "infra"
+    with pytest.raises(ValueError, match="unusable"):
+        driver.replay_statistics(summary, ("astra",), tmp_path, report_gaps=True)
+
+
 def test_mixed_astra_misses_do_not_establish_difficulty() -> None:
     from arga_twins_benchmark.v2.selection import Trial, possible_panel
     from arga_twins_benchmark.v2.study import screen_only

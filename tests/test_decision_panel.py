@@ -12,6 +12,7 @@ from arga_twins_benchmark.v2.decision_panel import (
     Pool,
     cause,
     counts,
+    replay_summary,
     select_panel,
     usable,
 )
@@ -173,6 +174,19 @@ def test_no_relaxation_of_trial_quality_or_family_rules() -> None:
         else:
             del cases["ECOM-FIND-443"]
         assert select_panel(cases) is None, defect
+
+
+def test_bound_replay_counts_without_using_gaps_for_difficulty() -> None:
+    cases = _panel()
+    for key in ("IT-FIND-451", "IT-FIND-459"):
+        cases[key]["grades"]["astra"][0] = cases[key]["astra_causes"][0] = "terminal"
+    cases["IT-FIND-459"]["grades"]["astra"][1] = cases["IT-FIND-459"]["astra_causes"][1] = "pass"
+    assert select_panel(cases) is None
+    result = replay_summary(cases, tuple(cases))
+    assert result["causes"]["terminal"] == 2
+    assert "passes" not in result
+    assert result["passes_bounds"] == {"minimum": [0, 18, 18, 12], "maximum": [2, 18, 18, 13]}
+    assert result["passes_ignoring_summaries_bounds"]["maximum"] == [3, 19, 19, 14]
 
 
 def test_ceiling_includes_stale_handoffs_even_when_official_scores_fit() -> None:

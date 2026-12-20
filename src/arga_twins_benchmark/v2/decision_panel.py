@@ -238,6 +238,27 @@ def select_panel(cases: Pool, *, joint: bool = True) -> tuple[str, ...] | None:
     return None
 
 
+def replay_summary(cases: Pool, keys: tuple[str, ...]) -> Row:
+    """Bound a full-panel count without imputing a grade to an unscored slot."""
+    result = summarize(cases, keys)
+    uncertain = {"terminal", "schema"}
+    gaps = [[i for i, value in enumerate(cases[k]["astra_causes"]) if value in uncertain] for k in keys]
+    if not any(gaps):
+        return result
+    optimistic: Pool = {}
+    for k in keys:
+        optimistic[k] = {
+            **cases[k],
+            "astra_causes": ["pass" if c in uncertain else c for c in cases[k]["astra_causes"]],
+        }
+    for ignore, field in [(False, "passes"), (True, "passes_ignoring_summaries")]:
+        result[field + "_bounds"] = {
+            "minimum": result.pop(field),
+            "maximum": list(counts(optimistic, keys, ignore_summaries=ignore)),
+        }
+    return result
+
+
 def summarize(cases: Pool, keys: tuple[str, ...], *, historical: bool = False) -> Row:
     by_cause = Counter(c for k in keys for c in cases[k]["astra_causes"])
     result: Row = {

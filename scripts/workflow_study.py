@@ -148,7 +148,7 @@ def _matches(reference: dict[str, Any], posted: list[Any]) -> bool:
 
 
 def diagnostics(panel: list[Fixture], root: Path, audit: dict[str, Any], *, models: tuple[str, ...] = MODELS) -> str:
-    """Export component counts only. Exhaustion has no component scores."""
+    """Export component counts only for slots with a business grade."""
     output = io.StringIO()
     writer = csv.writer(output, lineterminator="\n")
     writer.writerow(
@@ -175,7 +175,7 @@ def diagnostics(panel: list[Fixture], root: Path, audit: dict[str, Any], *, mode
                 if outcome != audit["cases"][f.case.id]["grades"][model][repeat - 1]:
                     raise ValueError("Trial changed during export")
                 identity = [f.case.id, model, repeat, outcome]
-                if outcome == "exhausted":
+                if outcome in {"exhausted", "schema", "terminal"}:
                     writer.writerow([*identity, "", "", "", ""])
                     continue
                 marks, posts = _work_product(row)

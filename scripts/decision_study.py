@@ -10,11 +10,12 @@ from pathlib import Path
 from typing import Any
 
 from build_argabench_v2 import fixture_json
+from discovery_study import replay_statistics
 from workflow_study import diagnostics, fixtures, validate_panel, workflow_matrix
 
 from arga_twins_benchmark.lifecycle import write_private_json
 from arga_twins_benchmark.v2.cases import ROOT, digest
-from arga_twins_benchmark.v2.decision_panel import RETAINED, Pool, cause, select_panel, summarize
+from arga_twins_benchmark.v2.decision_panel import RETAINED, Pool, cause, replay_summary, select_panel, summarize
 from arga_twins_benchmark.v2.discovery import world
 from arga_twins_benchmark.v2.discovery_evidence import ORDERED
 from arga_twins_benchmark.v2.discovery_release import load_panel, shortlist
@@ -166,6 +167,7 @@ def confirmation(root: Path, calibration: Path) -> None:
     if not calibrated["joint"] or set(calibrated["selected"]) != set(keys):
         raise ValueError("Missing joint calibration")
     diagnostics(group, calibration, calibrated)
+
     # Include both attempts of retried slots, including references, in the separation check.
     def run_ids(path: Path) -> set[str]:
         return {read(p)["run_id"] for p in path.glob("*-FIND-*/*-[0-3]/[12]/result.json")}
@@ -174,15 +176,14 @@ def confirmation(root: Path, calibration: Path) -> None:
         raise ValueError("Calibration and confirmation share evidence")
     summary = report(group, root)
     cases = annotate(group, root, summary)
-    trials = [Trial(**item) for item in summary["trials"]]
-    statistics = panel_statistics(summary["candidates"], trials, ("astra",))
+    statistics = replay_statistics(summary, ("astra",), root, report_gaps=True)
     measured = read(root / "replay.json")
     if measured["panel_sha256"] != expected["panel_sha256"] or measured["statistics"]["astra"] != statistics["astra"]:
         raise ValueError("Confirmation statistics changed")
     result = {
         "protocol": "argabench-v2-confirmation/1",
         "panel_sha256": expected["panel_sha256"],
-        "panel": summarize(cases, keys),
+        "panel": replay_summary(cases, keys),
         "statistics": statistics,
         "cases": cases,
     }
@@ -220,7 +221,7 @@ def main() -> None:
         validate_panel(manifest, group)
         extend_replay(root, manifest, group)
         models: list[str] = list(MODELS) if args.model == "both" else [args.model]
-        asyncio.run(replay(group, root, models, args.workers, filename=PANEL))
+        asyncio.run(replay(group, root, models, args.workers, filename=PANEL, report_gaps=True))
         print(json.dumps(read(root / "replay.json")["statistics"], indent=2))
     else:
         audit(args.output or Path("runs/decisions"), export=args.action == "export")

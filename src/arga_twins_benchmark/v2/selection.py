@@ -193,9 +193,16 @@ def _majority_interval(passed: int, count: int) -> list[float]:
 
 
 def panel_statistics(
-    candidates: Mapping[str, str], trials: Iterable[Trial], models: tuple[str, ...] = MODELS
+    candidates: Mapping[str, str],
+    trials: Iterable[Trial],
+    models: tuple[str, ...] = MODELS,
+    *,
+    report_gaps: bool = False,
 ) -> dict[str, Any]:
-    """Report a fixed panel, including cases solved perfectly on replay."""
+    """Report a fixed panel. Only audited replays may include unscored slots."""
+    allowed = _OUTCOMES | {"exhausted"}
+    if report_gaps:
+        allowed |= {"terminal", "schema"}
     if Counter(candidates.values()) != Counter(dict.fromkeys(DOMAINS, PER_DOMAIN)):
         raise ValueError("Expected a complete fixed panel")
     slots = _index(candidates, trials)
@@ -205,7 +212,7 @@ def panel_statistics(
         for model in models:
             for repeat in REPEATS:
                 t = results.get((model, repeat))
-                if not t or not t.evidence.strip() or t.outcome not in _OUTCOMES | {"exhausted"}:
+                if not t or not t.evidence.strip() or t.outcome not in allowed:
                     raise ValueError("Missing or unusable replay evidence")
                 if t.outcome == "exhausted" and (model != "gemini" or "-FIND-" not in t.task_id):
                     raise ValueError("Invalid exhausted repeat")
@@ -231,6 +238,7 @@ def _statistics(ids: list[str], slots: dict[str, Slots], models: tuple[str, ...]
                     "repeat": i,
                     **{k: counts[k] for k in sorted(_OUTCOMES)},
                     "exhausted": counts["exhausted"],
+                    **{k: counts[k] for k in ("terminal", "schema") if counts[k]},
                     "valid": valid,
                     "pass_rate": rate,
                 }
