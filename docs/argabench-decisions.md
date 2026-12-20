@@ -125,12 +125,17 @@ uv run python scripts/workflow_study.py validate
 uv run python scripts/workflow_study.py pilot IT-FIND-491 MKT-FIND-550 --output runs/decisions --workers 2
 uv run python scripts/workflow_study.py screen IT-FIND-491 MKT-FIND-550 --model gemini --output runs/decisions
 uv run python scripts/decision_study.py audit
+uv run python scripts/decision_study.py lock --comparison reports/argabench-v2-decisions.json
 uv run python scripts/decision_study.py export
 ```
 
 Use the same calibration directory when adding pilots. The pilot follows up initial Astra misses. We also scheduled both remaining repeats for 47 initial successes in families with openings, using the separate `screen` command. An incomplete selection stops the export. The audit regrades the
 attempts from saved state, then emits per-case grades and attributions with no private receipts.
-The joint export also requires Gemini coverage. In the published study we locked the 30 retained
+Before replaying additions, run `lock` with the published comparison file or a JSON object whose
+`comparison` array lists the retained and proposed task labels. The command verifies the references,
+recomputes the Astra selection and records the manifest and metrics. Repeating the command checks
+the same lock. A different comparison requires a separate calibration directory. The joint export
+requires that lock and Gemini coverage. In the published study we locked the 30 retained
 tasks and a further 18 comparison candidates before replaying the ten replacements. The comparison
 list and panel digest are included in the public calibration file. Repeating the Astra-only selection
 within that list and repeating the joint selection over the whole pool must return the same 40 cases. Reuse the original screening records when reproducing

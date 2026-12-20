@@ -77,7 +77,43 @@ def results(summary: dict[str, Any], cases: Pool, keys: tuple[str, ...], *, join
     }
 
 
+def lock_comparison(root: Path, source: Path) -> None:
+    """Declare the comparison pool and freeze the Astra choice before measuring it independently."""
+    if (root / "panel.json").exists() or (root / "retained.json").exists():
+        raise ValueError("Use a separate calibration directory")
+    listed: list[str] = read(source)["comparison"]
+    if not listed or len(set(listed)) != len(listed) or not set(RETAINED).issubset(listed):
+        raise ValueError("Provide distinct comparison labels including every retained case")
+    group = fixtures(sorted(listed))
+    summary = report(group, root)
+    cases = annotate(group, root, summary)
+    selected = select_panel(cases, joint=False)
+    if set(cases) != set(listed) or not selected:
+        raise ValueError("The comparison needs complete references and an eligible Astra panel")
+    panel = [f for f in group if f.case.id in selected]
+    candidate, _ = shortlist(summary, panel)
+    manifest = candidate["manifest"]
+    validate_panel(manifest, panel)
+    frozen = {
+        "manifest": manifest,
+        "comparison_candidates": sorted(set(listed) - set(RETAINED)),
+        "metrics": summarize(cases, selected, historical=True),
+    }
+    lock = root / "comparison-lock.json"
+    if lock.exists():
+        previous = read(lock)
+        previous["comparison_candidates"] = sorted(previous["comparison_candidates"])
+        if previous != frozen:
+            raise ValueError("The existing comparison lock differs. Use a separate calibration directory")
+    else:
+        write_private_json(lock, frozen)
+    print("Locked comparison", len(listed), digest(manifest))
+
+
 def audit(root: Path, *, export: bool) -> None:
+    lock = root / "comparison-lock.json"
+    if export and not lock.is_file():
+        raise ValueError("Run lock with the comparison pool before exporting the decision panel")
     keys = sorted(p.name for p in root.glob("*-FIND-*") if p.is_dir())
     if (root / "panel.json").exists():
         raise ValueError("Use a separate calibration directory")
@@ -96,8 +132,7 @@ def audit(root: Path, *, export: bool) -> None:
     manifest = candidate["manifest"]
     validate_panel(manifest, panel)
     detail = results(summary, cases, selected, joint=export)
-    lock = root / "comparison-lock.json"
-    if export and lock.is_file():
+    if export:
         frozen = read(lock)
         if frozen["manifest"] != manifest or frozen["metrics"] != detail["panel"]:
             raise ValueError("The joint export differs from the panel locked before replay")
@@ -123,9 +158,14 @@ def audit(root: Path, *, export: bool) -> None:
         "",
         "[Runner manifest](decisions.json) · [Report](../../reports/argabench-v2-decisions.md)",
         "",
+        "The per-task Astra results below are calibration trials. Screening favored initial misses and "
+        "followed up some initial successes. "
+        "The [independent replay](../../reports/argabench-v2-decisions-confirmation.csv) "
+        "includes every task regardless of the first result.",
+        "",
         workflow_matrix(manifest).rstrip(),
         "",
-        "## IT support" + entries,
+        "## IT support" + entries.replace("Astra outcomes were ", "Astra calibration outcomes were "),
     ]
     (ROOT / PANEL).write_text(fixture_json(manifest))
     (ROOT / "DECISIONS.md").write_text("\n".join(lines), encoding="utf-8")
@@ -207,15 +247,20 @@ def confirmation(root: Path, calibration: Path) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=["audit", "export", "retained", "replay", "confirmation"])
+    parser.add_argument("action", choices=["audit", "lock", "export", "retained", "replay", "confirmation"])
     parser.add_argument("--output", type=Path)
+    parser.add_argument("--comparison", type=Path, help="JSON file listing comparison labels for lock")
     parser.add_argument("--calibration", type=Path, default=Path("runs/decisions"))
     parser.add_argument("--model", choices=["astra", "gemini", "both"], default="astra")
     parser.add_argument("--workers", type=int, default=3)
     args = parser.parse_args()
     if args.workers < 1:
         parser.error("Choose a positive worker count")
-    if args.action == "confirmation":
+    if args.action == "lock":
+        if not args.comparison:
+            parser.error("lock requires --comparison")
+        lock_comparison(args.output or Path("runs/decisions"), args.comparison)
+    elif args.action == "confirmation":
         confirmation(args.output or Path("runs/decision-replay"), args.calibration)
     elif args.action == "retained":
         if args.model != "astra":

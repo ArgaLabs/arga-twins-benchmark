@@ -2,7 +2,9 @@
 
 import json
 from copy import deepcopy
+from pathlib import Path
 from typing import Any
+from unittest.mock import Mock
 
 import pytest
 
@@ -187,6 +189,41 @@ def test_bound_replay_counts_without_using_gaps_for_difficulty() -> None:
     assert "passes" not in result
     assert result["passes_bounds"] == {"minimum": [0, 18, 18, 12], "maximum": [2, 18, 18, 13]}
     assert result["passes_ignoring_summaries_bounds"]["maximum"] == [3, 19, 19, 14]
+
+
+def test_comparison_lock_blocks_incomplete_exports(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    import importlib
+    import sys
+
+    sys.path.insert(0, str(ROOT.parents[1] / "scripts"))
+    try:
+        driver = importlib.import_module("decision_study")
+    finally:
+        sys.path.pop(0)
+    with pytest.raises(ValueError, match="lock"):
+        driver.audit(tmp_path, export=True)
+    source = tmp_path / "comparison.json"
+    source.write_text(json.dumps({"comparison": list(RETAINED[:-1])}))
+    with pytest.raises(ValueError, match="retained"):
+        driver.lock_comparison(tmp_path, source)
+    source.write_text(json.dumps({"comparison": list(RETAINED) + [RETAINED[0]]}))
+    with pytest.raises(ValueError, match="distinct"):
+        driver.lock_comparison(tmp_path, source)
+    cases = _panel()
+    source.write_text(json.dumps({"comparison": sorted(cases)}))
+    monkeypatch.setattr(driver, "fixtures", Mock(return_value=[]))
+    monkeypatch.setattr(driver, "report", Mock(return_value={}))
+    monkeypatch.setattr(driver, "annotate", Mock(return_value=cases))
+    monkeypatch.setattr(driver, "shortlist", Mock(return_value=({"manifest": {"revision": 1}}, "")))
+    monkeypatch.setattr(driver, "validate_panel", Mock(return_value=None))
+    driver.lock_comparison(tmp_path, source)
+    path = tmp_path / "comparison-lock.json"
+    before = path.read_bytes()
+    driver.lock_comparison(tmp_path, source)
+    monkeypatch.setattr(driver, "shortlist", Mock(return_value=({"manifest": {"revision": 2}}, "")))
+    with pytest.raises(ValueError, match="existing comparison"):
+        driver.lock_comparison(tmp_path, source)
+    assert path.read_bytes() == before
 
 
 def test_ceiling_includes_stale_handoffs_even_when_official_scores_fit() -> None:
