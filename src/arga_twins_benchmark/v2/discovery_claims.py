@@ -286,7 +286,7 @@ def _policy(service: Service) -> str:
 
 
 def build(domain: str, number: int) -> World:
-    if domain not in DOMAINS or type(number) is not int or not 531 <= number <= 538:
+    if domain not in DOMAINS or type(number) is not int or not (531 <= number <= 538 or 595 <= number <= 602):
         raise ValueError("Unknown appointment exchange")
     service = _WORK[domain]
     seed = 210000 + 10000 * DOMAINS.index(domain) + number

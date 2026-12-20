@@ -222,7 +222,7 @@ def _solve(book: Book, spares: dict[Asset, int]) -> tuple[dict[int, str], int, i
 
 
 @pytest.mark.parametrize("domain", DOMAINS)
-@pytest.mark.parametrize("number", range(579, 587))
+@pytest.mark.parametrize("number", [*range(579, 587), *range(627, 635)])
 def test_preventive_service(domain: str, number: int) -> None:
     w = build(domain, number)
     assert not re.search(r"\d|#|batch|@", w.prompt.replace("15 December 2026", ""), re.I)

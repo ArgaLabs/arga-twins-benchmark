@@ -246,12 +246,12 @@ def _instructions(category: str, asset: str) -> str:
 
 
 def build(domain: str, number: int) -> World:
-    if domain not in DOMAINS or type(number) is not int or not 523 <= number <= 530:
+    if domain not in DOMAINS or type(number) is not int or not (523 <= number <= 530 or 587 <= number <= 594):
         raise ValueError("Unknown equipment review")
     requests, rng, noise = _book(domain, number)
     terms, posted, units, labels = _draw(rng, requests, workstreams(domain))
     name, category, asset = _SERVICES[domain]
-    title = f"{name} · {_REVIEWS[number - 523]}"
+    title = f"{name} · {_REVIEWS[(number - 523) % 8]}"
     firms, offices, owners = (rng.sample(group, 6) for group in (_FIRMS, _BRANCHES, _CONTACTS))
     expected = {r.sid: label for r, label in zip(requests, labels, strict=True)}
     rows: list[Row] = [

@@ -276,7 +276,7 @@ def _replay(book: Book, scenarios: list[Contract], *, compliance: bool = True) -
 
 
 @pytest.mark.parametrize("domain", DOMAINS)
-@pytest.mark.parametrize("number", range(571, 579))
+@pytest.mark.parametrize("number", [*range(571, 579), *range(619, 627)])
 def test_standdown_from_visible_evidence(domain: str, number: int) -> None:
     w = build(domain, number)
     book, rosters = _read(w, domain, number)

@@ -298,8 +298,8 @@ def _instructions(product: Product) -> str:
 
 
 def build(domain: str, number: int) -> World:
-    if domain not in DOMAINS or type(number) is not int or not 539 <= number <= 546:
-        raise ValueError("Traceability cases run from 539 through 546")
+    if domain not in DOMAINS or type(number) is not int or not (539 <= number <= 546 or 603 <= number <= 610):
+        raise ValueError("Traceability cases run from 539 through 546 or 603 through 610")
     seed = 210000 + DOMAINS.index(domain) * 10000 + number
     rng = random.Random(seed)
     product = _PRODUCTS[domain]
@@ -355,7 +355,7 @@ def build(domain: str, number: int) -> World:
         ],
         "studio-notes": ["Automatic sign-off on the day of repair remains a January proposal."],
     }
-    title = f"{product.title} · {_ROUNDS[number - 539]}"
+    title = f"{product.title} · {_ROUNDS[(number - 539) % 8]}"
     changes = (
         "Signed line substitutions from 1 through 7 December 2026 inclusive. Replace these entire rows.\n"
         + "\n".join(rule.describe(stream) for stream, rule in plan.revisions.items())

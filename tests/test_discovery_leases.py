@@ -208,7 +208,7 @@ def _review(t: Register, rates: Terms) -> tuple[dict[int, str], int, int]:
 
 
 @pytest.mark.parametrize("domain", DOMAINS)
-@pytest.mark.parametrize("number", range(523, 531))
+@pytest.mark.parametrize("number", [*range(523, 531), *range(587, 595)])
 def test_joint_lease_extensions(domain: str, number: int) -> None:
     w = build(domain, number)
     assert not re.search(r"\d|#|batch|@", w.prompt.replace("15 December 2026", ""), re.I)

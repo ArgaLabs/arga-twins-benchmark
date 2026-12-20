@@ -312,7 +312,7 @@ def _boards(
 
 
 def build(domain: str, number: int) -> World:
-    if domain not in DOMAINS or type(number) is not int or not 563 <= number <= 570:
+    if domain not in DOMAINS or type(number) is not int or not (563 <= number <= 570 or 611 <= number <= 618):
         raise ValueError("Unknown carrier handoff")
     seed = 210000 + 10000 * DOMAINS.index(domain) + number
     rng = random.Random(seed)

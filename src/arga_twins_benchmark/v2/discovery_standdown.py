@@ -366,8 +366,8 @@ def _evidence(plan: Plan) -> dict[str, list[str]]:
 
 
 def build(domain: str, number: int) -> World:
-    if domain not in DOMAINS or type(number) is not int or not 571 <= number <= 578:
-        raise ValueError("Stand-down cases run from 571 through 578")
+    if domain not in DOMAINS or type(number) is not int or not (571 <= number <= 578 or 619 <= number <= 626):
+        raise ValueError("Stand-down cases run from 571 through 578 or 619 through 626")
     seed = 210000 + DOMAINS.index(domain) * 10000 + number
     rng = random.Random(seed)
     desk = _DESKS[domain]
@@ -402,7 +402,7 @@ def build(domain: str, number: int) -> World:
         row[key] = value
         rows.append(row)
     rng.shuffle(rows)
-    title = f"{desk.title} · {_PERIODS[number - 571]}"
+    title = f"{desk.title} · {_PERIODS[(number - 571) % 8]}"
     mail = [
         {
             "from": name + "@northstar.example",

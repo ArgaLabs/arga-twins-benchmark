@@ -200,7 +200,7 @@ def _solve(m: Market, *, single_hop: bool = False, cap: bool = True) -> dict[int
 
 
 @pytest.mark.parametrize("domain", DOMAINS)
-@pytest.mark.parametrize("number", range(531, 539))
+@pytest.mark.parametrize("number", [*range(531, 539), *range(595, 603)])
 def test_reservation_exchange(domain: str, number: int) -> None:
     w = build(domain, number)
     assert not re.search(r"\d|batch|#|@", w.prompt.replace("15 December 2026", ""))

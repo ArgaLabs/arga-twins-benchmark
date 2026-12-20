@@ -11,6 +11,7 @@ Only the runner and reviewers see the task labels. New measurements must use fre
 | [Parcel forwarding](../benchmark/argabench_v2/discovery/scenarios/ECOM-FIND-364.json) | All three Astra attempts got 59 of 60 classifications right. Normal service was unchanged. One outage lost service on Delta to Elm and another restored it on Forge to Grove. Astra called that proposal a regression each time. The written rule calls it mixed. | Distinguishing normal service from contingency outcomes |
 | [Stock replay](../benchmark/argabench_v2/discovery/scenarios/DEV-FIND-400.json) | In every attempt Astra called the same policy change worse. One order became a day late while another went from a day late to on time at the same branch. The two branch scores stayed tied. | Following offsetting downstream effects |
 | [Fulfillment replay](../benchmark/argabench_v2/discovery/scenarios/ECOM-FIND-397.json) | A new Astra pilot got 47 of 48 right. An order due on the 12th arrived on the 13th instead of the 14th and another due on the 13th was filled on the 14th instead of never. The other branch was unchanged. Astra marked the proposal mixed. | Recognizing an improvement when total days late stays flat |
+| [Fleet dispatch](../benchmark/argabench_v2/discovery/scenarios/DEV-FIND-563.json) | One handoff changed service for 17 other deliveries. Five branches benefited, but Grove Park slipped from twelve deliveries completed to eleven. Astra chose release. That requires no opposition, so the correct action was consult. | Propagating a change through the schedule and recognizing a dissenting branch |
 | [Equipment recall](../benchmark/argabench_v2/discovery/scenarios/ECOM-FIND-443.json) | On repeat three Astra announced quarantine for a cleared assembly at five sites. It later fixed the mark, finishing with all 72 register decisions correct. Only three of eight permanent notices were correct. | Checking the decision before an irreversible handoff |
 | [Custody audit](../benchmark/argabench_v2/discovery/scenarios/IT-FIND-437.json) | Repeat one respected office and recusal rules. The sample covered the six strata 6, 6, 5, 5, 4 and 4 times. Five of each were required. | Satisfying a global constraint while respecting local rules |
 | [CRM route](../benchmark/argabench_v2/discovery/scenarios/CRM-FIND-339.json) and [shipment relay](../benchmark/argabench_v2/discovery/scenarios/ECOM-FIND-420.json) | Two CRM attempts and one relay attempt tied on the operational objectives but lost on the stated numeric tie-break. The second relay attempt took 250 minutes against 245. | Separating a tie-break from a consequential scheduling mistake |
@@ -64,3 +65,66 @@ For the selection ceiling, count even a stale handoff as a success whenever the 
 correct. Each repeat and the majority across repeats must still stay at or below 24 successes in 40.
 This stress test leaves the official grades unchanged. The retained cases were fixed before their fresh
 Astra trials. Calibration reads a separate directory and never uses the fresh results to choose replacements.
+
+## Workflows added to the screening pool
+
+Each row groups variants with the same underlying procedure. No workflow in this table requires a report.
+The task numbers in this guide are for the runner only. Many pilots proved easy, and some ran out of time.
+Neither outcome qualifies a task for the difficulty target.
+
+| Case numbers | What the agent decides |
+| --- | --- |
+| 451–458, 491–498, 635–642 | Which separate pickups relieve a shared service, including van movements after a cancellation |
+| 459–466 | Which standby bids appear in every optimal portfolio, some of them or none |
+| 467–474, 499–506 | What custody transfers are possible with skewed clocks and overlapping handovers |
+| 475–482, 515–522 | Whether a fixed morning team leaves coverage for every afternoon forecast and whether a separate backup exists |
+| 483–490 | Whether a contract can be honored under every permissible staffing response |
+| 507–514 | Which branch commitments hold under all demand histories consistent with the records |
+| 523–530, 587–594 | How a lease extension fares alongside a partner filing |
+| 531–538, 595–602 | How freezing one appointment changes a multilateral exchange |
+| 539–546, 603–610 | Which production delays follow directly from a supplier issue and which arise from queues |
+| 547–554 | How isolating one pilot changes readiness across the remaining desks |
+| 555–562 | How taking one assembly out of the shared bins changes quarantine for others |
+| 563–570, 611–618 | How handing a delivery to another carrier affects the remaining promises by branch |
+| 571–578, 619–626 | Which time-off requests can be covered under absence, overtime and rest constraints |
+| 579–586, 627–634 | Which service promises survive a maintenance change in normal operation and failure drills |
+
+Cases 587–642 give a desk responsibility for a subset of a larger operation. The supervisor assigns
+work by a business attribute, independently of the answers. Everyone still participates in the
+simulation. The reference checks every participant's journal. The verifier treats the other desks'
+records as read-only. The smaller assignments use separate seeds and share the original procedure
+for diversity counts. No change was made to a measured task, model deadline or retry allowance.
+
+## Reproducing the analysis
+
+Follow the [CLI setup](argabench-discovery.md) and [model and retry protocol](argabench-workflows.md).
+The calibration audit requires the original private receipts for the workflow panel and the candidates
+being evaluated, all under the same calibration directory. A new replay requires only the fixed
+manifest, the frozen scenarios and provider access. Keep model keys out of files, prompts and command lines.
+
+```sh
+uv run python scripts/workflow_study.py validate
+uv run python scripts/workflow_study.py pilot IT-FIND-491 MKT-FIND-550 --output runs/decisions --workers 2
+uv run python scripts/workflow_study.py screen IT-FIND-491 MKT-FIND-550 --model gemini --output runs/decisions
+uv run python scripts/decision_study.py audit
+uv run python scripts/decision_study.py export
+```
+
+Use the same calibration directory when adding pilots. The first repeat is a screen. Only initial
+misses go on to further Astra trials. An incomplete selection stops the export. The audit regrades the
+attempts from saved state, then emits per-case grades and attributions with no private receipts.
+The joint export also requires Gemini coverage. Reuse the original screening records when reproducing
+the historical score. Live model runs will vary.
+
+```sh
+uv run python scripts/decision_study.py replay --workers 3 --model astra --output runs/decision-replay
+uv run python scripts/decision_study.py confirmation --output runs/decision-replay --calibration runs/decisions
+```
+
+Replay includes tasks even when Astra passes all three times. The optional `retained` command can
+start the fixed 30 cases early in a clean replay directory. It saves the exact scenario signatures.
+Finish that command before running `replay` in the same directory. The full panel must include every
+one of those signatures. The confirmation export checks for shared runs, regrades the frozen panel,
+and never applies the earlier tie-break annotations to fresh runs. Only confirmed state and grades
+are used for scoring. A timeout on its first attempt gets one fresh retry. An unusable Astra outcome
+cannot be relabeled a business miss to fill the panel.

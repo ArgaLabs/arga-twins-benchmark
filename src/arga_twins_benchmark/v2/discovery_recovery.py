@@ -265,8 +265,8 @@ def _dispatch(drill: Drill, title: str) -> str:
 
 
 def build(domain: str, number: int) -> World:
-    if domain not in DOMAINS or type(number) is not int or not 491 <= number <= 498:
-        raise ValueError("Recovery cases run from 491 through 498")
+    if domain not in DOMAINS or type(number) is not int or not (491 <= number <= 498 or 635 <= number <= 642):
+        raise ValueError("Recovery cases run from 491 through 498 or 635 through 642")
     seed = 210000 + DOMAINS.index(domain) * 10000 + number
     rng = random.Random(seed)
     service = _SERVICE[domain]
@@ -288,7 +288,7 @@ def build(domain: str, number: int) -> World:
         "van-roster": [f"Ready at {hub} from 08:00 — van capacity {size}." for size, hub in system.vans.items()],
         "transport-planning": ["The overnight ferry proposal is still with purchasing for January."],
     }
-    title = f"{service.title} · {_PORTFOLIOS[number - 491]}"
+    title = f"{service.title} · {_PORTFOLIOS[(number - 491) % 8]}"
     corrections = "Signed replacements for this morning's crossdock terms.\n" + "\n".join(
         h.describe(s) for s, h in changes.items()
     )

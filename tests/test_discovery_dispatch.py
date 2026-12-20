@@ -217,7 +217,7 @@ def _solve(net: Network, *, span: int = 3, reverse_trip: bool = True) -> tuple[d
 
 
 @pytest.mark.parametrize("domain", DOMAINS)
-@pytest.mark.parametrize("number", range(563, 571))
+@pytest.mark.parametrize("number", [*range(563, 571), *range(611, 619)])
 def test_dispatch_handoffs(domain: str, number: int) -> None:
     world = build(domain, number)
     assert not re.search(r"[\d#@]|batch", world.prompt.replace("15 December 2026", ""))
@@ -266,3 +266,30 @@ def test_promise_day_backlog_and_cutoff() -> None:
     late = Ticket(5, "", "East", 1, 29, 30, "West", "East", False)
     net = Network([late], {"East": 4, "West": 4}, {"East": 1, "West": 1}, {("West", "East"): 3}, {1: 1}, {1: "West"})
     assert _calendar(net, 0) == {}
+
+
+def test_affected_minority_prevents_immediate_release() -> None:
+    w = build("developer", 563)
+    network = _read(w, "developer", 563)
+    original = _calendar(network, 0)
+    labels: list[str] = []
+    for ticket in network.orders:
+        previous = [j for j in network.orders if j.sid != ticket.sid]
+        new = _calendar(network, ticket.sid)
+        if sum(original.get(j.sid) != new.get(j.sid) for j in previous) != 17:
+            continue
+        opposed: list[str] = []
+        supporting: list[str] = []
+        for site in network.limits:
+            rest = [j for j in previous if j.branch == site]
+            a, b = _branch(rest, original), _branch(rest, new)
+            if a > b:
+                opposed.append(site)
+            if a < b:
+                supporting.append(site)
+        if opposed == ["Grove Park"] and len(supporting) == 5:
+            dissent = [j for j in previous if j.branch == "Grove Park"]
+            assert _branch(dissent, original) == (3, 12, -38)
+            assert _branch(dissent, new) == (3, 11, -38)
+            labels.append(w.expected[ticket.sid])
+    assert labels and set(labels) == {"consult"}

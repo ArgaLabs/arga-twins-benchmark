@@ -132,6 +132,20 @@ def family(task: str) -> str:
             return "Overtime and absence cover"
         if number <= 586:
             return "Preventive maintenance"
+        if number <= 594:
+            return "Joint lease extensions"
+        if number <= 602:
+            return "Reservation exchanges"
+        if number <= 610:
+            return "Rework and release impact"
+        if number <= 618:
+            return "Fleet dispatch"
+        if number <= 626:
+            return "Overtime and absence cover"
+        if number <= 634:
+            return "Preventive maintenance"
+        if number <= 642:
+            return "Courier transfer disruptions"
     raise ValueError(f"Unclassified discovery workflow {task!r}")
 
 

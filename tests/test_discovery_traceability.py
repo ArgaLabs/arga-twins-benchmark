@@ -212,7 +212,7 @@ def _decisions(data: Evidence, rolls: Provenance, *, uncapped: bool = False) -> 
 
 
 @pytest.mark.parametrize("domain", DOMAINS)
-@pytest.mark.parametrize("number", range(539, 547))
+@pytest.mark.parametrize("number", [*range(539, 547), *range(603, 611)])
 def test_traceability_from_visible_evidence(domain: str, number: int) -> None:
     w = build(domain, number)
     evidence = _evidence(w, domain, number)

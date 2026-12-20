@@ -214,7 +214,7 @@ def _verdicts(files: dict[int, File], drills: list[Incident], omit: str = "") ->
 
 
 @pytest.mark.parametrize("domain", DOMAINS)
-@pytest.mark.parametrize("number", range(491, 499))
+@pytest.mark.parametrize("number", [*range(491, 499), *range(635, 643)])
 def test_mobile_recovery_drills_from_visible_evidence(domain: str, number: int) -> None:
     w = build(domain, number)
     active, stale, drills = _read(w, domain, number)

@@ -274,7 +274,7 @@ _MANUAL = (
 
 
 def build(domain: str, number: int) -> World:
-    if domain not in DOMAINS or type(number) is not int or not 579 <= number <= 586:
+    if domain not in DOMAINS or type(number) is not int or not (579 <= number <= 586 or 627 <= number <= 634):
         raise ValueError("Unknown maintenance review")
     seed = 210000 + 10000 * DOMAINS.index(domain) + number
     rng = random.Random(seed)
@@ -288,7 +288,7 @@ def build(domain: str, number: int) -> World:
     names = rng.sample(_STATIONS, 8)
     locations: list[tuple[str, str, str]] = list(zip(firms, names, rng.sample(_LEADS, 8), strict=True))
     service, unit, assets = _SERVICES[domain]
-    title = f"{service} · {_STUDIES[number - 579]}"
+    title = f"{service} · {_STUDIES[(number - 579) % 8]}"
     category = f"{unit} service change"
     rows = _register(rng, category, locations, changes, ids)
 
