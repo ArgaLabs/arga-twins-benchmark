@@ -21,7 +21,8 @@ class Process:
         self.returncode = code
         self.payload = payload
 
-    async def communicate(self) -> tuple[bytes, bytes]:
+    async def communicate(self, input: bytes) -> tuple[bytes, bytes]:
+        assert json.loads(input) == {"api_key": "sensitive-arga"}
         await asyncio.sleep(0)
         return json.dumps(self.payload).encode(), b"sensitive-error-output"
 
@@ -68,7 +69,8 @@ class Fixture:
         assert kwargs["stdout"] == kwargs["stderr"] == asyncio.subprocess.PIPE
         assert not {"OPENAI_API_KEY", "GEMINI_API_KEY", "ARGA_API_KEY", "GOOGLE_API_KEY"} & env.keys()
         config = Path(env["HOME"]) / ".config/arga/config.json"
-        assert json.loads(config.read_text()) == {"api_key": "sensitive-arga"}
+        assert kwargs["stdin"] == asyncio.subprocess.PIPE
+        assert config.is_symlink() and config.readlink() == Path("/dev/fd/0")
         assert cmd[0] == "offline-arga"
         scenarios = cmd[1:3] == ("test-runner", "scenarios")
         assert scenarios or cmd[1] == "twin-runs"

@@ -19,7 +19,7 @@ arga login
 arga whoami
 ```
 
-Or supply `ARGA_API_KEY` to `arga-bench`; its CLI adapter writes the key to a mode-`0600` temporary CLI home for subprocesses and removes it on close. The current upstream CLI does not itself read `ARGA_API_KEY`, so direct manual `arga` commands still require `arga login`.
+On POSIX systems with `/dev/fd`, you can supply `ARGA_API_KEY` to `arga-bench`. The adapter routes the CLI's config read through a private stdin pipe for each command. The temporary CLI home contains only a link to that pipe and is removed on close. Direct `arga` commands still require `arga login`.
 
 ## Active release: ArgaBench v1
 
