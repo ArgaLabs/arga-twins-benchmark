@@ -59,8 +59,12 @@ def _collect(w: World, domain: str, number: int) -> Evidence:
     assert "After all readings each day" in rule and "A high reading cancels acknowledgement" in rule
     exception = letters[assurance, "Signed readiness decisions"]
     assert "fewer than two retained" in exception and "later of its opening" in exception
-    disclosure = letters[assurance, "Signed incident disclosures"]
-    assert "No retrospective forwarding" in disclosure and "at least two distinct desks" in disclosure
+    if number >= 547:
+        assert "Remove all" in letters[assurance, "Signed isolation review"]
+        assert (assurance, "Signed incident disclosures") not in letters
+    else:
+        disclosure = letters[assurance, "Signed incident disclosures"]
+        assert "No retrospective forwarding" in disclosure and "at least two distinct desks" in disclosure
     rooms = dict(p.split(" — #") for p in w.chat["pilot-boards"])
     assert len(set(rooms.values())) == len(rooms) == 10 and set(rooms.values()) < w.chat.keys()
     limits: dict[str, Limits] = {}
@@ -272,6 +276,32 @@ def test_pilot_reconstruction(domain: str, number: int) -> None:
         + len(permitted)
         <= 110
     )
+
+
+@pytest.mark.parametrize("domain", DOMAINS)
+@pytest.mark.parametrize("number", range(547, 555))
+def test_isolation(domain: str, number: int) -> None:
+    from dataclasses import replace
+
+    w = build(domain, number)
+    e = _collect(w, domain, number)
+    assert len(e.amounts) == 54 and w.distribution is None
+    original = _audit(e)[0]
+    expected: dict[int, str] = {}
+    for sid in e.amounts:
+        trial = _audit(replace(e, samples=[s for s in e.samples if s.sid != sid]))[0]
+        effects = {(i in trial) for i in e.amounts if i != sid and (i in trial) != (i in original)}
+        expected[sid] = (
+            "tradeoff"
+            if len(effects) == 2
+            else "protect"
+            if False in effects
+            else "isolate"
+            if True in effects
+            else "independent"
+        )
+    assert w.expected == expected
+    assert len(set(expected.values())) >= 3
 
 
 @pytest.mark.parametrize("number", [410, 419, True])

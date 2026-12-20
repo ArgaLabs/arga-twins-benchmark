@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import random
+from functools import cache
 from itertools import groupby, product
 from typing import Any, NamedTuple
 
@@ -141,7 +142,7 @@ def _investigation(rng: random.Random, feasible: list[Offsets]) -> tuple[list[At
     raise ValueError("Insufficient evidence for a contested duty transfer")
 
 
-def _filings(domain: str, seed: int, rng: random.Random) -> dict[str, list[int]]:
+def _filings(domain: str, seed: int, rng: random.Random, *, per_stream: int = 3) -> dict[str, list[int]]:
     # Distinct register references per request. Prefer filings where removing
     # reversed originals changes the identity of the first recording desk.
     by_stream: dict[str, list[int]] = {s: [] for s in workstreams(domain)}
@@ -158,7 +159,7 @@ def _filings(domain: str, seed: int, rng: random.Random) -> dict[str, list[int]]
             changed += 1
         else:
             by_stream[first].insert(0, sid)
-        if changed >= 3 and all(len(ids) >= 3 for ids in by_stream.values()):
+        if changed >= 3 and all(len(ids) >= per_stream for ids in by_stream.values()):
             return by_stream
     raise ValueError("Insufficient recorder diversity")
 
@@ -196,6 +197,8 @@ def _policy(service: Service) -> str:
 
 
 def build(domain: str, number: int) -> World:
+    if domain in DOMAINS and type(number) is int and 499 <= number <= 506:
+        return _linked(domain, number)
     if domain not in DOMAINS or type(number) is not int or not 467 <= number <= 474:
         raise ValueError("Unknown duty chronology")
     service = _WORK[domain]
@@ -296,3 +299,323 @@ def build(domain: str, number: int) -> World:
     ]
     rng.shuffle(mail)
     return World(prompt, title, "", mail, chat, rows, expected, choices=_CHOICES)
+
+
+_ROLES = ("lead", "reviewer", "coordinator")
+_TEAM = (*_NAMES, "Eli Palmer")
+type Calibration = tuple[list[Offsets], list[Pulse], list[Offsets]]
+type SequenceOfClocks = tuple[Offsets, Offsets, Offsets]
+
+
+class Offer(NamedTuple):
+    sid: int
+    recorder: int
+    displayed: int
+    delay: int
+    role: int
+    sender: int
+    recipient: int
+
+
+class Result(NamedTuple):
+    holders: State
+    observed: int
+    accepted: frozenset[int]
+    exchange: bool
+    conflict: bool
+
+
+def _morning_clocks(rng: random.Random) -> tuple[list[Calibration], list[SequenceOfClocks]]:
+    def adjacent(group: list[Offsets], current: Offsets) -> list[Offsets]:
+        return [old for old in group if all(abs(x - y) <= 2 for x, y in zip(old, current, strict=True))]
+
+    # Join adjacent watches before simulating any transfers. No assumptions
+    # about a clock carry over except the signed bound on its hourly movement.
+    groups: list[Calibration] = []
+    for _ in range(180):
+        calibration = _calibrate(rng)
+        if len(calibration[2]) > 165:
+            continue
+        groups.append(calibration)
+        if len(groups) < 3:
+            continue
+        groups = groups[-3:]
+        early, middle, late = (g[2] for g in groups)
+        paths: list[SequenceOfClocks] = []
+        for clock in middle:
+            previous = adjacent(early, clock)
+            if previous:
+                following = adjacent(late, clock)
+                paths.extend((a, clock, c) for a, c in product(previous, following))
+            if len(paths) > 5000:
+                break
+        if 600 <= len(paths) <= 5000:
+            return groups, paths
+    raise ValueError("Insufficient linked watches")
+
+
+def _watch(offers: list[Offer], clock: Offsets, opening: State, check: Check) -> Result:
+    # Process receipts in actual time. A later successful transfer out of
+    # a role invalidates outstanding offers even if its old owner returns.
+    held = list(opening)
+    last = [-1] * len(held)
+    arrivals: dict[int, list[Offer]] = {}
+    for offer in offers:
+        at = offer.displayed - clock[offer.recorder] + offer.delay
+        arrivals.setdefault(at, []).append(offer)
+    accepted: set[int] = set()
+    seen = held[check[1]]
+    exchange = conflict = False
+    for minute in sorted(arrivals):
+        ready = [a for a in arrivals[minute] if held[a.role] == a.sender and last[a.role] <= minute - a.delay]
+        # A holder who is also receiving another duty must actually relinquish
+        # their current duty. Remove blocked offers to a fixed point, keeping swaps.
+        moving: dict[int, Offer] = {
+            a.role: a
+            for a in ready
+            if not any(a != b and (a.role == b.role or a.recipient == b.recipient) for b in ready)
+        }
+        conflict |= len(moving) < len(ready)
+        while moving:
+            stationary = {person for role, person in enumerate(held) if role not in moving}
+            cleared = {role: a for role, a in moving.items() if a.recipient not in stationary}
+            if len(cleared) == len(moving):
+                break
+            moving = cleared
+        exchange |= any(a.recipient in held for a in moving.values())
+        for role, a in moving.items():
+            held[role] = a.recipient
+            last[role] = minute
+            accepted.add(a.sid)
+        if minute <= check[0]:
+            seen = held[check[1]]
+    return Result(tuple(held), seen, frozenset(accepted), exchange, conflict)
+
+
+def _rotations(rng: random.Random, design: SequenceOfClocks, records: list[tuple[int, int, int]]) -> list[list[Offer]]:
+    # Use short runs of possible, competing and mutually enabling transfers to
+    # construct the evidence. Witnesses and verdicts are computed independently.
+    rng.shuffle(records)
+    available = iter(records)
+    held = [0, 1, 2]
+    mornings: list[list[Offer]] = []
+    for clock in design:
+        watch: list[Offer] = []
+        modes = ["swap", "chain", "clash", "chain", *["single"] * 6]
+        rng.shuffle(modes)
+        for slot, mode in enumerate(modes):
+            a, b = rng.sample(range(3), 2)
+            spare = rng.choice([i for i in range(len(_TEAM)) if i not in held])
+            moves = [(a, spare)]
+            if mode == "swap":
+                moves = [(a, held[b]), (b, held[a])]
+            elif mode == "chain":
+                moves = [(a, held[b]), (b, spare)]
+            elif mode == "clash":
+                moves.append((b, spare))
+            for role, target in moves:
+                sid, desk, lag = next(available)
+                shown = 10 + 4 * slot - lag + clock[desk]
+                watch.append(Offer(sid, desk, shown, lag, role, held[role], target))
+            if mode != "clash":
+                for role, target in moves:
+                    held[role] = target
+        mornings.append(watch)
+    return mornings
+
+
+def _linked_cases(
+    rng: random.Random, paths: list[SequenceOfClocks], records: list[tuple[int, int, int]]
+) -> tuple[list[list[Offer]], list[Check], State, dict[int, str]]:
+    for _ in range(80):
+        attempts = _rotations(rng, rng.choice(paths), records)
+        checks = [(rng.randrange(20, 47), i) for i in rng.sample(range(3), 3)]
+
+        @cache
+        def replay(period: int, clock: Offsets, opening: State) -> Result:
+            return _watch(attempts[period], clock, opening, checks[period])
+
+        groups: dict[State, list[tuple[Result, Result, Result]]] = {}
+        for start, middle, last in paths:
+            first = replay(0, start, (0, 1, 2))
+            second = replay(1, middle, first.holders)
+            third = replay(2, last, second.holders)
+            witness = (first.observed, second.observed, third.observed)
+            groups.setdefault(witness, []).append((first, second, third))
+
+        def labels(series: list[tuple[Result, Result, Result]]) -> dict[int, str]:
+            verdicts: dict[int, str] = {}
+            for period, requests in enumerate(attempts):
+                histories = {row[period].accepted for row in series}
+                for a in requests:
+                    hits = sum(a.sid in h for h in histories)
+                    verdicts[a.sid] = "excluded" if not hits else "confirmed" if hits == len(histories) else "possible"
+            return verdicts
+
+        prior = labels([row for group in groups.values() for row in group])
+        for witness, group in groups.items():
+            if len(group) < 20 or len({row[0].holders for row in group}) < 2:
+                continue
+            if any(len({row[i].accepted for row in group}) < 2 for i in range(3)):
+                continue
+            if not any(r.conflict for row in group for r in row) or not any(r.exchange for row in group for r in row):
+                continue
+            answers = labels(group)
+            values = list(answers.values())
+            if min(values.count(k) for k in _CHOICES) < 4 or values.count("possible") < 10:
+                continue
+            if sum(answers[i] != prior[i] for i in answers) >= 4:
+                return attempts, checks, witness, answers
+    raise ValueError("Insufficient interdependent transfers")
+
+
+def _linked_policy(service: Service) -> str:
+    return (
+        f"The {service.subject.removeprefix('the ')} covered all clients as one team on 15 December 2026. "
+        "The morning had three consecutive watches beginning at 06:00, 07:00 and 08:00. At 06:00 Ren Wu "
+        "held lead, Jan West held reviewer and James Chen held coordinator. Holders stay on across watch changes. "
+        "No duty changes occurred except the transfers that took effect under these rules.\n\n"
+        f"Review pending {service.category} records opened 17–23 November 2026 inclusive. Require the exact "
+        "category. Each entry in #watch-offers matches one record by exact organization, branch and owner. "
+        "The owner sent the offer to transfer the indicated duty to the named person. The amount is the "
+        "displayed minute of sending within that entry's watch.\n\n"
+        f"Use journal activity from {HISTORY_START} through {HISTORY_END} inclusive. Discard negatives and "
+        "every original they reverse by event ID. Sort surviving positives by date then increasing event "
+        "number. The first workstream determines the recording clock and the last determines the processing "
+        "delay. Both are always present. Use #service-routing with the signed replacements from "
+        "routing@northstar.example. Apply replacements throughout the morning.\n\n"
+        "Each recorder keeps one fixed offset for each watch, in whole minutes. Displayed time equals true "
+        "time plus offset. Choose only listed offsets in #clock-service for each recorder and watch. At a "
+        "watch change any recorder's offset can move by at most two minutes in either direction or stay "
+        "unchanged. Each pulse shows the sending and receiving recorders' local readings in the stated watch. "
+        "True elapsed time per pulse was one through five minutes inclusive. Pulses never affect duties.\n\n"
+        "At the end of each true minute, after any transfers that minute, offers are sent. A receipt is due "
+        "exactly the processing delay in minutes after the true send time. All sends and receipts fall in "
+        "their stated watch. Offers reserve nothing. At receipt, discard an offer unless its sender held "
+        "the duty continuously from sending up to the start of this receipt minute. An interruption invalidates "
+        "it even if that person regained the duty.\n\n"
+        "Among the surviving receipts in the same true minute, cancel all that share a duty or recipient "
+        "with another survivor. Then remove offers whose recipient already holds a duty and is not giving "
+        "it up in another remaining receipt that minute. Repeat this removal until stable. Apply every "
+        "remaining transfer simultaneously, including reciprocal exchanges and chains. The sender relinquishes "
+        "the duty and the recipient takes it. Other attempts have no effect. There are no retries.\n\n"
+        "The observations in #watch-witnesses use true time just after that minute's transfers. Apply "
+        "the signed correction from supervision@northstar.example. Use every reconstruction consistent with "
+        "all pulses, offset rules and all observations across the entire morning. For each offer, mark "
+        "confirmed if it took effect in all reconstructions, possible in some but not all, excluded in none. "
+        "No messages or changes beyond these verdicts."
+    )
+
+
+def _linked(domain: str, number: int) -> World:
+    service = _WORK[domain]
+    seed = 210000 + 10000 * DOMAINS.index(domain) + number
+    rng = random.Random(seed)
+    groups, paths = _morning_clocks(rng)
+    streams = rng.sample(workstreams(domain), len(_DESKS))
+    delays = rng.sample((1, 1, 2, 3, 3, 4), 6)
+    records: list[tuple[int, int, int]] = []
+    filings = _filings(domain, seed, rng, per_stream=7)
+    for desk, stream in enumerate(streams):
+        for sid in filings[stream][-7:]:
+            events = [e for e in journal(domain, seed, sid) if HISTORY_START <= e["occurred_on"] <= HISTORY_END]
+            removed = {e["reverses_event_id"] for e in events if e["units"] < 0}
+            last = next(e["workstream"] for e in reversed(events) if e["units"] > 0 and e["event_id"] not in removed)
+            records.append((sid, desk, delays[streams.index(last)]))
+    attempts, checks, witness, answers = _linked_cases(rng, paths, records)
+    sites = list(
+        product((*_FIRMS, "Riley Stores", "Riley Stores North"), (*_BRANCHES, "Quay", "Crossing", "North Point"))
+    )
+    rng.shuffle(sites)
+    rows: list[Row] = []
+    offers: list[str] = []
+    clocks: list[str] = []
+    sightings: list[str] = []
+
+    def observe(watch: int, person: int) -> str:
+        time, role = checks[watch]
+        return f"0{watch + 6}:{time:02d} — {_ROLES[role]} held by {_TEAM[person]}."
+
+    wrong = rng.randrange(3)
+    for watch, group in enumerate(attempts):
+        hour = watch + 6
+        for move in group:
+            office, branch = sites.pop()
+            owner = _TEAM[move.sender]
+            offers.append(f"0{hour} — {office} / {branch} / {owner} — {_ROLES[move.role]} to {_TEAM[move.recipient]}.")
+            rows.append(
+                {
+                    "subject_id": move.sid,
+                    "organization": office,
+                    "branch": branch,
+                    "owner": owner,
+                    "state": "pending",
+                    "category": service.category,
+                    "opened": f"2026-11-{rng.randint(17, 23)}",
+                    "amount": move.displayed,
+                }
+            )
+        choices, pulses, _ = groups[watch]
+        clock = [f"{d} offsets {', '.join(map(str, offsets))}." for d, offsets in zip(_DESKS, choices, strict=True)]
+        clock.extend(
+            f"Pulse {_DESKS[a]} 0{hour}:{sent:02d} to {_DESKS[b]} 0{hour}:{received:02d}."
+            for a, b, sent, received in pulses
+        )
+        clocks.append(f"Watch 0{hour}\n" + "\n".join(clock))
+        sightings.append(observe(watch, (witness[watch] + int(watch == wrong)) % len(_TEAM)))
+    rng.shuffle(offers)
+    for i, sid in enumerate(rng.sample([s for s in range(1, 10001) if s not in answers], 68)):
+        extra = {**rng.choice(rows[: len(answers)]), "subject_id": sid, "amount": rng.randint(5, 48)}
+        key, value = (
+            ("state", "void"),
+            ("category", service.category + " draft"),
+            ("opened", "2026-11-24"),
+            ("branch", "Landing North"),
+        )[i % 4]
+        extra[key] = value
+        rows.append(extra)
+    rng.shuffle(rows)
+
+    def routing(i: int, recorder: int, delay: int) -> str:
+        return f"{streams[i]} — {_DESKS[recorder]}, delay {delay} min."
+
+    a, b = rng.sample(range(len(_DESKS)), 2)
+    swap = {a: b, b: a}
+    chat = {
+        "watch-offers": offers,
+        "watch-witnesses": sightings,
+        "clock-service": clocks,
+        "service-routing": [routing(i, swap.get(i, i), 5 - d if i in swap else d) for i, d in enumerate(delays)],
+        "weekend-planning": ["A single clock for all departments is under discussion for January."],
+    }
+    title = service.title + " across watches"
+    mail = [
+        {
+            "from": sender + "@northstar.example",
+            "to": ["owner@gmail-twin.local"],
+            "subject": subject,
+            "body": body,
+            "labels": ["INBOX"],
+        }
+        for sender, subject, body in (
+            ("operations", f"Transfer review | {title}", _linked_policy(service)),
+            (
+                "routing",
+                "Signed replacements | recorder and processing time",
+                "Replace these rows in full.\n" + "\n".join(routing(i, i, delays[i]) for i in (a, b)),
+            ),
+            (
+                "supervision",
+                "Signed observation correction",
+                "Replace this observation in full.\n" + observe(wrong, witness[wrong]),
+            ),
+            ("planning", "December draft", "The proposed on-call rules are still awaiting review."),
+        )
+    ]
+    rng.shuffle(mail)
+    prompt = (
+        f"{title} · 15 December 2026. Reconstruct this morning's handoffs across the changing watches. "
+        "Record the certainty of every transfer under the signed rules. "
+        "Keep the live rota unchanged and send no messages."
+    )
+    return World(prompt, title, "", mail, chat, rows, answers, choices=_CHOICES)

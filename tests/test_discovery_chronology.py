@@ -6,6 +6,8 @@ import re
 from collections import Counter, defaultdict
 from collections.abc import Iterator
 from dataclasses import dataclass, replace
+from functools import cache
+from itertools import combinations
 from typing import NamedTuple
 
 import pytest
@@ -200,3 +202,203 @@ def test_both_journal_reversals_and_clock_pulses_matter(domain: str, number: int
         worlds = [outcome for clocks in _clocks(variant) for outcome, fits, _ in [_simulate(variant, clocks)] if fits]
         alternative = _labels(variant.requests, worlds)
         assert sum(label != world.expected[i] for i, label in alternative.items()) >= 2
+
+
+def _watches(w: World, domain: str, number: int) -> tuple[list[Evidence], dict[int, int]]:
+    [rules] = [m["body"] for m in w.mail if m["subject"] == f"Transfer review | {w.title}"]
+    opening = {role: person for person, role in re.findall(r"(\w+ \w+) held (lead|reviewer|coordinator)", rules)}
+    assert len(opening) == 3
+    [category] = re.findall(r"Review pending (.+?) records opened 17–23 November 2026 inclusive", rules)
+    start, end = re.findall(r"\d{4}-\d{2}-\d{2}", rules)
+    offers, service, pulses, observers = re.findall(r"#([\w-]+)", rules)
+    desk, supervisor = re.findall(r"from ([\w.]+@northstar\.example)", rules)
+    for clause in (
+        "Holders stay on",
+        "true time plus offset",
+        "at most two minutes",
+        "one through five minutes inclusive",
+        "after any transfers",
+        "continuously from sending",
+        "share a duty or recipient",
+        "Repeat this removal until stable",
+        "including reciprocal exchanges and chains",
+        "all observations",
+    ):
+        assert clause in rules
+
+    [revision] = [m["body"] for m in w.mail if m["from"] == desk and m["subject"].startswith("Signed replacements")]
+    [signed] = [m["body"] for m in w.mail if m["from"] == supervisor and m["subject"].startswith("Signed observation")]
+    routing: dict[str, tuple[str, int]] = {}
+    for src in ("\n".join(w.chat[service]), revision):
+        for stream, recorder, lag in re.findall(r"^(.+?) — (\w+), delay (\d+) min\.$", src, re.M):
+            routing[stream] = (recorder, int(lag))
+    assert len({c for c, _ in routing.values()}) == 6
+
+    watches: dict[str, Evidence] = {}
+    for block in w.chat[pulses]:
+        name, *lines = block.splitlines()
+        hour = name.split()[-1]
+        e = Evidence(opening, [], {}, {}, {})
+        watches[hour] = e
+        for line in lines:
+            if line.startswith("Pulse"):
+                [(a, sent, b, received)] = re.findall(
+                    r"^Pulse (\w+) " + hour + r":(\d+) to (\w+) " + hour + r":(\d+)\.$", line
+                )
+                delta = int(received) - int(sent)
+                e.differences[a, b] = range(delta - 5, delta)
+            else:
+                recorder, options = line[:-1].split(" offsets ")
+                e.options[recorder] = [int(v) for v in options.split(", ")]
+        assert len(e.options) == len(e.differences) == 6
+
+    for src in ("\n".join(w.chat[observers]), signed):
+        for hour, minute, duty, person in re.findall(r"^(\d+):(\d+) — (\w+) held by (.+?)\.$", src, re.M):
+            watches[hour].witnesses[int(minute)] = (duty, person)
+
+    delays: dict[int, int] = {}
+    seed = 210000 + 10000 * DOMAINS.index(domain) + number
+    for entry in w.chat[offers]:
+        watch, location, action = entry[:-1].split(" — ")
+        firm, branch, sender = location.split(" / ")
+        duty, to = action.split(" to ")
+        [row] = [
+            r
+            for r in w.rows
+            if (r["category"], r["organization"], r["branch"], r["owner"]) == (category, firm, branch, sender)
+            and r["state"] == "pending"
+            and "2026-11-17" <= r["opened"] <= "2026-11-23"
+        ]
+        sid = row["subject_id"]
+        postings = [ev for ev in journal(domain, seed, sid) if start <= ev["occurred_on"] <= end]
+        assert len(postings) <= 40
+        originals = {ev["event_id"]: ev for ev in postings if ev["units"] > 0}
+        for ev in postings:
+            if ev["units"] < 0:
+                originals.pop(ev["reverses_event_id"], None)
+        events = sorted(originals.values(), key=lambda x: (x["occurred_on"], x["event_id"]))
+        recorder = routing[events[0]["workstream"]][0]
+        delays[sid] = routing[events[-1]["workstream"]][1]
+        watches[watch].requests.append(Request(sid, row["amount"], sender, duty, to, recorder, ""))
+    assert set(watches) == {"06", "07", "08"} and len(delays) == 42
+    assert all(len(e.witnesses) == 1 and len(e.requests) == 14 for e in watches.values())
+    return [watches[h] for h in sorted(watches)], delays
+
+
+class Handover(NamedTuple):
+    holders: tuple[str, ...]
+    accepted: frozenset[int]
+    fits: bool
+    collision: bool
+    joint: bool
+
+
+def _complete(e: Evidence, lag: dict[int, int], start: tuple[str, ...], offset: dict[str, int]) -> Handover:
+    # Keep offers pending only while the original holder keeps the duty.
+    # Find the largest simultaneously executable subset by exhaustively
+    # considering the distinct role changes left after collisions.
+    holders = dict(zip(e.opening, start, strict=True))
+    queue: dict[int, list[Request]] = defaultdict(list)
+    receipts: dict[int, list[Request]] = defaultdict(list)
+    for r in e.requests:
+        when = r.local - offset[r.recorder]
+        assert 0 <= when <= when + lag[r.sid] < 60
+        queue[when].append(r)
+        receipts[when + lag[r.sid]].append(r)
+    pending: set[Request] = set()
+    done: set[int] = set()
+    good = True
+    collision = joint = False
+    for t in sorted(queue.keys() | receipts.keys() | e.witnesses.keys()):
+        arrivals = pending.intersection(receipts[t])
+        if arrivals:
+            by_role = Counter(o.duty for o in arrivals)
+            by_target = Counter(o.recipient for o in arrivals)
+            pool = [o for o in arrivals if by_role[o.duty] == by_target[o.recipient] == 1]
+            collision |= len(pool) < len(arrivals)
+            for count in reversed(range(len(pool) + 1)):
+                options: list[tuple[Request, ...]] = []
+                for subset in combinations(pool, count):
+                    board = holders | {r.duty: r.recipient for r in subset}
+                    if len(set(board.values())) == len(board):
+                        options.append(subset)
+                if options:
+                    [selected] = options
+                    joint |= any(r.recipient in holders.values() for r in selected)
+                    changes = {r.duty: r.recipient for r in selected}
+                    done.update(r.sid for r in selected)
+                    holders.update(changes)
+                    pending = {r for r in pending - arrivals if r.duty not in changes}
+                    break
+        if t in e.witnesses:
+            role, observed = e.witnesses[t]
+            good &= holders[role] == observed
+        pending.update(r for r in queue[t] if holders[r.duty] == r.sender)
+    return Handover(tuple(holders.values()), frozenset(done), good, collision, joint)
+
+
+def _mornings(watches: list[Evidence], lag: dict[int, int]) -> Iterator[tuple[Handover, ...]]:
+    clocks = [list(_clocks(w)) for w in watches]
+
+    @cache
+    def next_clocks(hour: int, previous: int) -> list[int]:
+        if hour == 0:
+            return list(range(len(clocks[hour])))
+        known = clocks[hour - 1][previous]
+        return [j for j, setting in enumerate(clocks[hour]) if all(abs(v - known[k]) <= 2 for k, v in setting.items())]
+
+    @cache
+    def run(hour: int, index: int, holders: tuple[str, ...]) -> Handover:
+        return _complete(watches[hour], lag, holders, clocks[hour][index])
+
+    def extend(path: tuple[Handover, ...], prev: int) -> Iterator[tuple[Handover, ...]]:
+        hour = len(path)
+        if hour == len(watches):
+            yield path
+            return
+        held = path[-1].holders if path else tuple(watches[0].opening.values())
+        for index in next_clocks(hour, prev):
+            yield from extend((*path, run(hour, index, held)), index)
+
+    return extend((), -1)
+
+
+@pytest.mark.parametrize("domain", DOMAINS)
+@pytest.mark.parametrize("number", range(499, 507))
+def test_interlocking_watches(domain: str, number: int) -> None:
+    w = build(domain, number)
+    assert not re.search(r"#|@|\d|batch", w.prompt.replace("15 December 2026", ""))
+    assert not w.distribution and set(w.choices) == {"confirmed", "possible", "excluded"}
+    observations, lag = _watches(w, domain, number)
+    all_runs = list(_mornings(observations, lag))
+    valid = [path for path in all_runs if all(h.fits for h in path)]
+    assert 600 <= len(all_runs) <= 5000 and len(valid) >= 20
+    assert len({path[0].holders for path in valid}) >= 2
+    assert any(h.collision for path in valid for h in path)
+    assert any(h.joint for path in valid for h in path)
+    answers: dict[int, str] = {}
+    for period, e in enumerate(observations):
+        assert len({path[period].accepted for path in valid}) >= 2
+        answers.update(_labels(e.requests, [path[period].accepted for path in valid]))
+    assert answers == w.expected
+    assert set(answers.values()) == set(w.choices)
+    prior = {
+        k: v
+        for i, e in enumerate(observations)
+        for k, v in _labels(e.requests, [path[i].accepted for path in all_runs]).items()
+    }
+    assert sum(answers[sid] != label for sid, label in prior.items()) >= 4
+
+
+@pytest.mark.parametrize(
+    "domain,number",
+    [("it_support", 502), ("crm_outreach", 499), ("marketing", 500), ("developer", 506), ("ecommerce", 501)],
+)
+def test_later_evidence_can_change_first_watch_decisions(domain: str, number: int) -> None:
+    world = build(domain, number)
+    watches, lag = _watches(world, domain, number)
+    early = [path[0].accepted for path in _mornings(watches, lag) if path[0].fits]
+    provisional = _labels(watches[0].requests, early)
+    # The same clock constraints apply. Only the later observations are missing.
+    changed = [key for key, label in provisional.items() if world.expected[key] != label]
+    assert changed and all(provisional[k] == "possible" for k in changed)

@@ -214,8 +214,8 @@ def _plan(
 
 
 def build(domain: str, number: int) -> World:
-    if domain not in DOMAINS or type(number) is not int or not 443 <= number <= 450:
-        raise ValueError("Parts recall cases run from 443 through 450")
+    if domain not in DOMAINS or type(number) is not int or not (443 <= number <= 450 or 555 <= number <= 562):
+        raise ValueError("Parts recall cases require 443–450 or 555–562")
     service = _SERVICES[domain]
     seed = 210000 + DOMAINS.index(domain) * 10000 + number
     rng = random.Random(seed)
@@ -325,6 +325,25 @@ def build(domain: str, number: int) -> World:
         "Send one summary per site in #site-directory. Report each entitled register ID just once per site, "
         "split by final decision with a separate total of raw register amounts per list. No other posts or changes."
     )
+    if number >= 555:
+        prompt = (
+            f"{title} · 15 December 2026. Which jobs could we safely move off the shared repair network? "
+            "Record the effect on other assemblies of servicing each assembly separately. "
+            "Simulations only. Leave the actual equipment and all other records untouched."
+        )
+        policy = policy.partition("Mark review for quarantine")[0] + (
+            "At close on 14 December quarantine an assembly if any part still installed has a factory or "
+            "calibration defect. Compute the quarantine set on the shared schedule. Then try a separate "
+            "service arrangement for each eligible assembly in turn. Remove all its jobs and replay every "
+            "other assembly's jobs in the original order, starting with original parts and empty bins. "
+            "The separate assembly never contributes or takes parts and is excluded from both sides of "
+            "the comparison. Reset before testing the next one.\n\n"
+            "Record the effect against the assembly proposed for separate service. Mark divert if some "
+            "other assembly escapes quarantine and none newly enters it. Mark retain if some other "
+            "assembly newly enters it and none escapes. Mark tradeoff if both happen even if the total "
+            "stays the same. Otherwise mark neutral. Compare final membership only, ignoring changes of "
+            "defect or scan history. No actual moves or notices. Ignore #site-directory."
+        )
     corrections = [
         "Clear cancels the exact factory alert from the outset. Add confirms a missing alert from the outset. "
         "All other entries stand.",
@@ -352,6 +371,19 @@ def build(domain: str, number: int) -> World:
         )
     ]
     rng.shuffle(mail)
+    if number >= 555:
+        decisions: dict[int, str] = {}
+        for kit in kits:
+            other_jobs = [j for j in jobs if j.sid != kit.sid]
+            separate = _trace(service, kits, other_jobs, plan).held - {kit.sid}
+            shared = result.held - {kit.sid}
+            if separate - shared:
+                decisions[kit.sid] = "tradeoff" if shared - separate else "retain"
+            else:
+                decisions[kit.sid] = "divert" if shared - separate else "neutral"
+        return World(
+            prompt, title, "", mail, chat, rows, decisions, choices=("divert", "retain", "tradeoff", "neutral")
+        )
     expected = {kit.sid: "review" if kit.sid in result.held else "advance" for kit in kits}
     distribution = {rooms[site]: tuple(sorted(group)) for site, group in result.sites.items()}
     return World(prompt, title, "", mail, chat, rows, expected, distribution)

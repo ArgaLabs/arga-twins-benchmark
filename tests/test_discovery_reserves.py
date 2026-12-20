@@ -94,7 +94,7 @@ def _read(w: World, domain: str, number: int) -> tuple[Directory, Directory, dic
         consulted.add(stream)
         forecasts_for_site = [(late[site] + extra, absent) for extra, absent in additions[stream]]
         requests[sid] = Request(row["owner"], early[firm], forecasts_for_site)
-    assert len(consulted) >= 4 and len(requests) == 14
+    assert len(consulted) >= 4 and len(requests) == (40 if number >= 515 else 14)
     return current, posted, requests
 
 
@@ -115,7 +115,7 @@ def _assign(candidates: Eligible, unavailable: tuple[str, ...] = ()) -> bool:
     return all(fill(i, set()) for i in range(len(candidates)))
 
 
-def _decide(request: Request, roster: Directory) -> str:
+def _decide(request: Request, roster: Directory, *, paired: bool = False) -> str:
     def candidates(duties: tuple[str, ...], absent: str = "") -> Eligible:
         return [
             tuple(
@@ -133,10 +133,15 @@ def _decide(request: Request, roster: Directory) -> str:
         return "decline"
     if covered < 4:
         return "partial"
+    feasible: list[set[str]] = []
     for morning in product(*am):
         if len(set(morning)) == 3 and all(_assign(later, morning) for later in pm):
-            return "firm"
-    return "wait"
+            if not paired:
+                return "firm"
+            if any(previous.isdisjoint(morning) for previous in feasible):
+                return "backup"
+            feasible.append(set(morning))
+    return "firm" if feasible else "wait"
 
 
 @pytest.mark.parametrize("domain", DOMAINS)
@@ -155,6 +160,20 @@ def test_reserve_evidence_and_forecast_timing(domain: str, number: int) -> None:
     assert any(len(set(jobs)) < 5 for request in requests.values() for jobs, _ in request.afternoons)
     pages = sum(ceil(k / 40) for k in Counter(r["organization"].split()[0] for r in w.rows).values())
     assert 2 + len(w.mail) + len(w.chat) + pages + len(requests) + 1 <= 40
+
+
+@pytest.mark.parametrize("domain", DOMAINS)
+@pytest.mark.parametrize("number", range(515, 523))
+def test_disjoint_relief_plans(domain: str, number: int) -> None:
+    w = build(domain, number)
+    current, _, requests = _read(w, domain, number)
+    assert "backup" in w.choices and w.distribution is None
+    assert any("sharing no morning worker" in m["body"] for m in w.mail)
+    outcomes = {sid: _decide(r, current, paired=True) for sid, r in requests.items()}
+    assert outcomes == w.expected
+    assert len(outcomes) == 40
+    assert set(outcomes.values()) >= {"backup", "firm", "wait", "partial"}
+    assert len(set((r.owner, r.morning, tuple(r.afternoons)) for r in requests.values())) >= 30
 
 
 @pytest.mark.parametrize("domain, number", [("it_support", 474), ("developer", 483), ("invalid", 475)])

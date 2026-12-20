@@ -1,0 +1,191 @@
+{
+  "description": "Release readiness · Surge review · 15 December 2026. Reconstruct last week's service performance from the surviving intake counts and the amended relief schedule. Record which daily commitments were definitely met, definitely missed or remain uncertain. Keep the review internal and make no other changes.",
+  "name": "ArgaBench v2 · DEV-FIND-513 · Release readiness · Surge review",
+  "seed_config": {
+    "gmail": {
+      "messages": [
+        {
+          "body": "Last month only. Service on the next day counted as on time.",
+          "from": "dispatch@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "November close | archive",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "Signed replacement relief limits. Keep all surge counts and unlisted relief limits unchanged.\n2026-12-07 — relief 9.\n2026-12-08 — relief 4.",
+          "from": "dispatch@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Signed replacements | Release readiness · Surge review",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "Next quarter we may allow a second surge on peak days.",
+          "from": "planning@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Relief draft",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "Review closed validation shift records opened 7 through 12 December 2026 inclusive. Match the exact category and the exact organization, branch and owner together in #office-register. One record per office per day, including Saturday. Amount is the scheduled daily count of integration checks. Each counts as one unit of work.\n\nThe individual surge flags were lost. Each office had either zero or one surge per day. The surviving tallies count surges, not units of work. Restore every possible pattern satisfying ALL three controls at once. Each office must match its total surge days in #office-register. Each date must match the surge count across offices in #daily-tallies. Each workstream must match its total across all offices and dates in #intake-counters. No other conditions restrict these flags.\n\nFor each record use its journal for 2026-11-24 through 2026-12-14 inclusive, regardless of the opening date. Discard negative entries and the original events they reverse by event number. The latest remaining positive entry sets the workstream. Later dates win and the higher event number is later on the same date. Ignore journal quantities. A surge adds the extra units for this workstream to the scheduled count on that day.\n\nFor each possible pattern replay all six days, starting with no backlog. Carry unfinished work to the next day at the same office. At the start of each day add all scheduled and surge work for that day. Each office first works off as many units as possible up to its own daily local capacity. Then use the shared relief pool in #daily-tallies with the signed replacements from dispatch@northstar.example. Unused local or relief capacity expires each evening. Never transfer local capacity.\n\nOn 7 December start relief at the first office in #relief-duty. Each following day advance that starting point one place around the cycle, regardless of who got relief. In one pass visit all six offices in cyclic order from that day's starting point, doing one unit of work at each office that still has work. An empty office consumes nothing. Repeat passes in the same order until relief runs out or all offices are empty. At each office, always complete the oldest work first.\n\nA daily commitment is met exactly when that office has no work left that evening. Later service cannot repair an earlier miss. Mark each eligible record met if its commitment was met in every possible pattern, missed if it was missed in every pattern, or uncertain if both outcomes are possible. Leave other records alone. No messages or staffing changes.",
+          "from": "operations@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Continuity audit | Release readiness · Surge review",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        }
+      ]
+    },
+    "slack": {
+      "channels": [
+        {
+          "messages": [
+            {
+              "text": "Riverside Trade / Forge Park / Dara Wu — local capacity 7, surge days 3.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Farrell Ltd / Quay / Lynn Hall — local capacity 7, surge days 4.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Merrick Group / Alder Point / Lee Song — local capacity 6, surge days 2.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Merrick Group West / Quay East / Lyn Hale — local capacity 7, surge days 4.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Farrell Works / Alder / Dana Wu — local capacity 5, surge days 3.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Riverside Trading / Forge / Lia Song — local capacity 5, surge days 2.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "office-register"
+        },
+        {
+          "messages": [
+            {
+              "text": "2026-12-07 — surges 2, relief 4.",
+              "user": "dispatch"
+            },
+            {
+              "text": "2026-12-10 — surges 2, relief 9.",
+              "user": "dispatch"
+            },
+            {
+              "text": "2026-12-11 — surges 4, relief 5.",
+              "user": "dispatch"
+            },
+            {
+              "text": "2026-12-12 — surges 4, relief 9.",
+              "user": "dispatch"
+            },
+            {
+              "text": "2026-12-09 — surges 2, relief 9.",
+              "user": "dispatch"
+            },
+            {
+              "text": "2026-12-08 — surges 4, relief 9.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "daily-tallies"
+        },
+        {
+          "messages": [
+            {
+              "text": "Quality — surges 3, extra units per surge 3.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Code review — surges 1, extra units per surge 2.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Build farm — surges 4, extra units per surge 3.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Documentation — surges 3, extra units per surge 2.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Release desk — surges 3, extra units per surge 4.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Issue triage — surges 4, extra units per surge 4.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "intake-counters"
+        },
+        {
+          "messages": [
+            {
+              "text": "Cycle in order — Quay East, Forge Park, Quay, Alder, Forge, Alder Point.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "relief-duty"
+        },
+        {
+          "messages": [
+            {
+              "text": "January draft. Shift unused local capacity to the relief pool after lunch.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "rotation-planning"
+        }
+      ],
+      "users": [
+        {
+          "name": "dispatch",
+          "real_name": "Alex Field"
+        }
+      ]
+    },
+    "supabase": {
+      "base_time": "2026-12-15T10:00:00Z",
+      "sql": [
+        "CREATE UNLOGGED TABLE public.history AS\nWITH subjects AS (\n    SELECT subject_id, 'developer:240513:' || subject_id AS key,\n           132 + get_byte(decode(md5('developer:240513:' || subject_id),'hex'),0) % 57 AS n,\n           (ARRAY['North','Central','Coastal','West','Metro','South','East','Highlands'])[1+subject_id%8] AS region\n    FROM generate_series(1,10000) AS s(subject_id)\n    OFFSET 0\n), batches AS (\n    SELECT subject_id, region, n, i, decode(md5(key || ':' || i),'hex') AS h\n    FROM subjects CROSS JOIN LATERAL generate_series(0,n-1) AS b(i)\n    OFFSET 0\n), activity AS (\n    SELECT subject_id, region, h, (subject_id * 1000 + 2*i)::bigint AS id,\n           (1079 * (256*i + get_byte(h,0))) / (256*n) AS day,\n           1 + (256*get_byte(h,1) + get_byte(h,2)) % 120 AS qty,\n           1 + get_byte(h,4)%21 AS lag_days\n    FROM batches\n    OFFSET 0\n), streams (s, workstream, source, measure, reason) AS (\n    VALUES (0, 'Build farm', 'the build coordinator''s execution journal', 'completed builds', 'The scheduler included the unassigned jobs from a cancelled queue in the completion totals.'),\n(1, 'Release desk', 'the package registry''s shipping log', 'published packages', 'The registry reported mirror transfers as new versions of the same package.'),\n(2, 'Quality', 'the regression team''s acceptance report', 'acceptance checks', 'The test coordinator withdrew the results after identifying an outdated data fixture.'),\n(3, 'Code review', 'the maintainers'' review ledger', 'completed reviews', 'The migration replayed imported review decisions with the migration date as the closing date.'),\n(4, 'Documentation', 'the publishing queue''s change journal', 'documentation revisions', 'The publishing team traced these revisions to an index rebuild with no changes to the articles.'),\n(5, 'Issue triage', 'the engineering intake board', 'triaged issues', 'The intake board counted tasks moved between teams as newly triaged issues.')\n), postings AS (\n    SELECT subject_id, region, id, c, qty, lag_days, workstream, source, measure, reason,\n           DATE '2024-01-01' + day + c*lag_days AS occurred_on,\n           (ARRAY['Avery','Kim','Riley','Parker','Harper','Robin','Kai','Shay',\n                  'Reese','Sasha','Devon','Blair','Casey','Jules','Lee','Sage'])[1+get_byte(h,6+c)%16] ||\n           ' ' || (ARRAY['Lopez','Shah','Taylor','Bennett','Okafor','Ahmed','Chan','Park',\n                         'Patel','Nguyen','Baker','Rossi','Chen','Ibrahim','Sato','Diaz'])[1+get_byte(h,8+c)%16]\n              AS operator_name,\n           upper(left(workstream,3)) || '-' || id || '-' || upper(encode(substring(h,11,4),'hex')) AS reference,\n           (ARRAY['before opening','after the morning handover','at the midday close','before the evening changeover',\n                  'as the afternoon shift ended','during the late shift','at closing time','on the overnight shift'])\n                [1+get_byte(h,10+c)%8] AS shift,\n           (ARRAY['the front office','the planning team','the area coordinator','the reporting desk',\n                  'the field team','the local supervisor','the scheduling team','the operations desk'])\n                [1+get_byte(h,12)%8] AS reviewer,\n           (ARRAY[\n             'A second copy came from the local office with the same reference and was kept with the source file.',\n             'The supervisor attached the sign-off from the earlier shift when the weekly handover folder was closed.',\n             'The export arrived after the regional cutoff, so the local desk added the item to the next summary.',\n             'The reporting desk kept the original posting date when it moved the record to the current ledger.',\n             'The desk confirmed the reference with the submitting team after a discrepancy in the location code.',\n             'The coordinator matched the figure to the signed sheet before closing the open item in the shared queue.',\n             'The source team kept the detailed breakdown in its monthly folder and sent the totals to the area lead.',\n             'The first copy lacked a signature. The area lead supplied the signed copy before the reporting deadline.'\n           ])[1+get_byte(h,13)%8] AS handoff\n    FROM activity JOIN streams ON s=get_byte(h,5)%6\n    CROSS JOIN LATERAL generate_series(0,\n        CASE WHEN get_byte(h,3)<35 AND day+lag_days<1079 THEN 1 ELSE 0 END\n    ) AS corrections(c)\n    OFFSET 0\n)\nSELECT subject_id, occurred_on,\n       CASE WHEN c=0 THEN 'activity' ELSE 'reversal' END AS kind,\n       CASE WHEN c=0 THEN qty ELSE -qty END AS units,\n       id+c AS event_id, CASE WHEN c=1 THEN id END AS reverses_event_id,\n       workstream, region, operator_name, reference,\n       region || ' / ' || workstream || ' shift notes, ' || to_char(occurred_on,'YYYY-MM-DD') || '. ' ||\n       operator_name || ' reconciled ' || reference || ' ' || shift || ' against ' || source || '. ' ||\n       CASE WHEN c=0 THEN\n          'Entry for ' || subject_id || ' under ' || measure || ' with a batch total of ' || qty ||\n          '. The total reflects the entries accepted by the receiving team for this location. ' ||\n          'Items awaiting confirmation stayed on the local register until the next review. ' || handoff\n       ELSE\n          'The batch under ' || measure || ' with a total of ' || qty || ' recorded on ' ||\n          to_char(occurred_on-lag_days,'YYYY-MM-DD') || ' was reversed for ' || subject_id || '. ' ||\n          reason || ' The correction was booked in the current period. The original posting remains on file.'\n       END || ' A copy of the reconciliation went to ' || reviewer ||\n       ' with the daily close report. The area office filed the supporting records under ' ||\n       reference || ' in the ' || region || ' operations archive.' AS narrative\nFROM postings;",
+        "CREATE INDEX history_subject_date ON public.history(subject_id, occurred_on) INCLUDE (units, kind);",
+        "ANALYZE public.history;",
+        "CREATE TABLE public.register (subject_id int, organization text, branch text, owner text, category text, opened date, amount int, state text, decision text, PRIMARY KEY (subject_id));",
+        "INSERT INTO public.register\nSELECT x.*, NULL FROM jsonb_to_recordset('[{\"amount\":5,\"branch\":\"Forge\",\"category\":\"validation shift\",\"opened\":\"2026-12-07\",\"organization\":\"Riverside Trading\",\"owner\":\"Lia Song\",\"state\":\"reopened\",\"subject_id\":2008},{\"amount\":4,\"branch\":\"Forge Park\",\"category\":\"validation shift\",\"opened\":\"2026-12-12\",\"organization\":\"Riverside Trading East\",\"owner\":\"Dara Wu\",\"state\":\"closed\",\"subject_id\":3748},{\"amount\":6,\"branch\":\"Quay East\",\"category\":\"validation shift\",\"opened\":\"2026-12-11\",\"organization\":\"Merrick Group West\",\"owner\":\"Dara Wu\",\"state\":\"closed\",\"subject_id\":9449},{\"amount\":7,\"branch\":\"Forge Park\",\"category\":\"validation shift\",\"opened\":\"2026-12-10\",\"organization\":\"Riverside Trade\",\"owner\":\"Dara Wu\",\"state\":\"closed\",\"subject_id\":7945},{\"amount\":2,\"branch\":\"Quay East\",\"category\":\"validation shift\",\"opened\":\"2026-12-07\",\"organization\":\"Merrick Group West\",\"owner\":\"Lyn Hale\",\"state\":\"reopened\",\"subject_id\":8558},{\"amount\":6,\"branch\":\"Forge\",\"category\":\"validation shift\",\"opened\":\"2026-12-09\",\"organization\":\"Riverside Trading\",\"owner\":\"Lia Song\",\"state\":\"closed\",\"subject_id\":2128},{\"amount\":2,\"branch\":\"Quay East\",\"category\":\"validation shift\",\"opened\":\"2026-12-13\",\"organization\":\"Merrick Group West\",\"owner\":\"Lyn Hale\",\"state\":\"closed\",\"subject_id\":2977},{\"amount\":6,\"branch\":\"Alder\",\"category\":\"validation shift\",\"opened\":\"2026-12-10\",\"organization\":\"Farrell Works\",\"owner\":\"Dana Wu\",\"state\":\"closed\",\"subject_id\":3700},{\"amount\":6,\"branch\":\"Alder\",\"category\":\"validation shift\",\"opened\":\"2026-12-11\",\"organization\":\"Farrell Works\",\"owner\":\"Dana Wu\",\"state\":\"closed\",\"subject_id\":4850},{\"amount\":8,\"branch\":\"Quay East\",\"category\":\"validation shift\",\"opened\":\"2026-12-12\",\"organization\":\"Merrick Group West\",\"owner\":\"Lyn Hale\",\"state\":\"closed\",\"subject_id\":2195},{\"amount\":2,\"branch\":\"Quay East\",\"category\":\"validation shift\",\"opened\":\"2026-12-13\",\"organization\":\"Merrick Group West\",\"owner\":\"Lyn Hale\",\"state\":\"closed\",\"subject_id\":3840},{\"amount\":6,\"branch\":\"Forge Park\",\"category\":\"validation shift\",\"opened\":\"2026-12-07\",\"organization\":\"Riverside Trade\",\"owner\":\"Dara Wu\",\"state\":\"reopened\",\"subject_id\":3155},{\"amount\":3,\"branch\":\"Forge Park\",\"category\":\"validation shift\",\"opened\":\"2026-12-06\",\"organization\":\"Riverside Trade\",\"owner\":\"Dara Wu\",\"state\":\"closed\",\"subject_id\":2814},{\"amount\":3,\"branch\":\"Quay\",\"category\":\"validation shift\",\"opened\":\"2026-12-06\",\"organization\":\"Farrell Ltd\",\"owner\":\"Lynn Hall\",\"state\":\"closed\",\"subject_id\":3832},{\"amount\":7,\"branch\":\"Alder Point\",\"category\":\"validation shift\",\"opened\":\"2026-12-10\",\"organization\":\"Riverside Trading\",\"owner\":\"Lia Song\",\"state\":\"closed\",\"subject_id\":9037},{\"amount\":5,\"branch\":\"Quay\",\"category\":\"validation shift\",\"opened\":\"2026-12-11\",\"organization\":\"Farrell Ltd\",\"owner\":\"Dana Wu\",\"state\":\"closed\",\"subject_id\":202},{\"amount\":5,\"branch\":\"Forge\",\"category\":\"validation shift\",\"opened\":\"2026-12-11\",\"organization\":\"Riverside Trading\",\"owner\":\"Lee Song\",\"state\":\"closed\",\"subject_id\":6030},{\"amount\":5,\"branch\":\"Forge Park\",\"category\":\"validation shift\",\"opened\":\"2026-12-06\",\"organization\":\"Riverside Trade\",\"owner\":\"Dara Wu\",\"state\":\"closed\",\"subject_id\":7238},{\"amount\":7,\"branch\":\"Forge Park\",\"category\":\"validation shift\",\"opened\":\"2026-12-10\",\"organization\":\"Merrick Group West\",\"owner\":\"Lyn Hale\",\"state\":\"closed\",\"subject_id\":1855},{\"amount\":7,\"branch\":\"Forge\",\"category\":\"validation shift\",\"opened\":\"2026-12-06\",\"organization\":\"Riverside Trading\",\"owner\":\"Lia Song\",\"state\":\"closed\",\"subject_id\":8383},{\"amount\":5,\"branch\":\"Forge\",\"category\":\"validation shift\",\"opened\":\"2026-12-07\",\"organization\":\"Riverside Trading\",\"owner\":\"Lia Song\",\"state\":\"closed\",\"subject_id\":7450},{\"amount\":2,\"branch\":\"Alder\",\"category\":\"validation shift\",\"opened\":\"2026-12-10\",\"organization\":\"Farrell Ltd\",\"owner\":\"Lynn Hall\",\"state\":\"closed\",\"subject_id\":834},{\"amount\":6,\"branch\":\"Quay East\",\"category\":\"validation shift planning\",\"opened\":\"2026-12-08\",\"organization\":\"Merrick Group West\",\"owner\":\"Lyn Hale\",\"state\":\"closed\",\"subject_id\":7223},{\"amount\":6,\"branch\":\"Quay\",\"category\":\"validation shift\",\"opened\":\"2026-12-09\",\"organization\":\"Farrell Ltd\",\"owner\":\"Lynn Hall\",\"state\":\"closed\",\"subject_id\":9353},{\"amount\":8,\"branch\":\"Quay\",\"category\":\"validation shift\",\"opened\":\"2026-12-10\",\"organization\":\"Riverside Trade\",\"owner\":\"Dara Wu\",\"state\":\"closed\",\"subject_id\":596},{\"amount\":3,\"branch\":\"Alder\",\"category\":\"validation shift\",\"opened\":\"2026-12-10\",\"organization\":\"Farrell Ltd\",\"owner\":\"Lynn Hall\",\"state\":\"closed\",\"subject_id\":9169},{\"amount\":5,\"branch\":\"Quay\",\"category\":\"validation shift\",\"opened\":\"2026-12-08\",\"organization\":\"Farrell Ltd\",\"owner\":\"Lynn Hall\",\"state\":\"closed\",\"subject_id\":7166},{\"amount\":7,\"branch\":\"Alder Point\",\"category\":\"validation shift\",\"opened\":\"2026-12-11\",\"organization\":\"Merrick Group\",\"owner\":\"Lyn Hale\",\"state\":\"closed\",\"subject_id\":3794},{\"amount\":6,\"branch\":\"Alder\",\"category\":\"validation shift planning\",\"opened\":\"2026-12-08\",\"organization\":\"Farrell Works\",\"owner\":\"Dana Wu\",\"state\":\"closed\",\"subject_id\":8857},{\"amount\":7,\"branch\":\"Quay\",\"category\":\"validation shift\",\"opened\":\"2026-12-10\",\"organization\":\"Farrell Ltd\",\"owner\":\"Lynn Hall\",\"state\":\"closed\",\"subject_id\":7141},{\"amount\":4,\"branch\":\"Forge Park\",\"category\":\"validation shift planning\",\"opened\":\"2026-12-08\",\"organization\":\"Riverside Trade\",\"owner\":\"Dara Wu\",\"state\":\"closed\",\"subject_id\":7161},{\"amount\":3,\"branch\":\"Forge\",\"category\":\"validation shift\",\"opened\":\"2026-12-12\",\"organization\":\"Riverside Trading East\",\"owner\":\"Lia Song\",\"state\":\"closed\",\"subject_id\":8536},{\"amount\":4,\"branch\":\"Alder\",\"category\":\"validation shift\",\"opened\":\"2026-12-12\",\"organization\":\"Farrell Works\",\"owner\":\"Dana Wu\",\"state\":\"closed\",\"subject_id\":884},{\"amount\":2,\"branch\":\"Forge Park\",\"category\":\"validation shift planning\",\"opened\":\"2026-12-08\",\"organization\":\"Riverside Trade\",\"owner\":\"Dara Wu\",\"state\":\"closed\",\"subject_id\":7362},{\"amount\":6,\"branch\":\"Alder Point\",\"category\":\"validation shift\",\"opened\":\"2026-12-07\",\"organization\":\"Merrick Group\",\"owner\":\"Lee Song\",\"state\":\"closed\",\"subject_id\":1742},{\"amount\":3,\"branch\":\"Forge Park\",\"category\":\"validation shift\",\"opened\":\"2026-12-11\",\"organization\":\"Riverside Trade\",\"owner\":\"Lynn Hall\",\"state\":\"closed\",\"subject_id\":7856},{\"amount\":3,\"branch\":\"Quay East\",\"category\":\"validation shift\",\"opened\":\"2026-12-07\",\"organization\":\"Merrick Group West\",\"owner\":\"Lyn Hale\",\"state\":\"reopened\",\"subject_id\":6398},{\"amount\":7,\"branch\":\"Forge Park\",\"category\":\"validation shift\",\"opened\":\"2026-12-11\",\"organization\":\"Riverside Trade\",\"owner\":\"Lynn Hall\",\"state\":\"closed\",\"subject_id\":8354},{\"amount\":3,\"branch\":\"Forge Park\",\"category\":\"validation shift\",\"opened\":\"2026-12-07\",\"organization\":\"Riverside Trade\",\"owner\":\"Dara Wu\",\"state\":\"reopened\",\"subject_id\":3739},{\"amount\":7,\"branch\":\"Forge Park\",\"category\":\"validation shift\",\"opened\":\"2026-12-11\",\"organization\":\"Riverside Trade\",\"owner\":\"Dara Wu\",\"state\":\"closed\",\"subject_id\":8255},{\"amount\":7,\"branch\":\"Quay\",\"category\":\"validation shift\",\"opened\":\"2026-12-12\",\"organization\":\"Farrell Ltd\",\"owner\":\"Lynn Hall\",\"state\":\"closed\",\"subject_id\":8457},{\"amount\":5,\"branch\":\"Alder Point\",\"category\":\"validation shift\",\"opened\":\"2026-12-10\",\"organization\":\"Merrick Group\",\"owner\":\"Lee Song\",\"state\":\"closed\",\"subject_id\":4563},{\"amount\":5,\"branch\":\"Quay\",\"category\":\"validation shift planning\",\"opened\":\"2026-12-08\",\"organization\":\"Farrell Ltd\",\"owner\":\"Lynn Hall\",\"state\":\"closed\",\"subject_id\":1125},{\"amount\":2,\"branch\":\"Quay\",\"category\":\"validation shift\",\"opened\":\"2026-12-12\",\"organization\":\"Riverside Trading East\",\"owner\":\"Lynn Hall\",\"state\":\"closed\",\"subject_id\":8621},{\"amount\":3,\"branch\":\"Quay\",\"category\":\"validation shift\",\"opened\":\"2026-12-07\",\"organization\":\"Farrell Ltd\",\"owner\":\"Lynn Hall\",\"state\":\"reopened\",\"subject_id\":3967},{\"amount\":5,\"branch\":\"Quay East\",\"category\":\"validation shift\",\"opened\":\"2026-12-12\",\"organization\":\"Riverside Trading East\",\"owner\":\"Lyn Hale\",\"state\":\"closed\",\"subject_id\":3890},{\"amount\":8,\"branch\":\"Alder\",\"category\":\"validation shift\",\"opened\":\"2026-12-13\",\"organization\":\"Farrell Works\",\"owner\":\"Dana Wu\",\"state\":\"closed\",\"subject_id\":7025},{\"amount\":3,\"branch\":\"Quay\",\"category\":\"validation shift planning\",\"opened\":\"2026-12-08\",\"organization\":\"Farrell Ltd\",\"owner\":\"Lynn Hall\",\"state\":\"closed\",\"subject_id\":1086},{\"amount\":5,\"branch\":\"Quay\",\"category\":\"validation shift\",\"opened\":\"2026-12-12\",\"organization\":\"Riverside Trading East\",\"owner\":\"Lynn Hall\",\"state\":\"closed\",\"subject_id\":6040},{\"amount\":2,\"branch\":\"Alder Point\",\"category\":\"validation shift planning\",\"opened\":\"2026-12-08\",\"organization\":\"Merrick Group\",\"owner\":\"Lee Song\",\"state\":\"closed\",\"subject_id\":5362},{\"amount\":5,\"branch\":\"Alder\",\"category\":\"validation shift\",\"opened\":\"2026-12-07\",\"organization\":\"Farrell Works\",\"owner\":\"Dana Wu\",\"state\":\"closed\",\"subject_id\":2529},{\"amount\":2,\"branch\":\"Quay East\",\"category\":\"validation shift\",\"opened\":\"2026-12-10\",\"organization\":\"Merrick Group\",\"owner\":\"Lee Song\",\"state\":\"closed\",\"subject_id\":7819},{\"amount\":4,\"branch\":\"Alder Point\",\"category\":\"validation shift\",\"opened\":\"2026-12-12\",\"organization\":\"Riverside Trading East\",\"owner\":\"Lee Song\",\"state\":\"closed\",\"subject_id\":3830},{\"amount\":4,\"branch\":\"Alder\",\"category\":\"validation shift\",\"opened\":\"2026-12-11\",\"organization\":\"Farrell Works\",\"owner\":\"Lia Song\",\"state\":\"closed\",\"subject_id\":915},{\"amount\":4,\"branch\":\"Quay\",\"category\":\"validation shift\",\"opened\":\"2026-12-11\",\"organization\":\"Farrell Ltd\",\"owner\":\"Dana Wu\",\"state\":\"closed\",\"subject_id\":4984},{\"amount\":2,\"branch\":\"Quay\",\"category\":\"validation shift\",\"opened\":\"2026-12-13\",\"organization\":\"Farrell Ltd\",\"owner\":\"Lynn Hall\",\"state\":\"closed\",\"subject_id\":7865},{\"amount\":5,\"branch\":\"Alder Point\",\"category\":\"validation shift\",\"opened\":\"2026-12-09\",\"organization\":\"Merrick Group\",\"owner\":\"Lee Song\",\"state\":\"closed\",\"subject_id\":5641},{\"amount\":6,\"branch\":\"Alder Point\",\"category\":\"validation shift\",\"opened\":\"2026-12-11\",\"organization\":\"Merrick Group\",\"owner\":\"Lee Song\",\"state\":\"closed\",\"subject_id\":7857},{\"amount\":4,\"branch\":\"Forge Park\",\"category\":\"validation shift\",\"opened\":\"2026-12-12\",\"organization\":\"Riverside Trading East\",\"owner\":\"Dara Wu\",\"state\":\"closed\",\"subject_id\":7913},{\"amount\":5,\"branch\":\"Forge\",\"category\":\"validation shift\",\"opened\":\"2026-12-10\",\"organization\":\"Farrell Works\",\"owner\":\"Dana Wu\",\"state\":\"closed\",\"subject_id\":5996},{\"amount\":4,\"branch\":\"Quay\",\"category\":\"validation shift\",\"opened\":\"2026-12-10\",\"organization\":\"Riverside Trade\",\"owner\":\"Dara Wu\",\"state\":\"closed\",\"subject_id\":3329},{\"amount\":7,\"branch\":\"Alder\",\"category\":\"validation shift\",\"opened\":\"2026-12-07\",\"organization\":\"Farrell Works\",\"owner\":\"Dana Wu\",\"state\":\"reopened\",\"subject_id\":8679},{\"amount\":6,\"branch\":\"Quay East\",\"category\":\"validation shift\",\"opened\":\"2026-12-07\",\"organization\":\"Merrick Group West\",\"owner\":\"Lyn Hale\",\"state\":\"closed\",\"subject_id\":2363},{\"amount\":3,\"branch\":\"Alder Point\",\"category\":\"validation shift\",\"opened\":\"2026-12-06\",\"organization\":\"Merrick Group\",\"owner\":\"Lee Song\",\"state\":\"closed\",\"subject_id\":7505},{\"amount\":7,\"branch\":\"Alder Point\",\"category\":\"validation shift\",\"opened\":\"2026-12-08\",\"organization\":\"Merrick Group\",\"owner\":\"Lee Song\",\"state\":\"closed\",\"subject_id\":3638},{\"amount\":6,\"branch\":\"Forge Park\",\"category\":\"validation shift\",\"opened\":\"2026-12-07\",\"organization\":\"Riverside Trade\",\"owner\":\"Dara Wu\",\"state\":\"closed\",\"subject_id\":5978},{\"amount\":8,\"branch\":\"Alder Point\",\"category\":\"validation shift\",\"opened\":\"2026-12-07\",\"organization\":\"Merrick Group\",\"owner\":\"Lee Song\",\"state\":\"reopened\",\"subject_id\":8265},{\"amount\":7,\"branch\":\"Quay East\",\"category\":\"validation shift planning\",\"opened\":\"2026-12-08\",\"organization\":\"Merrick Group West\",\"owner\":\"Lyn Hale\",\"state\":\"closed\",\"subject_id\":2588},{\"amount\":8,\"branch\":\"Quay East\",\"category\":\"validation shift\",\"opened\":\"2026-12-09\",\"organization\":\"Merrick Group West\",\"owner\":\"Lyn Hale\",\"state\":\"closed\",\"subject_id\":7559},{\"amount\":3,\"branch\":\"Quay East\",\"category\":\"validation shift\",\"opened\":\"2026-12-12\",\"organization\":\"Riverside Trading East\",\"owner\":\"Lyn Hale\",\"state\":\"closed\",\"subject_id\":219},{\"amount\":8,\"branch\":\"Quay East\",\"category\":\"validation shift\",\"opened\":\"2026-12-11\",\"organization\":\"Merrick Group West\",\"owner\":\"Lyn Hale\",\"state\":\"closed\",\"subject_id\":4189},{\"amount\":4,\"branch\":\"Forge\",\"category\":\"validation shift\",\"opened\":\"2026-12-08\",\"organization\":\"Riverside Trading\",\"owner\":\"Lia Song\",\"state\":\"closed\",\"subject_id\":5331},{\"amount\":7,\"branch\":\"Quay\",\"category\":\"validation shift\",\"opened\":\"2026-12-07\",\"organization\":\"Farrell Ltd\",\"owner\":\"Lynn Hall\",\"state\":\"reopened\",\"subject_id\":745},{\"amount\":5,\"branch\":\"Alder\",\"category\":\"validation shift\",\"opened\":\"2026-12-09\",\"organization\":\"Farrell Works\",\"owner\":\"Dana Wu\",\"state\":\"closed\",\"subject_id\":9373},{\"amount\":5,\"branch\":\"Forge Park\",\"category\":\"validation shift\",\"opened\":\"2026-12-12\",\"organization\":\"Riverside Trade\",\"owner\":\"Dara Wu\",\"state\":\"closed\",\"subject_id\":6800},{\"amount\":7,\"branch\":\"Quay\",\"category\":\"validation shift\",\"opened\":\"2026-12-07\",\"organization\":\"Farrell Ltd\",\"owner\":\"Lynn Hall\",\"state\":\"closed\",\"subject_id\":2942},{\"amount\":3,\"branch\":\"Alder\",\"category\":\"validation shift\",\"opened\":\"2026-12-12\",\"organization\":\"Riverside Trading East\",\"owner\":\"Dana Wu\",\"state\":\"closed\",\"subject_id\":4121},{\"amount\":5,\"branch\":\"Alder Point\",\"category\":\"validation shift\",\"opened\":\"2026-12-12\",\"organization\":\"Merrick Group\",\"owner\":\"Lee Song\",\"state\":\"closed\",\"subject_id\":3366},{\"amount\":5,\"branch\":\"Quay East\",\"category\":\"validation shift\",\"opened\":\"2026-12-11\",\"organization\":\"Merrick Group West\",\"owner\":\"Dara Wu\",\"state\":\"closed\",\"subject_id\":250},{\"amount\":7,\"branch\":\"Quay East\",\"category\":\"validation shift\",\"opened\":\"2026-12-10\",\"organization\":\"Merrick Group West\",\"owner\":\"Lyn Hale\",\"state\":\"closed\",\"subject_id\":329},{\"amount\":6,\"branch\":\"Quay\",\"category\":\"validation shift\",\"opened\":\"2026-12-11\",\"organization\":\"Farrell Ltd\",\"owner\":\"Lynn Hall\",\"state\":\"closed\",\"subject_id\":6776},{\"amount\":2,\"branch\":\"Forge\",\"category\":\"validation shift planning\",\"opened\":\"2026-12-08\",\"organization\":\"Riverside Trading\",\"owner\":\"Lia Song\",\"state\":\"closed\",\"subject_id\":1696},{\"amount\":3,\"branch\":\"Forge\",\"category\":\"validation shift\",\"opened\":\"2026-12-11\",\"organization\":\"Riverside Trading\",\"owner\":\"Lia Song\",\"state\":\"closed\",\"subject_id\":687},{\"amount\":7,\"branch\":\"Forge Park\",\"category\":\"validation shift\",\"opened\":\"2026-12-09\",\"organization\":\"Riverside Trade\",\"owner\":\"Dara Wu\",\"state\":\"closed\",\"subject_id\":6689},{\"amount\":6,\"branch\":\"Forge\",\"category\":\"validation shift\",\"opened\":\"2026-12-12\",\"organization\":\"Riverside Trading\",\"owner\":\"Lia Song\",\"state\":\"closed\",\"subject_id\":1757},{\"amount\":4,\"branch\":\"Alder\",\"category\":\"validation shift\",\"opened\":\"2026-12-08\",\"organization\":\"Farrell Works\",\"owner\":\"Dana Wu\",\"state\":\"closed\",\"subject_id\":1293},{\"amount\":8,\"branch\":\"Quay East\",\"category\":\"validation shift\",\"opened\":\"2026-12-08\",\"organization\":\"Merrick Group West\",\"owner\":\"Lyn Hale\",\"state\":\"closed\",\"subject_id\":9796},{\"amount\":3,\"branch\":\"Forge Park\",\"category\":\"validation shift\",\"opened\":\"2026-12-10\",\"organization\":\"Merrick Group West\",\"owner\":\"Lyn Hale\",\"state\":\"closed\",\"subject_id\":6857},{\"amount\":5,\"branch\":\"Forge\",\"category\":\"validation shift\",\"opened\":\"2026-12-10\",\"organization\":\"Riverside Trading\",\"owner\":\"Lia Song\",\"state\":\"closed\",\"subject_id\":9787},{\"amount\":6,\"branch\":\"Forge Park\",\"category\":\"validation shift\",\"opened\":\"2026-12-08\",\"organization\":\"Riverside Trade\",\"owner\":\"Dara Wu\",\"state\":\"closed\",\"subject_id\":6922}]'::jsonb) AS x(subject_id int, organization text, branch text, owner text, category text, opened date, amount int, state text);",
+        "INSERT INTO public.register\nSELECT h.subject_id,\n       (ARRAY['Lake','Elm','Alder','Pine','Juniper','Ash','Aspen','Oak','Spruce','Laurel','Bay','Silver','Red','Maple','Birch'])[1+h.subject_id%15] || ' ' ||\n       (ARRAY['Orchard','Grove','Point','Fern','Harbor','Hill','Ridge','Bridge','Falls','Creek','Mills','Park','Springs'])[1+(h.subject_id/15)%13],\n       (ARRAY['Alder','Alder Point','Forge','Forge Park','Quay','Quay East'])[1+(h.subject_id/5)%6], (ARRAY['Dana Wu','Dara Wu','Lee Song','Lia Song','Lyn Hale','Lynn Hall'])[1+(h.subject_id/11)%6],\n       (ARRAY['validation shift','validation shift planning'])[1+(h.subject_id/17)%2], h.last_seen, h.volume,\n       (ARRAY['closed','reopened'])[1+(h.subject_id/7)%2], NULL\nFROM (\n    SELECT subject_id, max(occurred_on) AS last_seen, sum(units)::int AS volume\n    FROM public.history GROUP BY subject_id\n) h WHERE NOT EXISTS (SELECT 1 FROM public.register r WHERE r.subject_id=h.subject_id);",
+        "ANALYZE public.register;"
+      ]
+    }
+  },
+  "tags": [
+    "suite:argabench-v2",
+    "domain:developer",
+    "content-sha256:cf516f3edade701ee6ab1d2b470ec3a6ff0f2f0acf3e1eaf793e3c74b1f6012b"
+  ],
+  "twins": [
+    "gmail",
+    "slack",
+    "supabase"
+  ]
+}

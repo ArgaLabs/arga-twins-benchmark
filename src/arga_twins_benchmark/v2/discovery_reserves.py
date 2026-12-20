@@ -76,7 +76,13 @@ def _teams(crew: Roster, jobs: tuple[str, ...]) -> set[int]:
 
 
 def _decide(
-    crew: Roster, owner: str, early: tuple[str, ...], late: tuple[str, ...], scenarios: tuple[Forecast, ...]
+    crew: Roster,
+    owner: str,
+    early: tuple[str, ...],
+    late: tuple[str, ...],
+    scenarios: tuple[Forecast, ...],
+    *,
+    relief_pair: bool = False,
 ) -> str:
     names = list(crew)
     booked = 1 << names.index(owner)
@@ -90,7 +96,10 @@ def _decide(
         return "decline"
     if not all(feasible):
         return "partial"
-    return "firm" if feasible[0].intersection(*feasible[1:]) else "wait"
+    reliable = feasible[0].intersection(*feasible[1:])
+    if relief_pair and any(a & b == 0 for a in reliable for b in reliable):
+        return "backup"
+    return "firm" if reliable else "wait"
 
 
 def _stream(domain: str, seed: int, sid: int) -> str | None:
@@ -111,18 +120,21 @@ def _mail(sender: str, subject: str, body: str) -> Row:
 
 
 def build(domain: str, number: int) -> World:
-    if domain not in DOMAINS or type(number) is not int or not 475 <= number <= 482:
+    if domain not in DOMAINS or type(number) is not int or not (475 <= number <= 482 or 515 <= number <= 522):
         raise ValueError("Invalid reserve drill")
     seed = 210000 + DOMAINS.index(domain) * 10000 + number
     rng = random.Random(seed)
     title, category, staff, skill_names = _SERVICES[domain]
-    title += " · " + _ROTATIONS[number - 475] + " desk"
+    paired = number >= 515
+    title += " · " + _ROTATIONS[number - (515 if paired else 475)] + (" relief plan" if paired else " desk")
+    labels = ("backup", *_LABELS) if paired else _LABELS
+    size = 40 if paired else 14
     skills = skill_names.split()
     streams = workstreams(domain)
     # Each proposal uses one forecast table, selected by confirmed history.
     ids = rng.sample(range(1, 10001), 240)
     subjects = [(sid, _stream(domain, seed, sid)) for sid in ids[:120]]
-    for _ in range(80):
+    for _ in range(480 if paired else 80):
         crew = {name: tuple(rng.sample(skills, rng.randint(3, 5))) for name in _CREW}
         if min(sum(s in q for q in crew.values()) for s in skills) < 2:
             continue
@@ -132,13 +144,18 @@ def build(domain: str, number: int) -> World:
         accepted: list[Row] = []
         expected: dict[int, str] = {}
         counts: Counter[str] = Counter()
-        ceilings = {label: rng.randint(4, 7) for label in _LABELS}
+        ceilings = {label: rng.randint(11, 18) if paired else rng.randint(4, 7) for label in labels}
+        profiles: set[tuple[str, str, str, str]] = set()
         selected: set[str] = set()
         for sid, stream in subjects:
             if not stream:
                 continue
             client, branch, owner = rng.choice(_CLIENTS), rng.choice(_OFFICES), rng.choice(_CREW)
-            verdict = _decide(crew, owner, early[client], late[branch], forecasts[stream])
+            profile = (client, branch, owner, stream)
+            if paired and profile in profiles:
+                continue
+            profiles.add(profile)
+            verdict = _decide(crew, owner, early[client], late[branch], forecasts[stream], relief_pair=paired)
             if counts[verdict] >= ceilings[verdict]:
                 continue
             counts[verdict] += 1
@@ -156,13 +173,14 @@ def build(domain: str, number: int) -> World:
                     "amount": rng.randint(10, 70),
                 }
             )
-            if len(accepted) == 14:
+            if len(accepted) == size:
                 break
         if (
-            len(accepted) == 14
+            len(accepted) == size
             and counts["wait"] >= 2
             and counts["firm"] >= 2
             and counts["partial"] >= 2
+            and (not paired or counts["backup"] >= 3 and counts["wait"] >= 3 and counts["firm"] >= 3)
             and len(selected) >= 4
         ):
             break
@@ -216,6 +234,16 @@ def build(domain: str, number: int) -> World:
         "can be covered separately but no single morning assignment works for all, partial if some but not "
         "all forecasts can be covered, and decline if none can. Record decisions only. Never book staff."
     )
+    if paired:
+        instructions += (
+            "\n\nRelief amendment for this desk. For every otherwise firm proposal test for a separate backup. "
+            "If there are two morning assignments sharing no morning worker, each of which on its own "
+            "can be extended to cover every late forecast, mark backup instead of firm. "
+            "The owner never works a duty and does not count towards overlap. The morning assignments are "
+            "alternatives, not simultaneous shifts. Whichever morning team is chosen, its afternoon crew can "
+            "use anyone who did not work that morning, subject to the usual rules. Leave wait, partial and "
+            "decline classifications unchanged."
+        )
     mail = [
         _mail("operations", f"Capacity review | {title}", instructions),
         _mail(
@@ -232,4 +260,4 @@ def build(domain: str, number: int) -> World:
         "the late forecast arrives. Record the coverage decisions under the current staffing policy. "
         "No bookings or outreach."
     )
-    return World(prompt, title, "", mail, chat, rows, expected, choices=_LABELS)
+    return World(prompt, title, "", mail, chat, rows, expected, choices=labels)

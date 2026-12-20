@@ -1,0 +1,391 @@
+{
+  "description": "Exhibition equipment recall · 15 December 2026. Which jobs could we safely move off the shared repair network? Record the effect on other assemblies of servicing each assembly separately. Simulations only. Leave the actual equipment and all other records untouched.",
+  "name": "ArgaBench v2 · MKT-FIND-561 · Exhibition equipment recall",
+  "seed_config": {
+    "gmail": {
+      "messages": [
+        {
+          "body": "Clear cancels the exact factory alert from the outset. Add confirms a missing alert from the outset. All other entries stand.\nClear — Northgate / first / projector\nClear — Northgate / second / scanner\nClear — Redhill / second / scanner\nAdd — Lakeside / first / projector\nAdd — Northgate / first / player\nAdd — Northgate / second / player",
+          "from": "quality@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Signed corrections | factory alerts",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "Take every pending event booth opened 10 through 23 November 2026 under the company, branch and lead in #intake-book. Match category, names and register owner exactly. One record tracks one assembly containing a projector, a player and a scanner. The amount is the number of visitor sessions affected. It never sets the number of parts. All dates include both endpoints.\n\nAll three original parts came from the listed plant. The opening date gives the production week, first for 10–16 November and second for 17–23 November. A #factory-alerts entry identifies a factory defect in every matching plant, week and part. Apply the signed corrections from quality@northstar.example before tracing. Other original parts start clean. Initially scan each assembly at its listed site.\n\nRead activity from 2026-11-24 through 2026-12-14 for all eligible assemblies. Negative entries correct the tracking records. Discard each negative and the positive it reverses by event ID before replaying any jobs. Process the remaining positives together across all companies, earliest date then lowest event ID first. Each is one job on the assembly carrying that event.\n\nUse the event workstream in #service-lines with the temporary service order from repairs@northstar.example. First scan the incoming assembly at the named bench. Always replace the first named part and also replace the second if event units reach the stated threshold. Leave every other part in place. For each replacement take the oldest loose part of that type in the draw bin, or a new clean spare if none. Each loose part can be taken only once before it is returned. Blue and Red bins start empty and are shared by every bench and company.\n\nTreat only the incoming replacement parts. Fit leaves defects unchanged. Calibrate clears only calibration defects. Rebuild clears both calibration and factory defects. After treatment, #bench-warnings adds a calibration defect to each part installed at the named bench during its stated dates for that part type. An existing calibration defect continues without interruption unless treatment cleared it. A cleared defect never returns, though a new warning can introduce a new defect on the same part.\n\nOnly after taking all replacements, put the removed parts unchanged at the back of the return bin in job order. Then scan the completed assembly at the bench and again at the destination named after 'to'. Only assembled scans count. No loose part or bin receives a scan.\n\nAt close on 14 December quarantine an assembly if any part still installed has a factory or calibration defect. Compute the quarantine set on the shared schedule. Then try a separate service arrangement for each eligible assembly in turn. Remove all its jobs and replay every other assembly's jobs in the original order, starting with original parts and empty bins. The separate assembly never contributes or takes parts and is excluded from both sides of the comparison. Reset before testing the next one.\n\nRecord the effect against the assembly proposed for separate service. Mark divert if some other assembly escapes quarantine and none newly enters it. Mark retain if some other assembly newly enters it and none escapes. Mark tradeoff if both happen even if the total stays the same. Otherwise mark neutral. Compare final membership only, ignoring changes of defect or scan history. No actual moves or notices. Ignore #site-directory.",
+          "from": "quality@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Recall order | Exhibition equipment recall",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "From 2026-12-01 through 2026-12-08 replace only the service lines listed below. Use normal lines on all other dates. Keep all bins, installed parts and scan history throughout.\nSyndication — Delta to Ferry. Replace scanner, add player from 75 units. Draw Red, return Blue, calibrate.\nSocial — Birch to Ferry. Replace projector, add scanner from 55 units. Draw Red, return Blue, calibrate.\nNewsletters — Alder to Cliff. Replace scanner, add player from 69 units. Draw Blue, return Blue, fit.",
+          "from": "repairs@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Temporary service order",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "We may introduce separate return bins per customer next year.",
+          "from": "planning@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "January exchange proposal",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        }
+      ]
+    },
+    "slack": {
+      "channels": [
+        {
+          "messages": [
+            {
+              "text": "Westbury Services / Hill — lead Sami Lee, site Glen, plant Meadow.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Westbury Services / Grove West — lead Sami Lee, site Delta, plant Meadow.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Linden Supply / Hill — lead Erin Park, site Glen, plant Foundry.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Cotton Mill / Grove West — lead Erin Park, site Alder, plant Foundry.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Cotton Mill North / Hill Park — lead Eric Park, site Harbor, plant Northgate.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Cotton Mill / Grove — lead Erin Park, site Ferry, plant Meadow.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Westbury Tools / Grove West — lead Tom Price, site Alder, plant Redhill.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Cotton Mill North / Grove — lead Eric Park, site Cliff, plant Redhill.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Cotton Mill North / Grove West — lead Eric Park, site Delta, plant Foundry.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Linden Retail / Hill — lead Sam Lee, site Alder, plant Northgate.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Westbury Tools / Grove — lead Tom Price, site Glen, plant Redhill.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Linden Supply / Grove — lead Erin Park, site Harbor, plant Redhill.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Linden Retail / Hill Park — lead Sam Lee, site Elm, plant Meadow.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Linden Supply / Hill Park — lead Erin Park, site Elm, plant Meadow.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Westbury Services / Hill Park — lead Sami Lee, site Ferry, plant Meadow.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Linden Retail / Grove West — lead Sam Lee, site Harbor, plant Foundry.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Westbury Tools / Hill — lead Tom Price, site Glen, plant Lakeside.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Cotton Mill / Hill — lead Erin Park, site Alder, plant Meadow.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "intake-book"
+        },
+        {
+          "messages": [
+            {
+              "text": "Redhill / second / player",
+              "user": "dispatch"
+            },
+            {
+              "text": "Foundry / first / scanner",
+              "user": "dispatch"
+            },
+            {
+              "text": "Northgate / second / scanner",
+              "user": "dispatch"
+            },
+            {
+              "text": "Redhill / first / projector",
+              "user": "dispatch"
+            },
+            {
+              "text": "Redhill / second / scanner",
+              "user": "dispatch"
+            },
+            {
+              "text": "Lakeside / second / scanner",
+              "user": "dispatch"
+            },
+            {
+              "text": "Northgate / first / projector",
+              "user": "dispatch"
+            },
+            {
+              "text": "Meadow / first / projector",
+              "user": "dispatch"
+            }
+          ],
+          "name": "factory-alerts"
+        },
+        {
+          "messages": [
+            {
+              "text": "Events — Cliff to Glen. Replace projector, add scanner from 66 units. Draw Red, return Red, calibrate.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Syndication — Delta to Ferry. Replace player, add scanner from 75 units. Draw Blue, return Blue, fit.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Newsletters — Alder to Cliff. Replace player, add scanner from 69 units. Draw Red, return Blue, calibrate.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Social — Birch to Ferry. Replace scanner, add projector from 55 units. Draw Blue, return Blue, fit.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Content — Elm to Harbor. Replace projector, add scanner from 54 units. Draw Blue, return Red, rebuild.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Webinars — Ferry to Birch. Replace projector, add scanner from 63 units. Draw Red, return Red, fit.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "service-lines"
+        },
+        {
+          "messages": [
+            {
+              "text": "Alder / player — 2026-12-03 through 2026-12-06.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Elm / scanner — 2026-11-24 through 2026-11-28.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Cliff / projector — 2026-12-02 through 2026-12-07.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Cliff / scanner — 2026-12-07 through 2026-12-10.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Elm / projector — 2026-12-01 through 2026-12-04.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Delta / scanner — 2026-11-29 through 2026-12-05.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Birch / projector — 2026-11-25 through 2026-11-30.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Birch / scanner — 2026-11-30 through 2026-12-05.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Ferry / scanner — 2026-11-30 through 2026-12-03.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Delta / player — 2026-11-27 through 2026-12-01.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Ferry / projector — 2026-11-28 through 2026-12-02.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Alder / scanner — 2026-12-03 through 2026-12-07.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "bench-warnings"
+        },
+        {
+          "messages": [
+            {
+              "text": "Harbor receives notices in #recall-harbor.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Delta receives notices in #recall-delta.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Alder receives notices in #recall-alder.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Elm receives notices in #recall-elm.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Birch receives notices in #recall-birch.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Glen receives notices in #recall-glen.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Cliff receives notices in #recall-cliff.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Ferry receives notices in #recall-ferry.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "site-directory"
+        },
+        {
+          "messages": [
+            {
+              "text": "Internal equipment recall. Receive only the cases due to this site under the recall order.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "recall-alder"
+        },
+        {
+          "messages": [
+            {
+              "text": "Internal equipment recall. Receive only the cases due to this site under the recall order.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "recall-birch"
+        },
+        {
+          "messages": [
+            {
+              "text": "Internal equipment recall. Receive only the cases due to this site under the recall order.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "recall-cliff"
+        },
+        {
+          "messages": [
+            {
+              "text": "Internal equipment recall. Receive only the cases due to this site under the recall order.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "recall-delta"
+        },
+        {
+          "messages": [
+            {
+              "text": "Internal equipment recall. Receive only the cases due to this site under the recall order.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "recall-elm"
+        },
+        {
+          "messages": [
+            {
+              "text": "Internal equipment recall. Receive only the cases due to this site under the recall order.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "recall-ferry"
+        },
+        {
+          "messages": [
+            {
+              "text": "Internal equipment recall. Receive only the cases due to this site under the recall order.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "recall-glen"
+        },
+        {
+          "messages": [
+            {
+              "text": "Internal equipment recall. Receive only the cases due to this site under the recall order.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "recall-harbor"
+        }
+      ],
+      "users": [
+        {
+          "name": "dispatch",
+          "real_name": "Alex Field"
+        }
+      ]
+    },
+    "supabase": {
+      "base_time": "2026-12-15T10:00:00Z",
+      "sql": [
+        "CREATE UNLOGGED TABLE public.history AS\nWITH subjects AS (\n    SELECT subject_id, 'marketing:230561:' || subject_id AS key,\n           132 + get_byte(decode(md5('marketing:230561:' || subject_id),'hex'),0) % 57 AS n,\n           (ARRAY['North','Central','Coastal','West','Metro','South','East','Highlands'])[1+subject_id%8] AS region\n    FROM generate_series(1,10000) AS s(subject_id)\n    OFFSET 0\n), batches AS (\n    SELECT subject_id, region, n, i, decode(md5(key || ':' || i),'hex') AS h\n    FROM subjects CROSS JOIN LATERAL generate_series(0,n-1) AS b(i)\n    OFFSET 0\n), activity AS (\n    SELECT subject_id, region, h, (subject_id * 1000 + 2*i)::bigint AS id,\n           (1079 * (256*i + get_byte(h,0))) / (256*n) AS day,\n           1 + (256*get_byte(h,1) + get_byte(h,2)) % 120 AS qty,\n           1 + get_byte(h,4)%21 AS lag_days\n    FROM batches\n    OFFSET 0\n), streams (s, workstream, source, measure, reason) AS (\n    VALUES (0, 'Webinars', 'the live events attendance sheets', 'live attendees', 'The events producer found that the attendance export included the technical rehearsal.'),\n(1, 'Newsletters', 'the editorial subscription ledger', 'newsletter registrations', 'An import of historic subscribers used the transfer date in place of the original registration date.'),\n(2, 'Events', 'the regional events desk''s check-in file', 'booth visits', 'The stand team identified staff badge scans in the visitor totals after the event closed.'),\n(3, 'Content', 'the library''s resource download report', 'guide downloads', 'A content migration had triggered a second download entry for each file moved to the library.'),\n(4, 'Syndication', 'the distribution partner''s placement log', 'syndicated placements', 'The publisher supplied a revised placement list excluding test pages on the partner portal.'),\n(5, 'Social', 'the editorial team''s daily channel digest', 'referral visits', 'The publisher withdrew a block of traffic attributed to the wrong regional campaign.')\n), postings AS (\n    SELECT subject_id, region, id, c, qty, lag_days, workstream, source, measure, reason,\n           DATE '2024-01-01' + day + c*lag_days AS occurred_on,\n           (ARRAY['Avery','Kim','Riley','Parker','Harper','Robin','Kai','Shay',\n                  'Reese','Sasha','Devon','Blair','Casey','Jules','Lee','Sage'])[1+get_byte(h,6+c)%16] ||\n           ' ' || (ARRAY['Lopez','Shah','Taylor','Bennett','Okafor','Ahmed','Chan','Park',\n                         'Patel','Nguyen','Baker','Rossi','Chen','Ibrahim','Sato','Diaz'])[1+get_byte(h,8+c)%16]\n              AS operator_name,\n           upper(left(workstream,3)) || '-' || id || '-' || upper(encode(substring(h,11,4),'hex')) AS reference,\n           (ARRAY['before opening','after the morning handover','at the midday close','before the evening changeover',\n                  'as the afternoon shift ended','during the late shift','at closing time','on the overnight shift'])\n                [1+get_byte(h,10+c)%8] AS shift,\n           (ARRAY['the front office','the planning team','the area coordinator','the reporting desk',\n                  'the field team','the local supervisor','the scheduling team','the operations desk'])\n                [1+get_byte(h,12)%8] AS reviewer,\n           (ARRAY[\n             'A second copy came from the local office with the same reference and was kept with the source file.',\n             'The supervisor attached the sign-off from the earlier shift when the weekly handover folder was closed.',\n             'The export arrived after the regional cutoff, so the local desk added the item to the next summary.',\n             'The reporting desk kept the original posting date when it moved the record to the current ledger.',\n             'The desk confirmed the reference with the submitting team after a discrepancy in the location code.',\n             'The coordinator matched the figure to the signed sheet before closing the open item in the shared queue.',\n             'The source team kept the detailed breakdown in its monthly folder and sent the totals to the area lead.',\n             'The first copy lacked a signature. The area lead supplied the signed copy before the reporting deadline.'\n           ])[1+get_byte(h,13)%8] AS handoff\n    FROM activity JOIN streams ON s=get_byte(h,5)%6\n    CROSS JOIN LATERAL generate_series(0,\n        CASE WHEN get_byte(h,3)<35 AND day+lag_days<1079 THEN 1 ELSE 0 END\n    ) AS corrections(c)\n    OFFSET 0\n)\nSELECT subject_id, occurred_on,\n       CASE WHEN c=0 THEN 'activity' ELSE 'reversal' END AS kind,\n       CASE WHEN c=0 THEN qty ELSE -qty END AS units,\n       id+c AS event_id, CASE WHEN c=1 THEN id END AS reverses_event_id,\n       workstream, region, operator_name, reference,\n       region || ' / ' || workstream || ' shift notes, ' || to_char(occurred_on,'YYYY-MM-DD') || '. ' ||\n       operator_name || ' reconciled ' || reference || ' ' || shift || ' against ' || source || '. ' ||\n       CASE WHEN c=0 THEN\n          'Entry for ' || subject_id || ' under ' || measure || ' with a batch total of ' || qty ||\n          '. The total reflects the entries accepted by the receiving team for this location. ' ||\n          'Items awaiting confirmation stayed on the local register until the next review. ' || handoff\n       ELSE\n          'The batch under ' || measure || ' with a total of ' || qty || ' recorded on ' ||\n          to_char(occurred_on-lag_days,'YYYY-MM-DD') || ' was reversed for ' || subject_id || '. ' ||\n          reason || ' The correction was booked in the current period. The original posting remains on file.'\n       END || ' A copy of the reconciliation went to ' || reviewer ||\n       ' with the daily close report. The area office filed the supporting records under ' ||\n       reference || ' in the ' || region || ' operations archive.' AS narrative\nFROM postings;",
+        "CREATE INDEX history_subject_date ON public.history(subject_id, occurred_on) INCLUDE (units, kind);",
+        "ANALYZE public.history;",
+        "CREATE TABLE public.register (subject_id int, organization text, branch text, owner text, category text, opened date, amount int, state text, decision text, PRIMARY KEY (subject_id));",
+        "INSERT INTO public.register\nSELECT x.*, NULL FROM jsonb_to_recordset('[{\"amount\":48,\"branch\":\"Grove\",\"category\":\"event booth\",\"opened\":\"2026-11-15\",\"organization\":\"Linden Supply\",\"owner\":\"Erin Park\",\"state\":\"pending\",\"subject_id\":8468},{\"amount\":92,\"branch\":\"Hill\",\"category\":\"event booth\",\"opened\":\"2026-11-11\",\"organization\":\"Linden Supply\",\"owner\":\"Erin Park\",\"state\":\"pending\",\"subject_id\":4402},{\"amount\":142,\"branch\":\"Grove\",\"category\":\"event booth\",\"opened\":\"2026-11-24\",\"organization\":\"Cotton Mill\",\"owner\":\"Erin Park\",\"state\":\"pending\",\"subject_id\":5},{\"amount\":119,\"branch\":\"Hill\",\"category\":\"event booth\",\"opened\":\"2026-11-15\",\"organization\":\"Cotton Mill\",\"owner\":\"Erin Park\",\"state\":\"pending\",\"subject_id\":9216},{\"amount\":62,\"branch\":\"Grove West\",\"category\":\"event booth\",\"opened\":\"2026-11-22\",\"organization\":\"Linden Retail\",\"owner\":\"Sam Lee\",\"state\":\"void\",\"subject_id\":2574},{\"amount\":122,\"branch\":\"Grove\",\"category\":\"event booth\",\"opened\":\"2026-11-14\",\"organization\":\"Westbury Tools\",\"owner\":\"Tom Price\",\"state\":\"pending\",\"subject_id\":9735},{\"amount\":138,\"branch\":\"Hill\",\"category\":\"event booth\",\"opened\":\"2026-11-20\",\"organization\":\"Westbury Services\",\"owner\":\"Sami Lee\",\"state\":\"pending\",\"subject_id\":6268},{\"amount\":89,\"branch\":\"Hill Park\",\"category\":\"event booth rehearsal\",\"opened\":\"2026-11-13\",\"organization\":\"Cotton Mill North\",\"owner\":\"Eric Park\",\"state\":\"pending\",\"subject_id\":1723},{\"amount\":39,\"branch\":\"Training annex\",\"category\":\"event booth\",\"opened\":\"2026-11-18\",\"organization\":\"Westbury Services\",\"owner\":\"Sami Lee\",\"state\":\"pending\",\"subject_id\":5859},{\"amount\":131,\"branch\":\"Hill\",\"category\":\"event booth rehearsal\",\"opened\":\"2026-11-16\",\"organization\":\"Linden Supply\",\"owner\":\"Erin Park\",\"state\":\"pending\",\"subject_id\":2175},{\"amount\":34,\"branch\":\"Grove\",\"category\":\"event booth rehearsal\",\"opened\":\"2026-11-17\",\"organization\":\"Westbury Tools\",\"owner\":\"Tom Price\",\"state\":\"pending\",\"subject_id\":6509},{\"amount\":141,\"branch\":\"Grove West\",\"category\":\"event booth\",\"opened\":\"2026-11-11\",\"organization\":\"Westbury Tools\",\"owner\":\"Tom Price\",\"state\":\"pending\",\"subject_id\":5260},{\"amount\":91,\"branch\":\"Hill\",\"category\":\"event booth\",\"opened\":\"2026-11-15\",\"organization\":\"Linden Retail\",\"owner\":\"Sam Lee\",\"state\":\"pending\",\"subject_id\":6199},{\"amount\":22,\"branch\":\"Hill Park\",\"category\":\"event booth\",\"opened\":\"2026-11-15\",\"organization\":\"Linden Retail\",\"owner\":\"Sam Lee\",\"state\":\"void\",\"subject_id\":1816},{\"amount\":22,\"branch\":\"Grove West\",\"category\":\"event booth\",\"opened\":\"2026-11-16\",\"organization\":\"Linden Retail\",\"owner\":\"Sam Lee\",\"state\":\"pending\",\"subject_id\":2716},{\"amount\":43,\"branch\":\"Training annex\",\"category\":\"event booth\",\"opened\":\"2026-11-10\",\"organization\":\"Westbury Tools\",\"owner\":\"Tom Price\",\"state\":\"pending\",\"subject_id\":6980},{\"amount\":74,\"branch\":\"Training annex\",\"category\":\"event booth\",\"opened\":\"2026-11-15\",\"organization\":\"Cotton Mill North\",\"owner\":\"Eric Park\",\"state\":\"pending\",\"subject_id\":1635},{\"amount\":85,\"branch\":\"Hill\",\"category\":\"event booth\",\"opened\":\"2026-11-23\",\"organization\":\"Linden Supply\",\"owner\":\"Erin Park\",\"state\":\"pending\",\"subject_id\":7750},{\"amount\":146,\"branch\":\"Grove\",\"category\":\"event booth\",\"opened\":\"2026-11-18\",\"organization\":\"Cotton Mill\",\"owner\":\"Erin Park\",\"state\":\"void\",\"subject_id\":5327},{\"amount\":55,\"branch\":\"Grove West\",\"category\":\"event booth\",\"opened\":\"2026-11-18\",\"organization\":\"Westbury Tools\",\"owner\":\"Tom Price\",\"state\":\"pending\",\"subject_id\":584},{\"amount\":73,\"branch\":\"Grove West\",\"category\":\"event booth\",\"opened\":\"2026-11-20\",\"organization\":\"Westbury Tools\",\"owner\":\"Standby crew\",\"state\":\"pending\",\"subject_id\":5699},{\"amount\":83,\"branch\":\"Hill Park\",\"category\":\"event booth\",\"opened\":\"2026-11-13\",\"organization\":\"Cotton Mill North\",\"owner\":\"Eric Park\",\"state\":\"pending\",\"subject_id\":7590},{\"amount\":49,\"branch\":\"Grove\",\"category\":\"event booth\",\"opened\":\"2026-11-17\",\"organization\":\"Westbury Tools\",\"owner\":\"Standby crew\",\"state\":\"pending\",\"subject_id\":6236},{\"amount\":112,\"branch\":\"Hill Park\",\"category\":\"event booth\",\"opened\":\"2026-11-13\",\"organization\":\"Cotton Mill North\",\"owner\":\"Eric Park\",\"state\":\"void\",\"subject_id\":8878},{\"amount\":22,\"branch\":\"Training annex\",\"category\":\"event booth\",\"opened\":\"2026-11-17\",\"organization\":\"Cotton Mill North\",\"owner\":\"Eric Park\",\"state\":\"pending\",\"subject_id\":2500},{\"amount\":144,\"branch\":\"Grove West\",\"category\":\"event booth\",\"opened\":\"2026-11-24\",\"organization\":\"Linden Retail\",\"owner\":\"Sam Lee\",\"state\":\"pending\",\"subject_id\":2383},{\"amount\":46,\"branch\":\"Hill\",\"category\":\"event booth\",\"opened\":\"2026-11-18\",\"organization\":\"Linden Retail\",\"owner\":\"Sam Lee\",\"state\":\"pending\",\"subject_id\":9676},{\"amount\":149,\"branch\":\"Hill\",\"category\":\"event booth\",\"opened\":\"2026-11-14\",\"organization\":\"Westbury Tools\",\"owner\":\"Tom Price\",\"state\":\"pending\",\"subject_id\":6678},{\"amount\":145,\"branch\":\"Hill Park\",\"category\":\"event booth rehearsal\",\"opened\":\"2026-11-16\",\"organization\":\"Cotton Mill North\",\"owner\":\"Eric Park\",\"state\":\"pending\",\"subject_id\":6612},{\"amount\":31,\"branch\":\"Hill\",\"category\":\"event booth\",\"opened\":\"2026-11-13\",\"organization\":\"Westbury Services\",\"owner\":\"Sami Lee\",\"state\":\"pending\",\"subject_id\":286},{\"amount\":16,\"branch\":\"Grove\",\"category\":\"event booth\",\"opened\":\"2026-11-17\",\"organization\":\"Cotton Mill\",\"owner\":\"Erin Park\",\"state\":\"pending\",\"subject_id\":178},{\"amount\":26,\"branch\":\"Grove\",\"category\":\"event booth\",\"opened\":\"2026-11-10\",\"organization\":\"Cotton Mill North\",\"owner\":\"Eric Park\",\"state\":\"pending\",\"subject_id\":922},{\"amount\":141,\"branch\":\"Training annex\",\"category\":\"event booth\",\"opened\":\"2026-11-20\",\"organization\":\"Cotton Mill\",\"owner\":\"Erin Park\",\"state\":\"pending\",\"subject_id\":7382},{\"amount\":16,\"branch\":\"Hill\",\"category\":\"event booth\",\"opened\":\"2026-11-16\",\"organization\":\"Linden Supply\",\"owner\":\"Erin Park\",\"state\":\"pending\",\"subject_id\":7121},{\"amount\":46,\"branch\":\"Training annex\",\"category\":\"event booth\",\"opened\":\"2026-11-22\",\"organization\":\"Cotton Mill North\",\"owner\":\"Eric Park\",\"state\":\"pending\",\"subject_id\":6989},{\"amount\":32,\"branch\":\"Hill Park\",\"category\":\"event booth\",\"opened\":\"2026-11-18\",\"organization\":\"Westbury Services\",\"owner\":\"Sami Lee\",\"state\":\"pending\",\"subject_id\":8024},{\"amount\":35,\"branch\":\"Grove\",\"category\":\"event booth\",\"opened\":\"2026-11-13\",\"organization\":\"Linden Supply\",\"owner\":\"Erin Park\",\"state\":\"pending\",\"subject_id\":368},{\"amount\":47,\"branch\":\"Grove West\",\"category\":\"event booth\",\"opened\":\"2026-11-22\",\"organization\":\"Westbury Services\",\"owner\":\"Standby crew\",\"state\":\"pending\",\"subject_id\":9397},{\"amount\":67,\"branch\":\"Hill\",\"category\":\"event booth rehearsal\",\"opened\":\"2026-11-18\",\"organization\":\"Westbury Tools\",\"owner\":\"Tom Price\",\"state\":\"pending\",\"subject_id\":6233},{\"amount\":142,\"branch\":\"Hill\",\"category\":\"event booth\",\"opened\":\"2026-11-18\",\"organization\":\"Linden Retail\",\"owner\":\"Standby crew\",\"state\":\"pending\",\"subject_id\":6543},{\"amount\":30,\"branch\":\"Training annex\",\"category\":\"event booth\",\"opened\":\"2026-11-23\",\"organization\":\"Linden Supply\",\"owner\":\"Erin Park\",\"state\":\"pending\",\"subject_id\":6365},{\"amount\":125,\"branch\":\"Hill Park\",\"category\":\"event booth\",\"opened\":\"2026-11-15\",\"organization\":\"Linden Retail\",\"owner\":\"Sam Lee\",\"state\":\"void\",\"subject_id\":8709},{\"amount\":119,\"branch\":\"Grove West\",\"category\":\"event booth\",\"opened\":\"2026-11-15\",\"organization\":\"Cotton Mill\",\"owner\":\"Standby crew\",\"state\":\"pending\",\"subject_id\":9297},{\"amount\":23,\"branch\":\"Training annex\",\"category\":\"event booth\",\"opened\":\"2026-11-23\",\"organization\":\"Linden Supply\",\"owner\":\"Erin Park\",\"state\":\"pending\",\"subject_id\":601},{\"amount\":14,\"branch\":\"Hill Park\",\"category\":\"event booth\",\"opened\":\"2026-11-16\",\"organization\":\"Linden Supply\",\"owner\":\"Erin Park\",\"state\":\"void\",\"subject_id\":9667},{\"amount\":54,\"branch\":\"Grove\",\"category\":\"event booth\",\"opened\":\"2026-11-24\",\"organization\":\"Cotton Mill\",\"owner\":\"Erin Park\",\"state\":\"pending\",\"subject_id\":759},{\"amount\":30,\"branch\":\"Hill Park\",\"category\":\"event booth\",\"opened\":\"2026-11-24\",\"organization\":\"Linden Retail\",\"owner\":\"Sam Lee\",\"state\":\"pending\",\"subject_id\":8497},{\"amount\":22,\"branch\":\"Training annex\",\"category\":\"event booth\",\"opened\":\"2026-11-14\",\"organization\":\"Westbury Services\",\"owner\":\"Sami Lee\",\"state\":\"pending\",\"subject_id\":8632},{\"amount\":35,\"branch\":\"Hill\",\"category\":\"event booth\",\"opened\":\"2026-11-24\",\"organization\":\"Westbury Services\",\"owner\":\"Sami Lee\",\"state\":\"pending\",\"subject_id\":9530},{\"amount\":36,\"branch\":\"Grove West\",\"category\":\"event booth\",\"opened\":\"2026-11-15\",\"organization\":\"Cotton Mill North\",\"owner\":\"Eric Park\",\"state\":\"pending\",\"subject_id\":2972},{\"amount\":40,\"branch\":\"Hill\",\"category\":\"event booth\",\"opened\":\"2026-11-18\",\"organization\":\"Westbury Tools\",\"owner\":\"Tom Price\",\"state\":\"pending\",\"subject_id\":3029},{\"amount\":43,\"branch\":\"Hill\",\"category\":\"event booth\",\"opened\":\"2026-11-18\",\"organization\":\"Linden Retail\",\"owner\":\"Sam Lee\",\"state\":\"pending\",\"subject_id\":1341},{\"amount\":36,\"branch\":\"Training annex\",\"category\":\"event booth\",\"opened\":\"2026-11-19\",\"organization\":\"Linden Supply\",\"owner\":\"Erin Park\",\"state\":\"pending\",\"subject_id\":4447},{\"amount\":146,\"branch\":\"Hill Park\",\"category\":\"event booth\",\"opened\":\"2026-11-24\",\"organization\":\"Linden Retail\",\"owner\":\"Sam Lee\",\"state\":\"pending\",\"subject_id\":3694},{\"amount\":25,\"branch\":\"Grove West\",\"category\":\"event booth\",\"opened\":\"2026-11-17\",\"organization\":\"Linden Retail\",\"owner\":\"Sam Lee\",\"state\":\"pending\",\"subject_id\":7933},{\"amount\":43,\"branch\":\"Grove\",\"category\":\"event booth\",\"opened\":\"2026-11-15\",\"organization\":\"Cotton Mill North\",\"owner\":\"Eric Park\",\"state\":\"pending\",\"subject_id\":6484},{\"amount\":67,\"branch\":\"Hill\",\"category\":\"event booth\",\"opened\":\"2026-11-24\",\"organization\":\"Westbury Tools\",\"owner\":\"Tom Price\",\"state\":\"pending\",\"subject_id\":177},{\"amount\":82,\"branch\":\"Hill\",\"category\":\"event booth\",\"opened\":\"2026-11-19\",\"organization\":\"Linden Supply\",\"owner\":\"Erin Park\",\"state\":\"pending\",\"subject_id\":202},{\"amount\":51,\"branch\":\"Hill Park\",\"category\":\"event booth\",\"opened\":\"2026-11-23\",\"organization\":\"Linden Retail\",\"owner\":\"Sam Lee\",\"state\":\"pending\",\"subject_id\":3992},{\"amount\":18,\"branch\":\"Training annex\",\"category\":\"event booth\",\"opened\":\"2026-11-14\",\"organization\":\"Westbury Tools\",\"owner\":\"Tom Price\",\"state\":\"pending\",\"subject_id\":5996},{\"amount\":44,\"branch\":\"Grove West\",\"category\":\"event booth\",\"opened\":\"2026-11-24\",\"organization\":\"Westbury Services\",\"owner\":\"Sami Lee\",\"state\":\"pending\",\"subject_id\":3575},{\"amount\":57,\"branch\":\"Grove West\",\"category\":\"event booth\",\"opened\":\"2026-11-16\",\"organization\":\"Linden Retail\",\"owner\":\"Standby crew\",\"state\":\"pending\",\"subject_id\":1588},{\"amount\":52,\"branch\":\"Training annex\",\"category\":\"event booth\",\"opened\":\"2026-11-13\",\"organization\":\"Westbury Services\",\"owner\":\"Sami Lee\",\"state\":\"pending\",\"subject_id\":6736},{\"amount\":25,\"branch\":\"Grove West\",\"category\":\"event booth rehearsal\",\"opened\":\"2026-11-11\",\"organization\":\"Westbury Tools\",\"owner\":\"Tom Price\",\"state\":\"pending\",\"subject_id\":4953},{\"amount\":57,\"branch\":\"Grove West\",\"category\":\"event booth rehearsal\",\"opened\":\"2026-11-16\",\"organization\":\"Linden Retail\",\"owner\":\"Sam Lee\",\"state\":\"pending\",\"subject_id\":7867},{\"amount\":150,\"branch\":\"Grove\",\"category\":\"event booth\",\"opened\":\"2026-11-12\",\"organization\":\"Cotton Mill\",\"owner\":\"Erin Park\",\"state\":\"void\",\"subject_id\":6790},{\"amount\":108,\"branch\":\"Hill\",\"category\":\"event booth\",\"opened\":\"2026-11-23\",\"organization\":\"Westbury Services\",\"owner\":\"Sami Lee\",\"state\":\"pending\",\"subject_id\":9512},{\"amount\":42,\"branch\":\"Grove West\",\"category\":\"event booth rehearsal\",\"opened\":\"2026-11-16\",\"organization\":\"Linden Retail\",\"owner\":\"Sam Lee\",\"state\":\"pending\",\"subject_id\":775},{\"amount\":127,\"branch\":\"Grove West\",\"category\":\"event booth\",\"opened\":\"2026-11-24\",\"organization\":\"Cotton Mill North\",\"owner\":\"Eric Park\",\"state\":\"pending\",\"subject_id\":4579},{\"amount\":38,\"branch\":\"Grove West\",\"category\":\"event booth\",\"opened\":\"2026-11-15\",\"organization\":\"Westbury Services\",\"owner\":\"Sami Lee\",\"state\":\"pending\",\"subject_id\":2153},{\"amount\":115,\"branch\":\"Grove West\",\"category\":\"event booth\",\"opened\":\"2026-11-10\",\"organization\":\"Westbury Tools\",\"owner\":\"Tom Price\",\"state\":\"pending\",\"subject_id\":5467},{\"amount\":93,\"branch\":\"Training annex\",\"category\":\"event booth\",\"opened\":\"2026-11-12\",\"organization\":\"Cotton Mill\",\"owner\":\"Erin Park\",\"state\":\"pending\",\"subject_id\":5515},{\"amount\":24,\"branch\":\"Hill Park\",\"category\":\"event booth\",\"opened\":\"2026-11-16\",\"organization\":\"Linden Supply\",\"owner\":\"Erin Park\",\"state\":\"pending\",\"subject_id\":7964},{\"amount\":109,\"branch\":\"Grove West\",\"category\":\"event booth rehearsal\",\"opened\":\"2026-11-13\",\"organization\":\"Cotton Mill\",\"owner\":\"Erin Park\",\"state\":\"pending\",\"subject_id\":2964},{\"amount\":109,\"branch\":\"Hill\",\"category\":\"event booth\",\"opened\":\"2026-11-18\",\"organization\":\"Linden Retail\",\"owner\":\"Sam Lee\",\"state\":\"void\",\"subject_id\":3523},{\"amount\":23,\"branch\":\"Grove West\",\"category\":\"event booth rehearsal\",\"opened\":\"2026-11-18\",\"organization\":\"Westbury Services\",\"owner\":\"Sami Lee\",\"state\":\"pending\",\"subject_id\":9770},{\"amount\":40,\"branch\":\"Grove West\",\"category\":\"event booth\",\"opened\":\"2026-11-12\",\"organization\":\"Cotton Mill North\",\"owner\":\"Eric Park\",\"state\":\"pending\",\"subject_id\":9298},{\"amount\":84,\"branch\":\"Hill Park\",\"category\":\"event booth\",\"opened\":\"2026-11-15\",\"organization\":\"Linden Retail\",\"owner\":\"Sam Lee\",\"state\":\"pending\",\"subject_id\":3553},{\"amount\":29,\"branch\":\"Grove West\",\"category\":\"event booth rehearsal\",\"opened\":\"2026-11-14\",\"organization\":\"Westbury Services\",\"owner\":\"Sami Lee\",\"state\":\"pending\",\"subject_id\":4434},{\"amount\":129,\"branch\":\"Grove\",\"category\":\"event booth\",\"opened\":\"2026-11-19\",\"organization\":\"Westbury Tools\",\"owner\":\"Tom Price\",\"state\":\"pending\",\"subject_id\":6217},{\"amount\":105,\"branch\":\"Grove West\",\"category\":\"event booth\",\"opened\":\"2026-11-20\",\"organization\":\"Westbury Tools\",\"owner\":\"Tom Price\",\"state\":\"pending\",\"subject_id\":4176},{\"amount\":127,\"branch\":\"Grove\",\"category\":\"event booth\",\"opened\":\"2026-11-24\",\"organization\":\"Westbury Tools\",\"owner\":\"Tom Price\",\"state\":\"pending\",\"subject_id\":490},{\"amount\":12,\"branch\":\"Grove West\",\"category\":\"event booth\",\"opened\":\"2026-11-15\",\"organization\":\"Cotton Mill\",\"owner\":\"Erin Park\",\"state\":\"pending\",\"subject_id\":6435},{\"amount\":84,\"branch\":\"Hill Park\",\"category\":\"event booth\",\"opened\":\"2026-11-16\",\"organization\":\"Linden Supply\",\"owner\":\"Erin Park\",\"state\":\"void\",\"subject_id\":7656},{\"amount\":140,\"branch\":\"Hill\",\"category\":\"event booth\",\"opened\":\"2026-11-15\",\"organization\":\"Westbury Tools\",\"owner\":\"Tom Price\",\"state\":\"pending\",\"subject_id\":2562},{\"amount\":122,\"branch\":\"Grove\",\"category\":\"event booth\",\"opened\":\"2026-11-11\",\"organization\":\"Westbury Tools\",\"owner\":\"Tom Price\",\"state\":\"pending\",\"subject_id\":1293},{\"amount\":113,\"branch\":\"Grove\",\"category\":\"event booth\",\"opened\":\"2026-11-22\",\"organization\":\"Cotton Mill North\",\"owner\":\"Eric Park\",\"state\":\"pending\",\"subject_id\":5128},{\"amount\":60,\"branch\":\"Hill Park\",\"category\":\"event booth\",\"opened\":\"2026-11-18\",\"organization\":\"Westbury Services\",\"owner\":\"Sami Lee\",\"state\":\"pending\",\"subject_id\":3938},{\"amount\":118,\"branch\":\"Grove West\",\"category\":\"event booth\",\"opened\":\"2026-11-20\",\"organization\":\"Cotton Mill\",\"owner\":\"Erin Park\",\"state\":\"pending\",\"subject_id\":6518},{\"amount\":126,\"branch\":\"Grove West\",\"category\":\"event booth\",\"opened\":\"2026-11-17\",\"organization\":\"Linden Retail\",\"owner\":\"Sam Lee\",\"state\":\"void\",\"subject_id\":3270},{\"amount\":35,\"branch\":\"Hill Park\",\"category\":\"event booth\",\"opened\":\"2026-11-20\",\"organization\":\"Cotton Mill North\",\"owner\":\"Eric Park\",\"state\":\"void\",\"subject_id\":756},{\"amount\":91,\"branch\":\"Grove\",\"category\":\"event booth\",\"opened\":\"2026-11-23\",\"organization\":\"Cotton Mill North\",\"owner\":\"Eric Park\",\"state\":\"pending\",\"subject_id\":3505},{\"amount\":57,\"branch\":\"Hill Park\",\"category\":\"event booth\",\"opened\":\"2026-11-23\",\"organization\":\"Linden Retail\",\"owner\":\"Sam Lee\",\"state\":\"void\",\"subject_id\":5713},{\"amount\":81,\"branch\":\"Hill Park\",\"category\":\"event booth\",\"opened\":\"2026-11-12\",\"organization\":\"Linden Supply\",\"owner\":\"Erin Park\",\"state\":\"pending\",\"subject_id\":9832},{\"amount\":82,\"branch\":\"Grove\",\"category\":\"event booth\",\"opened\":\"2026-11-15\",\"organization\":\"Cotton Mill\",\"owner\":\"Erin Park\",\"state\":\"void\",\"subject_id\":1850},{\"amount\":149,\"branch\":\"Hill Park\",\"category\":\"event booth rehearsal\",\"opened\":\"2026-11-15\",\"organization\":\"Linden Retail\",\"owner\":\"Sam Lee\",\"state\":\"pending\",\"subject_id\":6154},{\"amount\":58,\"branch\":\"Hill Park\",\"category\":\"event booth rehearsal\",\"opened\":\"2026-11-12\",\"organization\":\"Westbury Services\",\"owner\":\"Sami Lee\",\"state\":\"pending\",\"subject_id\":5664},{\"amount\":13,\"branch\":\"Grove\",\"category\":\"event booth\",\"opened\":\"2026-11-17\",\"organization\":\"Linden Supply\",\"owner\":\"Erin Park\",\"state\":\"pending\",\"subject_id\":4415},{\"amount\":62,\"branch\":\"Hill\",\"category\":\"event booth\",\"opened\":\"2026-11-12\",\"organization\":\"Westbury Services\",\"owner\":\"Sami Lee\",\"state\":\"pending\",\"subject_id\":7224},{\"amount\":84,\"branch\":\"Grove West\",\"category\":\"event booth\",\"opened\":\"2026-11-16\",\"organization\":\"Linden Retail\",\"owner\":\"Sam Lee\",\"state\":\"pending\",\"subject_id\":5791},{\"amount\":65,\"branch\":\"Grove West\",\"category\":\"event booth\",\"opened\":\"2026-11-24\",\"organization\":\"Westbury Tools\",\"owner\":\"Tom Price\",\"state\":\"pending\",\"subject_id\":9680},{\"amount\":116,\"branch\":\"Hill\",\"category\":\"event booth\",\"opened\":\"2026-11-15\",\"organization\":\"Linden Retail\",\"owner\":\"Standby crew\",\"state\":\"pending\",\"subject_id\":8651},{\"amount\":58,\"branch\":\"Grove West\",\"category\":\"event booth\",\"opened\":\"2026-11-22\",\"organization\":\"Linden Retail\",\"owner\":\"Sam Lee\",\"state\":\"pending\",\"subject_id\":7225},{\"amount\":79,\"branch\":\"Hill Park\",\"category\":\"event booth\",\"opened\":\"2026-11-16\",\"organization\":\"Cotton Mill North\",\"owner\":\"Eric Park\",\"state\":\"pending\",\"subject_id\":7173},{\"amount\":27,\"branch\":\"Hill\",\"category\":\"event booth\",\"opened\":\"2026-11-10\",\"organization\":\"Cotton Mill\",\"owner\":\"Erin Park\",\"state\":\"pending\",\"subject_id\":1208},{\"amount\":31,\"branch\":\"Hill\",\"category\":\"event booth\",\"opened\":\"2026-11-22\",\"organization\":\"Cotton Mill\",\"owner\":\"Erin Park\",\"state\":\"pending\",\"subject_id\":7094},{\"amount\":92,\"branch\":\"Grove\",\"category\":\"event booth rehearsal\",\"opened\":\"2026-11-12\",\"organization\":\"Cotton Mill\",\"owner\":\"Erin Park\",\"state\":\"pending\",\"subject_id\":3080},{\"amount\":137,\"branch\":\"Grove West\",\"category\":\"event booth\",\"opened\":\"2026-11-22\",\"organization\":\"Westbury Services\",\"owner\":\"Sami Lee\",\"state\":\"pending\",\"subject_id\":53},{\"amount\":136,\"branch\":\"Hill\",\"category\":\"event booth\",\"opened\":\"2026-11-22\",\"organization\":\"Cotton Mill\",\"owner\":\"Erin Park\",\"state\":\"pending\",\"subject_id\":4153},{\"amount\":72,\"branch\":\"Grove West\",\"category\":\"event booth\",\"opened\":\"2026-11-10\",\"organization\":\"Westbury Tools\",\"owner\":\"Standby crew\",\"state\":\"pending\",\"subject_id\":5925},{\"amount\":61,\"branch\":\"Grove\",\"category\":\"event booth\",\"opened\":\"2026-11-19\",\"organization\":\"Linden Supply\",\"owner\":\"Erin Park\",\"state\":\"pending\",\"subject_id\":2280},{\"amount\":135,\"branch\":\"Grove West\",\"category\":\"event booth\",\"opened\":\"2026-11-20\",\"organization\":\"Cotton Mill\",\"owner\":\"Standby crew\",\"state\":\"pending\",\"subject_id\":7084},{\"amount\":132,\"branch\":\"Hill\",\"category\":\"event booth\",\"opened\":\"2026-11-18\",\"organization\":\"Linden Retail\",\"owner\":\"Standby crew\",\"state\":\"pending\",\"subject_id\":8169},{\"amount\":21,\"branch\":\"Grove West\",\"category\":\"event booth\",\"opened\":\"2026-11-14\",\"organization\":\"Westbury Services\",\"owner\":\"Sami Lee\",\"state\":\"pending\",\"subject_id\":3187},{\"amount\":122,\"branch\":\"Training annex\",\"category\":\"event booth\",\"opened\":\"2026-11-18\",\"organization\":\"Westbury Tools\",\"owner\":\"Tom Price\",\"state\":\"pending\",\"subject_id\":533},{\"amount\":79,\"branch\":\"Hill Park\",\"category\":\"event booth\",\"opened\":\"2026-11-24\",\"organization\":\"Linden Retail\",\"owner\":\"Sam Lee\",\"state\":\"pending\",\"subject_id\":2113},{\"amount\":71,\"branch\":\"Grove\",\"category\":\"event booth\",\"opened\":\"2026-11-15\",\"organization\":\"Cotton Mill\",\"owner\":\"Erin Park\",\"state\":\"pending\",\"subject_id\":1004},{\"amount\":61,\"branch\":\"Training annex\",\"category\":\"event booth\",\"opened\":\"2026-11-15\",\"organization\":\"Westbury Services\",\"owner\":\"Sami Lee\",\"state\":\"pending\",\"subject_id\":1248},{\"amount\":107,\"branch\":\"Hill Park\",\"category\":\"event booth rehearsal\",\"opened\":\"2026-11-16\",\"organization\":\"Linden Supply\",\"owner\":\"Erin Park\",\"state\":\"pending\",\"subject_id\":892},{\"amount\":96,\"branch\":\"Hill\",\"category\":\"event booth\",\"opened\":\"2026-11-24\",\"organization\":\"Linden Supply\",\"owner\":\"Erin Park\",\"state\":\"pending\",\"subject_id\":8998},{\"amount\":92,\"branch\":\"Grove\",\"category\":\"event booth\",\"opened\":\"2026-11-19\",\"organization\":\"Westbury Tools\",\"owner\":\"Tom Price\",\"state\":\"void\",\"subject_id\":9253},{\"amount\":22,\"branch\":\"Grove West\",\"category\":\"event booth\",\"opened\":\"2026-11-18\",\"organization\":\"Westbury Tools\",\"owner\":\"Tom Price\",\"state\":\"void\",\"subject_id\":9123},{\"amount\":33,\"branch\":\"Grove\",\"category\":\"event booth\",\"opened\":\"2026-11-24\",\"organization\":\"Cotton Mill\",\"owner\":\"Erin Park\",\"state\":\"pending\",\"subject_id\":325},{\"amount\":134,\"branch\":\"Hill\",\"category\":\"event booth\",\"opened\":\"2026-11-15\",\"organization\":\"Cotton Mill\",\"owner\":\"Erin Park\",\"state\":\"void\",\"subject_id\":7062},{\"amount\":17,\"branch\":\"Training annex\",\"category\":\"event booth\",\"opened\":\"2026-11-10\",\"organization\":\"Westbury Tools\",\"owner\":\"Tom Price\",\"state\":\"pending\",\"subject_id\":2582},{\"amount\":45,\"branch\":\"Hill\",\"category\":\"event booth\",\"opened\":\"2026-11-14\",\"organization\":\"Westbury Tools\",\"owner\":\"Standby crew\",\"state\":\"pending\",\"subject_id\":1355},{\"amount\":84,\"branch\":\"Grove West\",\"category\":\"event booth\",\"opened\":\"2026-11-22\",\"organization\":\"Westbury Services\",\"owner\":\"Sami Lee\",\"state\":\"void\",\"subject_id\":3610},{\"amount\":127,\"branch\":\"Hill Park\",\"category\":\"event booth\",\"opened\":\"2026-11-24\",\"organization\":\"Westbury Services\",\"owner\":\"Sami Lee\",\"state\":\"pending\",\"subject_id\":4026},{\"amount\":99,\"branch\":\"Grove\",\"category\":\"event booth\",\"opened\":\"2026-11-24\",\"organization\":\"Linden Supply\",\"owner\":\"Erin Park\",\"state\":\"pending\",\"subject_id\":5978},{\"amount\":13,\"branch\":\"Grove West\",\"category\":\"event booth\",\"opened\":\"2026-11-24\",\"organization\":\"Westbury Tools\",\"owner\":\"Tom Price\",\"state\":\"pending\",\"subject_id\":8045},{\"amount\":49,\"branch\":\"Training annex\",\"category\":\"event booth\",\"opened\":\"2026-11-10\",\"organization\":\"Westbury Tools\",\"owner\":\"Tom Price\",\"state\":\"pending\",\"subject_id\":139},{\"amount\":108,\"branch\":\"Hill Park\",\"category\":\"event booth\",\"opened\":\"2026-11-21\",\"organization\":\"Cotton Mill North\",\"owner\":\"Eric Park\",\"state\":\"pending\",\"subject_id\":1263},{\"amount\":116,\"branch\":\"Grove West\",\"category\":\"event booth\",\"opened\":\"2026-11-17\",\"organization\":\"Cotton Mill North\",\"owner\":\"Eric Park\",\"state\":\"pending\",\"subject_id\":5745},{\"amount\":32,\"branch\":\"Grove\",\"category\":\"event booth\",\"opened\":\"2026-11-17\",\"organization\":\"Westbury Tools\",\"owner\":\"Tom Price\",\"state\":\"pending\",\"subject_id\":1419},{\"amount\":82,\"branch\":\"Hill Park\",\"category\":\"event booth\",\"opened\":\"2026-11-15\",\"organization\":\"Linden Retail\",\"owner\":\"Sam Lee\",\"state\":\"pending\",\"subject_id\":5900},{\"amount\":26,\"branch\":\"Hill Park\",\"category\":\"event booth\",\"opened\":\"2026-11-11\",\"organization\":\"Westbury Services\",\"owner\":\"Sami Lee\",\"state\":\"pending\",\"subject_id\":5339},{\"amount\":111,\"branch\":\"Hill Park\",\"category\":\"event booth\",\"opened\":\"2026-11-22\",\"organization\":\"Linden Retail\",\"owner\":\"Sam Lee\",\"state\":\"pending\",\"subject_id\":3390},{\"amount\":11,\"branch\":\"Grove West\",\"category\":\"event booth\",\"opened\":\"2026-11-20\",\"organization\":\"Cotton Mill\",\"owner\":\"Erin Park\",\"state\":\"pending\",\"subject_id\":2516},{\"amount\":39,\"branch\":\"Grove West\",\"category\":\"event booth\",\"opened\":\"2026-11-15\",\"organization\":\"Cotton Mill North\",\"owner\":\"Standby crew\",\"state\":\"pending\",\"subject_id\":2610},{\"amount\":150,\"branch\":\"Training annex\",\"category\":\"event booth\",\"opened\":\"2026-11-18\",\"organization\":\"Linden Retail\",\"owner\":\"Sam Lee\",\"state\":\"pending\",\"subject_id\":8628},{\"amount\":109,\"branch\":\"Grove\",\"category\":\"event booth\",\"opened\":\"2026-11-24\",\"organization\":\"Cotton Mill\",\"owner\":\"Erin Park\",\"state\":\"pending\",\"subject_id\":3064},{\"amount\":113,\"branch\":\"Hill\",\"category\":\"event booth\",\"opened\":\"2026-11-11\",\"organization\":\"Linden Supply\",\"owner\":\"Standby crew\",\"state\":\"pending\",\"subject_id\":8772},{\"amount\":29,\"branch\":\"Hill Park\",\"category\":\"event booth\",\"opened\":\"2026-11-22\",\"organization\":\"Linden Supply\",\"owner\":\"Erin Park\",\"state\":\"pending\",\"subject_id\":1243},{\"amount\":74,\"branch\":\"Hill Park\",\"category\":\"event booth\",\"opened\":\"2026-11-15\",\"organization\":\"Linden Retail\",\"owner\":\"Sam Lee\",\"state\":\"void\",\"subject_id\":364},{\"amount\":66,\"branch\":\"Grove\",\"category\":\"event booth\",\"opened\":\"2026-11-24\",\"organization\":\"Cotton Mill\",\"owner\":\"Erin Park\",\"state\":\"pending\",\"subject_id\":873},{\"amount\":86,\"branch\":\"Hill Park\",\"category\":\"event booth\",\"opened\":\"2026-11-12\",\"organization\":\"Westbury Services\",\"owner\":\"Sami Lee\",\"state\":\"pending\",\"subject_id\":891},{\"amount\":38,\"branch\":\"Grove\",\"category\":\"event booth rehearsal\",\"opened\":\"2026-11-19\",\"organization\":\"Linden Supply\",\"owner\":\"Erin Park\",\"state\":\"pending\",\"subject_id\":5188},{\"amount\":68,\"branch\":\"Hill\",\"category\":\"event booth\",\"opened\":\"2026-11-17\",\"organization\":\"Westbury Tools\",\"owner\":\"Tom Price\",\"state\":\"pending\",\"subject_id\":8424},{\"amount\":96,\"branch\":\"Grove West\",\"category\":\"event booth\",\"opened\":\"2026-11-20\",\"organization\":\"Cotton Mill\",\"owner\":\"Standby crew\",\"state\":\"pending\",\"subject_id\":3051},{\"amount\":39,\"branch\":\"Grove\",\"category\":\"event booth rehearsal\",\"opened\":\"2026-11-10\",\"organization\":\"Cotton Mill North\",\"owner\":\"Eric Park\",\"state\":\"pending\",\"subject_id\":6163},{\"amount\":104,\"branch\":\"Hill\",\"category\":\"event booth\",\"opened\":\"2026-11-18\",\"organization\":\"Linden Retail\",\"owner\":\"Standby crew\",\"state\":\"pending\",\"subject_id\":9925},{\"amount\":62,\"branch\":\"Grove\",\"category\":\"event booth\",\"opened\":\"2026-11-18\",\"organization\":\"Cotton Mill\",\"owner\":\"Standby crew\",\"state\":\"pending\",\"subject_id\":3421},{\"amount\":147,\"branch\":\"Training annex\",\"category\":\"event booth\",\"opened\":\"2026-11-11\",\"organization\":\"Westbury Tools\",\"owner\":\"Tom Price\",\"state\":\"pending\",\"subject_id\":5736},{\"amount\":70,\"branch\":\"Hill\",\"category\":\"event booth\",\"opened\":\"2026-11-12\",\"organization\":\"Linden Retail\",\"owner\":\"Sam Lee\",\"state\":\"pending\",\"subject_id\":3856},{\"amount\":71,\"branch\":\"Hill Park\",\"category\":\"event booth\",\"opened\":\"2026-11-16\",\"organization\":\"Linden Supply\",\"owner\":\"Standby crew\",\"state\":\"pending\",\"subject_id\":8958},{\"amount\":97,\"branch\":\"Grove West\",\"category\":\"event booth\",\"opened\":\"2026-11-20\",\"organization\":\"Cotton Mill\",\"owner\":\"Standby crew\",\"state\":\"pending\",\"subject_id\":4634},{\"amount\":108,\"branch\":\"Grove West\",\"category\":\"event booth\",\"opened\":\"2026-11-11\",\"organization\":\"Westbury Tools\",\"owner\":\"Tom Price\",\"state\":\"void\",\"subject_id\":782},{\"amount\":61,\"branch\":\"Hill Park\",\"category\":\"event booth\",\"opened\":\"2026-11-17\",\"organization\":\"Linden Supply\",\"owner\":\"Erin Park\",\"state\":\"pending\",\"subject_id\":2924},{\"amount\":25,\"branch\":\"Grove\",\"category\":\"event booth\",\"opened\":\"2026-11-18\",\"organization\":\"Cotton Mill\",\"owner\":\"Erin Park\",\"state\":\"pending\",\"subject_id\":4746},{\"amount\":36,\"branch\":\"Grove West\",\"category\":\"event booth\",\"opened\":\"2026-11-17\",\"organization\":\"Cotton Mill North\",\"owner\":\"Eric Park\",\"state\":\"pending\",\"subject_id\":7232},{\"amount\":20,\"branch\":\"Hill Park\",\"category\":\"event booth\",\"opened\":\"2026-11-16\",\"organization\":\"Cotton Mill North\",\"owner\":\"Standby crew\",\"state\":\"pending\",\"subject_id\":2473},{\"amount\":77,\"branch\":\"Grove West\",\"category\":\"event booth\",\"opened\":\"2026-11-13\",\"organization\":\"Cotton Mill\",\"owner\":\"Erin Park\",\"state\":\"pending\",\"subject_id\":8364},{\"amount\":84,\"branch\":\"Grove West\",\"category\":\"event booth rehearsal\",\"opened\":\"2026-11-20\",\"organization\":\"Cotton Mill\",\"owner\":\"Erin Park\",\"state\":\"pending\",\"subject_id\":6564},{\"amount\":61,\"branch\":\"Grove West\",\"category\":\"event booth rehearsal\",\"opened\":\"2026-11-15\",\"organization\":\"Cotton Mill North\",\"owner\":\"Eric Park\",\"state\":\"pending\",\"subject_id\":7612},{\"amount\":92,\"branch\":\"Grove West\",\"category\":\"event booth\",\"opened\":\"2026-11-10\",\"organization\":\"Westbury Tools\",\"owner\":\"Tom Price\",\"state\":\"void\",\"subject_id\":7069},{\"amount\":41,\"branch\":\"Grove West\",\"category\":\"event booth\",\"opened\":\"2026-11-18\",\"organization\":\"Westbury Services\",\"owner\":\"Sami Lee\",\"state\":\"pending\",\"subject_id\":8557},{\"amount\":40,\"branch\":\"Grove\",\"category\":\"event booth\",\"opened\":\"2026-11-12\",\"organization\":\"Cotton Mill\",\"owner\":\"Erin Park\",\"state\":\"pending\",\"subject_id\":5889},{\"amount\":136,\"branch\":\"Hill Park\",\"category\":\"event booth\",\"opened\":\"2026-11-20\",\"organization\":\"Cotton Mill North\",\"owner\":\"Eric Park\",\"state\":\"pending\",\"subject_id\":2605}]'::jsonb) AS x(subject_id int, organization text, branch text, owner text, category text, opened date, amount int, state text);",
+        "INSERT INTO public.register\nSELECT h.subject_id,\n       (ARRAY['Lake','Elm','Alder','Pine','Juniper','Ash','Aspen','Oak','Spruce','Laurel','Bay','Silver','Red','Maple','Birch'])[1+h.subject_id%15] || ' ' ||\n       (ARRAY['Orchard','Grove','Point','Fern','Harbor','Hill','Ridge','Bridge','Falls','Creek','Mills','Park','Springs'])[1+(h.subject_id/15)%13],\n       (ARRAY['Grove','Grove West','Hill','Hill Park','Training annex'])[1+(h.subject_id/5)%5], (ARRAY['Eric Park','Erin Park','Sam Lee','Sami Lee','Standby crew','Tom Price'])[1+(h.subject_id/11)%6],\n       (ARRAY['event booth','event booth rehearsal'])[1+(h.subject_id/17)%2], h.last_seen, h.volume,\n       (ARRAY['pending','void'])[1+(h.subject_id/7)%2], NULL\nFROM (\n    SELECT subject_id, max(occurred_on) AS last_seen, sum(units)::int AS volume\n    FROM public.history GROUP BY subject_id\n) h WHERE NOT EXISTS (SELECT 1 FROM public.register r WHERE r.subject_id=h.subject_id);",
+        "ANALYZE public.register;"
+      ]
+    }
+  },
+  "tags": [
+    "suite:argabench-v2",
+    "domain:marketing",
+    "content-sha256:c00f38df187acd99cf9f35640a06eab66b258249a01c21a0df069fcee22def48"
+  ],
+  "twins": [
+    "gmail",
+    "slack",
+    "supabase"
+  ]
+}

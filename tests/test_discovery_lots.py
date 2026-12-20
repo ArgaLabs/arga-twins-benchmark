@@ -246,6 +246,31 @@ def test_physical_recall(domain: str, number: int) -> None:
     assert 3 + len(w.mail) + len(w.chat) + pages + len(answers) + len(notices) < 120
 
 
+@pytest.mark.parametrize("domain", DOMAINS)
+@pytest.mark.parametrize("number", range(555, 563))
+def test_diversion(domain: str, number: int) -> None:
+    w = build(domain, number)
+    e = _read(w, domain, number)
+    assert w.distribution is None
+    assert any("both happen" in m["body"] for m in w.mail)
+    original = _reconstruct(e)[0]
+    expected: dict[int, str] = {}
+    for sid in e.initial:
+        trial = _reconstruct(e._replace(jobs=[job for job in e.jobs if job.sid != sid]))[0]
+        effects = {(i in trial) for i in e.initial if i != sid and (i in trial) != (i in original)}
+        expected[sid] = (
+            "tradeoff"
+            if len(effects) == 2
+            else "retain"
+            if True in effects
+            else "divert"
+            if False in effects
+            else "neutral"
+        )
+    assert w.expected == expected
+    assert len(set(expected.values())) >= 3
+
+
 @pytest.mark.parametrize("number", (442, 451))
 def test_lots_range(number: int) -> None:
     with pytest.raises(ValueError, match="Parts recall cases"):

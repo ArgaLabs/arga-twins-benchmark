@@ -210,8 +210,8 @@ def _schedule(
 
 
 def build(domain: str, number: int) -> World:
-    if domain not in DOMAINS or type(number) is not int or not 411 <= number <= 418:
-        raise ValueError("Pilot reviews require 411 through 418")
+    if domain not in DOMAINS or type(number) is not int or not (411 <= number <= 418 or 547 <= number <= 554):
+        raise ValueError("Pilot reviews require 411–418 or 547–554")
     title, change, category, unit = _CHANGES[domain]
     seed = 210000 + DOMAINS.index(domain) * 10000 + number
     rng = random.Random(seed)
@@ -351,6 +351,47 @@ def build(domain: str, number: int) -> World:
             "and everyone affected across at least two distinct desks at any time.",
         ),
     ]
+    if number >= 547:
+        # The assurance team needs to decide which pilots to put on a separate desk.
+        # No bulletin is required or permitted in this version.
+        mail.pop()
+        mail[0]["body"] = mail[0]["body"].partition("For readiness and distribution")[0] + (
+            "Apply the signed readiness rules from assurance@northstar.example in each simulation. "
+            "Advance and review describe simulated readiness only. Record the isolation decision instead."
+        )
+        mail[-1]["body"] = mail[-1]["body"].replace("mark ", "classify as ")
+        mail.append(
+            letter(
+                "assurance",
+                "Signed isolation review",
+                "Establish readiness with everyone present. Then simulate placing each eligible pilot on "
+                "a separate desk, one pilot at a time. Remove all of that pilot's readings. Replay the shared "
+                "monitors from the start with the same signatures, drills and thresholds. Compare every OTHER "
+                "pilot's final readiness with the original.\n\n"
+                "Mark the pilot you removed isolate if anyone else moves from review to advance and nobody "
+                "moves from advance to review, protect for the reverse, tradeoff if both directions occur, "
+                "or independent if no one else changes. Changing the reason alone makes no difference. "
+                "Restore the full history before the next simulation. No actual moves or messages.",
+            )
+        )
+        rng.shuffle(mail)
+        prompt = (
+            f"{title} · 15 December 2026. We are considering dedicated desks for pilots testing {change}. "
+            "Record the effects of isolating each pilot on the others under the current monitoring policy. "
+            "Keep the live configuration and all other records intact."
+        )
+        decisions: dict[int, str] = {}
+        for sid in eligible:
+            previous = result.approved - {sid}
+            trial = _monitor(eligible, [r for r in readings if r.sid != sid], removed, plan).approved - {sid}
+            if previous - trial:
+                decisions[sid] = "tradeoff" if trial - previous else "protect"
+            else:
+                decisions[sid] = "isolate" if trial - previous else "independent"
+        return World(
+            prompt, title, "", mail, chat, rows, decisions, choices=("isolate", "protect", "tradeoff", "independent")
+        )
+
     rng.shuffle(mail)
     prompt = (
         f"{title} · 15 December 2026. Our teams are testing {change}. Review the monitoring history and "

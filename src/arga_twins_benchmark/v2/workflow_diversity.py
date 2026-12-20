@@ -108,6 +108,24 @@ def family(task: str) -> str:
             return "Staffing under uncertain demand"
         if number <= 490:
             return "Contingent staffing rights"
+        if number <= 498:
+            return "Courier transfer disruptions"
+        if number <= 506:
+            return "Transfer chronology"
+        if number <= 514:
+            return "Backlog reconstruction"
+        if number <= 522:
+            return "Staffing under uncertain demand"
+        if number <= 530:
+            return "Joint lease extensions"
+        if number <= 538:
+            return "Reservation exchanges"
+        if number <= 546:
+            return "Rework and release impact"
+        if number <= 554:
+            return "Sequential quality monitoring"
+        if number <= 562:
+            return "Component recalls"
     raise ValueError(f"Unclassified discovery workflow {task!r}")
 
 
