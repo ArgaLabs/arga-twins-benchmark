@@ -31,6 +31,11 @@ slots. Read the [calibration report](reports/argabench-v2-workflows.md) for
 selection effects and coverage, and the [runbook](docs/argabench-workflows.md)
 for fixed-panel replay.
 
+The [decision audit](docs/argabench-decisions.md) traces the original Astra misses to
+wrong register decisions, planning mistakes, decisions corrected after publication,
+and errors confined to secondary reports. It includes worked examples and the
+selection protocol for tasks that require only primary actions.
+
 The [original discovery release](benchmark/argabench_v2/SELECTED.md),
 [original results](reports/argabench-v2-discovery.md), [earlier pilot](reports/argabench-v2-pilot.md)
 and [discovery runbook](docs/argabench-discovery.md) remain available. The results

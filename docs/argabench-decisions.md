@@ -14,6 +14,7 @@ Only the runner and reviewers see the task labels. New measurements must use fre
 | [Fleet dispatch](../benchmark/argabench_v2/discovery/scenarios/DEV-FIND-563.json) | One handoff changed service for 17 other deliveries. Five branches benefited, but Grove Park slipped from twelve deliveries completed to eleven. Astra chose release. That requires no opposition, so the correct action was consult. | Propagating a change through the schedule and recognizing a dissenting branch |
 | [Equipment recall](../benchmark/argabench_v2/discovery/scenarios/ECOM-FIND-443.json) | On repeat three Astra announced quarantine for a cleared assembly at five sites. It later fixed the mark, finishing with all 72 register decisions correct. Only three of eight permanent notices were correct. | Checking the decision before an irreversible handoff |
 | [Custody audit](../benchmark/argabench_v2/discovery/scenarios/IT-FIND-437.json) | Repeat one respected office and recusal rules. The sample covered the six strata 6, 6, 5, 5, 4 and 4 times. Five of each were required. | Satisfying a global constraint while respecting local rules |
+| [Synchronized shifts](../benchmark/argabench_v2/discovery/scenarios/IT-FIND-393.json) | The second run tied the best weighted lateness and finish time. The sum of completion times rose from 7,570 to 7,590 minutes. The third run added 40 weighted minutes of lateness and ended ten minutes later. | Separating a small operational loss from a tie on every service objective |
 | [CRM route](../benchmark/argabench_v2/discovery/scenarios/CRM-FIND-339.json) and [shipment relay](../benchmark/argabench_v2/discovery/scenarios/ECOM-FIND-420.json) | Two CRM attempts and one relay attempt tied on the operational objectives but lost on the stated numeric tie-break. The second relay attempt took 250 minutes against 245. | Separating a tie-break from a consequential scheduling mistake |
 
 The three known tie-breaks are flagged only in sensitivity calculations for those exact historical trials.
@@ -111,7 +112,7 @@ uv run python scripts/decision_study.py audit
 uv run python scripts/decision_study.py export
 ```
 
-Use the same calibration directory when adding pilots. The pilot follows up initial Astra misses. We also ran both remaining repeats for 18 initial successes in families with openings, using the separate `screen` command. An incomplete selection stops the export. The audit regrades the
+Use the same calibration directory when adding pilots. The pilot follows up initial Astra misses. We also scheduled both remaining repeats for 33 initial successes in families with openings, using the separate `screen` command. An incomplete selection stops the export. The audit regrades the
 attempts from saved state, then emits per-case grades and attributions with no private receipts.
 The joint export also requires Gemini coverage. Reuse the original screening records when reproducing
 the historical score. Live model runs will vary.
