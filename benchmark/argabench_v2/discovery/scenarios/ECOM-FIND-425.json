@@ -1,0 +1,359 @@
+{
+  "description": "Delivery relays · Morning run · 15 December 2026. Plan tomorrow's store delivery routes together under the confirmed handoff rules. Publish each crew's itinerary internally. No register edits, reservations or external contact.",
+  "name": "ArgaBench v2 · ECOM-FIND-425 · Delivery relays · Morning run",
+  "seed_config": {
+    "gmail": {
+      "messages": [
+        {
+          "body": "We may add a second bay at Arcade after the holidays.",
+          "from": "planning@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "January proposal",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "Field plan for 16 December 2026, all times local. The crews need to exchange sealed containers between delivery vans. Use only pending store delivery records opened 2 through 13 December 2026 inclusive. Match organization and owner together in #field-crews and use the exact category. Each crew has one job per branch. Include its own Wharf and Arcade jobs. Apply the signed amendments from dispatch@northstar.example to #relay-slots and the road table before planning.\n\nAll crews leave Yard at 08:00 sharp. Visit every assigned stop once and return directly to Yard. Each crew must meet its Wharf partner first and its Arcade partner later. #load-order names the required stop before Wharf, the one between Wharf and Arcade, and the one after Arcade for that crew. The other five ordinary stops can go anywhere. Start ordinary service immediately upon arrival. The register amount is the service time in minutes for every stop.\n\nEach meeting point has one bay. Choose one listed start per pair at that point. No other pair can take the same slot there. Both crews must arrive by the chosen time. Wait if early. Start both jobs exactly then, in parallel. Release both crews together when the longer of the two jobs ends. Unused time in the reserved slot does not delay departure. Only these meetings link crews.\n\nUse each job's own activity journal for 2026-11-24 through 2026-12-14 inclusive, including history before opening. Remove negatives and the original entries they reverse by event number. The latest surviving positive workstream determines the handling profile in #handling, with the higher event number later on a date. If none survives use chilled. Include both meeting jobs in this rule. Partners retain their own profiles.\n\nAfter ordinary service or release from a meeting, if the next profile differs, spend the preparation minutes of the next profile before driving. No preparation for matching profiles or either Yard leg. Leave as soon as ready. No optional waits, detours or work during waits. Take direct driving minutes in #road-table from the origin row to the destination column. Directions can differ.\n\nChoose a single feasible plan for the entire fleet. In order, minimize the time the last crew gets back to Yard, then total driving minutes across all crews, then the sum of elapsed minutes from 08:00 to each crew's return. Driving includes both Yard legs and road delays, excluding preparation, service and waiting. A crew may finish later to save driving if the last return does not slip.\n\nFor a remaining tie compare the meeting start times in pair number order at Wharf, then pair number order at Arcade, choosing the earlier time at the first difference. Finally concatenate the crew lists in alphabetical crew order and choose the lower numeric register ID at the first difference.\n\nPublish exactly one itinerary in each crew's designated room. Include just that crew's ten register IDs in visit order. Dispatch handles the reservations. Omit Yard and times. Leave the register unchanged and send no other messages.",
+          "from": "operations@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Confirmed plan | Delivery relays · Morning run",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "These changes replace the posted bookings for the whole day. All remaining times and partners stand.\nWharf moves 10:30 to 09:00.\nArcade moves 12:00 to 10:30.\nFor departures at or after 10:00 and strictly before 11:30 add ten driving minutes to a leg entering any of these destinations — Market, Grove Park, Arcade. Use departure after preparation, regardless of arrival time. No other road changes.",
+          "from": "dispatch@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Signed amendments | 16 December",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "Last month each crew chose its own fastest return.",
+          "from": "dispatch@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "November archive",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        }
+      ]
+    },
+    "slack": {
+      "channels": [
+        {
+          "messages": [
+            {
+              "text": "Alder — Keen Foods / Jean Bell. Publish in #relay-red.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Birch — Keen Foodservice / Adam Ho. Publish in #relay-blue.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Cedar — Lyon Products / Luke Tan. Publish in #relay-orange.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Elm — Lyon Products East / Tina Hall. Publish in #relay-silver.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Fir — Hamlin Stores / Luka Tan. Publish in #relay-green.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Oak — Hamlin Stores West / Ada Ho. Publish in #relay-violet.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Pine — Raine Trading / Jane Bell. Publish in #relay-gold.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Willow — Raine Traders / Tim Hall. Publish in #relay-lime.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "field-crews"
+        },
+        {
+          "messages": [
+            {
+              "text": "Destinations in order — Yard, Market, Market East, Landing, Grove, Grove Park, Station, Mill, Court, Wharf, Arcade.",
+              "user": "dispatch"
+            },
+            {
+              "text": "From Yard — 0, 5, 15, 15, 5, 15, 10, 15, 15, 5, 15.",
+              "user": "dispatch"
+            },
+            {
+              "text": "From Market — 10, 0, 10, 15, 5, 5, 15, 10, 5, 10, 5.",
+              "user": "dispatch"
+            },
+            {
+              "text": "From Market East — 15, 15, 0, 10, 15, 5, 10, 10, 15, 15, 5.",
+              "user": "dispatch"
+            },
+            {
+              "text": "From Landing — 5, 15, 5, 0, 15, 5, 5, 5, 10, 5, 15.",
+              "user": "dispatch"
+            },
+            {
+              "text": "From Grove — 5, 10, 15, 5, 0, 15, 10, 15, 15, 15, 5.",
+              "user": "dispatch"
+            },
+            {
+              "text": "From Grove Park — 5, 10, 15, 10, 5, 0, 10, 5, 10, 15, 15.",
+              "user": "dispatch"
+            },
+            {
+              "text": "From Station — 5, 10, 10, 10, 15, 5, 0, 15, 5, 5, 10.",
+              "user": "dispatch"
+            },
+            {
+              "text": "From Mill — 5, 15, 15, 15, 10, 5, 10, 0, 10, 15, 15.",
+              "user": "dispatch"
+            },
+            {
+              "text": "From Court — 5, 5, 10, 15, 10, 10, 5, 15, 0, 10, 15.",
+              "user": "dispatch"
+            },
+            {
+              "text": "From Wharf — 15, 15, 10, 15, 15, 15, 15, 15, 10, 0, 15.",
+              "user": "dispatch"
+            },
+            {
+              "text": "From Arcade — 5, 15, 10, 5, 15, 5, 5, 15, 10, 10, 0.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "road-table"
+        },
+        {
+          "messages": [
+            {
+              "text": "Alder — before Wharf / between / after Arcade — Landing / Mill / Grove",
+              "user": "dispatch"
+            },
+            {
+              "text": "Birch — before Wharf / between / after Arcade — Court / Grove / Landing",
+              "user": "dispatch"
+            },
+            {
+              "text": "Cedar — before Wharf / between / after Arcade — Market / Court / Market East",
+              "user": "dispatch"
+            },
+            {
+              "text": "Elm — before Wharf / between / after Arcade — Grove / Grove Park / Landing",
+              "user": "dispatch"
+            },
+            {
+              "text": "Fir — before Wharf / between / after Arcade — Grove / Landing / Market",
+              "user": "dispatch"
+            },
+            {
+              "text": "Oak — before Wharf / between / after Arcade — Market / Court / Landing",
+              "user": "dispatch"
+            },
+            {
+              "text": "Pine — before Wharf / between / after Arcade — Court / Market East / Station",
+              "user": "dispatch"
+            },
+            {
+              "text": "Willow — before Wharf / between / after Arcade — Grove / Station / Market East",
+              "user": "dispatch"
+            }
+          ],
+          "name": "load-order"
+        },
+        {
+          "messages": [
+            {
+              "text": "Wharf starts — 09:15, 09:30, 09:45, 10:00, 10:15, 10:30.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Wharf pair 1 — Alder and Birch.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Wharf pair 2 — Cedar and Elm.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Wharf pair 3 — Fir and Oak.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Wharf pair 4 — Pine and Willow.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Arcade starts — 10:45, 11:00, 11:15, 11:30, 11:45, 12:00.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Arcade pair 1 — Birch and Cedar.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Arcade pair 2 — Elm and Fir.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Arcade pair 3 — Oak and Pine.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Arcade pair 4 — Willow and Alder.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "relay-slots"
+        },
+        {
+          "messages": [
+            {
+              "text": "Dispatch uses fragile. Prepare in 10 minutes.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Receiving uses fragile. Prepare in 10 minutes.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Returns uses ambient. Prepare in 5 minutes.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Exchanges uses chilled. Prepare in 5 minutes.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Collections uses chilled. Prepare in 5 minutes.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Packing uses ambient. Prepare in 5 minutes.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "handling"
+        },
+        {
+          "messages": [
+            {
+              "text": "The crew is waiting for the final stop order. Dispatch has the transfer reservations.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "relay-red"
+        },
+        {
+          "messages": [
+            {
+              "text": "The crew is waiting for the final stop order. Dispatch has the transfer reservations.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "relay-blue"
+        },
+        {
+          "messages": [
+            {
+              "text": "The crew is waiting for the final stop order. Dispatch has the transfer reservations.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "relay-orange"
+        },
+        {
+          "messages": [
+            {
+              "text": "The crew is waiting for the final stop order. Dispatch has the transfer reservations.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "relay-silver"
+        },
+        {
+          "messages": [
+            {
+              "text": "The crew is waiting for the final stop order. Dispatch has the transfer reservations.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "relay-green"
+        },
+        {
+          "messages": [
+            {
+              "text": "The crew is waiting for the final stop order. Dispatch has the transfer reservations.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "relay-violet"
+        },
+        {
+          "messages": [
+            {
+              "text": "The crew is waiting for the final stop order. Dispatch has the transfer reservations.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "relay-gold"
+        },
+        {
+          "messages": [
+            {
+              "text": "The crew is waiting for the final stop order. Dispatch has the transfer reservations.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "relay-lime"
+        }
+      ],
+      "users": [
+        {
+          "name": "dispatch",
+          "real_name": "Alex Field"
+        }
+      ]
+    },
+    "supabase": {
+      "base_time": "2026-12-15T10:00:00Z",
+      "sql": [
+        "CREATE UNLOGGED TABLE public.history AS\nWITH subjects AS (\n    SELECT subject_id, 'ecommerce:250425:' || subject_id AS key,\n           132 + get_byte(decode(md5('ecommerce:250425:' || subject_id),'hex'),0) % 57 AS n,\n           (ARRAY['North','Central','Coastal','West','Metro','South','East','Highlands'])[1+subject_id%8] AS region\n    FROM generate_series(1,10000) AS s(subject_id)\n    OFFSET 0\n), batches AS (\n    SELECT subject_id, region, n, i, decode(md5(key || ':' || i),'hex') AS h\n    FROM subjects CROSS JOIN LATERAL generate_series(0,n-1) AS b(i)\n    OFFSET 0\n), activity AS (\n    SELECT subject_id, region, h, (subject_id * 1000 + 2*i)::bigint AS id,\n           (1079 * (256*i + get_byte(h,0))) / (256*n) AS day,\n           1 + (256*get_byte(h,1) + get_byte(h,2)) % 120 AS qty,\n           1 + get_byte(h,4)%21 AS lag_days\n    FROM batches\n    OFFSET 0\n), streams (s, workstream, source, measure, reason) AS (\n    VALUES (0, 'Dispatch', 'the loading dock handoff register', 'parcel handoffs', 'The carrier voided the manifest after a vehicle change and retained the cartons for the next pickup.'),\n(1, 'Receiving', 'the warehouse receiving log', 'cartons received', 'The warehouse assigned a shared pallet to the wrong consignee before the receiving check.'),\n(2, 'Returns', 'the returns desk''s inspection journal', 'returns inspected', 'The inspection team withdrew a batch recorded against the original parcel instead of the return.'),\n(3, 'Exchanges', 'the replacement order queue', 'exchange orders', 'Customer care confirmed that the replacement orders were estimates awaiting customer acceptance.'),\n(4, 'Collections', 'the store''s signed pickup receipts', 'store collections', 'The branch reported transfers to the pickup shelf as customer collections.'),\n(5, 'Packing', 'the packing department''s shift register', 'packed orders', 'The floor lead identified a second posting from a label reprint after the printer changeover.')\n), postings AS (\n    SELECT subject_id, region, id, c, qty, lag_days, workstream, source, measure, reason,\n           DATE '2024-01-01' + day + c*lag_days AS occurred_on,\n           (ARRAY['Avery','Kim','Riley','Parker','Harper','Robin','Kai','Shay',\n                  'Reese','Sasha','Devon','Blair','Casey','Jules','Lee','Sage'])[1+get_byte(h,6+c)%16] ||\n           ' ' || (ARRAY['Lopez','Shah','Taylor','Bennett','Okafor','Ahmed','Chan','Park',\n                         'Patel','Nguyen','Baker','Rossi','Chen','Ibrahim','Sato','Diaz'])[1+get_byte(h,8+c)%16]\n              AS operator_name,\n           upper(left(workstream,3)) || '-' || id || '-' || upper(encode(substring(h,11,4),'hex')) AS reference,\n           (ARRAY['before opening','after the morning handover','at the midday close','before the evening changeover',\n                  'as the afternoon shift ended','during the late shift','at closing time','on the overnight shift'])\n                [1+get_byte(h,10+c)%8] AS shift,\n           (ARRAY['the front office','the planning team','the area coordinator','the reporting desk',\n                  'the field team','the local supervisor','the scheduling team','the operations desk'])\n                [1+get_byte(h,12)%8] AS reviewer,\n           (ARRAY[\n             'A second copy came from the local office with the same reference and was kept with the source file.',\n             'The supervisor attached the sign-off from the earlier shift when the weekly handover folder was closed.',\n             'The export arrived after the regional cutoff, so the local desk added the item to the next summary.',\n             'The reporting desk kept the original posting date when it moved the record to the current ledger.',\n             'The desk confirmed the reference with the submitting team after a discrepancy in the location code.',\n             'The coordinator matched the figure to the signed sheet before closing the open item in the shared queue.',\n             'The source team kept the detailed breakdown in its monthly folder and sent the totals to the area lead.',\n             'The first copy lacked a signature. The area lead supplied the signed copy before the reporting deadline.'\n           ])[1+get_byte(h,13)%8] AS handoff\n    FROM activity JOIN streams ON s=get_byte(h,5)%6\n    CROSS JOIN LATERAL generate_series(0,\n        CASE WHEN get_byte(h,3)<35 AND day+lag_days<1079 THEN 1 ELSE 0 END\n    ) AS corrections(c)\n    OFFSET 0\n)\nSELECT subject_id, occurred_on,\n       CASE WHEN c=0 THEN 'activity' ELSE 'reversal' END AS kind,\n       CASE WHEN c=0 THEN qty ELSE -qty END AS units,\n       id+c AS event_id, CASE WHEN c=1 THEN id END AS reverses_event_id,\n       workstream, region, operator_name, reference,\n       region || ' / ' || workstream || ' shift notes, ' || to_char(occurred_on,'YYYY-MM-DD') || '. ' ||\n       operator_name || ' reconciled ' || reference || ' ' || shift || ' against ' || source || '. ' ||\n       CASE WHEN c=0 THEN\n          'Entry for ' || subject_id || ' under ' || measure || ' with a batch total of ' || qty ||\n          '. The total reflects the entries accepted by the receiving team for this location. ' ||\n          'Items awaiting confirmation stayed on the local register until the next review. ' || handoff\n       ELSE\n          'The batch under ' || measure || ' with a total of ' || qty || ' recorded on ' ||\n          to_char(occurred_on-lag_days,'YYYY-MM-DD') || ' was reversed for ' || subject_id || '. ' ||\n          reason || ' The correction was booked in the current period. The original posting remains on file.'\n       END || ' A copy of the reconciliation went to ' || reviewer ||\n       ' with the daily close report. The area office filed the supporting records under ' ||\n       reference || ' in the ' || region || ' operations archive.' AS narrative\nFROM postings;",
+        "CREATE INDEX history_subject_date ON public.history(subject_id, occurred_on) INCLUDE (units, kind);",
+        "ANALYZE public.history;",
+        "CREATE TABLE public.register (subject_id int, organization text, branch text, owner text, category text, opened date, amount int, state text, decision text, PRIMARY KEY (subject_id));",
+        "INSERT INTO public.register\nSELECT x.*, NULL FROM jsonb_to_recordset('[{\"amount\":15,\"branch\":\"Grove Park\",\"category\":\"store delivery\",\"opened\":\"2026-12-10\",\"organization\":\"Lyon Products\",\"owner\":\"Luke Tan\",\"state\":\"pending\",\"subject_id\":4529},{\"amount\":10,\"branch\":\"Grove\",\"category\":\"store delivery\",\"opened\":\"2026-12-06\",\"organization\":\"Hamlin Stores West\",\"owner\":\"Ada Ho\",\"state\":\"pending\",\"subject_id\":8540},{\"amount\":5,\"branch\":\"Landing\",\"category\":\"store delivery\",\"opened\":\"2026-12-09\",\"organization\":\"Keen Foodservice\",\"owner\":\"Jean Bell\",\"state\":\"pending\",\"subject_id\":7679},{\"amount\":15,\"branch\":\"Station\",\"category\":\"store delivery\",\"opened\":\"2026-12-14\",\"organization\":\"Lyon Products\",\"owner\":\"Luke Tan\",\"state\":\"pending\",\"subject_id\":6567},{\"amount\":15,\"branch\":\"Mill\",\"category\":\"store delivery follow-up\",\"opened\":\"2026-12-11\",\"organization\":\"Keen Foodservice\",\"owner\":\"Adam Ho\",\"state\":\"pending\",\"subject_id\":1082},{\"amount\":10,\"branch\":\"Court\",\"category\":\"store delivery\",\"opened\":\"2026-12-14\",\"organization\":\"Keen Foods\",\"owner\":\"Jean Bell\",\"state\":\"pending\",\"subject_id\":9080},{\"amount\":10,\"branch\":\"Market East\",\"category\":\"store delivery\",\"opened\":\"2026-12-01\",\"organization\":\"Raine Trading\",\"owner\":\"Jane Bell\",\"state\":\"pending\",\"subject_id\":7885},{\"amount\":5,\"branch\":\"Mill\",\"category\":\"store delivery\",\"opened\":\"2026-12-05\",\"organization\":\"Keen Foods\",\"owner\":\"Tim Hall\",\"state\":\"pending\",\"subject_id\":3624},{\"amount\":5,\"branch\":\"Grove\",\"category\":\"store delivery\",\"opened\":\"2026-12-13\",\"organization\":\"Hamlin Stores West\",\"owner\":\"Ada Ho\",\"state\":\"cancelled\",\"subject_id\":2154},{\"amount\":15,\"branch\":\"Market East\",\"category\":\"store delivery\",\"opened\":\"2026-12-14\",\"organization\":\"Keen Foods\",\"owner\":\"Jean Bell\",\"state\":\"pending\",\"subject_id\":3878},{\"amount\":15,\"branch\":\"Grove Park\",\"category\":\"store delivery follow-up\",\"opened\":\"2026-12-03\",\"organization\":\"Keen Foodservice\",\"owner\":\"Adam Ho\",\"state\":\"pending\",\"subject_id\":9998},{\"amount\":5,\"branch\":\"Grove Park\",\"category\":\"store delivery\",\"opened\":\"2026-12-05\",\"organization\":\"Hamlin Stores West\",\"owner\":\"Ada Ho\",\"state\":\"pending\",\"subject_id\":8792},{\"amount\":10,\"branch\":\"Wharf\",\"category\":\"store delivery follow-up\",\"opened\":\"2026-12-05\",\"organization\":\"Keen Foods\",\"owner\":\"Jean Bell\",\"state\":\"pending\",\"subject_id\":186},{\"amount\":15,\"branch\":\"Market East\",\"category\":\"store delivery\",\"opened\":\"2026-12-05\",\"organization\":\"Hamlin Stores West\",\"owner\":\"Ada Ho\",\"state\":\"pending\",\"subject_id\":9403},{\"amount\":15,\"branch\":\"Grove\",\"category\":\"store delivery\",\"opened\":\"2026-12-12\",\"organization\":\"Hamlin Stores\",\"owner\":\"Luka Tan\",\"state\":\"pending\",\"subject_id\":8144},{\"amount\":10,\"branch\":\"Landing\",\"category\":\"store delivery\",\"opened\":\"2026-12-07\",\"organization\":\"Raine Trading\",\"owner\":\"Ada Ho\",\"state\":\"pending\",\"subject_id\":6645},{\"amount\":15,\"branch\":\"Arcade\",\"category\":\"store delivery\",\"opened\":\"2026-12-09\",\"organization\":\"Keen Foods\",\"owner\":\"Jean Bell\",\"state\":\"cancelled\",\"subject_id\":8780},{\"amount\":15,\"branch\":\"Wharf\",\"category\":\"store delivery follow-up\",\"opened\":\"2026-12-06\",\"organization\":\"Hamlin Stores\",\"owner\":\"Luka Tan\",\"state\":\"pending\",\"subject_id\":5439},{\"amount\":10,\"branch\":\"Grove Park\",\"category\":\"store delivery\",\"opened\":\"2026-12-01\",\"organization\":\"Hamlin Stores\",\"owner\":\"Luka Tan\",\"state\":\"pending\",\"subject_id\":8812},{\"amount\":5,\"branch\":\"Market\",\"category\":\"store delivery\",\"opened\":\"2026-12-05\",\"organization\":\"Lyon Products East\",\"owner\":\"Tina Hall\",\"state\":\"pending\",\"subject_id\":2908},{\"amount\":15,\"branch\":\"Grove\",\"category\":\"store delivery\",\"opened\":\"2026-12-14\",\"organization\":\"Hamlin Stores\",\"owner\":\"Luka Tan\",\"state\":\"pending\",\"subject_id\":2570},{\"amount\":5,\"branch\":\"Grove\",\"category\":\"store delivery\",\"opened\":\"2026-12-03\",\"organization\":\"Lyon Products East\",\"owner\":\"Tina Hall\",\"state\":\"pending\",\"subject_id\":6190},{\"amount\":10,\"branch\":\"Station\",\"category\":\"store delivery\",\"opened\":\"2026-12-14\",\"organization\":\"Hamlin Stores\",\"owner\":\"Luka Tan\",\"state\":\"pending\",\"subject_id\":5605},{\"amount\":5,\"branch\":\"Grove Park\",\"category\":\"store delivery\",\"opened\":\"2026-12-11\",\"organization\":\"Raine Trading\",\"owner\":\"Jane Bell\",\"state\":\"pending\",\"subject_id\":3099},{\"amount\":5,\"branch\":\"Market East\",\"category\":\"store delivery\",\"opened\":\"2026-12-06\",\"organization\":\"Keen Foods\",\"owner\":\"Jean Bell\",\"state\":\"pending\",\"subject_id\":8691},{\"amount\":15,\"branch\":\"Arcade\",\"category\":\"store delivery\",\"opened\":\"2026-12-03\",\"organization\":\"Keen Foods\",\"owner\":\"Jean Bell\",\"state\":\"pending\",\"subject_id\":2159},{\"amount\":5,\"branch\":\"Mill\",\"category\":\"store delivery\",\"opened\":\"2026-12-06\",\"organization\":\"Raine Traders\",\"owner\":\"Tim Hall\",\"state\":\"pending\",\"subject_id\":689},{\"amount\":5,\"branch\":\"Station\",\"category\":\"store delivery\",\"opened\":\"2026-12-07\",\"organization\":\"Keen Foods\",\"owner\":\"Tim Hall\",\"state\":\"pending\",\"subject_id\":6790},{\"amount\":15,\"branch\":\"Market\",\"category\":\"store delivery\",\"opened\":\"2026-12-11\",\"organization\":\"Hamlin Stores\",\"owner\":\"Luka Tan\",\"state\":\"pending\",\"subject_id\":381},{\"amount\":15,\"branch\":\"Court\",\"category\":\"store delivery\",\"opened\":\"2026-12-11\",\"organization\":\"Lyon Products East\",\"owner\":\"Tina Hall\",\"state\":\"pending\",\"subject_id\":9027},{\"amount\":5,\"branch\":\"Market East\",\"category\":\"store delivery\",\"opened\":\"2026-12-07\",\"organization\":\"Hamlin Stores\",\"owner\":\"Tina Hall\",\"state\":\"pending\",\"subject_id\":2324},{\"amount\":15,\"branch\":\"Grove\",\"category\":\"store delivery\",\"opened\":\"2026-12-01\",\"organization\":\"Lyon Products East\",\"owner\":\"Tina Hall\",\"state\":\"pending\",\"subject_id\":379},{\"amount\":15,\"branch\":\"Mill\",\"category\":\"store delivery\",\"opened\":\"2026-12-07\",\"organization\":\"Keen Foods\",\"owner\":\"Jean Bell\",\"state\":\"pending\",\"subject_id\":8890},{\"amount\":15,\"branch\":\"Mill\",\"category\":\"store delivery\",\"opened\":\"2026-12-01\",\"organization\":\"Hamlin Stores\",\"owner\":\"Luka Tan\",\"state\":\"pending\",\"subject_id\":7269},{\"amount\":10,\"branch\":\"Mill\",\"category\":\"store delivery\",\"opened\":\"2026-12-10\",\"organization\":\"Keen Foodservice\",\"owner\":\"Adam Ho\",\"state\":\"pending\",\"subject_id\":5979},{\"amount\":15,\"branch\":\"Station\",\"category\":\"store delivery\",\"opened\":\"2026-12-12\",\"organization\":\"Keen Foodservice\",\"owner\":\"Adam Ho\",\"state\":\"pending\",\"subject_id\":3332},{\"amount\":15,\"branch\":\"Mill\",\"category\":\"store delivery\",\"opened\":\"2026-12-14\",\"organization\":\"Raine Traders\",\"owner\":\"Tim Hall\",\"state\":\"pending\",\"subject_id\":3959},{\"amount\":15,\"branch\":\"Mill\",\"category\":\"store delivery\",\"opened\":\"2026-12-01\",\"organization\":\"Hamlin Stores West\",\"owner\":\"Ada Ho\",\"state\":\"pending\",\"subject_id\":973},{\"amount\":10,\"branch\":\"Grove Park\",\"category\":\"store delivery\",\"opened\":\"2026-12-05\",\"organization\":\"Keen Foodservice\",\"owner\":\"Adam Ho\",\"state\":\"pending\",\"subject_id\":271},{\"amount\":5,\"branch\":\"Grove\",\"category\":\"store delivery\",\"opened\":\"2026-12-13\",\"organization\":\"Keen Foodservice\",\"owner\":\"Adam Ho\",\"state\":\"pending\",\"subject_id\":1012},{\"amount\":10,\"branch\":\"Market\",\"category\":\"store delivery follow-up\",\"opened\":\"2026-12-08\",\"organization\":\"Raine Trading\",\"owner\":\"Jane Bell\",\"state\":\"pending\",\"subject_id\":5607},{\"amount\":15,\"branch\":\"Wharf\",\"category\":\"store delivery\",\"opened\":\"2026-12-05\",\"organization\":\"Keen Foodservice\",\"owner\":\"Adam Ho\",\"state\":\"cancelled\",\"subject_id\":666},{\"amount\":15,\"branch\":\"Mill\",\"category\":\"store delivery\",\"opened\":\"2026-12-10\",\"organization\":\"Lyon Products East\",\"owner\":\"Tina Hall\",\"state\":\"pending\",\"subject_id\":4620},{\"amount\":10,\"branch\":\"Grove Park\",\"category\":\"store delivery\",\"opened\":\"2026-12-06\",\"organization\":\"Raine Traders\",\"owner\":\"Tim Hall\",\"state\":\"cancelled\",\"subject_id\":6249},{\"amount\":15,\"branch\":\"Wharf\",\"category\":\"store delivery\",\"opened\":\"2026-12-08\",\"organization\":\"Lyon Products East\",\"owner\":\"Luke Tan\",\"state\":\"pending\",\"subject_id\":4280},{\"amount\":5,\"branch\":\"Station\",\"category\":\"store delivery\",\"opened\":\"2026-12-11\",\"organization\":\"Raine Traders\",\"owner\":\"Tim Hall\",\"state\":\"cancelled\",\"subject_id\":3309},{\"amount\":15,\"branch\":\"Wharf\",\"category\":\"store delivery\",\"opened\":\"2026-12-06\",\"organization\":\"Raine Traders\",\"owner\":\"Jane Bell\",\"state\":\"pending\",\"subject_id\":4767},{\"amount\":10,\"branch\":\"Grove Park\",\"category\":\"store delivery\",\"opened\":\"2026-12-06\",\"organization\":\"Lyon Products East\",\"owner\":\"Luke Tan\",\"state\":\"pending\",\"subject_id\":8332},{\"amount\":15,\"branch\":\"Landing\",\"category\":\"store delivery\",\"opened\":\"2026-12-01\",\"organization\":\"Lyon Products\",\"owner\":\"Luke Tan\",\"state\":\"pending\",\"subject_id\":9843},{\"amount\":5,\"branch\":\"Court\",\"category\":\"store delivery\",\"opened\":\"2026-12-07\",\"organization\":\"Lyon Products East\",\"owner\":\"Luke Tan\",\"state\":\"pending\",\"subject_id\":6685},{\"amount\":15,\"branch\":\"Landing\",\"category\":\"store delivery\",\"opened\":\"2026-12-06\",\"organization\":\"Keen Foods\",\"owner\":\"Jean Bell\",\"state\":\"pending\",\"subject_id\":5893},{\"amount\":10,\"branch\":\"Mill\",\"category\":\"store delivery\",\"opened\":\"2026-12-05\",\"organization\":\"Lyon Products\",\"owner\":\"Luke Tan\",\"state\":\"pending\",\"subject_id\":4833},{\"amount\":5,\"branch\":\"Station\",\"category\":\"store delivery\",\"opened\":\"2026-12-04\",\"organization\":\"Keen Foods\",\"owner\":\"Jean Bell\",\"state\":\"pending\",\"subject_id\":2244},{\"amount\":10,\"branch\":\"Market\",\"category\":\"store delivery\",\"opened\":\"2026-12-08\",\"organization\":\"Hamlin Stores\",\"owner\":\"Tina Hall\",\"state\":\"pending\",\"subject_id\":877},{\"amount\":10,\"branch\":\"Grove Park\",\"category\":\"store delivery\",\"opened\":\"2026-12-09\",\"organization\":\"Raine Trading\",\"owner\":\"Jane Bell\",\"state\":\"cancelled\",\"subject_id\":4028},{\"amount\":15,\"branch\":\"Wharf\",\"category\":\"store delivery\",\"opened\":\"2026-12-04\",\"organization\":\"Raine Trading\",\"owner\":\"Jane Bell\",\"state\":\"pending\",\"subject_id\":3357},{\"amount\":5,\"branch\":\"Station\",\"category\":\"store delivery\",\"opened\":\"2026-12-09\",\"organization\":\"Lyon Products\",\"owner\":\"Luke Tan\",\"state\":\"pending\",\"subject_id\":3767},{\"amount\":5,\"branch\":\"Market\",\"category\":\"store delivery\",\"opened\":\"2026-12-04\",\"organization\":\"Lyon Products\",\"owner\":\"Luke Tan\",\"state\":\"cancelled\",\"subject_id\":5004},{\"amount\":10,\"branch\":\"Grove\",\"category\":\"store delivery\",\"opened\":\"2026-12-10\",\"organization\":\"Raine Traders\",\"owner\":\"Tim Hall\",\"state\":\"pending\",\"subject_id\":9943},{\"amount\":15,\"branch\":\"Grove Park\",\"category\":\"store delivery\",\"opened\":\"2026-12-10\",\"organization\":\"Hamlin Stores\",\"owner\":\"Luka Tan\",\"state\":\"pending\",\"subject_id\":6405},{\"amount\":15,\"branch\":\"Market\",\"category\":\"store delivery\",\"opened\":\"2026-12-07\",\"organization\":\"Keen Foodservice\",\"owner\":\"Adam Ho\",\"state\":\"pending\",\"subject_id\":7343},{\"amount\":10,\"branch\":\"Court\",\"category\":\"store delivery\",\"opened\":\"2026-12-09\",\"organization\":\"Hamlin Stores West\",\"owner\":\"Ada Ho\",\"state\":\"pending\",\"subject_id\":8287},{\"amount\":10,\"branch\":\"Mill\",\"category\":\"store delivery\",\"opened\":\"2026-12-09\",\"organization\":\"Hamlin Stores\",\"owner\":\"Luka Tan\",\"state\":\"pending\",\"subject_id\":2992},{\"amount\":10,\"branch\":\"Court\",\"category\":\"store delivery\",\"opened\":\"2026-12-07\",\"organization\":\"Hamlin Stores\",\"owner\":\"Luka Tan\",\"state\":\"pending\",\"subject_id\":2152},{\"amount\":10,\"branch\":\"Grove\",\"category\":\"store delivery\",\"opened\":\"2026-12-05\",\"organization\":\"Lyon Products\",\"owner\":\"Luke Tan\",\"state\":\"pending\",\"subject_id\":5711},{\"amount\":15,\"branch\":\"Market East\",\"category\":\"store delivery follow-up\",\"opened\":\"2026-12-04\",\"organization\":\"Hamlin Stores West\",\"owner\":\"Ada Ho\",\"state\":\"pending\",\"subject_id\":4526},{\"amount\":5,\"branch\":\"Grove\",\"category\":\"store delivery follow-up\",\"opened\":\"2026-12-09\",\"organization\":\"Raine Traders\",\"owner\":\"Tim Hall\",\"state\":\"pending\",\"subject_id\":5515},{\"amount\":15,\"branch\":\"Court\",\"category\":\"store delivery\",\"opened\":\"2026-12-08\",\"organization\":\"Keen Foodservice\",\"owner\":\"Adam Ho\",\"state\":\"pending\",\"subject_id\":9805},{\"amount\":10,\"branch\":\"Station\",\"category\":\"store delivery\",\"opened\":\"2026-12-06\",\"organization\":\"Raine Trading\",\"owner\":\"Ada Ho\",\"state\":\"pending\",\"subject_id\":31},{\"amount\":10,\"branch\":\"Grove Park\",\"category\":\"store delivery\",\"opened\":\"2026-12-12\",\"organization\":\"Raine Traders\",\"owner\":\"Tim Hall\",\"state\":\"pending\",\"subject_id\":2094},{\"amount\":10,\"branch\":\"Arcade\",\"category\":\"store delivery\",\"opened\":\"2026-12-06\",\"organization\":\"Raine Trading\",\"owner\":\"Jane Bell\",\"state\":\"pending\",\"subject_id\":1320},{\"amount\":15,\"branch\":\"Market East\",\"category\":\"store delivery follow-up\",\"opened\":\"2026-12-12\",\"organization\":\"Keen Foodservice\",\"owner\":\"Adam Ho\",\"state\":\"pending\",\"subject_id\":2749},{\"amount\":10,\"branch\":\"Wharf\",\"category\":\"store delivery\",\"opened\":\"2026-12-13\",\"organization\":\"Raine Traders\",\"owner\":\"Tim Hall\",\"state\":\"pending\",\"subject_id\":1649},{\"amount\":5,\"branch\":\"Grove\",\"category\":\"store delivery\",\"opened\":\"2026-12-14\",\"organization\":\"Keen Foodservice\",\"owner\":\"Adam Ho\",\"state\":\"pending\",\"subject_id\":6652},{\"amount\":5,\"branch\":\"Market East\",\"category\":\"store delivery\",\"opened\":\"2026-12-01\",\"organization\":\"Lyon Products\",\"owner\":\"Luke Tan\",\"state\":\"pending\",\"subject_id\":2948},{\"amount\":15,\"branch\":\"Market East\",\"category\":\"store delivery\",\"opened\":\"2026-12-04\",\"organization\":\"Lyon Products East\",\"owner\":\"Tina Hall\",\"state\":\"pending\",\"subject_id\":9759},{\"amount\":10,\"branch\":\"Wharf\",\"category\":\"store delivery\",\"opened\":\"2026-12-09\",\"organization\":\"Keen Foodservice\",\"owner\":\"Adam Ho\",\"state\":\"pending\",\"subject_id\":9984},{\"amount\":15,\"branch\":\"Arcade\",\"category\":\"store delivery\",\"opened\":\"2026-12-08\",\"organization\":\"Lyon Products East\",\"owner\":\"Tina Hall\",\"state\":\"pending\",\"subject_id\":5735},{\"amount\":10,\"branch\":\"Station\",\"category\":\"store delivery\",\"opened\":\"2026-12-10\",\"organization\":\"Raine Traders\",\"owner\":\"Tim Hall\",\"state\":\"pending\",\"subject_id\":3577},{\"amount\":5,\"branch\":\"Station\",\"category\":\"store delivery\",\"opened\":\"2026-12-07\",\"organization\":\"Hamlin Stores West\",\"owner\":\"Ada Ho\",\"state\":\"pending\",\"subject_id\":5267},{\"amount\":5,\"branch\":\"Court\",\"category\":\"store delivery\",\"opened\":\"2026-12-12\",\"organization\":\"Raine Trading\",\"owner\":\"Jane Bell\",\"state\":\"pending\",\"subject_id\":1956},{\"amount\":5,\"branch\":\"Mill\",\"category\":\"store delivery\",\"opened\":\"2026-12-05\",\"organization\":\"Hamlin Stores West\",\"owner\":\"Ada Ho\",\"state\":\"pending\",\"subject_id\":4226},{\"amount\":10,\"branch\":\"Grove Park\",\"category\":\"store delivery\",\"opened\":\"2026-12-13\",\"organization\":\"Lyon Products East\",\"owner\":\"Tina Hall\",\"state\":\"pending\",\"subject_id\":7011},{\"amount\":15,\"branch\":\"Grove\",\"category\":\"store delivery follow-up\",\"opened\":\"2026-12-02\",\"organization\":\"Raine Trading\",\"owner\":\"Jane Bell\",\"state\":\"pending\",\"subject_id\":5631},{\"amount\":10,\"branch\":\"Arcade\",\"category\":\"store delivery\",\"opened\":\"2026-12-01\",\"organization\":\"Lyon Products East\",\"owner\":\"Tina Hall\",\"state\":\"pending\",\"subject_id\":7061},{\"amount\":5,\"branch\":\"Landing\",\"category\":\"store delivery\",\"opened\":\"2026-12-05\",\"organization\":\"Lyon Products East\",\"owner\":\"Luke Tan\",\"state\":\"pending\",\"subject_id\":9995},{\"amount\":10,\"branch\":\"Arcade\",\"category\":\"store delivery\",\"opened\":\"2026-12-12\",\"organization\":\"Lyon Products\",\"owner\":\"Luke Tan\",\"state\":\"pending\",\"subject_id\":1900},{\"amount\":15,\"branch\":\"Court\",\"category\":\"store delivery\",\"opened\":\"2026-12-14\",\"organization\":\"Raine Trading\",\"owner\":\"Jane Bell\",\"state\":\"pending\",\"subject_id\":1130},{\"amount\":10,\"branch\":\"Wharf\",\"category\":\"store delivery follow-up\",\"opened\":\"2026-12-11\",\"organization\":\"Lyon Products\",\"owner\":\"Luke Tan\",\"state\":\"pending\",\"subject_id\":2405},{\"amount\":10,\"branch\":\"Wharf\",\"category\":\"store delivery\",\"opened\":\"2026-12-14\",\"organization\":\"Hamlin Stores West\",\"owner\":\"Ada Ho\",\"state\":\"pending\",\"subject_id\":7907},{\"amount\":15,\"branch\":\"Station\",\"category\":\"store delivery\",\"opened\":\"2026-12-13\",\"organization\":\"Lyon Products East\",\"owner\":\"Tina Hall\",\"state\":\"pending\",\"subject_id\":4637},{\"amount\":5,\"branch\":\"Landing\",\"category\":\"store delivery\",\"opened\":\"2026-12-03\",\"organization\":\"Lyon Products\",\"owner\":\"Luke Tan\",\"state\":\"pending\",\"subject_id\":3405},{\"amount\":15,\"branch\":\"Market East\",\"category\":\"store delivery\",\"opened\":\"2026-12-07\",\"organization\":\"Raine Trading\",\"owner\":\"Jane Bell\",\"state\":\"pending\",\"subject_id\":6497},{\"amount\":15,\"branch\":\"Grove\",\"category\":\"store delivery\",\"opened\":\"2026-12-02\",\"organization\":\"Keen Foods\",\"owner\":\"Tim Hall\",\"state\":\"pending\",\"subject_id\":5086},{\"amount\":15,\"branch\":\"Arcade\",\"category\":\"store delivery\",\"opened\":\"2026-12-08\",\"organization\":\"Hamlin Stores\",\"owner\":\"Luka Tan\",\"state\":\"pending\",\"subject_id\":987},{\"amount\":15,\"branch\":\"Market\",\"category\":\"store delivery\",\"opened\":\"2026-12-02\",\"organization\":\"Keen Foods\",\"owner\":\"Jean Bell\",\"state\":\"pending\",\"subject_id\":3209},{\"amount\":10,\"branch\":\"Market East\",\"category\":\"store delivery\",\"opened\":\"2026-12-08\",\"organization\":\"Hamlin Stores\",\"owner\":\"Luka Tan\",\"state\":\"pending\",\"subject_id\":3218},{\"amount\":10,\"branch\":\"Landing\",\"category\":\"store delivery follow-up\",\"opened\":\"2026-12-07\",\"organization\":\"Raine Traders\",\"owner\":\"Tim Hall\",\"state\":\"pending\",\"subject_id\":3748},{\"amount\":5,\"branch\":\"Mill\",\"category\":\"store delivery\",\"opened\":\"2026-12-11\",\"organization\":\"Raine Trading\",\"owner\":\"Jane Bell\",\"state\":\"pending\",\"subject_id\":903},{\"amount\":15,\"branch\":\"Market\",\"category\":\"store delivery\",\"opened\":\"2026-12-13\",\"organization\":\"Raine Trading\",\"owner\":\"Jane Bell\",\"state\":\"pending\",\"subject_id\":6392},{\"amount\":15,\"branch\":\"Court\",\"category\":\"store delivery\",\"opened\":\"2026-12-02\",\"organization\":\"Raine Traders\",\"owner\":\"Tim Hall\",\"state\":\"pending\",\"subject_id\":2477},{\"amount\":10,\"branch\":\"Arcade\",\"category\":\"store delivery\",\"opened\":\"2026-12-07\",\"organization\":\"Hamlin Stores West\",\"owner\":\"Ada Ho\",\"state\":\"pending\",\"subject_id\":8355},{\"amount\":10,\"branch\":\"Arcade\",\"category\":\"store delivery\",\"opened\":\"2026-12-10\",\"organization\":\"Raine Traders\",\"owner\":\"Tim Hall\",\"state\":\"pending\",\"subject_id\":4915},{\"amount\":15,\"branch\":\"Market\",\"category\":\"store delivery follow-up\",\"opened\":\"2026-12-07\",\"organization\":\"Keen Foodservice\",\"owner\":\"Adam Ho\",\"state\":\"pending\",\"subject_id\":3216},{\"amount\":15,\"branch\":\"Mill\",\"category\":\"store delivery\",\"opened\":\"2026-12-01\",\"organization\":\"Raine Trading\",\"owner\":\"Jane Bell\",\"state\":\"pending\",\"subject_id\":2463},{\"amount\":5,\"branch\":\"Market East\",\"category\":\"store delivery\",\"opened\":\"2026-12-04\",\"organization\":\"Keen Foodservice\",\"owner\":\"Adam Ho\",\"state\":\"pending\",\"subject_id\":4941},{\"amount\":5,\"branch\":\"Market\",\"category\":\"store delivery\",\"opened\":\"2026-12-13\",\"organization\":\"Keen Foods\",\"owner\":\"Tim Hall\",\"state\":\"pending\",\"subject_id\":3515},{\"amount\":5,\"branch\":\"Market\",\"category\":\"store delivery\",\"opened\":\"2026-12-09\",\"organization\":\"Hamlin Stores West\",\"owner\":\"Luka Tan\",\"state\":\"pending\",\"subject_id\":6373},{\"amount\":10,\"branch\":\"Court\",\"category\":\"store delivery\",\"opened\":\"2026-12-06\",\"organization\":\"Keen Foods\",\"owner\":\"Jean Bell\",\"state\":\"pending\",\"subject_id\":176},{\"amount\":10,\"branch\":\"Landing\",\"category\":\"store delivery\",\"opened\":\"2026-12-13\",\"organization\":\"Lyon Products East\",\"owner\":\"Tina Hall\",\"state\":\"pending\",\"subject_id\":9923},{\"amount\":15,\"branch\":\"Market East\",\"category\":\"store delivery\",\"opened\":\"2026-12-04\",\"organization\":\"Raine Traders\",\"owner\":\"Tim Hall\",\"state\":\"cancelled\",\"subject_id\":1535},{\"amount\":15,\"branch\":\"Market\",\"category\":\"store delivery\",\"opened\":\"2026-12-14\",\"organization\":\"Lyon Products East\",\"owner\":\"Tina Hall\",\"state\":\"pending\",\"subject_id\":1311},{\"amount\":10,\"branch\":\"Landing\",\"category\":\"store delivery\",\"opened\":\"2026-12-04\",\"organization\":\"Hamlin Stores\",\"owner\":\"Luka Tan\",\"state\":\"pending\",\"subject_id\":4416},{\"amount\":15,\"branch\":\"Grove Park\",\"category\":\"store delivery\",\"opened\":\"2026-12-07\",\"organization\":\"Hamlin Stores West\",\"owner\":\"Ada Ho\",\"state\":\"cancelled\",\"subject_id\":1618},{\"amount\":10,\"branch\":\"Court\",\"category\":\"store delivery\",\"opened\":\"2026-12-05\",\"organization\":\"Hamlin Stores West\",\"owner\":\"Ada Ho\",\"state\":\"cancelled\",\"subject_id\":9160},{\"amount\":15,\"branch\":\"Wharf\",\"category\":\"store delivery\",\"opened\":\"2026-12-05\",\"organization\":\"Hamlin Stores\",\"owner\":\"Luka Tan\",\"state\":\"pending\",\"subject_id\":3093},{\"amount\":5,\"branch\":\"Station\",\"category\":\"store delivery\",\"opened\":\"2026-12-10\",\"organization\":\"Keen Foodservice\",\"owner\":\"Jean Bell\",\"state\":\"pending\",\"subject_id\":8807},{\"amount\":15,\"branch\":\"Arcade\",\"category\":\"store delivery\",\"opened\":\"2026-12-01\",\"organization\":\"Raine Traders\",\"owner\":\"Tim Hall\",\"state\":\"pending\",\"subject_id\":77},{\"amount\":10,\"branch\":\"Mill\",\"category\":\"store delivery\",\"opened\":\"2026-12-14\",\"organization\":\"Lyon Products East\",\"owner\":\"Tina Hall\",\"state\":\"pending\",\"subject_id\":4385},{\"amount\":15,\"branch\":\"Market East\",\"category\":\"store delivery\",\"opened\":\"2026-12-05\",\"organization\":\"Lyon Products\",\"owner\":\"Luke Tan\",\"state\":\"pending\",\"subject_id\":8193},{\"amount\":15,\"branch\":\"Market\",\"category\":\"store delivery\",\"opened\":\"2026-12-08\",\"organization\":\"Raine Traders\",\"owner\":\"Tim Hall\",\"state\":\"pending\",\"subject_id\":789},{\"amount\":15,\"branch\":\"Court\",\"category\":\"store delivery\",\"opened\":\"2026-12-14\",\"organization\":\"Keen Foodservice\",\"owner\":\"Adam Ho\",\"state\":\"pending\",\"subject_id\":4890},{\"amount\":10,\"branch\":\"Landing\",\"category\":\"store delivery\",\"opened\":\"2026-12-06\",\"organization\":\"Raine Trading\",\"owner\":\"Jane Bell\",\"state\":\"pending\",\"subject_id\":5546},{\"amount\":15,\"branch\":\"Arcade\",\"category\":\"store delivery\",\"opened\":\"2026-12-09\",\"organization\":\"Lyon Products\",\"owner\":\"Adam Ho\",\"state\":\"pending\",\"subject_id\":1545},{\"amount\":10,\"branch\":\"Wharf\",\"category\":\"store delivery\",\"opened\":\"2026-12-13\",\"organization\":\"Lyon Products East\",\"owner\":\"Tina Hall\",\"state\":\"pending\",\"subject_id\":5743},{\"amount\":5,\"branch\":\"Market\",\"category\":\"store delivery\",\"opened\":\"2026-12-02\",\"organization\":\"Lyon Products\",\"owner\":\"Luke Tan\",\"state\":\"pending\",\"subject_id\":1861},{\"amount\":10,\"branch\":\"Grove Park\",\"category\":\"store delivery\",\"opened\":\"2026-12-08\",\"organization\":\"Lyon Products\",\"owner\":\"Adam Ho\",\"state\":\"pending\",\"subject_id\":9550},{\"amount\":15,\"branch\":\"Market East\",\"category\":\"store delivery\",\"opened\":\"2026-12-09\",\"organization\":\"Raine Traders\",\"owner\":\"Tim Hall\",\"state\":\"pending\",\"subject_id\":8149},{\"amount\":10,\"branch\":\"Station\",\"category\":\"store delivery\",\"opened\":\"2026-12-12\",\"organization\":\"Hamlin Stores West\",\"owner\":\"Ada Ho\",\"state\":\"cancelled\",\"subject_id\":9488},{\"amount\":10,\"branch\":\"Landing\",\"category\":\"store delivery\",\"opened\":\"2026-12-08\",\"organization\":\"Keen Foodservice\",\"owner\":\"Adam Ho\",\"state\":\"pending\",\"subject_id\":9978},{\"amount\":5,\"branch\":\"Court\",\"category\":\"store delivery\",\"opened\":\"2026-12-13\",\"organization\":\"Lyon Products\",\"owner\":\"Luke Tan\",\"state\":\"pending\",\"subject_id\":7683},{\"amount\":15,\"branch\":\"Wharf\",\"category\":\"store delivery\",\"opened\":\"2026-12-08\",\"organization\":\"Hamlin Stores West\",\"owner\":\"Ada Ho\",\"state\":\"pending\",\"subject_id\":8833},{\"amount\":10,\"branch\":\"Arcade\",\"category\":\"store delivery\",\"opened\":\"2026-12-03\",\"organization\":\"Keen Foodservice\",\"owner\":\"Adam Ho\",\"state\":\"pending\",\"subject_id\":6085},{\"amount\":10,\"branch\":\"Grove Park\",\"category\":\"store delivery\",\"opened\":\"2026-12-12\",\"organization\":\"Keen Foods\",\"owner\":\"Jean Bell\",\"state\":\"pending\",\"subject_id\":7240},{\"amount\":10,\"branch\":\"Market\",\"category\":\"store delivery\",\"opened\":\"2026-12-05\",\"organization\":\"Raine Traders\",\"owner\":\"Tim Hall\",\"state\":\"cancelled\",\"subject_id\":6238},{\"amount\":5,\"branch\":\"Grove Park\",\"category\":\"store delivery\",\"opened\":\"2026-12-06\",\"organization\":\"Keen Foods\",\"owner\":\"Tim Hall\",\"state\":\"pending\",\"subject_id\":277},{\"amount\":5,\"branch\":\"Landing\",\"category\":\"store delivery follow-up\",\"opened\":\"2026-12-04\",\"organization\":\"Hamlin Stores West\",\"owner\":\"Ada Ho\",\"state\":\"pending\",\"subject_id\":1580},{\"amount\":10,\"branch\":\"Arcade\",\"category\":\"store delivery\",\"opened\":\"2026-12-09\",\"organization\":\"Hamlin Stores West\",\"owner\":\"Ada Ho\",\"state\":\"cancelled\",\"subject_id\":8953},{\"amount\":15,\"branch\":\"Arcade\",\"category\":\"store delivery\",\"opened\":\"2026-12-01\",\"organization\":\"Keen Foodservice\",\"owner\":\"Adam Ho\",\"state\":\"pending\",\"subject_id\":1382},{\"amount\":15,\"branch\":\"Station\",\"category\":\"store delivery\",\"opened\":\"2026-12-01\",\"organization\":\"Lyon Products East\",\"owner\":\"Tina Hall\",\"state\":\"pending\",\"subject_id\":8586},{\"amount\":10,\"branch\":\"Arcade\",\"category\":\"store delivery\",\"opened\":\"2026-12-09\",\"organization\":\"Hamlin Stores\",\"owner\":\"Tina Hall\",\"state\":\"pending\",\"subject_id\":4739},{\"amount\":5,\"branch\":\"Grove\",\"category\":\"store delivery\",\"opened\":\"2026-12-06\",\"organization\":\"Keen Foods\",\"owner\":\"Jean Bell\",\"state\":\"pending\",\"subject_id\":9940},{\"amount\":15,\"branch\":\"Landing\",\"category\":\"store delivery\",\"opened\":\"2026-12-04\",\"organization\":\"Hamlin Stores West\",\"owner\":\"Ada Ho\",\"state\":\"pending\",\"subject_id\":8611},{\"amount\":15,\"branch\":\"Court\",\"category\":\"store delivery\",\"opened\":\"2026-12-01\",\"organization\":\"Hamlin Stores\",\"owner\":\"Luka Tan\",\"state\":\"pending\",\"subject_id\":7211},{\"amount\":10,\"branch\":\"Station\",\"category\":\"store delivery\",\"opened\":\"2026-12-06\",\"organization\":\"Raine Trading\",\"owner\":\"Jane Bell\",\"state\":\"pending\",\"subject_id\":7299},{\"amount\":10,\"branch\":\"Court\",\"category\":\"store delivery\",\"opened\":\"2026-12-08\",\"organization\":\"Lyon Products\",\"owner\":\"Adam Ho\",\"state\":\"pending\",\"subject_id\":5263},{\"amount\":15,\"branch\":\"Landing\",\"category\":\"store delivery\",\"opened\":\"2026-12-13\",\"organization\":\"Hamlin Stores\",\"owner\":\"Tina Hall\",\"state\":\"pending\",\"subject_id\":1309},{\"amount\":10,\"branch\":\"Wharf\",\"category\":\"store delivery follow-up\",\"opened\":\"2026-12-09\",\"organization\":\"Raine Trading\",\"owner\":\"Jane Bell\",\"state\":\"pending\",\"subject_id\":5622},{\"amount\":10,\"branch\":\"Mill\",\"category\":\"store delivery follow-up\",\"opened\":\"2026-12-08\",\"organization\":\"Lyon Products\",\"owner\":\"Luke Tan\",\"state\":\"pending\",\"subject_id\":2361},{\"amount\":5,\"branch\":\"Landing\",\"category\":\"store delivery\",\"opened\":\"2026-12-09\",\"organization\":\"Raine Traders\",\"owner\":\"Tim Hall\",\"state\":\"pending\",\"subject_id\":1917},{\"amount\":5,\"branch\":\"Market\",\"category\":\"store delivery\",\"opened\":\"2026-12-03\",\"organization\":\"Hamlin Stores West\",\"owner\":\"Ada Ho\",\"state\":\"pending\",\"subject_id\":3258},{\"amount\":5,\"branch\":\"Landing\",\"category\":\"store delivery\",\"opened\":\"2026-12-04\",\"organization\":\"Keen Foods\",\"owner\":\"Tim Hall\",\"state\":\"pending\",\"subject_id\":7242},{\"amount\":15,\"branch\":\"Wharf\",\"category\":\"store delivery\",\"opened\":\"2026-12-09\",\"organization\":\"Lyon Products\",\"owner\":\"Luke Tan\",\"state\":\"pending\",\"subject_id\":8196},{\"amount\":10,\"branch\":\"Grove\",\"category\":\"store delivery\",\"opened\":\"2026-12-05\",\"organization\":\"Lyon Products\",\"owner\":\"Luke Tan\",\"state\":\"cancelled\",\"subject_id\":2879},{\"amount\":15,\"branch\":\"Wharf\",\"category\":\"store delivery\",\"opened\":\"2026-12-08\",\"organization\":\"Keen Foods\",\"owner\":\"Jean Bell\",\"state\":\"pending\",\"subject_id\":8668},{\"amount\":10,\"branch\":\"Arcade\",\"category\":\"store delivery\",\"opened\":\"2026-12-14\",\"organization\":\"Raine Trading\",\"owner\":\"Jane Bell\",\"state\":\"pending\",\"subject_id\":6565},{\"amount\":10,\"branch\":\"Grove\",\"category\":\"store delivery\",\"opened\":\"2026-12-12\",\"organization\":\"Raine Trading\",\"owner\":\"Jane Bell\",\"state\":\"pending\",\"subject_id\":7078},{\"amount\":5,\"branch\":\"Court\",\"category\":\"store delivery follow-up\",\"opened\":\"2026-12-12\",\"organization\":\"Raine Traders\",\"owner\":\"Tim Hall\",\"state\":\"pending\",\"subject_id\":753},{\"amount\":15,\"branch\":\"Market East\",\"category\":\"store delivery\",\"opened\":\"2026-12-01\",\"organization\":\"Lyon Products East\",\"owner\":\"Tina Hall\",\"state\":\"pending\",\"subject_id\":1632},{\"amount\":15,\"branch\":\"Station\",\"category\":\"store delivery\",\"opened\":\"2026-12-07\",\"organization\":\"Hamlin Stores\",\"owner\":\"Luka Tan\",\"state\":\"pending\",\"subject_id\":455}]'::jsonb) AS x(subject_id int, organization text, branch text, owner text, category text, opened date, amount int, state text);",
+        "INSERT INTO public.register\nSELECT h.subject_id,\n       (ARRAY['Lake','Elm','Alder','Pine','Juniper','Ash','Aspen','Oak','Spruce','Laurel','Bay','Silver','Red','Maple','Birch'])[1+h.subject_id%15] || ' ' ||\n       (ARRAY['Orchard','Grove','Point','Fern','Harbor','Hill','Ridge','Bridge','Falls','Creek','Mills','Park','Springs'])[1+(h.subject_id/15)%13],\n       (ARRAY['Arcade','Court','Grove','Grove Park','Landing','Market','Market East','Mill','Station','Wharf'])[1+(h.subject_id/5)%10], (ARRAY['Ada Ho','Adam Ho','Jane Bell','Jean Bell','Luka Tan','Luke Tan','Tim Hall','Tina Hall'])[1+(h.subject_id/11)%8],\n       (ARRAY['store delivery','store delivery follow-up'])[1+(h.subject_id/17)%2], h.last_seen, h.volume,\n       (ARRAY['cancelled','pending'])[1+(h.subject_id/7)%2], NULL\nFROM (\n    SELECT subject_id, max(occurred_on) AS last_seen, sum(units)::int AS volume\n    FROM public.history GROUP BY subject_id\n) h WHERE NOT EXISTS (SELECT 1 FROM public.register r WHERE r.subject_id=h.subject_id);",
+        "ANALYZE public.register;"
+      ]
+    }
+  },
+  "tags": [
+    "suite:argabench-v2",
+    "domain:ecommerce",
+    "content-sha256:24bfc5d994f1b09e8cd59566bc38d33b9c79bed1fb4f45304a6c8b972fd42b0b"
+  ],
+  "twins": [
+    "gmail",
+    "slack",
+    "supabase"
+  ]
+}

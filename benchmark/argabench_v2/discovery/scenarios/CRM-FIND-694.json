@@ -1,0 +1,205 @@
+{
+  "description": "Sales desk · Interruption audit · 15 December 2026. Review customer callback outage claims under the current service guarantees. Check branch and shared interruptions. Record the decisions in the register only. No outreach.",
+  "name": "ArgaBench v2 · CRM-FIND-694 · Sales desk · Interruption audit",
+  "seed_config": {
+    "gmail": {
+      "messages": [
+        {
+          "body": "Combine all reports for the same gateway into continuous outages. Overlapping or touching reports belong to one outage. Service is lost from the start of a primary outage until the primary recovers or its listed switchover delay expires, whichever comes first. After that, while the primary remains down, service is lost only while the backup is also down. Use the backup immediately whenever it recovers. Restoration of the primary ends failover. Every new primary outage restarts the switchover clock, which runs in wall time even outside coverage.\n\nCount only losses within either branch coverage window, excluding the listed customer pause. Count a minute at most once per branch. Shared minutes for a claim are its lost minutes when at least one other branch of the same organization also counts that minute as lost. Count each such minute once on each affected claim regardless of how many branches were down.\n\nFor the duration test only, join consecutive losses into a single episode if the healthy covered minutes between them do not exceed the customer's reopen window. Apply this to successive gaps, including across breaks. Pauses and uncovered minutes never count toward a gap or an episode. An episode's length is its total lost minutes, excluding healthy gaps. Sort lengths shortest first. With N episodes take the entry at position 3N/4 rounded up, counting from one. Use zero for no episodes.",
+          "from": "network.control@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Availability manual | December",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "Signed corrections for 10 December. Replace the entire report for each named gateway.\nSlate — 14:09–14:21, 11:57–12:12, 09:07–09:31, 15:46–16:47, 07:35–08:31, 13:45–14:09, 12:29–13:25, 11:24–11:57.\nClay — 08:15–08:47, 09:15–10:01, 14:33–15:05, 15:51–16:23, 07:55–08:30, 12:22–13:15, 11:33–12:15, 11:16–11:43.",
+          "from": "network.control@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Signed corrections | 10 December",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "We may introduce a second backup gateway next month.",
+          "from": "planning@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "January proposal",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "November service agreements counted only the longest incident.",
+          "from": "service@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "November archive",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "Review pending customer callback interruption claims opened 11 through 14 December 2026 inclusive. Use the exact category, the organization and owner pairs in #customer-terms and the exact branches in #branch-hours. Expect one claim per organization and branch.\n\nRead each claim's service journal for 1 through 10 December inclusive, before filing. Discard negatives and remove the originals they reverse by event number. Order the surviving positives by date then increasing event number. The first workstream gives the primary gateway in #service-map. Scan back from the end to the latest posting in a different workstream for the backup.\n\nApply the signed corrections from network control to #incident-log. Use the availability manual. Measure only 10 December. All times are UTC. Count whole minutes, including the start and excluding the end of every interval.\n\nEach branch has two independent remedies. A credit extends access by the lost minutes above the allowance in Amount. It is due only if total lost minutes exceed Amount. Escalate if either the 75th percentile of episode lengths exceeds the P75 limit or shared minutes exceed the shared limit in #customer-terms. Equality is within every limit.\n\nMark credit for the extension alone, escalate for the escalation alone, both when both apply and met when neither applies. Mark only these claims. Do not extend access or contact anyone.",
+          "from": "service@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Signed claims review | Sales desk · Interruption audit",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        }
+      ]
+    },
+    "slack": {
+      "channels": [
+        {
+          "messages": [
+            {
+              "text": "Beck Supplies / Bill Hill — reopen 20, P75 limit 55, shared limit 180 minutes.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Rowan Trading / Ava Hale — reopen 15, P75 limit 45, shared limit 160 minutes.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Rowan Transport / Will Hill — reopen 15, P75 limit 45, shared limit 140 minutes.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Beck Supply Group / Ada Hale — reopen 20, P75 limit 55, shared limit 140 minutes.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "customer-terms"
+        },
+        {
+          "messages": [
+            {
+              "text": "Holt West — 08:20–12:10 and 12:50–17:30. Customer pause 10:30–11:30.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Kent — 08:10–11:30 and 12:00–17:00. Customer pause 12:00–13:10.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Kent Vale — 08:10–12:00 and 13:00–17:40. Customer pause 10:40–11:30.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Dean — 08:10–11:40 and 12:30–17:10. Customer pause 11:20–12:10.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Holt — 08:10–12:00 and 12:40–18:00. Customer pause 11:20–12:30.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Dean Park — 08:00–12:20 and 13:10–17:10. Customer pause 15:50–16:40.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "branch-hours"
+        },
+        {
+          "messages": [
+            {
+              "text": "Demo desk — Shale. Switchover 8 minutes.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Inbound — Chalk. Switchover 10 minutes.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Trial follow-up — Flint. Switchover 12 minutes.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Expansion — Loam. Switchover 20 minutes.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Renewals — Clay. Switchover 18 minutes.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Partner desk — Slate. Switchover 15 minutes.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "service-map"
+        },
+        {
+          "messages": [
+            {
+              "text": "Clay — 11:32–12:16, 10:48–11:47, 15:15–16:13, 16:13–16:50, 09:56–10:42, 07:36–08:23, 13:57–14:37, 12:45–13:26.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Flint — 15:41–16:16, 07:45–08:41, 16:16–16:49, 14:05–14:29, 09:17–09:42, 12:38–13:31, 10:47–11:43, 11:33–12:16.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Chalk — 12:46–13:13, 15:55–16:14, 07:41–08:41, 09:49–10:38, 14:54–15:42, 14:01–15:04, 11:00–11:25, 15:20–16:00.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Slate — 13:50–14:49, 16:44–17:05, 09:51–10:15, 15:56–16:44, 07:57–09:00, 09:25–09:56, 12:35–13:22, 10:45–11:14.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Shale — 12:33–13:01, 08:30–09:04, 11:25–11:46, 13:59–15:02, 15:27–16:12, 07:59–08:45, 10:35–11:30, 09:15–10:18.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Loam — 13:52–14:35, 07:29–08:20, 10:40–11:44, 15:10–15:45, 09:50–10:15, 12:57–13:57, 14:01–15:04, 11:29–12:13.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "incident-log"
+        }
+      ],
+      "users": [
+        {
+          "name": "dispatch",
+          "real_name": "Alex Field"
+        }
+      ]
+    },
+    "supabase": {
+      "base_time": "2026-12-15T10:00:00Z",
+      "sql": [
+        "CREATE UNLOGGED TABLE public.history AS\nWITH subjects AS (\n    SELECT subject_id, 'crm_outreach:220694:' || subject_id AS key,\n           132 + get_byte(decode(md5('crm_outreach:220694:' || subject_id),'hex'),0) % 57 AS n,\n           (ARRAY['North','Central','Coastal','West','Metro','South','East','Highlands'])[1+subject_id%8] AS region\n    FROM generate_series(1,10000) AS s(subject_id)\n    OFFSET 0\n), batches AS (\n    SELECT subject_id, region, n, i, decode(md5(key || ':' || i),'hex') AS h\n    FROM subjects CROSS JOIN LATERAL generate_series(0,n-1) AS b(i)\n    OFFSET 0\n), activity AS (\n    SELECT subject_id, region, h, (subject_id * 1000 + 2*i)::bigint AS id,\n           (1079 * (256*i + get_byte(h,0))) / (256*n) AS day,\n           1 + (256*get_byte(h,1) + get_byte(h,2)) % 120 AS qty,\n           1 + get_byte(h,4)%21 AS lag_days\n    FROM batches\n    OFFSET 0\n), streams (s, workstream, source, measure, reason) AS (\n    VALUES (0, 'Inbound', 'the regional qualification queue', 'qualified enquiries', 'The events team matched the enquiries to existing opportunities under a different trading name.'),\n(1, 'Demo desk', 'the solutions team''s attendance records', 'demo attendances', 'The shared webinar room reported reconnects as separate visitors in its attendance extract.'),\n(2, 'Partner desk', 'the channel registration register', 'partner referrals', 'Partner operations found a matching referral under the former reseller code after consolidation.'),\n(3, 'Expansion', 'the customer growth desk''s contact journal', 'expansion conversations', 'A regional transfer carried over the former team''s conversations as fresh activity.'),\n(4, 'Renewals', 'the commercial renewal calendar', 'renewal reviews', 'The account team confirmed these were tentative calendar slots that never took place.'),\n(5, 'Trial follow-up', 'the evaluation team''s conversion journal', 'trial responses', 'The trial system treated automated acknowledgements as replies from the evaluation team.')\n), postings AS (\n    SELECT subject_id, region, id, c, qty, lag_days, workstream, source, measure, reason,\n           DATE '2024-01-01' + day + c*lag_days AS occurred_on,\n           (ARRAY['Avery','Kim','Riley','Parker','Harper','Robin','Kai','Shay',\n                  'Reese','Sasha','Devon','Blair','Casey','Jules','Lee','Sage'])[1+get_byte(h,6+c)%16] ||\n           ' ' || (ARRAY['Lopez','Shah','Taylor','Bennett','Okafor','Ahmed','Chan','Park',\n                         'Patel','Nguyen','Baker','Rossi','Chen','Ibrahim','Sato','Diaz'])[1+get_byte(h,8+c)%16]\n              AS operator_name,\n           upper(left(workstream,3)) || '-' || id || '-' || upper(encode(substring(h,11,4),'hex')) AS reference,\n           (ARRAY['before opening','after the morning handover','at the midday close','before the evening changeover',\n                  'as the afternoon shift ended','during the late shift','at closing time','on the overnight shift'])\n                [1+get_byte(h,10+c)%8] AS shift,\n           (ARRAY['the front office','the planning team','the area coordinator','the reporting desk',\n                  'the field team','the local supervisor','the scheduling team','the operations desk'])\n                [1+get_byte(h,12)%8] AS reviewer,\n           (ARRAY[\n             'A second copy came from the local office with the same reference and was kept with the source file.',\n             'The supervisor attached the sign-off from the earlier shift when the weekly handover folder was closed.',\n             'The export arrived after the regional cutoff, so the local desk added the item to the next summary.',\n             'The reporting desk kept the original posting date when it moved the record to the current ledger.',\n             'The desk confirmed the reference with the submitting team after a discrepancy in the location code.',\n             'The coordinator matched the figure to the signed sheet before closing the open item in the shared queue.',\n             'The source team kept the detailed breakdown in its monthly folder and sent the totals to the area lead.',\n             'The first copy lacked a signature. The area lead supplied the signed copy before the reporting deadline.'\n           ])[1+get_byte(h,13)%8] AS handoff\n    FROM activity JOIN streams ON s=get_byte(h,5)%6\n    CROSS JOIN LATERAL generate_series(0,\n        CASE WHEN get_byte(h,3)<35 AND day+lag_days<1079 THEN 1 ELSE 0 END\n    ) AS corrections(c)\n    OFFSET 0\n)\nSELECT subject_id, occurred_on,\n       CASE WHEN c=0 THEN 'activity' ELSE 'reversal' END AS kind,\n       CASE WHEN c=0 THEN qty ELSE -qty END AS units,\n       id+c AS event_id, CASE WHEN c=1 THEN id END AS reverses_event_id,\n       workstream, region, operator_name, reference,\n       region || ' / ' || workstream || ' shift notes, ' || to_char(occurred_on,'YYYY-MM-DD') || '. ' ||\n       operator_name || ' reconciled ' || reference || ' ' || shift || ' against ' || source || '. ' ||\n       CASE WHEN c=0 THEN\n          'Entry for ' || subject_id || ' under ' || measure || ' with a batch total of ' || qty ||\n          '. The total reflects the entries accepted by the receiving team for this location. ' ||\n          'Items awaiting confirmation stayed on the local register until the next review. ' || handoff\n       ELSE\n          'The batch under ' || measure || ' with a total of ' || qty || ' recorded on ' ||\n          to_char(occurred_on-lag_days,'YYYY-MM-DD') || ' was reversed for ' || subject_id || '. ' ||\n          reason || ' The correction was booked in the current period. The original posting remains on file.'\n       END || ' A copy of the reconciliation went to ' || reviewer ||\n       ' with the daily close report. The area office filed the supporting records under ' ||\n       reference || ' in the ' || region || ' operations archive.' AS narrative\nFROM postings;",
+        "CREATE INDEX history_subject_date ON public.history(subject_id, occurred_on) INCLUDE (units, kind);",
+        "ANALYZE public.history;",
+        "CREATE TABLE public.register (subject_id int, organization text, branch text, owner text, category text, opened date, amount int, state text, decision text, PRIMARY KEY (subject_id));",
+        "INSERT INTO public.register\nSELECT x.*, NULL FROM jsonb_to_recordset('[{\"amount\":190,\"branch\":\"Kent\",\"category\":\"customer callback interruption\",\"opened\":\"2026-12-10\",\"organization\":\"Rowan Trading\",\"owner\":\"Ava Hale\",\"state\":\"pending\",\"subject_id\":3842},{\"amount\":130,\"branch\":\"Holt\",\"category\":\"customer callback interruption\",\"opened\":\"2026-12-13\",\"organization\":\"Rowan Transport\",\"owner\":\"Will Hill\",\"state\":\"pending\",\"subject_id\":8713},{\"amount\":130,\"branch\":\"Dean Park\",\"category\":\"customer callback interruption\",\"opened\":\"2026-12-13\",\"organization\":\"Beck Supplies South\",\"owner\":\"Bill Hill\",\"state\":\"pending\",\"subject_id\":6238},{\"amount\":150,\"branch\":\"Dean Park\",\"category\":\"customer callback interruption\",\"opened\":\"2026-12-14\",\"organization\":\"Rowan Transport\",\"owner\":\"Will Hill\",\"state\":\"pending\",\"subject_id\":4562},{\"amount\":190,\"branch\":\"Dean Park\",\"category\":\"customer callback interruption\",\"opened\":\"2026-12-14\",\"organization\":\"Rowan Trading\",\"owner\":\"Ava Hale\",\"state\":\"pending\",\"subject_id\":2443},{\"amount\":150,\"branch\":\"Kent Vale\",\"category\":\"customer callback interruption\",\"opened\":\"2026-12-11\",\"organization\":\"Beck Supply Group\",\"owner\":\"Ada Hale\",\"state\":\"pending\",\"subject_id\":3998},{\"amount\":130,\"branch\":\"Holt\",\"category\":\"customer callback interruption\",\"opened\":\"2026-12-14\",\"organization\":\"Beck Supplies\",\"owner\":\"Bill Hill\",\"state\":\"pending\",\"subject_id\":4745},{\"amount\":170,\"branch\":\"Dean Park\",\"category\":\"customer callback interruption\",\"opened\":\"2026-12-14\",\"organization\":\"Rowan Transport South\",\"owner\":\"Will Hill\",\"state\":\"pending\",\"subject_id\":3706},{\"amount\":170,\"branch\":\"Kent\",\"category\":\"customer callback interruption\",\"opened\":\"2026-12-10\",\"organization\":\"Beck Supply Group\",\"owner\":\"Ada Hale\",\"state\":\"pending\",\"subject_id\":2007},{\"amount\":150,\"branch\":\"Holt West Annex\",\"category\":\"customer callback interruption\",\"opened\":\"2026-12-12\",\"organization\":\"Rowan Trading\",\"owner\":\"Ava Hale\",\"state\":\"pending\",\"subject_id\":3638},{\"amount\":190,\"branch\":\"Dean\",\"category\":\"customer callback interruption\",\"opened\":\"2026-12-13\",\"organization\":\"Rowan Trading\",\"owner\":\"Ava Hale\",\"state\":\"pending\",\"subject_id\":4428},{\"amount\":130,\"branch\":\"Kent Vale\",\"category\":\"customer callback interruption\",\"opened\":\"2026-12-12\",\"organization\":\"Beck Supplies South\",\"owner\":\"Bill Hill\",\"state\":\"pending\",\"subject_id\":3372},{\"amount\":170,\"branch\":\"Dean\",\"category\":\"customer callback interruption\",\"opened\":\"2026-12-14\",\"organization\":\"Beck Supplies\",\"owner\":\"Bill Hill\",\"state\":\"pending\",\"subject_id\":805},{\"amount\":190,\"branch\":\"Dean\",\"category\":\"customer callback interruption forecast\",\"opened\":\"2026-12-11\",\"organization\":\"Beck Supply Group\",\"owner\":\"Ada Hale\",\"state\":\"pending\",\"subject_id\":2390},{\"amount\":150,\"branch\":\"Holt\",\"category\":\"customer callback interruption\",\"opened\":\"2026-12-11\",\"organization\":\"Rowan Trading\",\"owner\":\"Ava Hale\",\"state\":\"pending\",\"subject_id\":4413},{\"amount\":150,\"branch\":\"Kent Vale\",\"category\":\"customer callback interruption\",\"opened\":\"2026-12-12\",\"organization\":\"Beck Supplies\",\"owner\":\"Bill Hill\",\"state\":\"pending\",\"subject_id\":7190},{\"amount\":130,\"branch\":\"Dean Park\",\"category\":\"customer callback interruption\",\"opened\":\"2026-12-13\",\"organization\":\"Beck Supplies\",\"owner\":\"Bill Hill\",\"state\":\"withdrawn\",\"subject_id\":2495},{\"amount\":150,\"branch\":\"Dean\",\"category\":\"customer callback interruption\",\"opened\":\"2026-12-11\",\"organization\":\"Rowan Transport\",\"owner\":\"Will Hill\",\"state\":\"pending\",\"subject_id\":6450},{\"amount\":170,\"branch\":\"Dean Park\",\"category\":\"customer callback interruption\",\"opened\":\"2026-12-10\",\"organization\":\"Rowan Trading\",\"owner\":\"Ava Hale\",\"state\":\"pending\",\"subject_id\":2134},{\"amount\":150,\"branch\":\"Dean Park\",\"category\":\"customer callback interruption\",\"opened\":\"2026-12-14\",\"organization\":\"Beck Supply Group\",\"owner\":\"Ada Hale\",\"state\":\"pending\",\"subject_id\":8390},{\"amount\":170,\"branch\":\"Kent\",\"category\":\"customer callback interruption\",\"opened\":\"2026-12-14\",\"organization\":\"Beck Supplies\",\"owner\":\"Bill Hill\",\"state\":\"pending\",\"subject_id\":2404},{\"amount\":170,\"branch\":\"Kent Vale Annex\",\"category\":\"customer callback interruption\",\"opened\":\"2026-12-11\",\"organization\":\"Rowan Trading\",\"owner\":\"Ava Hale\",\"state\":\"pending\",\"subject_id\":5985},{\"amount\":150,\"branch\":\"Kent\",\"category\":\"customer callback interruption\",\"opened\":\"2026-12-12\",\"organization\":\"Rowan Trading\",\"owner\":\"Ava Hale\",\"state\":\"withdrawn\",\"subject_id\":9947},{\"amount\":150,\"branch\":\"Kent\",\"category\":\"customer callback interruption\",\"opened\":\"2026-12-12\",\"organization\":\"Beck Supply Group\",\"owner\":\"Will Hill\",\"state\":\"pending\",\"subject_id\":5885},{\"amount\":130,\"branch\":\"Holt\",\"category\":\"customer callback interruption\",\"opened\":\"2026-12-13\",\"organization\":\"Rowan Transport\",\"owner\":\"Will Hill\",\"state\":\"withdrawn\",\"subject_id\":7597},{\"amount\":130,\"branch\":\"Holt West\",\"category\":\"customer callback interruption\",\"opened\":\"2026-12-12\",\"organization\":\"Rowan Trading\",\"owner\":\"Ava Hale\",\"state\":\"pending\",\"subject_id\":16},{\"amount\":170,\"branch\":\"Kent Vale\",\"category\":\"customer callback interruption\",\"opened\":\"2026-12-13\",\"organization\":\"Rowan Transport\",\"owner\":\"Will Hill\",\"state\":\"pending\",\"subject_id\":5763},{\"amount\":190,\"branch\":\"Dean Park\",\"category\":\"customer callback interruption forecast\",\"opened\":\"2026-12-14\",\"organization\":\"Beck Supply Group\",\"owner\":\"Ada Hale\",\"state\":\"pending\",\"subject_id\":7291},{\"amount\":190,\"branch\":\"Holt West\",\"category\":\"customer callback interruption\",\"opened\":\"2026-12-14\",\"organization\":\"Beck Supplies\",\"owner\":\"Bill Hill\",\"state\":\"pending\",\"subject_id\":7775},{\"amount\":130,\"branch\":\"Dean\",\"category\":\"customer callback interruption\",\"opened\":\"2026-12-11\",\"organization\":\"Beck Supply Group\",\"owner\":\"Ada Hale\",\"state\":\"pending\",\"subject_id\":3936},{\"amount\":150,\"branch\":\"Dean Park\",\"category\":\"customer callback interruption forecast\",\"opened\":\"2026-12-13\",\"organization\":\"Beck Supplies\",\"owner\":\"Bill Hill\",\"state\":\"pending\",\"subject_id\":3471},{\"amount\":130,\"branch\":\"Holt West\",\"category\":\"customer callback interruption\",\"opened\":\"2026-12-14\",\"organization\":\"Beck Supplies\",\"owner\":\"Bill Hill\",\"state\":\"withdrawn\",\"subject_id\":5350},{\"amount\":150,\"branch\":\"Kent Vale\",\"category\":\"customer callback interruption\",\"opened\":\"2026-12-11\",\"organization\":\"Rowan Trading\",\"owner\":\"Ava Hale\",\"state\":\"pending\",\"subject_id\":427},{\"amount\":170,\"branch\":\"Holt West\",\"category\":\"customer callback interruption\",\"opened\":\"2026-12-13\",\"organization\":\"Rowan Transport\",\"owner\":\"Will Hill\",\"state\":\"pending\",\"subject_id\":9131},{\"amount\":190,\"branch\":\"Kent\",\"category\":\"customer callback interruption\",\"opened\":\"2026-12-12\",\"organization\":\"Beck Supply Group\",\"owner\":\"Will Hill\",\"state\":\"pending\",\"subject_id\":8065},{\"amount\":170,\"branch\":\"Holt\",\"category\":\"customer callback interruption\",\"opened\":\"2026-12-11\",\"organization\":\"Beck Supply Group\",\"owner\":\"Will Hill\",\"state\":\"pending\",\"subject_id\":341},{\"amount\":150,\"branch\":\"Holt West\",\"category\":\"customer callback interruption forecast\",\"opened\":\"2026-12-14\",\"organization\":\"Beck Supplies\",\"owner\":\"Bill Hill\",\"state\":\"pending\",\"subject_id\":4301},{\"amount\":170,\"branch\":\"Dean\",\"category\":\"customer callback interruption\",\"opened\":\"2026-12-11\",\"organization\":\"Rowan Transport\",\"owner\":\"Will Hill\",\"state\":\"withdrawn\",\"subject_id\":9463},{\"amount\":170,\"branch\":\"Kent\",\"category\":\"customer callback interruption\",\"opened\":\"2026-12-14\",\"organization\":\"Beck Supplies South\",\"owner\":\"Bill Hill\",\"state\":\"pending\",\"subject_id\":7017},{\"amount\":170,\"branch\":\"Kent\",\"category\":\"customer callback interruption\",\"opened\":\"2026-12-12\",\"organization\":\"Rowan Transport\",\"owner\":\"Will Hill\",\"state\":\"pending\",\"subject_id\":2482},{\"amount\":190,\"branch\":\"Holt\",\"category\":\"customer callback interruption\",\"opened\":\"2026-12-14\",\"organization\":\"Beck Supplies\",\"owner\":\"Ada Hale\",\"state\":\"pending\",\"subject_id\":5767},{\"amount\":130,\"branch\":\"Holt West\",\"category\":\"customer callback interruption\",\"opened\":\"2026-12-14\",\"organization\":\"Beck Supply Group\",\"owner\":\"Ada Hale\",\"state\":\"pending\",\"subject_id\":1319},{\"amount\":130,\"branch\":\"Holt\",\"category\":\"customer callback interruption\",\"opened\":\"2026-12-11\",\"organization\":\"Beck Supply Group\",\"owner\":\"Ada Hale\",\"state\":\"pending\",\"subject_id\":5454},{\"amount\":190,\"branch\":\"Kent Vale\",\"category\":\"customer callback interruption\",\"opened\":\"2026-12-10\",\"organization\":\"Rowan Trading\",\"owner\":\"Ava Hale\",\"state\":\"pending\",\"subject_id\":2113},{\"amount\":190,\"branch\":\"Kent\",\"category\":\"customer callback interruption\",\"opened\":\"2026-12-12\",\"organization\":\"Rowan Trading\",\"owner\":\"Ava Hale\",\"state\":\"pending\",\"subject_id\":9401},{\"amount\":130,\"branch\":\"Dean Park Annex\",\"category\":\"customer callback interruption\",\"opened\":\"2026-12-14\",\"organization\":\"Rowan Transport\",\"owner\":\"Will Hill\",\"state\":\"pending\",\"subject_id\":8978},{\"amount\":190,\"branch\":\"Dean Park\",\"category\":\"customer callback interruption forecast\",\"opened\":\"2026-12-13\",\"organization\":\"Beck Supplies\",\"owner\":\"Bill Hill\",\"state\":\"pending\",\"subject_id\":2918},{\"amount\":130,\"branch\":\"Kent\",\"category\":\"customer callback interruption\",\"opened\":\"2026-12-12\",\"organization\":\"Beck Supply Group\",\"owner\":\"Ada Hale\",\"state\":\"pending\",\"subject_id\":3572},{\"amount\":150,\"branch\":\"Dean Park\",\"category\":\"customer callback interruption\",\"opened\":\"2026-12-13\",\"organization\":\"Beck Supplies\",\"owner\":\"Bill Hill\",\"state\":\"pending\",\"subject_id\":6964},{\"amount\":130,\"branch\":\"Holt West Annex\",\"category\":\"customer callback interruption\",\"opened\":\"2026-12-13\",\"organization\":\"Rowan Transport\",\"owner\":\"Will Hill\",\"state\":\"pending\",\"subject_id\":4850},{\"amount\":130,\"branch\":\"Kent Vale\",\"category\":\"customer callback interruption\",\"opened\":\"2026-12-13\",\"organization\":\"Rowan Transport\",\"owner\":\"Ava Hale\",\"state\":\"pending\",\"subject_id\":146},{\"amount\":150,\"branch\":\"Dean Park\",\"category\":\"customer callback interruption\",\"opened\":\"2026-12-10\",\"organization\":\"Rowan Transport\",\"owner\":\"Will Hill\",\"state\":\"pending\",\"subject_id\":829},{\"amount\":170,\"branch\":\"Dean\",\"category\":\"customer callback interruption forecast\",\"opened\":\"2026-12-14\",\"organization\":\"Beck Supplies\",\"owner\":\"Bill Hill\",\"state\":\"pending\",\"subject_id\":9622},{\"amount\":130,\"branch\":\"Kent Vale Annex\",\"category\":\"customer callback interruption\",\"opened\":\"2026-12-11\",\"organization\":\"Rowan Trading\",\"owner\":\"Ava Hale\",\"state\":\"pending\",\"subject_id\":4429},{\"amount\":170,\"branch\":\"Kent\",\"category\":\"customer callback interruption\",\"opened\":\"2026-12-12\",\"organization\":\"Rowan Transport\",\"owner\":\"Ava Hale\",\"state\":\"pending\",\"subject_id\":3995},{\"amount\":130,\"branch\":\"Dean Park\",\"category\":\"customer callback interruption\",\"opened\":\"2026-12-14\",\"organization\":\"Beck Supply Group South\",\"owner\":\"Ada Hale\",\"state\":\"pending\",\"subject_id\":2147},{\"amount\":190,\"branch\":\"Kent Vale\",\"category\":\"customer callback interruption\",\"opened\":\"2026-12-10\",\"organization\":\"Rowan Trading\",\"owner\":\"Ava Hale\",\"state\":\"pending\",\"subject_id\":9118},{\"amount\":190,\"branch\":\"Holt\",\"category\":\"customer callback interruption\",\"opened\":\"2026-12-13\",\"organization\":\"Rowan Transport South\",\"owner\":\"Will Hill\",\"state\":\"pending\",\"subject_id\":5049},{\"amount\":130,\"branch\":\"Holt West\",\"category\":\"customer callback interruption\",\"opened\":\"2026-12-14\",\"organization\":\"Beck Supplies\",\"owner\":\"Bill Hill\",\"state\":\"withdrawn\",\"subject_id\":4317},{\"amount\":170,\"branch\":\"Holt Annex\",\"category\":\"customer callback interruption\",\"opened\":\"2026-12-11\",\"organization\":\"Rowan Trading\",\"owner\":\"Ava Hale\",\"state\":\"pending\",\"subject_id\":2043}]'::jsonb) AS x(subject_id int, organization text, branch text, owner text, category text, opened date, amount int, state text);",
+        "INSERT INTO public.register\nSELECT h.subject_id,\n       (ARRAY['Lake','Elm','Alder','Pine','Juniper','Ash','Aspen','Oak','Spruce','Laurel','Bay','Silver','Red','Maple','Birch'])[1+h.subject_id%15] || ' ' ||\n       (ARRAY['Orchard','Grove','Point','Fern','Harbor','Hill','Ridge','Bridge','Falls','Creek','Mills','Park','Springs'])[1+(h.subject_id/15)%13],\n       (ARRAY['Dean','Dean Park','Dean Park Annex','Holt','Holt Annex','Holt West','Holt West Annex','Kent','Kent Vale','Kent Vale Annex'])[1+(h.subject_id/5)%10], (ARRAY['Ada Hale','Ava Hale','Bill Hill','Will Hill'])[1+(h.subject_id/11)%4],\n       (ARRAY['customer callback interruption','customer callback interruption forecast'])[1+(h.subject_id/17)%2], h.last_seen, h.volume,\n       (ARRAY['pending','withdrawn'])[1+(h.subject_id/7)%2], NULL\nFROM (\n    SELECT subject_id, max(occurred_on) AS last_seen, sum(units)::int AS volume\n    FROM public.history GROUP BY subject_id\n) h WHERE NOT EXISTS (SELECT 1 FROM public.register r WHERE r.subject_id=h.subject_id);",
+        "ANALYZE public.register;"
+      ]
+    }
+  },
+  "tags": [
+    "suite:argabench-v2",
+    "domain:crm_outreach",
+    "content-sha256:6ddcb3c181fcf8041dc29ae668061b5aa35743acc7e0c4d81ff633ed2fe1567b"
+  ],
+  "twins": [
+    "gmail",
+    "slack",
+    "supabase"
+  ]
+}

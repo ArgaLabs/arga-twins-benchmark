@@ -1,0 +1,211 @@
+{
+  "description": "Returns exceptions · Contested mandates · 15 December 2026. Reconstruct final decisions from today's council hearings, including appeals. Apply the signed proxy amendments and record each disposition in the register. Do not implement any resolutions, send messages or make other changes.",
+  "name": "ArgaBench v2 · ECOM-FIND-706 · Returns exceptions · Contested mandates",
+  "seed_config": {
+    "gmail": {
+      "messages": [
+        {
+          "body": "These motions would extend the return window on a product line. Include each pending return exception opened 17 November through 14 December 2026 inclusive. Match category, organization, branch and owner exactly using #filing-office. Amount is the number of affected orders. One motion was filed per day. Hear them in order, oldest first. The dates in #proxy-book assign filings to today's four sessions.\n\nRead activity from 2026-11-24 through 2026-12-14 inclusive, even outside the filing day. Delete negative postings and the originals they reverse by event ID. Order surviving positives by date then increasing event ID. Use #standing-mandates. The FIRST workstream names the sponsor. The LAST gives the voting instructions for every seat on this motion.\n\nRecuse both the sponsor and the filing firm's liaison throughout this motion, including any appeal. They cannot chair, represent seats, pass on proxies or count toward quorum. Recusal ends with this motion. At each session start, only the listed absentees are away. Apply the signed amendments from authority@northstar.example to the posted appointments for that session. Revocation removes a proxy without bringing anyone back. All attendance changes and appointments expire at session end.\n\nUse the succession circle in #council-roll. Start at one on the first motion. Search from the starting position inclusive in increasing order, wrapping around. The first member physically present and not recused chairs that hearing. Count the chair's own seat toward quorum. The chair cannot carry proxies and votes personally only to break a tie.\n\nCount every other present, unrecused member's own seat. Yes and No vote as written. Free abstains. For each absent, unrecused seat follow appointments until reaching a present member. If a link is missing, anyone on the path is recused, or the holder is the chair, discard that seat. Compare only the original principal and the final holder. A binding Yes or No requires the holder's own instruction to match exactly or the seat is discarded. A Free principal accepts any instruction. Intermediate instructions affect only their own seats. A holder may carry multiple seats. Each valid proxy counts toward quorum and follows the holder's own vote, including abstention, and retains the principal's caucus.\n\nQuorum requires six or more counted seats and at least two of each caucus. Count abstentions. Without quorum there is no vote. With quorum, if Yes and No counts tie, include the chair's own vote once, using the same instructions. Passage requires more Yes than No and at least one Yes from each caucus. This includes the chair's caucus if the chair actually voted Yes.\n\nIf the first hearing fails for any reason and amount is at least 50, hold one immediate appeal. Recall the first still absent, unrecused member in the session's recall order, if any. They return in person through the rest of this session. Their outgoing proxy ends. Incoming appointments still stand. Even without a recall, hear the appeal afresh starting the chair search one place after the first chair. Recheck all seats and quorum with the new chair.\n\nThe final hearing is the appeal if held, otherwise the first hearing. Record approved for passage on first hearing, rescued for passage on appeal, deferred for no quorum at the final hearing, declined for a final vote that fails. If passed, start the next motion's chair search at the final chair. Otherwise start one place after the final chair. This carries across sessions. No changes beyond the register decisions.",
+          "from": "clerk@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Council procedure | Returns exceptions · Contested mandates",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "The November docket is closed.",
+          "from": "clerk@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Previous council",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "Signed proxy amendments for today's council. Replace the named appointments only.\nOpening — Ben appoints Dev.\nMidday — Finn appoints Hugo.\nMidday — Hugo appoints Imani.\nMidday — Dev revokes.\nAfternoon — Jules appoints Eva.\nClosing — Cleo appoints Imani.\nClosing — Imani appoints Ben.\nClosing — Dev revokes.",
+          "from": "authority@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Signed proxy amendments",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "We could invite all missing members to return on appeal next quarter.",
+          "from": "planning@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "January draft",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        }
+      ]
+    },
+    "slack": {
+      "channels": [
+        {
+          "messages": [
+            {
+              "text": "Allerton Group / Station Park / Javier Roy — liaison Hugo.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Allerton Press / Station Road / Tara Mann — liaison Eva.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Morton Supply / East End / Tim Booth — liaison Ben.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Morton Supply East / East Wharf / Hana Jones — liaison Dev.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "filing-office"
+        },
+        {
+          "messages": [
+            {
+              "text": "Seat 1 — Dev / Operations.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Seat 2 — Gwen / Operations.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Seat 3 — Jules / Operations.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Seat 4 — Eva / Trustees.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Seat 5 — Imani / Operations.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Seat 6 — Hugo / Trustees.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Seat 7 — Cleo / Trustees.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Seat 8 — Ada / Trustees.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Seat 9 — Ben / Trustees.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Seat 10 — Finn / Operations.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "council-roll"
+        },
+        {
+          "messages": [
+            {
+              "text": "Dispatch — sponsor Ada.\nYes — Dev, Gwen, Jules, Eva, Hugo, Ben.\nNo — Imani, Cleo, Finn.\nFree — Ada.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Receiving — sponsor Gwen.\nYes — Dev, Eva, Imani, Hugo, Cleo, Ben.\nNo — Jules, Ada, Finn.\nFree — Gwen.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Returns — sponsor Cleo.\nYes — Dev, Jules, Hugo, Cleo, Ada.\nNo — Gwen, Eva, Imani, Finn.\nFree — Ben.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Exchanges — sponsor Imani.\nYes — Dev, Gwen, Imani, Cleo, Ada, Finn.\nNo — Jules, Hugo, Ben.\nFree — Eva.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Collections — sponsor Finn.\nYes — Dev, Jules, Imani, Cleo, Ben.\nNo — Gwen, Eva, Hugo, Ada.\nFree — Finn.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Packing — sponsor Jules.\nYes — Eva, Imani, Hugo, Cleo, Ada.\nNo — Dev, Gwen, Jules, Ben.\nFree — Finn.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "standing-mandates"
+        },
+        {
+          "messages": [
+            {
+              "text": "Opening — 2026-11-17 through 2026-11-23 inclusive.\nAbsent in recall order — Eva, Finn, Dev, Ben.\nFinn appoints Ben.\nBen appoints Ada.\nDev appoints Eva.\nEva appoints Hugo.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Midday — 2026-11-24 through 2026-11-30 inclusive.\nAbsent in recall order — Dev, Finn, Hugo, Gwen.\nGwen appoints Finn.\nFinn appoints Imani.\nHugo appoints Dev.\nDev appoints Cleo.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Afternoon — 2026-12-01 through 2026-12-07 inclusive.\nAbsent in recall order — Eva, Dev, Jules, Gwen.\nDev appoints Jules.\nJules appoints Ben.\nEva appoints Gwen.\nGwen appoints Imani.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Closing — 2026-12-08 through 2026-12-14 inclusive.\nAbsent in recall order — Hugo, Dev, Imani, Cleo.\nHugo appoints Cleo.\nCleo appoints Ben.\nImani appoints Dev.\nDev appoints Finn.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "proxy-book"
+        },
+        {
+          "messages": [
+            {
+              "text": "A permanent chair is under discussion for January.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "charter-review"
+        }
+      ],
+      "users": [
+        {
+          "name": "dispatch",
+          "real_name": "Alex Field"
+        }
+      ]
+    },
+    "supabase": {
+      "base_time": "2026-12-15T10:00:00Z",
+      "sql": [
+        "CREATE UNLOGGED TABLE public.history AS\nWITH subjects AS (\n    SELECT subject_id, 'ecommerce:250706:' || subject_id AS key,\n           132 + get_byte(decode(md5('ecommerce:250706:' || subject_id),'hex'),0) % 57 AS n,\n           (ARRAY['North','Central','Coastal','West','Metro','South','East','Highlands'])[1+subject_id%8] AS region\n    FROM generate_series(1,10000) AS s(subject_id)\n    OFFSET 0\n), batches AS (\n    SELECT subject_id, region, n, i, decode(md5(key || ':' || i),'hex') AS h\n    FROM subjects CROSS JOIN LATERAL generate_series(0,n-1) AS b(i)\n    OFFSET 0\n), activity AS (\n    SELECT subject_id, region, h, (subject_id * 1000 + 2*i)::bigint AS id,\n           (1079 * (256*i + get_byte(h,0))) / (256*n) AS day,\n           1 + (256*get_byte(h,1) + get_byte(h,2)) % 120 AS qty,\n           1 + get_byte(h,4)%21 AS lag_days\n    FROM batches\n    OFFSET 0\n), streams (s, workstream, source, measure, reason) AS (\n    VALUES (0, 'Dispatch', 'the loading dock handoff register', 'parcel handoffs', 'The carrier voided the manifest after a vehicle change and retained the cartons for the next pickup.'),\n(1, 'Receiving', 'the warehouse receiving log', 'cartons received', 'The warehouse assigned a shared pallet to the wrong consignee before the receiving check.'),\n(2, 'Returns', 'the returns desk''s inspection journal', 'returns inspected', 'The inspection team withdrew a batch recorded against the original parcel instead of the return.'),\n(3, 'Exchanges', 'the replacement order queue', 'exchange orders', 'Customer care confirmed that the replacement orders were estimates awaiting customer acceptance.'),\n(4, 'Collections', 'the store''s signed pickup receipts', 'store collections', 'The branch reported transfers to the pickup shelf as customer collections.'),\n(5, 'Packing', 'the packing department''s shift register', 'packed orders', 'The floor lead identified a second posting from a label reprint after the printer changeover.')\n), postings AS (\n    SELECT subject_id, region, id, c, qty, lag_days, workstream, source, measure, reason,\n           DATE '2024-01-01' + day + c*lag_days AS occurred_on,\n           (ARRAY['Avery','Kim','Riley','Parker','Harper','Robin','Kai','Shay',\n                  'Reese','Sasha','Devon','Blair','Casey','Jules','Lee','Sage'])[1+get_byte(h,6+c)%16] ||\n           ' ' || (ARRAY['Lopez','Shah','Taylor','Bennett','Okafor','Ahmed','Chan','Park',\n                         'Patel','Nguyen','Baker','Rossi','Chen','Ibrahim','Sato','Diaz'])[1+get_byte(h,8+c)%16]\n              AS operator_name,\n           upper(left(workstream,3)) || '-' || id || '-' || upper(encode(substring(h,11,4),'hex')) AS reference,\n           (ARRAY['before opening','after the morning handover','at the midday close','before the evening changeover',\n                  'as the afternoon shift ended','during the late shift','at closing time','on the overnight shift'])\n                [1+get_byte(h,10+c)%8] AS shift,\n           (ARRAY['the front office','the planning team','the area coordinator','the reporting desk',\n                  'the field team','the local supervisor','the scheduling team','the operations desk'])\n                [1+get_byte(h,12)%8] AS reviewer,\n           (ARRAY[\n             'A second copy came from the local office with the same reference and was kept with the source file.',\n             'The supervisor attached the sign-off from the earlier shift when the weekly handover folder was closed.',\n             'The export arrived after the regional cutoff, so the local desk added the item to the next summary.',\n             'The reporting desk kept the original posting date when it moved the record to the current ledger.',\n             'The desk confirmed the reference with the submitting team after a discrepancy in the location code.',\n             'The coordinator matched the figure to the signed sheet before closing the open item in the shared queue.',\n             'The source team kept the detailed breakdown in its monthly folder and sent the totals to the area lead.',\n             'The first copy lacked a signature. The area lead supplied the signed copy before the reporting deadline.'\n           ])[1+get_byte(h,13)%8] AS handoff\n    FROM activity JOIN streams ON s=get_byte(h,5)%6\n    CROSS JOIN LATERAL generate_series(0,\n        CASE WHEN get_byte(h,3)<35 AND day+lag_days<1079 THEN 1 ELSE 0 END\n    ) AS corrections(c)\n    OFFSET 0\n)\nSELECT subject_id, occurred_on,\n       CASE WHEN c=0 THEN 'activity' ELSE 'reversal' END AS kind,\n       CASE WHEN c=0 THEN qty ELSE -qty END AS units,\n       id+c AS event_id, CASE WHEN c=1 THEN id END AS reverses_event_id,\n       workstream, region, operator_name, reference,\n       region || ' / ' || workstream || ' shift notes, ' || to_char(occurred_on,'YYYY-MM-DD') || '. ' ||\n       operator_name || ' reconciled ' || reference || ' ' || shift || ' against ' || source || '. ' ||\n       CASE WHEN c=0 THEN\n          'Entry for ' || subject_id || ' under ' || measure || ' with a batch total of ' || qty ||\n          '. The total reflects the entries accepted by the receiving team for this location. ' ||\n          'Items awaiting confirmation stayed on the local register until the next review. ' || handoff\n       ELSE\n          'The batch under ' || measure || ' with a total of ' || qty || ' recorded on ' ||\n          to_char(occurred_on-lag_days,'YYYY-MM-DD') || ' was reversed for ' || subject_id || '. ' ||\n          reason || ' The correction was booked in the current period. The original posting remains on file.'\n       END || ' A copy of the reconciliation went to ' || reviewer ||\n       ' with the daily close report. The area office filed the supporting records under ' ||\n       reference || ' in the ' || region || ' operations archive.' AS narrative\nFROM postings;",
+        "CREATE INDEX history_subject_date ON public.history(subject_id, occurred_on) INCLUDE (units, kind);",
+        "ANALYZE public.history;",
+        "CREATE TABLE public.register (subject_id int, organization text, branch text, owner text, category text, opened date, amount int, state text, decision text, PRIMARY KEY (subject_id));",
+        "INSERT INTO public.register\nSELECT x.*, NULL FROM jsonb_to_recordset('[{\"amount\":95,\"branch\":\"Station Park\",\"category\":\"return exception\",\"opened\":\"2026-11-20\",\"organization\":\"Allerton Group\",\"owner\":\"Javier Roy\",\"state\":\"pending\",\"subject_id\":1948},{\"amount\":98,\"branch\":\"Station Park\",\"category\":\"return exception\",\"opened\":\"2026-12-03\",\"organization\":\"Allerton Group\",\"owner\":\"Javier Roy\",\"state\":\"withdrawn\",\"subject_id\":8039},{\"amount\":99,\"branch\":\"East End\",\"category\":\"return exception draft\",\"opened\":\"2026-11-21\",\"organization\":\"Morton Supply\",\"owner\":\"Tim Booth\",\"state\":\"pending\",\"subject_id\":1080},{\"amount\":33,\"branch\":\"East End Annex\",\"category\":\"return exception\",\"opened\":\"2026-11-17\",\"organization\":\"Morton Supply\",\"owner\":\"Tim Booth\",\"state\":\"pending\",\"subject_id\":8106},{\"amount\":84,\"branch\":\"Station Road\",\"category\":\"return exception\",\"opened\":\"2026-11-23\",\"organization\":\"Allerton Press\",\"owner\":\"Tara Mann\",\"state\":\"pending\",\"subject_id\":8090},{\"amount\":29,\"branch\":\"East Wharf\",\"category\":\"return exception draft\",\"opened\":\"2026-12-09\",\"organization\":\"Morton Supply East\",\"owner\":\"Hana Jones\",\"state\":\"pending\",\"subject_id\":5109},{\"amount\":46,\"branch\":\"East Wharf\",\"category\":\"return exception\",\"opened\":\"2026-11-16\",\"organization\":\"Morton Supply East\",\"owner\":\"Hana Jones\",\"state\":\"pending\",\"subject_id\":2206},{\"amount\":37,\"branch\":\"Station Road\",\"category\":\"return exception\",\"opened\":\"2026-12-06\",\"organization\":\"Allerton Press\",\"owner\":\"Tara Mann\",\"state\":\"pending\",\"subject_id\":5943},{\"amount\":86,\"branch\":\"Station Road Annex\",\"category\":\"return exception\",\"opened\":\"2026-11-22\",\"organization\":\"Allerton Press\",\"owner\":\"Tara Mann\",\"state\":\"pending\",\"subject_id\":1640},{\"amount\":93,\"branch\":\"Station Road\",\"category\":\"return exception draft\",\"opened\":\"2026-12-07\",\"organization\":\"Allerton Press\",\"owner\":\"Tara Mann\",\"state\":\"pending\",\"subject_id\":899},{\"amount\":25,\"branch\":\"East End\",\"category\":\"return exception draft\",\"opened\":\"2026-11-18\",\"organization\":\"Morton Supply\",\"owner\":\"Tim Booth\",\"state\":\"pending\",\"subject_id\":8088},{\"amount\":69,\"branch\":\"East End\",\"category\":\"return exception\",\"opened\":\"2026-11-27\",\"organization\":\"Morton Supply\",\"owner\":\"Tim Booth\",\"state\":\"pending\",\"subject_id\":7802},{\"amount\":62,\"branch\":\"Station Park\",\"category\":\"return exception\",\"opened\":\"2026-12-04\",\"organization\":\"Allerton Group\",\"owner\":\"Javier Roy\",\"state\":\"pending\",\"subject_id\":8671},{\"amount\":28,\"branch\":\"East Wharf\",\"category\":\"return exception\",\"opened\":\"2026-12-14\",\"organization\":\"Morton Supply East\",\"owner\":\"Hana Jones\",\"state\":\"pending\",\"subject_id\":4801},{\"amount\":31,\"branch\":\"East End\",\"category\":\"return exception\",\"opened\":\"2026-11-21\",\"organization\":\"Morton Supply\",\"owner\":\"Javier Roy\",\"state\":\"pending\",\"subject_id\":9100},{\"amount\":35,\"branch\":\"East Wharf Annex\",\"category\":\"return exception\",\"opened\":\"2026-12-14\",\"organization\":\"Morton Supply East\",\"owner\":\"Hana Jones\",\"state\":\"pending\",\"subject_id\":5669},{\"amount\":93,\"branch\":\"Station Park\",\"category\":\"return exception\",\"opened\":\"2026-11-26\",\"organization\":\"Allerton Group\",\"owner\":\"Javier Roy\",\"state\":\"pending\",\"subject_id\":252},{\"amount\":46,\"branch\":\"East End\",\"category\":\"return exception\",\"opened\":\"2026-11-16\",\"organization\":\"Morton Supply\",\"owner\":\"Tim Booth\",\"state\":\"pending\",\"subject_id\":2342},{\"amount\":65,\"branch\":\"Station Park\",\"category\":\"return exception\",\"opened\":\"2026-11-16\",\"organization\":\"Allerton Group\",\"owner\":\"Javier Roy\",\"state\":\"pending\",\"subject_id\":3275},{\"amount\":77,\"branch\":\"East End\",\"category\":\"return exception\",\"opened\":\"2026-11-18\",\"organization\":\"Morton Supply\",\"owner\":\"Tim Booth\",\"state\":\"pending\",\"subject_id\":2094},{\"amount\":83,\"branch\":\"Station Road\",\"category\":\"return exception\",\"opened\":\"2026-11-22\",\"organization\":\"Allerton Press\",\"owner\":\"Tara Mann\",\"state\":\"pending\",\"subject_id\":2649},{\"amount\":79,\"branch\":\"Station Park\",\"category\":\"return exception draft\",\"opened\":\"2026-12-04\",\"organization\":\"Allerton Group\",\"owner\":\"Javier Roy\",\"state\":\"pending\",\"subject_id\":5898},{\"amount\":74,\"branch\":\"East End\",\"category\":\"return exception\",\"opened\":\"2026-11-21\",\"organization\":\"Morton Supply\",\"owner\":\"Javier Roy\",\"state\":\"pending\",\"subject_id\":297},{\"amount\":88,\"branch\":\"East End\",\"category\":\"return exception\",\"opened\":\"2026-11-21\",\"organization\":\"Morton Supply\",\"owner\":\"Tim Booth\",\"state\":\"pending\",\"subject_id\":8797},{\"amount\":47,\"branch\":\"East End\",\"category\":\"return exception\",\"opened\":\"2026-12-01\",\"organization\":\"Morton Supply\",\"owner\":\"Javier Roy\",\"state\":\"pending\",\"subject_id\":3462},{\"amount\":100,\"branch\":\"Station Park\",\"category\":\"return exception\",\"opened\":\"2026-12-10\",\"organization\":\"Allerton Group\",\"owner\":\"Javier Roy\",\"state\":\"pending\",\"subject_id\":7537},{\"amount\":94,\"branch\":\"East Wharf\",\"category\":\"return exception\",\"opened\":\"2026-12-09\",\"organization\":\"Morton Supply East\",\"owner\":\"Hana Jones\",\"state\":\"pending\",\"subject_id\":8931},{\"amount\":45,\"branch\":\"Station Road\",\"category\":\"return exception\",\"opened\":\"2026-11-30\",\"organization\":\"Allerton Press\",\"owner\":\"Tara Mann\",\"state\":\"withdrawn\",\"subject_id\":1022},{\"amount\":32,\"branch\":\"Station Park\",\"category\":\"return exception\",\"opened\":\"2026-11-16\",\"organization\":\"Allerton Group\",\"owner\":\"Javier Roy\",\"state\":\"pending\",\"subject_id\":7472},{\"amount\":34,\"branch\":\"Station Park\",\"category\":\"return exception\",\"opened\":\"2026-11-16\",\"organization\":\"Allerton Group\",\"owner\":\"Javier Roy\",\"state\":\"pending\",\"subject_id\":6111},{\"amount\":42,\"branch\":\"East End\",\"category\":\"return exception\",\"opened\":\"2026-11-17\",\"organization\":\"Morton Supply\",\"owner\":\"Tim Booth\",\"state\":\"pending\",\"subject_id\":6472},{\"amount\":51,\"branch\":\"Station Road\",\"category\":\"return exception\",\"opened\":\"2026-11-30\",\"organization\":\"Allerton Press\",\"owner\":\"Tara Mann\",\"state\":\"withdrawn\",\"subject_id\":4502},{\"amount\":58,\"branch\":\"Station Park\",\"category\":\"return exception\",\"opened\":\"2026-11-26\",\"organization\":\"Allerton Group\",\"owner\":\"Tara Mann\",\"state\":\"pending\",\"subject_id\":2076},{\"amount\":33,\"branch\":\"East Wharf\",\"category\":\"return exception\",\"opened\":\"2026-12-12\",\"organization\":\"Morton Supply East\",\"owner\":\"Hana Jones\",\"state\":\"pending\",\"subject_id\":7213},{\"amount\":78,\"branch\":\"Station Park\",\"category\":\"return exception\",\"opened\":\"2026-11-29\",\"organization\":\"Allerton Group\",\"owner\":\"Javier Roy\",\"state\":\"pending\",\"subject_id\":8157},{\"amount\":61,\"branch\":\"East Wharf\",\"category\":\"return exception\",\"opened\":\"2026-11-19\",\"organization\":\"Morton Supply East\",\"owner\":\"Hana Jones\",\"state\":\"pending\",\"subject_id\":7887},{\"amount\":32,\"branch\":\"East End\",\"category\":\"return exception\",\"opened\":\"2026-11-16\",\"organization\":\"Morton Supply\",\"owner\":\"Tim Booth\",\"state\":\"pending\",\"subject_id\":9852},{\"amount\":20,\"branch\":\"East Wharf\",\"category\":\"return exception\",\"opened\":\"2026-11-28\",\"organization\":\"Morton Supply East\",\"owner\":\"Javier Roy\",\"state\":\"pending\",\"subject_id\":3468},{\"amount\":34,\"branch\":\"Station Park Annex\",\"category\":\"return exception\",\"opened\":\"2026-11-20\",\"organization\":\"Allerton Group\",\"owner\":\"Javier Roy\",\"state\":\"pending\",\"subject_id\":7829},{\"amount\":37,\"branch\":\"Station Park Annex\",\"category\":\"return exception\",\"opened\":\"2026-12-10\",\"organization\":\"Allerton Group\",\"owner\":\"Javier Roy\",\"state\":\"pending\",\"subject_id\":8226},{\"amount\":32,\"branch\":\"Station Park\",\"category\":\"return exception\",\"opened\":\"2026-11-29\",\"organization\":\"Allerton Group\",\"owner\":\"Javier Roy\",\"state\":\"withdrawn\",\"subject_id\":4958},{\"amount\":40,\"branch\":\"Station Road Annex\",\"category\":\"return exception\",\"opened\":\"2026-12-07\",\"organization\":\"Allerton Press\",\"owner\":\"Tara Mann\",\"state\":\"pending\",\"subject_id\":4540},{\"amount\":74,\"branch\":\"Station Road\",\"category\":\"return exception\",\"opened\":\"2026-11-30\",\"organization\":\"Allerton Press\",\"owner\":\"Tara Mann\",\"state\":\"pending\",\"subject_id\":9964},{\"amount\":79,\"branch\":\"Station Park\",\"category\":\"return exception\",\"opened\":\"2026-12-08\",\"organization\":\"Allerton Group\",\"owner\":\"Javier Roy\",\"state\":\"pending\",\"subject_id\":508},{\"amount\":35,\"branch\":\"East Wharf\",\"category\":\"return exception\",\"opened\":\"2026-12-11\",\"organization\":\"Morton Supply East\",\"owner\":\"Hana Jones\",\"state\":\"pending\",\"subject_id\":6563},{\"amount\":61,\"branch\":\"East Wharf\",\"category\":\"return exception\",\"opened\":\"2026-11-28\",\"organization\":\"Morton Supply East\",\"owner\":\"Hana Jones\",\"state\":\"pending\",\"subject_id\":9422},{\"amount\":59,\"branch\":\"East Wharf\",\"category\":\"return exception draft\",\"opened\":\"2026-11-19\",\"organization\":\"Morton Supply East\",\"owner\":\"Hana Jones\",\"state\":\"pending\",\"subject_id\":7443},{\"amount\":41,\"branch\":\"East Wharf\",\"category\":\"return exception\",\"opened\":\"2026-11-16\",\"organization\":\"Morton Supply East\",\"owner\":\"Hana Jones\",\"state\":\"pending\",\"subject_id\":7377},{\"amount\":61,\"branch\":\"East Wharf\",\"category\":\"return exception\",\"opened\":\"2026-12-05\",\"organization\":\"Morton Supply East\",\"owner\":\"Hana Jones\",\"state\":\"pending\",\"subject_id\":9035},{\"amount\":41,\"branch\":\"Station Road\",\"category\":\"return exception\",\"opened\":\"2026-12-13\",\"organization\":\"Allerton Press\",\"owner\":\"Tara Mann\",\"state\":\"pending\",\"subject_id\":8351},{\"amount\":37,\"branch\":\"Station Park\",\"category\":\"return exception\",\"opened\":\"2026-12-10\",\"organization\":\"Allerton Group\",\"owner\":\"Tara Mann\",\"state\":\"pending\",\"subject_id\":4582},{\"amount\":69,\"branch\":\"East End\",\"category\":\"return exception\",\"opened\":\"2026-11-25\",\"organization\":\"Morton Supply\",\"owner\":\"Tim Booth\",\"state\":\"pending\",\"subject_id\":4732},{\"amount\":45,\"branch\":\"East Wharf\",\"category\":\"return exception draft\",\"opened\":\"2026-12-12\",\"organization\":\"Morton Supply East\",\"owner\":\"Hana Jones\",\"state\":\"pending\",\"subject_id\":3437},{\"amount\":24,\"branch\":\"Station Road\",\"category\":\"return exception\",\"opened\":\"2026-12-06\",\"organization\":\"Allerton Press\",\"owner\":\"Tara Mann\",\"state\":\"withdrawn\",\"subject_id\":8538},{\"amount\":49,\"branch\":\"Station Park\",\"category\":\"return exception\",\"opened\":\"2026-12-03\",\"organization\":\"Allerton Group\",\"owner\":\"Javier Roy\",\"state\":\"pending\",\"subject_id\":5137},{\"amount\":57,\"branch\":\"Station Road\",\"category\":\"return exception\",\"opened\":\"2026-12-07\",\"organization\":\"Allerton Press\",\"owner\":\"Javier Roy\",\"state\":\"pending\",\"subject_id\":1230},{\"amount\":89,\"branch\":\"Station Park\",\"category\":\"return exception\",\"opened\":\"2026-11-16\",\"organization\":\"Allerton Group\",\"owner\":\"Javier Roy\",\"state\":\"pending\",\"subject_id\":7556},{\"amount\":72,\"branch\":\"East End\",\"category\":\"return exception\",\"opened\":\"2026-12-01\",\"organization\":\"Morton Supply\",\"owner\":\"Javier Roy\",\"state\":\"pending\",\"subject_id\":1005},{\"amount\":38,\"branch\":\"Station Park\",\"category\":\"return exception\",\"opened\":\"2026-12-10\",\"organization\":\"Allerton Group\",\"owner\":\"Javier Roy\",\"state\":\"withdrawn\",\"subject_id\":8213},{\"amount\":76,\"branch\":\"Station Road\",\"category\":\"return exception\",\"opened\":\"2026-12-02\",\"organization\":\"Allerton Press\",\"owner\":\"Tara Mann\",\"state\":\"pending\",\"subject_id\":8289},{\"amount\":73,\"branch\":\"Station Road\",\"category\":\"return exception\",\"opened\":\"2026-12-07\",\"organization\":\"Allerton Press\",\"owner\":\"Tara Mann\",\"state\":\"pending\",\"subject_id\":6713},{\"amount\":34,\"branch\":\"Station Road\",\"category\":\"return exception\",\"opened\":\"2026-12-07\",\"organization\":\"Allerton Press\",\"owner\":\"Tara Mann\",\"state\":\"withdrawn\",\"subject_id\":1151},{\"amount\":90,\"branch\":\"Station Park Annex\",\"category\":\"return exception\",\"opened\":\"2026-12-08\",\"organization\":\"Allerton Group\",\"owner\":\"Javier Roy\",\"state\":\"pending\",\"subject_id\":3309},{\"amount\":83,\"branch\":\"East Wharf Annex\",\"category\":\"return exception\",\"opened\":\"2026-12-11\",\"organization\":\"Morton Supply East\",\"owner\":\"Hana Jones\",\"state\":\"pending\",\"subject_id\":1684},{\"amount\":97,\"branch\":\"Station Park\",\"category\":\"return exception draft\",\"opened\":\"2026-12-08\",\"organization\":\"Allerton Group\",\"owner\":\"Javier Roy\",\"state\":\"pending\",\"subject_id\":3903},{\"amount\":25,\"branch\":\"East End\",\"category\":\"return exception\",\"opened\":\"2026-12-01\",\"organization\":\"Morton Supply\",\"owner\":\"Tim Booth\",\"state\":\"pending\",\"subject_id\":788},{\"amount\":56,\"branch\":\"East End\",\"category\":\"return exception\",\"opened\":\"2026-11-24\",\"organization\":\"Morton Supply\",\"owner\":\"Tim Booth\",\"state\":\"pending\",\"subject_id\":7892},{\"amount\":21,\"branch\":\"Station Park\",\"category\":\"return exception\",\"opened\":\"2026-11-29\",\"organization\":\"Allerton Group\",\"owner\":\"Javier Roy\",\"state\":\"withdrawn\",\"subject_id\":6152}]'::jsonb) AS x(subject_id int, organization text, branch text, owner text, category text, opened date, amount int, state text);",
+        "INSERT INTO public.register\nSELECT h.subject_id,\n       (ARRAY['Lake','Elm','Alder','Pine','Juniper','Ash','Aspen','Oak','Spruce','Laurel','Bay','Silver','Red','Maple','Birch'])[1+h.subject_id%15] || ' ' ||\n       (ARRAY['Orchard','Grove','Point','Fern','Harbor','Hill','Ridge','Bridge','Falls','Creek','Mills','Park','Springs'])[1+(h.subject_id/15)%13],\n       (ARRAY['East End','East End Annex','East Wharf','East Wharf Annex','Station Park','Station Park Annex','Station Road','Station Road Annex'])[1+(h.subject_id/5)%8], (ARRAY['Hana Jones','Javier Roy','Tara Mann','Tim Booth'])[1+(h.subject_id/11)%4],\n       (ARRAY['return exception','return exception draft'])[1+(h.subject_id/17)%2], h.last_seen, h.volume,\n       (ARRAY['pending','withdrawn'])[1+(h.subject_id/7)%2], NULL\nFROM (\n    SELECT subject_id, max(occurred_on) AS last_seen, sum(units)::int AS volume\n    FROM public.history GROUP BY subject_id\n) h WHERE NOT EXISTS (SELECT 1 FROM public.register r WHERE r.subject_id=h.subject_id);",
+        "ANALYZE public.register;"
+      ]
+    }
+  },
+  "tags": [
+    "suite:argabench-v2",
+    "domain:ecommerce",
+    "content-sha256:e1eb34cf5e4a6bb39a4c6fe1f90c4ecc143002541333dcb032af885f7b760d5e"
+  ],
+  "twins": [
+    "gmail",
+    "slack",
+    "supabase"
+  ]
+}

@@ -36,6 +36,7 @@ SUPPORTED_DOC_PROVIDERS: Final = frozenset(
         "salesforce",
         "slack",
         "stripe",
+        "supabase",
     }
 )
 _REDIRECT_STATUS_CODES: Final = frozenset({301, 302, 303, 307, 308})

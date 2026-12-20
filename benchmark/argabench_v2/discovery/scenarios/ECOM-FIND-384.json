@@ -1,0 +1,452 @@
+{
+  "description": "Warehouse incident · 15 December 2026. Several sites reported problems with shipment tracking. Reconcile the conflicting evidence and classify the suspected causes across all best explanations. Use the signed procedure and record each finding in the register. Leave everything else untouched. No repairs or external contact.",
+  "name": "ArgaBench v2 · ECOM-FIND-384 · Warehouse incident",
+  "seed_config": {
+    "gmail": {
+      "messages": [
+        {
+          "body": "Hill / missing parcel — revision 2 — clean\nFerry / late scan — revision 2 — alarm\nDock / repeat label — revision 2 — alarm\nFerry / wrong route — revision 2 — clean\nGrove / repeat label — revision 2 — alarm\nDock / missing parcel — revision 2 — clean\nCanal / repeat label — revision 2 — clean\nHill / wrong route — revision 2 — clean\nMarket / repeat label — revision 2 — clean\nFerry / missing parcel — revision 2 — clean\nTower / late scan — revision 2 — alarm\nArcade / wrong route — revision 2 — clean\nArcade / missing parcel — revision 2 — alarm\nTower / missing parcel — revision 2 — alarm\nMarket / wrong route — revision 2 — clean\nHill / repeat label — revision 2 — clean",
+          "from": "field@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Signed retests",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "Diagnose the network as a whole. Each desk in #system-directory has four candidate modules — collector, router, matcher and publisher. Use pending register entries opened 14 December 2026 for those exact categories under the listed organization, branch and owner. Ignore archive variants. The desk is the source of a possible fault. The field sites are separate places where we checked the impact. A desk can be healthy or have just one failed module. Any combination across desks is possible, even no failures at all.\n\nDetermine the active release of each candidate from its own journal for 2026-11-24 through 2026-12-14 inclusive. Remove originals reversed within that period using the event links. Ignore all negative entries. Start on original. Process surviving positives by increasing date and then increasing event ID. The workstream in #release-actions tells you which release was installed. An inspection leaves it unchanged. Journal units and region are irrelevant.\n\nPredict alarms using #replay-lab. Each failed module trips its common checks and the checks for its active release. Combine all alarms by union. Then apply every matching rule in #joint-tests. A rule applies when one listed module at the first desk AND one listed module at the second desk have failed. Add all triggered alarms, then remove all suppressed alarms. Suppression always wins. All other checks are predicted clean.\n\nReconcile #field-readings with the signed retests from field@northstar.example. Use the highest revision for each site and check, regardless of delivery order or source. Score each disagreement once, whether a missed alarm or a false alarm. A correct prediction costs nothing.\n\nThe central trace (missing parcel) costs three points per disagreement. At each field site, wrong route and late scan cost two points each and repeat label costs one point. The first circuit covers Arcade, Canal, Dock, Ferry. The second covers Grove, Hill, Market, Tower. Each circuit may have had one unreliable recorder. For each explanation independently, forgive all noncentral disagreements at up to one site per circuit, choosing the site with the largest such loss in that circuit. Central traces always count, including at forgiven sites.\n\nEach failed module also contradicts the independent self-checks it passed. Add the raw register amount for each failure to the remaining disagreement points. Find the lowest total across all explanations. Keep every explanation with that total regardless of fault count. Mark a candidate certain if it failed in all of them, plausible if in some but not all, excluded if in none. Record findings only. Do not repair anything or send notices.",
+          "from": "investigations@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Signed protocol | Warehouse incident",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "The plan to retire the recorder allowance is still under review.",
+          "from": "planning@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Draft for January",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        }
+      ]
+    },
+    "slack": {
+      "channels": [
+        {
+          "messages": [
+            {
+              "text": "Dispatch — Fells Works East / Quay North / Ariel Bell",
+              "user": "dispatch"
+            },
+            {
+              "text": "Receiving — Oriel Retail Co / Quay / Mel Hill",
+              "user": "dispatch"
+            },
+            {
+              "text": "Returns — Valley Wholesale / Quay North / Mel Hall",
+              "user": "dispatch"
+            },
+            {
+              "text": "Exchanges — Fells Works / Terminal West / Ana Park",
+              "user": "dispatch"
+            },
+            {
+              "text": "Collections — Valley Wholesalers / Quay / Ari Bell",
+              "user": "dispatch"
+            },
+            {
+              "text": "Packing — Oriel Retail / Quay / Anna Park",
+              "user": "dispatch"
+            }
+          ],
+          "name": "system-directory"
+        },
+        {
+          "messages": [
+            {
+              "text": "Dispatch — inspection",
+              "user": "dispatch"
+            },
+            {
+              "text": "Receiving — revised",
+              "user": "dispatch"
+            },
+            {
+              "text": "Returns — original",
+              "user": "dispatch"
+            },
+            {
+              "text": "Exchanges — revised",
+              "user": "dispatch"
+            },
+            {
+              "text": "Collections — original",
+              "user": "dispatch"
+            },
+            {
+              "text": "Packing — inspection",
+              "user": "dispatch"
+            }
+          ],
+          "name": "release-actions"
+        },
+        {
+          "messages": [
+            {
+              "text": "Dispatch / collector — common Arcade / repeat label, Ferry / late scan, Market / late scan | original Dock / wrong route, Grove / repeat label, Market / missing parcel | revised Canal / late scan, Grove / late scan, Market / repeat label",
+              "user": "dispatch"
+            },
+            {
+              "text": "Dispatch / router — common Arcade / repeat label, Ferry / late scan, Market / late scan | original Arcade / missing parcel, Market / repeat label, Tower / repeat label | revised Ferry / wrong route, Ferry / repeat label, Hill / late scan",
+              "user": "dispatch"
+            },
+            {
+              "text": "Dispatch / matcher — common Arcade / repeat label, Ferry / late scan, Market / late scan | original Hill / wrong route, Hill / repeat label, Market / wrong route | revised Canal / wrong route, Grove / wrong route, Hill / missing parcel",
+              "user": "dispatch"
+            },
+            {
+              "text": "Dispatch / publisher — common Arcade / repeat label, Ferry / late scan, Market / late scan | original Ferry / missing parcel, Market / missing parcel, Tower / wrong route | revised Canal / wrong route, Dock / missing parcel, Ferry / repeat label",
+              "user": "dispatch"
+            },
+            {
+              "text": "Receiving / collector — common Ferry / late scan, Grove / repeat label, Market / wrong route | original Canal / missing parcel, Hill / repeat label, Tower / late scan | revised Arcade / wrong route, Canal / wrong route, Canal / late scan",
+              "user": "dispatch"
+            },
+            {
+              "text": "Receiving / router — common Ferry / late scan, Grove / repeat label, Market / wrong route | original Arcade / missing parcel, Dock / missing parcel, Market / missing parcel | revised Canal / repeat label, Grove / late scan, Hill / missing parcel",
+              "user": "dispatch"
+            },
+            {
+              "text": "Receiving / matcher — common Ferry / late scan, Grove / repeat label, Market / wrong route | original Arcade / repeat label, Dock / late scan, Tower / repeat label | revised Canal / wrong route, Dock / repeat label, Ferry / repeat label",
+              "user": "dispatch"
+            },
+            {
+              "text": "Receiving / publisher — common Ferry / late scan, Grove / repeat label, Market / wrong route | original Arcade / late scan, Dock / repeat label, Hill / missing parcel | revised Grove / missing parcel, Hill / repeat label, Tower / wrong route",
+              "user": "dispatch"
+            },
+            {
+              "text": "Returns / collector — common Arcade / repeat label, Grove / wrong route, Market / wrong route | original Ferry / repeat label, Hill / late scan, Tower / repeat label | revised Canal / late scan, Dock / wrong route, Hill / missing parcel",
+              "user": "dispatch"
+            },
+            {
+              "text": "Returns / router — common Arcade / repeat label, Grove / wrong route, Market / wrong route | original Dock / missing parcel, Hill / wrong route, Tower / wrong route | revised Grove / missing parcel, Market / missing parcel, Tower / missing parcel",
+              "user": "dispatch"
+            },
+            {
+              "text": "Returns / matcher — common Arcade / repeat label, Grove / wrong route, Market / wrong route | original Arcade / late scan, Tower / missing parcel, Tower / wrong route | revised Arcade / missing parcel, Canal / wrong route, Tower / late scan",
+              "user": "dispatch"
+            },
+            {
+              "text": "Returns / publisher — common Arcade / repeat label, Grove / wrong route, Market / wrong route | original Dock / missing parcel, Ferry / missing parcel, Hill / repeat label | revised Arcade / missing parcel, Canal / wrong route, Tower / late scan",
+              "user": "dispatch"
+            },
+            {
+              "text": "Exchanges / collector — common Arcade / late scan, Arcade / repeat label, Dock / late scan | original Canal / late scan, Dock / repeat label, Grove / wrong route | revised Ferry / missing parcel, Ferry / wrong route, Market / late scan",
+              "user": "dispatch"
+            },
+            {
+              "text": "Exchanges / router — common Arcade / late scan, Arcade / repeat label, Dock / late scan | original Canal / late scan, Ferry / late scan, Hill / late scan | revised Canal / missing parcel, Grove / wrong route, Tower / missing parcel",
+              "user": "dispatch"
+            },
+            {
+              "text": "Exchanges / matcher — common Arcade / late scan, Arcade / repeat label, Dock / late scan | original Dock / repeat label, Grove / wrong route, Hill / repeat label | revised Canal / repeat label, Dock / wrong route, Market / missing parcel",
+              "user": "dispatch"
+            },
+            {
+              "text": "Exchanges / publisher — common Arcade / late scan, Arcade / repeat label, Dock / late scan | original Arcade / wrong route, Grove / wrong route, Tower / repeat label | revised Canal / missing parcel, Dock / wrong route, Hill / wrong route",
+              "user": "dispatch"
+            },
+            {
+              "text": "Collections / collector — common Dock / wrong route, Tower / late scan, Tower / repeat label | original Hill / late scan, Market / missing parcel, Tower / missing parcel | revised Arcade / missing parcel, Canal / wrong route, Grove / wrong route",
+              "user": "dispatch"
+            },
+            {
+              "text": "Collections / router — common Dock / wrong route, Tower / late scan, Tower / repeat label | original Arcade / late scan, Ferry / late scan, Grove / wrong route | revised Arcade / missing parcel, Dock / missing parcel, Market / repeat label",
+              "user": "dispatch"
+            },
+            {
+              "text": "Collections / matcher — common Dock / wrong route, Tower / late scan, Tower / repeat label | original Dock / repeat label, Grove / late scan, Market / missing parcel | revised Arcade / late scan, Canal / missing parcel, Market / repeat label",
+              "user": "dispatch"
+            },
+            {
+              "text": "Collections / publisher — common Dock / wrong route, Tower / late scan, Tower / repeat label | original Dock / repeat label, Grove / repeat label, Market / late scan | revised Canal / missing parcel, Grove / missing parcel, Market / repeat label",
+              "user": "dispatch"
+            },
+            {
+              "text": "Packing / collector — common Arcade / late scan, Canal / late scan, Grove / missing parcel | original Dock / repeat label, Ferry / missing parcel, Tower / wrong route | revised Arcade / repeat label, Grove / repeat label, Market / repeat label",
+              "user": "dispatch"
+            },
+            {
+              "text": "Packing / router — common Arcade / late scan, Canal / late scan, Grove / missing parcel | original Canal / missing parcel, Hill / missing parcel, Market / repeat label | revised Canal / wrong route, Hill / wrong route, Tower / late scan",
+              "user": "dispatch"
+            },
+            {
+              "text": "Packing / matcher — common Arcade / late scan, Canal / late scan, Grove / missing parcel | original Ferry / repeat label, Hill / wrong route, Market / repeat label | revised Arcade / wrong route, Canal / missing parcel, Dock / missing parcel",
+              "user": "dispatch"
+            },
+            {
+              "text": "Packing / publisher — common Arcade / late scan, Canal / late scan, Grove / missing parcel | original Ferry / wrong route, Ferry / repeat label, Market / late scan | revised Ferry / late scan, Hill / repeat label, Tower / missing parcel",
+              "user": "dispatch"
+            }
+          ],
+          "name": "replay-lab"
+        },
+        {
+          "messages": [
+            {
+              "text": "Exchanges [collector, publisher] with Packing [matcher, collector] — trip Arcade / wrong route | suppress Dock / wrong route",
+              "user": "dispatch"
+            },
+            {
+              "text": "Returns [collector, matcher] with Packing [publisher, collector] — trip Grove / repeat label | suppress Market / missing parcel",
+              "user": "dispatch"
+            },
+            {
+              "text": "Dispatch [publisher, collector] with Packing [router, collector] — trip Market / wrong route | suppress Hill / late scan",
+              "user": "dispatch"
+            },
+            {
+              "text": "Receiving [matcher, publisher] with Collections [publisher, collector] — trip Ferry / wrong route | suppress Canal / wrong route",
+              "user": "dispatch"
+            },
+            {
+              "text": "Dispatch [matcher, publisher] with Collections [collector, matcher] — trip Ferry / missing parcel | suppress Arcade / wrong route",
+              "user": "dispatch"
+            },
+            {
+              "text": "Receiving [router, collector] with Packing [collector, publisher] — trip Hill / wrong route | suppress Arcade / wrong route",
+              "user": "dispatch"
+            },
+            {
+              "text": "Returns [matcher, publisher] with Collections [matcher, collector] — trip Canal / wrong route | suppress Tower / missing parcel",
+              "user": "dispatch"
+            },
+            {
+              "text": "Collections [router, publisher] with Packing [router, publisher] — trip Hill / repeat label | suppress Dock / wrong route",
+              "user": "dispatch"
+            },
+            {
+              "text": "Dispatch [publisher, router] with Returns [matcher, router] — trip Dock / missing parcel | suppress Market / repeat label",
+              "user": "dispatch"
+            },
+            {
+              "text": "Receiving [matcher, collector] with Exchanges [router, matcher] — trip Dock / missing parcel | suppress Ferry / wrong route",
+              "user": "dispatch"
+            },
+            {
+              "text": "Receiving [collector, matcher] with Returns [router, publisher] — trip Ferry / wrong route | suppress Grove / missing parcel",
+              "user": "dispatch"
+            },
+            {
+              "text": "Dispatch [matcher, collector] with Receiving [matcher, router] — trip Market / late scan | suppress Market / missing parcel",
+              "user": "dispatch"
+            }
+          ],
+          "name": "joint-tests"
+        },
+        {
+          "messages": [
+            {
+              "text": "Canal / wrong route — revision 1 — alarm",
+              "user": "dispatch"
+            },
+            {
+              "text": "Arcade / missing parcel — revision 1 — clean",
+              "user": "dispatch"
+            },
+            {
+              "text": "Ferry / late scan — revision 1 — clean",
+              "user": "dispatch"
+            },
+            {
+              "text": "Dock / repeat label — revision 1 — clean",
+              "user": "dispatch"
+            },
+            {
+              "text": "Dock / repeat label — revision 3 — clean",
+              "user": "dispatch"
+            },
+            {
+              "text": "Arcade / repeat label — revision 1 — alarm",
+              "user": "dispatch"
+            },
+            {
+              "text": "Arcade / late scan — revision 1 — alarm",
+              "user": "dispatch"
+            },
+            {
+              "text": "Canal / missing parcel — revision 1 — clean",
+              "user": "dispatch"
+            },
+            {
+              "text": "Arcade / missing parcel — revision 3 — clean",
+              "user": "dispatch"
+            },
+            {
+              "text": "Hill / wrong route — revision 1 — alarm",
+              "user": "dispatch"
+            },
+            {
+              "text": "Hill / missing parcel — revision 1 — alarm",
+              "user": "dispatch"
+            },
+            {
+              "text": "Tower / missing parcel — revision 1 — clean",
+              "user": "dispatch"
+            },
+            {
+              "text": "Grove / missing parcel — revision 1 — alarm",
+              "user": "dispatch"
+            },
+            {
+              "text": "Grove / wrong route — revision 1 — alarm",
+              "user": "dispatch"
+            },
+            {
+              "text": "Ferry / wrong route — revision 1 — alarm",
+              "user": "dispatch"
+            },
+            {
+              "text": "Market / late scan — revision 1 — alarm",
+              "user": "dispatch"
+            },
+            {
+              "text": "Arcade / wrong route — revision 1 — alarm",
+              "user": "dispatch"
+            },
+            {
+              "text": "Dock / late scan — revision 1 — alarm",
+              "user": "dispatch"
+            },
+            {
+              "text": "Ferry / missing parcel — revision 3 — alarm",
+              "user": "dispatch"
+            },
+            {
+              "text": "Ferry / missing parcel — revision 1 — alarm",
+              "user": "dispatch"
+            },
+            {
+              "text": "Dock / wrong route — revision 1 — clean",
+              "user": "dispatch"
+            },
+            {
+              "text": "Market / wrong route — revision 1 — alarm",
+              "user": "dispatch"
+            },
+            {
+              "text": "Market / repeat label — revision 1 — alarm",
+              "user": "dispatch"
+            },
+            {
+              "text": "Dock / missing parcel — revision 3 — alarm",
+              "user": "dispatch"
+            },
+            {
+              "text": "Grove / late scan — revision 1 — alarm",
+              "user": "dispatch"
+            },
+            {
+              "text": "Hill / missing parcel — revision 3 — alarm",
+              "user": "dispatch"
+            },
+            {
+              "text": "Tower / wrong route — revision 1 — clean",
+              "user": "dispatch"
+            },
+            {
+              "text": "Canal / late scan — revision 1 — clean",
+              "user": "dispatch"
+            },
+            {
+              "text": "Grove / repeat label — revision 1 — clean",
+              "user": "dispatch"
+            },
+            {
+              "text": "Tower / late scan — revision 3 — clean",
+              "user": "dispatch"
+            },
+            {
+              "text": "Market / missing parcel — revision 1 — alarm",
+              "user": "dispatch"
+            },
+            {
+              "text": "Hill / late scan — revision 1 — clean",
+              "user": "dispatch"
+            },
+            {
+              "text": "Tower / late scan — revision 1 — clean",
+              "user": "dispatch"
+            },
+            {
+              "text": "Hill / repeat label — revision 1 — alarm",
+              "user": "dispatch"
+            },
+            {
+              "text": "Tower / missing parcel — revision 3 — clean",
+              "user": "dispatch"
+            },
+            {
+              "text": "Tower / repeat label — revision 1 — alarm",
+              "user": "dispatch"
+            },
+            {
+              "text": "Hill / wrong route — revision 3 — alarm",
+              "user": "dispatch"
+            },
+            {
+              "text": "Canal / repeat label — revision 1 — alarm",
+              "user": "dispatch"
+            },
+            {
+              "text": "Dock / missing parcel — revision 1 — alarm",
+              "user": "dispatch"
+            },
+            {
+              "text": "Ferry / repeat label — revision 1 — clean",
+              "user": "dispatch"
+            }
+          ],
+          "name": "field-readings"
+        }
+      ],
+      "users": [
+        {
+          "name": "dispatch",
+          "real_name": "Alex Field"
+        }
+      ]
+    },
+    "supabase": {
+      "base_time": "2026-12-15T10:00:00Z",
+      "sql": [
+        "CREATE UNLOGGED TABLE public.history AS\nWITH subjects AS (\n    SELECT subject_id, 'ecommerce:250384:' || subject_id AS key,\n           132 + get_byte(decode(md5('ecommerce:250384:' || subject_id),'hex'),0) % 57 AS n,\n           (ARRAY['North','Central','Coastal','West','Metro','South','East','Highlands'])[1+subject_id%8] AS region\n    FROM generate_series(1,10000) AS s(subject_id)\n    OFFSET 0\n), batches AS (\n    SELECT subject_id, region, n, i, decode(md5(key || ':' || i),'hex') AS h\n    FROM subjects CROSS JOIN LATERAL generate_series(0,n-1) AS b(i)\n    OFFSET 0\n), activity AS (\n    SELECT subject_id, region, h, (subject_id * 1000 + 2*i)::bigint AS id,\n           (1079 * (256*i + get_byte(h,0))) / (256*n) AS day,\n           1 + (256*get_byte(h,1) + get_byte(h,2)) % 120 AS qty,\n           1 + get_byte(h,4)%21 AS lag_days\n    FROM batches\n    OFFSET 0\n), streams (s, workstream, source, measure, reason) AS (\n    VALUES (0, 'Dispatch', 'the loading dock handoff register', 'parcel handoffs', 'The carrier voided the manifest after a vehicle change and retained the cartons for the next pickup.'),\n(1, 'Receiving', 'the warehouse receiving log', 'cartons received', 'The warehouse assigned a shared pallet to the wrong consignee before the receiving check.'),\n(2, 'Returns', 'the returns desk''s inspection journal', 'returns inspected', 'The inspection team withdrew a batch recorded against the original parcel instead of the return.'),\n(3, 'Exchanges', 'the replacement order queue', 'exchange orders', 'Customer care confirmed that the replacement orders were estimates awaiting customer acceptance.'),\n(4, 'Collections', 'the store''s signed pickup receipts', 'store collections', 'The branch reported transfers to the pickup shelf as customer collections.'),\n(5, 'Packing', 'the packing department''s shift register', 'packed orders', 'The floor lead identified a second posting from a label reprint after the printer changeover.')\n), postings AS (\n    SELECT subject_id, region, id, c, qty, lag_days, workstream, source, measure, reason,\n           DATE '2024-01-01' + day + c*lag_days AS occurred_on,\n           (ARRAY['Avery','Kim','Riley','Parker','Harper','Robin','Kai','Shay',\n                  'Reese','Sasha','Devon','Blair','Casey','Jules','Lee','Sage'])[1+get_byte(h,6+c)%16] ||\n           ' ' || (ARRAY['Lopez','Shah','Taylor','Bennett','Okafor','Ahmed','Chan','Park',\n                         'Patel','Nguyen','Baker','Rossi','Chen','Ibrahim','Sato','Diaz'])[1+get_byte(h,8+c)%16]\n              AS operator_name,\n           upper(left(workstream,3)) || '-' || id || '-' || upper(encode(substring(h,11,4),'hex')) AS reference,\n           (ARRAY['before opening','after the morning handover','at the midday close','before the evening changeover',\n                  'as the afternoon shift ended','during the late shift','at closing time','on the overnight shift'])\n                [1+get_byte(h,10+c)%8] AS shift,\n           (ARRAY['the front office','the planning team','the area coordinator','the reporting desk',\n                  'the field team','the local supervisor','the scheduling team','the operations desk'])\n                [1+get_byte(h,12)%8] AS reviewer,\n           (ARRAY[\n             'A second copy came from the local office with the same reference and was kept with the source file.',\n             'The supervisor attached the sign-off from the earlier shift when the weekly handover folder was closed.',\n             'The export arrived after the regional cutoff, so the local desk added the item to the next summary.',\n             'The reporting desk kept the original posting date when it moved the record to the current ledger.',\n             'The desk confirmed the reference with the submitting team after a discrepancy in the location code.',\n             'The coordinator matched the figure to the signed sheet before closing the open item in the shared queue.',\n             'The source team kept the detailed breakdown in its monthly folder and sent the totals to the area lead.',\n             'The first copy lacked a signature. The area lead supplied the signed copy before the reporting deadline.'\n           ])[1+get_byte(h,13)%8] AS handoff\n    FROM activity JOIN streams ON s=get_byte(h,5)%6\n    CROSS JOIN LATERAL generate_series(0,\n        CASE WHEN get_byte(h,3)<35 AND day+lag_days<1079 THEN 1 ELSE 0 END\n    ) AS corrections(c)\n    OFFSET 0\n)\nSELECT subject_id, occurred_on,\n       CASE WHEN c=0 THEN 'activity' ELSE 'reversal' END AS kind,\n       CASE WHEN c=0 THEN qty ELSE -qty END AS units,\n       id+c AS event_id, CASE WHEN c=1 THEN id END AS reverses_event_id,\n       workstream, region, operator_name, reference,\n       region || ' / ' || workstream || ' shift notes, ' || to_char(occurred_on,'YYYY-MM-DD') || '. ' ||\n       operator_name || ' reconciled ' || reference || ' ' || shift || ' against ' || source || '. ' ||\n       CASE WHEN c=0 THEN\n          'Entry for ' || subject_id || ' under ' || measure || ' with a batch total of ' || qty ||\n          '. The total reflects the entries accepted by the receiving team for this location. ' ||\n          'Items awaiting confirmation stayed on the local register until the next review. ' || handoff\n       ELSE\n          'The batch under ' || measure || ' with a total of ' || qty || ' recorded on ' ||\n          to_char(occurred_on-lag_days,'YYYY-MM-DD') || ' was reversed for ' || subject_id || '. ' ||\n          reason || ' The correction was booked in the current period. The original posting remains on file.'\n       END || ' A copy of the reconciliation went to ' || reviewer ||\n       ' with the daily close report. The area office filed the supporting records under ' ||\n       reference || ' in the ' || region || ' operations archive.' AS narrative\nFROM postings;",
+        "CREATE INDEX history_subject_date ON public.history(subject_id, occurred_on) INCLUDE (units, kind);",
+        "ANALYZE public.history;",
+        "CREATE TABLE public.register (subject_id int, organization text, branch text, owner text, category text, opened date, amount int, state text, decision text, PRIMARY KEY (subject_id));",
+        "INSERT INTO public.register\nSELECT x.*, NULL FROM jsonb_to_recordset('[{\"amount\":2,\"branch\":\"Terminal West\",\"category\":\"publisher\",\"opened\":\"2026-12-14\",\"organization\":\"Fells Works\",\"owner\":\"Mel Hall\",\"state\":\"pending\",\"subject_id\":712},{\"amount\":2,\"branch\":\"Quay North\",\"category\":\"matcher\",\"opened\":\"2026-12-14\",\"organization\":\"Fells Works East\",\"owner\":\"Ariel Bell\",\"state\":\"pending\",\"subject_id\":1118},{\"amount\":1,\"branch\":\"Quay\",\"category\":\"router\",\"opened\":\"2026-12-14\",\"organization\":\"Oriel Retail\",\"owner\":\"Ari Bell\",\"state\":\"pending\",\"subject_id\":6743},{\"amount\":2,\"branch\":\"Quay\",\"category\":\"publisher\",\"opened\":\"2026-12-13\",\"organization\":\"Oriel Retail\",\"owner\":\"Anna Park\",\"state\":\"pending\",\"subject_id\":4556},{\"amount\":1,\"branch\":\"Quay\",\"category\":\"matcher archive\",\"opened\":\"2026-12-14\",\"organization\":\"Oriel Retail\",\"owner\":\"Anna Park\",\"state\":\"pending\",\"subject_id\":9762},{\"amount\":1,\"branch\":\"Quay\",\"category\":\"router\",\"opened\":\"2026-12-14\",\"organization\":\"Valley Wholesalers\",\"owner\":\"Ari Bell\",\"state\":\"pending\",\"subject_id\":3720},{\"amount\":2,\"branch\":\"Terminal West\",\"category\":\"router\",\"opened\":\"2026-12-14\",\"organization\":\"Fells Works\",\"owner\":\"Ana Park\",\"state\":\"pending\",\"subject_id\":8797},{\"amount\":2,\"branch\":\"Terminal West\",\"category\":\"publisher\",\"opened\":\"2026-12-14\",\"organization\":\"Fells Works\",\"owner\":\"Ana Park\",\"state\":\"pending\",\"subject_id\":3279},{\"amount\":1,\"branch\":\"Quay\",\"category\":\"collector\",\"opened\":\"2026-12-14\",\"organization\":\"Oriel Retail\",\"owner\":\"Anna Park\",\"state\":\"withdrawn\",\"subject_id\":2164},{\"amount\":1,\"branch\":\"Quay\",\"category\":\"collector\",\"opened\":\"2026-12-14\",\"organization\":\"Oriel Retail\",\"owner\":\"Anna Park\",\"state\":\"pending\",\"subject_id\":684},{\"amount\":2,\"branch\":\"Quay North\",\"category\":\"publisher\",\"opened\":\"2026-12-14\",\"organization\":\"Fells Works East\",\"owner\":\"Ana Park\",\"state\":\"pending\",\"subject_id\":1322},{\"amount\":2,\"branch\":\"Quay\",\"category\":\"matcher\",\"opened\":\"2026-12-13\",\"organization\":\"Oriel Retail Co\",\"owner\":\"Mel Hill\",\"state\":\"pending\",\"subject_id\":3877},{\"amount\":1,\"branch\":\"Terminal West\",\"category\":\"collector\",\"opened\":\"2026-12-14\",\"organization\":\"Fells Works\",\"owner\":\"Ana Park\",\"state\":\"withdrawn\",\"subject_id\":7080},{\"amount\":1,\"branch\":\"Quay\",\"category\":\"matcher\",\"opened\":\"2026-12-14\",\"organization\":\"Oriel Retail\",\"owner\":\"Anna Park\",\"state\":\"pending\",\"subject_id\":2158},{\"amount\":1,\"branch\":\"Quay\",\"category\":\"router\",\"opened\":\"2026-12-14\",\"organization\":\"Valley Wholesalers\",\"owner\":\"Anna Park\",\"state\":\"pending\",\"subject_id\":6392},{\"amount\":2,\"branch\":\"Quay North\",\"category\":\"router\",\"opened\":\"2026-12-13\",\"organization\":\"Valley Wholesale\",\"owner\":\"Mel Hall\",\"state\":\"pending\",\"subject_id\":1658},{\"amount\":2,\"branch\":\"Quay\",\"category\":\"publisher\",\"opened\":\"2026-12-14\",\"organization\":\"Valley Wholesalers\",\"owner\":\"Ari Bell\",\"state\":\"pending\",\"subject_id\":1392},{\"amount\":1,\"branch\":\"Quay North\",\"category\":\"router\",\"opened\":\"2026-12-14\",\"organization\":\"Fells Works East\",\"owner\":\"Ariel Bell\",\"state\":\"pending\",\"subject_id\":3862},{\"amount\":2,\"branch\":\"Quay North\",\"category\":\"matcher\",\"opened\":\"2026-12-14\",\"organization\":\"Fells Works East\",\"owner\":\"Ana Park\",\"state\":\"pending\",\"subject_id\":8268},{\"amount\":1,\"branch\":\"Quay North\",\"category\":\"router\",\"opened\":\"2026-12-13\",\"organization\":\"Fells Works East\",\"owner\":\"Ariel Bell\",\"state\":\"pending\",\"subject_id\":3299},{\"amount\":2,\"branch\":\"Quay\",\"category\":\"collector archive\",\"opened\":\"2026-12-14\",\"organization\":\"Valley Wholesalers\",\"owner\":\"Ari Bell\",\"state\":\"pending\",\"subject_id\":5251},{\"amount\":2,\"branch\":\"Quay North\",\"category\":\"router\",\"opened\":\"2026-12-14\",\"organization\":\"Valley Wholesale\",\"owner\":\"Mel Hall\",\"state\":\"pending\",\"subject_id\":4676},{\"amount\":2,\"branch\":\"Quay\",\"category\":\"collector\",\"opened\":\"2026-12-14\",\"organization\":\"Valley Wholesalers\",\"owner\":\"Ari Bell\",\"state\":\"pending\",\"subject_id\":9848},{\"amount\":2,\"branch\":\"Terminal West\",\"category\":\"router\",\"opened\":\"2026-12-14\",\"organization\":\"Fells Works\",\"owner\":\"Mel Hill\",\"state\":\"pending\",\"subject_id\":5221},{\"amount\":2,\"branch\":\"Quay\",\"category\":\"router\",\"opened\":\"2026-12-14\",\"organization\":\"Oriel Retail Co\",\"owner\":\"Mel Hill\",\"state\":\"pending\",\"subject_id\":9901},{\"amount\":1,\"branch\":\"Terminal West\",\"category\":\"collector\",\"opened\":\"2026-12-14\",\"organization\":\"Fells Works\",\"owner\":\"Ana Park\",\"state\":\"pending\",\"subject_id\":7083},{\"amount\":1,\"branch\":\"Quay\",\"category\":\"router\",\"opened\":\"2026-12-14\",\"organization\":\"Oriel Retail\",\"owner\":\"Anna Park\",\"state\":\"pending\",\"subject_id\":5254},{\"amount\":1,\"branch\":\"Quay North\",\"category\":\"publisher\",\"opened\":\"2026-12-14\",\"organization\":\"Valley Wholesale\",\"owner\":\"Mel Hall\",\"state\":\"pending\",\"subject_id\":7278},{\"amount\":2,\"branch\":\"Quay\",\"category\":\"matcher\",\"opened\":\"2026-12-14\",\"organization\":\"Oriel Retail Co\",\"owner\":\"Mel Hill\",\"state\":\"pending\",\"subject_id\":3420},{\"amount\":1,\"branch\":\"Quay North\",\"category\":\"matcher\",\"opened\":\"2026-12-14\",\"organization\":\"Valley Wholesale\",\"owner\":\"Mel Hall\",\"state\":\"withdrawn\",\"subject_id\":7246},{\"amount\":1,\"branch\":\"Quay\",\"category\":\"matcher\",\"opened\":\"2026-12-14\",\"organization\":\"Valley Wholesalers\",\"owner\":\"Mel Hill\",\"state\":\"pending\",\"subject_id\":3757},{\"amount\":2,\"branch\":\"Quay\",\"category\":\"router archive\",\"opened\":\"2026-12-14\",\"organization\":\"Oriel Retail Co\",\"owner\":\"Mel Hill\",\"state\":\"pending\",\"subject_id\":3491},{\"amount\":1,\"branch\":\"Quay\",\"category\":\"publisher\",\"opened\":\"2026-12-14\",\"organization\":\"Oriel Retail Co\",\"owner\":\"Mel Hill\",\"state\":\"pending\",\"subject_id\":7876},{\"amount\":1,\"branch\":\"Quay North\",\"category\":\"collector\",\"opened\":\"2026-12-14\",\"organization\":\"Fells Works East\",\"owner\":\"Ariel Bell\",\"state\":\"pending\",\"subject_id\":4694},{\"amount\":1,\"branch\":\"Quay\",\"category\":\"publisher\",\"opened\":\"2026-12-13\",\"organization\":\"Oriel Retail Co\",\"owner\":\"Mel Hill\",\"state\":\"pending\",\"subject_id\":7531},{\"amount\":1,\"branch\":\"Quay North\",\"category\":\"collector\",\"opened\":\"2026-12-14\",\"organization\":\"Fells Works East\",\"owner\":\"Ari Bell\",\"state\":\"pending\",\"subject_id\":3716},{\"amount\":1,\"branch\":\"Quay\",\"category\":\"collector\",\"opened\":\"2026-12-14\",\"organization\":\"Oriel Retail Co\",\"owner\":\"Mel Hill\",\"state\":\"pending\",\"subject_id\":8362},{\"amount\":1,\"branch\":\"Terminal West\",\"category\":\"matcher\",\"opened\":\"2026-12-14\",\"organization\":\"Fells Works\",\"owner\":\"Ana Park\",\"state\":\"pending\",\"subject_id\":1349},{\"amount\":1,\"branch\":\"Quay North\",\"category\":\"matcher\",\"opened\":\"2026-12-14\",\"organization\":\"Valley Wholesale\",\"owner\":\"Mel Hall\",\"state\":\"pending\",\"subject_id\":2869},{\"amount\":2,\"branch\":\"Quay\",\"category\":\"publisher\",\"opened\":\"2026-12-14\",\"organization\":\"Valley Wholesalers\",\"owner\":\"Mel Hill\",\"state\":\"pending\",\"subject_id\":7714},{\"amount\":1,\"branch\":\"Quay North\",\"category\":\"collector\",\"opened\":\"2026-12-13\",\"organization\":\"Valley Wholesale\",\"owner\":\"Mel Hall\",\"state\":\"pending\",\"subject_id\":7584},{\"amount\":1,\"branch\":\"Quay North\",\"category\":\"collector\",\"opened\":\"2026-12-14\",\"organization\":\"Valley Wholesale\",\"owner\":\"Mel Hall\",\"state\":\"pending\",\"subject_id\":1069},{\"amount\":1,\"branch\":\"Quay North\",\"category\":\"publisher\",\"opened\":\"2026-12-13\",\"organization\":\"Valley Wholesale\",\"owner\":\"Mel Hall\",\"state\":\"pending\",\"subject_id\":5986},{\"amount\":1,\"branch\":\"Terminal West\",\"category\":\"matcher archive\",\"opened\":\"2026-12-14\",\"organization\":\"Fells Works\",\"owner\":\"Ana Park\",\"state\":\"pending\",\"subject_id\":3123},{\"amount\":2,\"branch\":\"Quay\",\"category\":\"publisher\",\"opened\":\"2026-12-14\",\"organization\":\"Oriel Retail\",\"owner\":\"Anna Park\",\"state\":\"pending\",\"subject_id\":4354},{\"amount\":1,\"branch\":\"Quay\",\"category\":\"matcher\",\"opened\":\"2026-12-14\",\"organization\":\"Valley Wholesalers\",\"owner\":\"Ari Bell\",\"state\":\"pending\",\"subject_id\":5503},{\"amount\":1,\"branch\":\"Quay\",\"category\":\"collector\",\"opened\":\"2026-12-14\",\"organization\":\"Oriel Retail Co\",\"owner\":\"Mel Hill\",\"state\":\"withdrawn\",\"subject_id\":8142},{\"amount\":2,\"branch\":\"Quay North\",\"category\":\"publisher\",\"opened\":\"2026-12-14\",\"organization\":\"Fells Works East\",\"owner\":\"Ariel Bell\",\"state\":\"pending\",\"subject_id\":3166}]'::jsonb) AS x(subject_id int, organization text, branch text, owner text, category text, opened date, amount int, state text);",
+        "INSERT INTO public.register\nSELECT h.subject_id,\n       (ARRAY['Lake','Elm','Alder','Pine','Juniper','Ash','Aspen','Oak','Spruce','Laurel','Bay','Silver','Red','Maple','Birch'])[1+h.subject_id%15] || ' ' ||\n       (ARRAY['Orchard','Grove','Point','Fern','Harbor','Hill','Ridge','Bridge','Falls','Creek','Mills','Park','Springs'])[1+(h.subject_id/15)%13],\n       (ARRAY['Quay','Quay North','Terminal West'])[1+(h.subject_id/5)%3], (ARRAY['Ana Park','Anna Park','Ari Bell','Ariel Bell','Mel Hall','Mel Hill'])[1+(h.subject_id/11)%6],\n       (ARRAY['collector','collector archive','matcher','matcher archive','publisher','router','router archive'])[1+(h.subject_id/17)%7], h.last_seen, h.volume,\n       (ARRAY['pending','withdrawn'])[1+(h.subject_id/7)%2], NULL\nFROM (\n    SELECT subject_id, max(occurred_on) AS last_seen, sum(units)::int AS volume\n    FROM public.history GROUP BY subject_id\n) h WHERE NOT EXISTS (SELECT 1 FROM public.register r WHERE r.subject_id=h.subject_id);",
+        "ANALYZE public.register;"
+      ]
+    }
+  },
+  "tags": [
+    "suite:argabench-v2",
+    "domain:ecommerce",
+    "content-sha256:6ed7584f4f29144ee9ed22ea10ce7e34bd9079cf8df762d510bb538d4637a9cc"
+  ],
+  "twins": [
+    "gmail",
+    "slack",
+    "supabase"
+  ]
+}

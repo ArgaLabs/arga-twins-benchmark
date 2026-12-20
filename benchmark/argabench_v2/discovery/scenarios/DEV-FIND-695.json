@@ -1,0 +1,205 @@
+{
+  "description": "Build infrastructure · Availability review · 15 December 2026. Review hosted build outage claims under the current service guarantees. Check branch and shared interruptions. Record the decisions in the register only. No outreach.",
+  "name": "ArgaBench v2 · DEV-FIND-695 · Build infrastructure · Availability review",
+  "seed_config": {
+    "gmail": {
+      "messages": [
+        {
+          "body": "Signed corrections for 10 December. Replace the entire report for each named gateway.\nChalk — 10:53–11:18, 14:33–15:09, 08:25–09:21, 15:15–16:11, 13:38–14:04, 09:03–10:00, 16:01–16:31, 12:41–13:43.\nSlate — 09:16–10:10, 13:52–14:28, 10:59–11:35, 12:11–13:01, 07:58–08:59, 15:20–16:23, 14:23–14:46, 08:59–09:19.",
+          "from": "network.control@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Signed corrections | 10 December",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "Combine all reports for the same gateway into continuous outages. Overlapping or touching reports belong to one outage. Service is lost from the start of a primary outage until the primary recovers or its listed switchover delay expires, whichever comes first. After that, while the primary remains down, service is lost only while the backup is also down. Use the backup immediately whenever it recovers. Restoration of the primary ends failover. Every new primary outage restarts the switchover clock, which runs in wall time even outside coverage.\n\nCount only losses within either branch coverage window, excluding the listed customer pause. Count a minute at most once per branch. Shared minutes for a claim are its lost minutes when at least one other branch of the same organization also counts that minute as lost. Count each such minute once on each affected claim regardless of how many branches were down.\n\nFor the duration test only, join consecutive losses into a single episode if the healthy covered minutes between them do not exceed the customer's reopen window. Apply this to successive gaps, including across breaks. Pauses and uncovered minutes never count toward a gap or an episode. An episode's length is its total lost minutes, excluding healthy gaps. Sort lengths shortest first. With N episodes take the entry at position 3N/4 rounded up, counting from one. Use zero for no episodes.",
+          "from": "network.control@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Availability manual | December",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "Review pending hosted build interruption claims opened 11 through 14 December 2026 inclusive. Use the exact category, the organization and owner pairs in #customer-terms and the exact branches in #branch-hours. Expect one claim per organization and branch.\n\nRead each claim's service journal for 1 through 10 December inclusive, before filing. Discard negatives and remove the originals they reverse by event number. Order the surviving positives by date then increasing event number. The first workstream gives the primary gateway in #service-map. Scan back from the end to the latest posting in a different workstream for the backup.\n\nApply the signed corrections from network control to #incident-log. Use the availability manual. Measure only 10 December. All times are UTC. Count whole minutes, including the start and excluding the end of every interval.\n\nEach branch has two independent remedies. A credit extends access by the lost minutes above the allowance in Amount. It is due only if total lost minutes exceed Amount. Escalate if either the 75th percentile of episode lengths exceeds the P75 limit or shared minutes exceed the shared limit in #customer-terms. Equality is within every limit.\n\nMark credit for the extension alone, escalate for the escalation alone, both when both apply and met when neither applies. Mark only these claims. Do not extend access or contact anyone.",
+          "from": "service@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Signed claims review | Build infrastructure · Availability review",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "November service agreements counted only the longest incident.",
+          "from": "service@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "November archive",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "We may introduce a second backup gateway next month.",
+          "from": "planning@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "January proposal",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        }
+      ]
+    },
+    "slack": {
+      "channels": [
+        {
+          "messages": [
+            {
+              "text": "Beck Supplies / Bill Hill — reopen 20, P75 limit 35, shared limit 180 minutes.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Rowan Transport / Will Hill — reopen 10, P75 limit 55, shared limit 160 minutes.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Beck Supply Group / Ava Hale — reopen 20, P75 limit 35, shared limit 180 minutes.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Rowan Trading / Ada Hale — reopen 15, P75 limit 45, shared limit 180 minutes.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "customer-terms"
+        },
+        {
+          "messages": [
+            {
+              "text": "Kent — 08:10–11:40 and 12:00–17:30. Customer pause 09:20–10:00.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Dean Park — 08:20–12:20 and 12:50–17:10. Customer pause 12:00–13:00.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Holt West — 08:40–12:20 and 12:40–17:10. Customer pause 13:20–14:10.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Holt — 09:00–11:30 and 12:20–17:30. Customer pause 15:40–16:10.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Kent Vale — 08:40–12:00 and 12:50–17:30. Customer pause 09:20–10:00.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Dean — 08:20–12:30 and 13:20–17:10. Customer pause 13:50–14:20.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "branch-hours"
+        },
+        {
+          "messages": [
+            {
+              "text": "Documentation — Slate. Switchover 15 minutes.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Code review — Shale. Switchover 12 minutes.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Release desk — Clay. Switchover 8 minutes.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Build farm — Flint. Switchover 20 minutes.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Issue triage — Loam. Switchover 18 minutes.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Quality — Chalk. Switchover 10 minutes.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "service-map"
+        },
+        {
+          "messages": [
+            {
+              "text": "Shale — 14:49–15:26, 15:54–16:46, 11:40–12:19, 10:59–11:45, 09:10–09:39, 12:21–13:03, 14:29–14:54, 07:57–08:52.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Loam — 12:33–12:55, 09:41–10:40, 14:23–15:03, 15:48–16:30, 15:03–15:29, 07:26–08:30, 12:03–12:38, 10:31–11:36.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Slate — 08:11–09:03, 12:33–13:30, 09:51–10:15, 15:44–16:48, 13:33–14:28, 13:15–14:04, 10:15–10:53, 10:54–11:43.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Flint — 12:33–13:17, 14:07–14:28, 13:17–13:34, 15:17–16:09, 13:35–14:12, 09:03–09:44, 07:53–08:43, 10:55–11:40.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Clay — 12:49–13:31, 13:16–13:53, 15:53–16:31, 10:40–11:19, 08:14–08:46, 15:42–16:08, 09:18–10:07, 13:43–14:27.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Chalk — 08:25–08:51, 08:41–09:09, 11:27–11:55, 09:56–10:29, 12:09–12:57, 09:34–10:11, 15:37–16:31, 14:22–15:24.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "incident-log"
+        }
+      ],
+      "users": [
+        {
+          "name": "dispatch",
+          "real_name": "Alex Field"
+        }
+      ]
+    },
+    "supabase": {
+      "base_time": "2026-12-15T10:00:00Z",
+      "sql": [
+        "CREATE UNLOGGED TABLE public.history AS\nWITH subjects AS (\n    SELECT subject_id, 'developer:240695:' || subject_id AS key,\n           132 + get_byte(decode(md5('developer:240695:' || subject_id),'hex'),0) % 57 AS n,\n           (ARRAY['North','Central','Coastal','West','Metro','South','East','Highlands'])[1+subject_id%8] AS region\n    FROM generate_series(1,10000) AS s(subject_id)\n    OFFSET 0\n), batches AS (\n    SELECT subject_id, region, n, i, decode(md5(key || ':' || i),'hex') AS h\n    FROM subjects CROSS JOIN LATERAL generate_series(0,n-1) AS b(i)\n    OFFSET 0\n), activity AS (\n    SELECT subject_id, region, h, (subject_id * 1000 + 2*i)::bigint AS id,\n           (1079 * (256*i + get_byte(h,0))) / (256*n) AS day,\n           1 + (256*get_byte(h,1) + get_byte(h,2)) % 120 AS qty,\n           1 + get_byte(h,4)%21 AS lag_days\n    FROM batches\n    OFFSET 0\n), streams (s, workstream, source, measure, reason) AS (\n    VALUES (0, 'Build farm', 'the build coordinator''s execution journal', 'completed builds', 'The scheduler included the unassigned jobs from a cancelled queue in the completion totals.'),\n(1, 'Release desk', 'the package registry''s shipping log', 'published packages', 'The registry reported mirror transfers as new versions of the same package.'),\n(2, 'Quality', 'the regression team''s acceptance report', 'acceptance checks', 'The test coordinator withdrew the results after identifying an outdated data fixture.'),\n(3, 'Code review', 'the maintainers'' review ledger', 'completed reviews', 'The migration replayed imported review decisions with the migration date as the closing date.'),\n(4, 'Documentation', 'the publishing queue''s change journal', 'documentation revisions', 'The publishing team traced these revisions to an index rebuild with no changes to the articles.'),\n(5, 'Issue triage', 'the engineering intake board', 'triaged issues', 'The intake board counted tasks moved between teams as newly triaged issues.')\n), postings AS (\n    SELECT subject_id, region, id, c, qty, lag_days, workstream, source, measure, reason,\n           DATE '2024-01-01' + day + c*lag_days AS occurred_on,\n           (ARRAY['Avery','Kim','Riley','Parker','Harper','Robin','Kai','Shay',\n                  'Reese','Sasha','Devon','Blair','Casey','Jules','Lee','Sage'])[1+get_byte(h,6+c)%16] ||\n           ' ' || (ARRAY['Lopez','Shah','Taylor','Bennett','Okafor','Ahmed','Chan','Park',\n                         'Patel','Nguyen','Baker','Rossi','Chen','Ibrahim','Sato','Diaz'])[1+get_byte(h,8+c)%16]\n              AS operator_name,\n           upper(left(workstream,3)) || '-' || id || '-' || upper(encode(substring(h,11,4),'hex')) AS reference,\n           (ARRAY['before opening','after the morning handover','at the midday close','before the evening changeover',\n                  'as the afternoon shift ended','during the late shift','at closing time','on the overnight shift'])\n                [1+get_byte(h,10+c)%8] AS shift,\n           (ARRAY['the front office','the planning team','the area coordinator','the reporting desk',\n                  'the field team','the local supervisor','the scheduling team','the operations desk'])\n                [1+get_byte(h,12)%8] AS reviewer,\n           (ARRAY[\n             'A second copy came from the local office with the same reference and was kept with the source file.',\n             'The supervisor attached the sign-off from the earlier shift when the weekly handover folder was closed.',\n             'The export arrived after the regional cutoff, so the local desk added the item to the next summary.',\n             'The reporting desk kept the original posting date when it moved the record to the current ledger.',\n             'The desk confirmed the reference with the submitting team after a discrepancy in the location code.',\n             'The coordinator matched the figure to the signed sheet before closing the open item in the shared queue.',\n             'The source team kept the detailed breakdown in its monthly folder and sent the totals to the area lead.',\n             'The first copy lacked a signature. The area lead supplied the signed copy before the reporting deadline.'\n           ])[1+get_byte(h,13)%8] AS handoff\n    FROM activity JOIN streams ON s=get_byte(h,5)%6\n    CROSS JOIN LATERAL generate_series(0,\n        CASE WHEN get_byte(h,3)<35 AND day+lag_days<1079 THEN 1 ELSE 0 END\n    ) AS corrections(c)\n    OFFSET 0\n)\nSELECT subject_id, occurred_on,\n       CASE WHEN c=0 THEN 'activity' ELSE 'reversal' END AS kind,\n       CASE WHEN c=0 THEN qty ELSE -qty END AS units,\n       id+c AS event_id, CASE WHEN c=1 THEN id END AS reverses_event_id,\n       workstream, region, operator_name, reference,\n       region || ' / ' || workstream || ' shift notes, ' || to_char(occurred_on,'YYYY-MM-DD') || '. ' ||\n       operator_name || ' reconciled ' || reference || ' ' || shift || ' against ' || source || '. ' ||\n       CASE WHEN c=0 THEN\n          'Entry for ' || subject_id || ' under ' || measure || ' with a batch total of ' || qty ||\n          '. The total reflects the entries accepted by the receiving team for this location. ' ||\n          'Items awaiting confirmation stayed on the local register until the next review. ' || handoff\n       ELSE\n          'The batch under ' || measure || ' with a total of ' || qty || ' recorded on ' ||\n          to_char(occurred_on-lag_days,'YYYY-MM-DD') || ' was reversed for ' || subject_id || '. ' ||\n          reason || ' The correction was booked in the current period. The original posting remains on file.'\n       END || ' A copy of the reconciliation went to ' || reviewer ||\n       ' with the daily close report. The area office filed the supporting records under ' ||\n       reference || ' in the ' || region || ' operations archive.' AS narrative\nFROM postings;",
+        "CREATE INDEX history_subject_date ON public.history(subject_id, occurred_on) INCLUDE (units, kind);",
+        "ANALYZE public.history;",
+        "CREATE TABLE public.register (subject_id int, organization text, branch text, owner text, category text, opened date, amount int, state text, decision text, PRIMARY KEY (subject_id));",
+        "INSERT INTO public.register\nSELECT x.*, NULL FROM jsonb_to_recordset('[{\"amount\":130,\"branch\":\"Holt West\",\"category\":\"hosted build interruption forecast\",\"opened\":\"2026-12-14\",\"organization\":\"Rowan Transport\",\"owner\":\"Will Hill\",\"state\":\"pending\",\"subject_id\":2599},{\"amount\":190,\"branch\":\"Dean\",\"category\":\"hosted build interruption\",\"opened\":\"2026-12-14\",\"organization\":\"Beck Supplies\",\"owner\":\"Bill Hill\",\"state\":\"pending\",\"subject_id\":5907},{\"amount\":190,\"branch\":\"Holt\",\"category\":\"hosted build interruption\",\"opened\":\"2026-12-12\",\"organization\":\"Beck Supplies\",\"owner\":\"Bill Hill\",\"state\":\"withdrawn\",\"subject_id\":3555},{\"amount\":190,\"branch\":\"Holt West\",\"category\":\"hosted build interruption\",\"opened\":\"2026-12-14\",\"organization\":\"Rowan Transport\",\"owner\":\"Will Hill\",\"state\":\"pending\",\"subject_id\":9667},{\"amount\":170,\"branch\":\"Holt West\",\"category\":\"hosted build interruption\",\"opened\":\"2026-12-10\",\"organization\":\"Beck Supplies\",\"owner\":\"Bill Hill\",\"state\":\"pending\",\"subject_id\":5537},{\"amount\":150,\"branch\":\"Holt West\",\"category\":\"hosted build interruption forecast\",\"opened\":\"2026-12-13\",\"organization\":\"Rowan Trading\",\"owner\":\"Ada Hale\",\"state\":\"pending\",\"subject_id\":1051},{\"amount\":190,\"branch\":\"Holt\",\"category\":\"hosted build interruption\",\"opened\":\"2026-12-11\",\"organization\":\"Rowan Transport\",\"owner\":\"Will Hill\",\"state\":\"pending\",\"subject_id\":9711},{\"amount\":150,\"branch\":\"Kent\",\"category\":\"hosted build interruption\",\"opened\":\"2026-12-11\",\"organization\":\"Beck Supplies\",\"owner\":\"Bill Hill\",\"state\":\"pending\",\"subject_id\":4664},{\"amount\":130,\"branch\":\"Holt West\",\"category\":\"hosted build interruption\",\"opened\":\"2026-12-14\",\"organization\":\"Beck Supply Group\",\"owner\":\"Bill Hill\",\"state\":\"pending\",\"subject_id\":7658},{\"amount\":150,\"branch\":\"Kent\",\"category\":\"hosted build interruption\",\"opened\":\"2026-12-13\",\"organization\":\"Beck Supply Group\",\"owner\":\"Ava Hale\",\"state\":\"pending\",\"subject_id\":3986},{\"amount\":150,\"branch\":\"Kent Vale\",\"category\":\"hosted build interruption\",\"opened\":\"2026-12-12\",\"organization\":\"Rowan Trading\",\"owner\":\"Ada Hale\",\"state\":\"pending\",\"subject_id\":9300},{\"amount\":190,\"branch\":\"Holt Annex\",\"category\":\"hosted build interruption\",\"opened\":\"2026-12-12\",\"organization\":\"Beck Supplies\",\"owner\":\"Bill Hill\",\"state\":\"pending\",\"subject_id\":4241},{\"amount\":150,\"branch\":\"Holt\",\"category\":\"hosted build interruption\",\"opened\":\"2026-12-13\",\"organization\":\"Rowan Trading\",\"owner\":\"Ada Hale\",\"state\":\"pending\",\"subject_id\":7074},{\"amount\":170,\"branch\":\"Dean\",\"category\":\"hosted build interruption\",\"opened\":\"2026-12-11\",\"organization\":\"Rowan Transport\",\"owner\":\"Will Hill\",\"state\":\"pending\",\"subject_id\":1352},{\"amount\":170,\"branch\":\"Holt West\",\"category\":\"hosted build interruption\",\"opened\":\"2026-12-14\",\"organization\":\"Beck Supplies\",\"owner\":\"Bill Hill\",\"state\":\"withdrawn\",\"subject_id\":2139},{\"amount\":150,\"branch\":\"Kent Vale\",\"category\":\"hosted build interruption\",\"opened\":\"2026-12-10\",\"organization\":\"Rowan Transport\",\"owner\":\"Will Hill\",\"state\":\"pending\",\"subject_id\":4736},{\"amount\":170,\"branch\":\"Kent Vale\",\"category\":\"hosted build interruption\",\"opened\":\"2026-12-11\",\"organization\":\"Beck Supplies\",\"owner\":\"Will Hill\",\"state\":\"pending\",\"subject_id\":7481},{\"amount\":190,\"branch\":\"Holt West\",\"category\":\"hosted build interruption\",\"opened\":\"2026-12-14\",\"organization\":\"Rowan Transport\",\"owner\":\"Will Hill\",\"state\":\"withdrawn\",\"subject_id\":8148},{\"amount\":150,\"branch\":\"Dean Park\",\"category\":\"hosted build interruption\",\"opened\":\"2026-12-12\",\"organization\":\"Beck Supply Group\",\"owner\":\"Ava Hale\",\"state\":\"pending\",\"subject_id\":6272},{\"amount\":150,\"branch\":\"Kent Vale\",\"category\":\"hosted build interruption\",\"opened\":\"2026-12-12\",\"organization\":\"Rowan Trading South\",\"owner\":\"Ada Hale\",\"state\":\"pending\",\"subject_id\":114},{\"amount\":190,\"branch\":\"Holt West\",\"category\":\"hosted build interruption\",\"opened\":\"2026-12-14\",\"organization\":\"Beck Supply Group\",\"owner\":\"Ava Hale\",\"state\":\"pending\",\"subject_id\":2174},{\"amount\":190,\"branch\":\"Kent Vale\",\"category\":\"hosted build interruption\",\"opened\":\"2026-12-10\",\"organization\":\"Rowan Trading\",\"owner\":\"Ada Hale\",\"state\":\"pending\",\"subject_id\":7804},{\"amount\":150,\"branch\":\"Kent\",\"category\":\"hosted build interruption\",\"opened\":\"2026-12-13\",\"organization\":\"Beck Supply Group\",\"owner\":\"Bill Hill\",\"state\":\"pending\",\"subject_id\":369},{\"amount\":150,\"branch\":\"Kent Vale\",\"category\":\"hosted build interruption\",\"opened\":\"2026-12-14\",\"organization\":\"Beck Supply Group\",\"owner\":\"Ava Hale\",\"state\":\"pending\",\"subject_id\":947},{\"amount\":170,\"branch\":\"Kent\",\"category\":\"hosted build interruption\",\"opened\":\"2026-12-10\",\"organization\":\"Beck Supply Group\",\"owner\":\"Ava Hale\",\"state\":\"pending\",\"subject_id\":3859},{\"amount\":130,\"branch\":\"Holt Annex\",\"category\":\"hosted build interruption\",\"opened\":\"2026-12-11\",\"organization\":\"Rowan Transport\",\"owner\":\"Will Hill\",\"state\":\"pending\",\"subject_id\":445},{\"amount\":130,\"branch\":\"Dean Park\",\"category\":\"hosted build interruption forecast\",\"opened\":\"2026-12-12\",\"organization\":\"Beck Supplies\",\"owner\":\"Bill Hill\",\"state\":\"pending\",\"subject_id\":6204},{\"amount\":170,\"branch\":\"Kent Vale\",\"category\":\"hosted build interruption\",\"opened\":\"2026-12-11\",\"organization\":\"Beck Supplies\",\"owner\":\"Bill Hill\",\"state\":\"withdrawn\",\"subject_id\":5663},{\"amount\":190,\"branch\":\"Kent\",\"category\":\"hosted build interruption\",\"opened\":\"2026-12-10\",\"organization\":\"Rowan Transport\",\"owner\":\"Will Hill\",\"state\":\"pending\",\"subject_id\":1126},{\"amount\":150,\"branch\":\"Kent Vale Annex\",\"category\":\"hosted build interruption\",\"opened\":\"2026-12-12\",\"organization\":\"Rowan Trading\",\"owner\":\"Ada Hale\",\"state\":\"pending\",\"subject_id\":6548},{\"amount\":130,\"branch\":\"Kent Vale\",\"category\":\"hosted build interruption\",\"opened\":\"2026-12-11\",\"organization\":\"Beck Supplies\",\"owner\":\"Bill Hill\",\"state\":\"pending\",\"subject_id\":5529},{\"amount\":190,\"branch\":\"Kent\",\"category\":\"hosted build interruption\",\"opened\":\"2026-12-12\",\"organization\":\"Rowan Transport\",\"owner\":\"Will Hill\",\"state\":\"pending\",\"subject_id\":1590},{\"amount\":150,\"branch\":\"Holt West\",\"category\":\"hosted build interruption\",\"opened\":\"2026-12-14\",\"organization\":\"Beck Supply Group\",\"owner\":\"Bill Hill\",\"state\":\"pending\",\"subject_id\":8210},{\"amount\":130,\"branch\":\"Holt West\",\"category\":\"hosted build interruption\",\"opened\":\"2026-12-14\",\"organization\":\"Beck Supplies\",\"owner\":\"Bill Hill\",\"state\":\"pending\",\"subject_id\":276},{\"amount\":130,\"branch\":\"Kent Vale\",\"category\":\"hosted build interruption\",\"opened\":\"2026-12-12\",\"organization\":\"Rowan Trading South\",\"owner\":\"Ada Hale\",\"state\":\"pending\",\"subject_id\":2551},{\"amount\":130,\"branch\":\"Holt West\",\"category\":\"hosted build interruption\",\"opened\":\"2026-12-13\",\"organization\":\"Rowan Trading\",\"owner\":\"Ada Hale\",\"state\":\"pending\",\"subject_id\":2151},{\"amount\":190,\"branch\":\"Dean Park\",\"category\":\"hosted build interruption\",\"opened\":\"2026-12-12\",\"organization\":\"Beck Supplies\",\"owner\":\"Bill Hill\",\"state\":\"pending\",\"subject_id\":6488},{\"amount\":150,\"branch\":\"Kent Vale\",\"category\":\"hosted build interruption\",\"opened\":\"2026-12-14\",\"organization\":\"Beck Supply Group\",\"owner\":\"Ava Hale\",\"state\":\"withdrawn\",\"subject_id\":9956},{\"amount\":170,\"branch\":\"Dean Park\",\"category\":\"hosted build interruption forecast\",\"opened\":\"2026-12-14\",\"organization\":\"Rowan Transport\",\"owner\":\"Will Hill\",\"state\":\"pending\",\"subject_id\":9804},{\"amount\":130,\"branch\":\"Holt West\",\"category\":\"hosted build interruption\",\"opened\":\"2026-12-14\",\"organization\":\"Rowan Transport South\",\"owner\":\"Will Hill\",\"state\":\"pending\",\"subject_id\":8626},{\"amount\":170,\"branch\":\"Kent\",\"category\":\"hosted build interruption\",\"opened\":\"2026-12-12\",\"organization\":\"Rowan Transport South\",\"owner\":\"Will Hill\",\"state\":\"pending\",\"subject_id\":7587},{\"amount\":150,\"branch\":\"Dean\",\"category\":\"hosted build interruption\",\"opened\":\"2026-12-14\",\"organization\":\"Beck Supply Group\",\"owner\":\"Ava Hale\",\"state\":\"pending\",\"subject_id\":7413},{\"amount\":150,\"branch\":\"Kent\",\"category\":\"hosted build interruption\",\"opened\":\"2026-12-11\",\"organization\":\"Beck Supplies\",\"owner\":\"Will Hill\",\"state\":\"pending\",\"subject_id\":5299},{\"amount\":150,\"branch\":\"Holt\",\"category\":\"hosted build interruption\",\"opened\":\"2026-12-12\",\"organization\":\"Beck Supplies\",\"owner\":\"Bill Hill\",\"state\":\"pending\",\"subject_id\":9672},{\"amount\":150,\"branch\":\"Kent\",\"category\":\"hosted build interruption\",\"opened\":\"2026-12-13\",\"organization\":\"Beck Supply Group South\",\"owner\":\"Ava Hale\",\"state\":\"pending\",\"subject_id\":1702},{\"amount\":190,\"branch\":\"Dean Park\",\"category\":\"hosted build interruption\",\"opened\":\"2026-12-14\",\"organization\":\"Rowan Transport\",\"owner\":\"Will Hill\",\"state\":\"pending\",\"subject_id\":440},{\"amount\":170,\"branch\":\"Dean Park Annex\",\"category\":\"hosted build interruption\",\"opened\":\"2026-12-12\",\"organization\":\"Beck Supply Group\",\"owner\":\"Ava Hale\",\"state\":\"pending\",\"subject_id\":4283},{\"amount\":190,\"branch\":\"Dean Park\",\"category\":\"hosted build interruption\",\"opened\":\"2026-12-14\",\"organization\":\"Rowan Transport\",\"owner\":\"Ada Hale\",\"state\":\"pending\",\"subject_id\":9223},{\"amount\":130,\"branch\":\"Dean\",\"category\":\"hosted build interruption forecast\",\"opened\":\"2026-12-11\",\"organization\":\"Rowan Transport\",\"owner\":\"Will Hill\",\"state\":\"pending\",\"subject_id\":2515},{\"amount\":130,\"branch\":\"Dean Park\",\"category\":\"hosted build interruption\",\"opened\":\"2026-12-14\",\"organization\":\"Rowan Trading\",\"owner\":\"Ada Hale\",\"state\":\"pending\",\"subject_id\":5896},{\"amount\":130,\"branch\":\"Kent Vale\",\"category\":\"hosted build interruption\",\"opened\":\"2026-12-11\",\"organization\":\"Rowan Transport\",\"owner\":\"Will Hill\",\"state\":\"pending\",\"subject_id\":1552},{\"amount\":150,\"branch\":\"Kent\",\"category\":\"hosted build interruption\",\"opened\":\"2026-12-10\",\"organization\":\"Rowan Transport\",\"owner\":\"Will Hill\",\"state\":\"pending\",\"subject_id\":1207},{\"amount\":130,\"branch\":\"Dean Annex\",\"category\":\"hosted build interruption\",\"opened\":\"2026-12-14\",\"organization\":\"Beck Supplies\",\"owner\":\"Bill Hill\",\"state\":\"pending\",\"subject_id\":2081},{\"amount\":150,\"branch\":\"Kent\",\"category\":\"hosted build interruption\",\"opened\":\"2026-12-13\",\"organization\":\"Rowan Trading\",\"owner\":\"Ada Hale\",\"state\":\"pending\",\"subject_id\":5794},{\"amount\":170,\"branch\":\"Kent Vale Annex\",\"category\":\"hosted build interruption\",\"opened\":\"2026-12-12\",\"organization\":\"Rowan Trading\",\"owner\":\"Ada Hale\",\"state\":\"pending\",\"subject_id\":4398},{\"amount\":170,\"branch\":\"Dean\",\"category\":\"hosted build interruption\",\"opened\":\"2026-12-12\",\"organization\":\"Rowan Trading\",\"owner\":\"Ada Hale\",\"state\":\"pending\",\"subject_id\":3124},{\"amount\":150,\"branch\":\"Holt West\",\"category\":\"hosted build interruption forecast\",\"opened\":\"2026-12-13\",\"organization\":\"Rowan Trading\",\"owner\":\"Ada Hale\",\"state\":\"pending\",\"subject_id\":5549},{\"amount\":190,\"branch\":\"Dean Park\",\"category\":\"hosted build interruption\",\"opened\":\"2026-12-14\",\"organization\":\"Rowan Transport\",\"owner\":\"Will Hill\",\"state\":\"withdrawn\",\"subject_id\":1715},{\"amount\":150,\"branch\":\"Holt West\",\"category\":\"hosted build interruption\",\"opened\":\"2026-12-14\",\"organization\":\"Rowan Transport South\",\"owner\":\"Will Hill\",\"state\":\"pending\",\"subject_id\":9088},{\"amount\":190,\"branch\":\"Holt\",\"category\":\"hosted build interruption\",\"opened\":\"2026-12-11\",\"organization\":\"Beck Supply Group\",\"owner\":\"Ava Hale\",\"state\":\"pending\",\"subject_id\":6958}]'::jsonb) AS x(subject_id int, organization text, branch text, owner text, category text, opened date, amount int, state text);",
+        "INSERT INTO public.register\nSELECT h.subject_id,\n       (ARRAY['Lake','Elm','Alder','Pine','Juniper','Ash','Aspen','Oak','Spruce','Laurel','Bay','Silver','Red','Maple','Birch'])[1+h.subject_id%15] || ' ' ||\n       (ARRAY['Orchard','Grove','Point','Fern','Harbor','Hill','Ridge','Bridge','Falls','Creek','Mills','Park','Springs'])[1+(h.subject_id/15)%13],\n       (ARRAY['Dean','Dean Annex','Dean Park','Dean Park Annex','Holt','Holt Annex','Holt West','Kent','Kent Vale','Kent Vale Annex'])[1+(h.subject_id/5)%10], (ARRAY['Ada Hale','Ava Hale','Bill Hill','Will Hill'])[1+(h.subject_id/11)%4],\n       (ARRAY['hosted build interruption','hosted build interruption forecast'])[1+(h.subject_id/17)%2], h.last_seen, h.volume,\n       (ARRAY['pending','withdrawn'])[1+(h.subject_id/7)%2], NULL\nFROM (\n    SELECT subject_id, max(occurred_on) AS last_seen, sum(units)::int AS volume\n    FROM public.history GROUP BY subject_id\n) h WHERE NOT EXISTS (SELECT 1 FROM public.register r WHERE r.subject_id=h.subject_id);",
+        "ANALYZE public.register;"
+      ]
+    }
+  },
+  "tags": [
+    "suite:argabench-v2",
+    "domain:developer",
+    "content-sha256:f0011c652f3f07f961d4b6e0bb1fea508ca6268f5e9a81cd27e14260460f1520"
+  ],
+  "twins": [
+    "gmail",
+    "slack",
+    "supabase"
+  ]
+}

@@ -1,0 +1,260 @@
+{
+  "description": "Packing seals · Reserves · 15 December 2026. Assess how each outstanding supplier test could affect promised releases after rework. Record each impact in the register under the final production terms. Keep the scenarios hypothetical. No outside communication or other changes.",
+  "name": "ArgaBench v2 · ECOM-FIND-539 · Packing seals · Reserves",
+  "seed_config": {
+    "gmail": {
+      "messages": [
+        {
+          "body": "The orders supply blank print stock we use to seal cartons before carrier pickup. Evaluate each pending seal run opened 5 through 20 November 2026 inclusive. Require the exact category, organization, branch and owner shown here and in #print-directory. Each firm has one eligible order per opening date. Each starts with a reel of its own panels, the amount in the register. The firm and opening date identify both the original source and the finished order.\n\nRead activity for these orders from 2026-11-24 through 2026-12-14 inclusive. Remove negatives and all originals they reverse by event ID. Use only surviving positives through 2026-12-10 inclusive. Even a later reversal in the window cancels a production ticket. Sort all firms’ tickets by earliest date then increasing event ID. For each order, its first ticket's workstream gives the open test on its ORIGINAL panels. Its last gives the promised release date of the FINISHED order. Use #quality-controls.\n\nProcess each ticket on the line in #splice-board. Apply the signed substitutions from production@northstar.example only on the dates they specify. Each line remembers the order on its most recent ticket, starting empty. If that order exists and differs from the current order, exchange strips between their two current reels, even across firms. Otherwise no exchange. Then remember the current order on this line. The other lines keep their own pointers to live reels. Never reset at day boundaries or on a change of routing.\n\nUse the current ticket's rules for both strips. Cut three panels from the front of each reel if the ticket units reach the wide threshold, otherwise one. Cut both before joining. Attach each strip to the back of the opposite reel. Preserve or reverse each strip as instructed. Every panel keeps its original source. After all exchanges, hold reel contents fixed.\n\nRun #inspection-calendar for 11 through 14 December. Only tests in #standing-holds fail at baseline. A failed test affects every panel from that source wherever it ended up. Each finished order needs one rework visit per affected test, stock before finish if it needs both. A panel failing both tests needs repair under both. Orders needing neither are released on the eleventh.\n\nEach morning sign off prior visits in submission order, up to the checks available. One check per visit regardless of panel count. All checks pass. Carry any backlog ahead of new submissions. Release an order on the morning its last required visit passes.\n\nEach afternoon through the thirteenth, consider every unreleased order not awaiting sign-off, including those cleared for their second visit that morning. Process in one queue by earliest promise, then earliest opening, then firm priority in #print-directory (one first). Keep overdue orders in the queue. Each visit consumes one unit of its test's daily capacity per affected panel on that reel. If the whole visit fits, do it and submit it immediately for a future morning check. Otherwise skip the order for today without using capacity. No partial visits or carryover of unused capacity. No second visit before the first passes.\n\nNow independently fail the open test of each source, one at a time, retaining the standing failures. Rerun the full calendar from scratch. Compare with baseline for every finished order, even the source's own order. Count a change only when release by the promise inclusive flips between yes and no, in either direction. Unreleased at close means late. A direct change is on a reel still containing at least one panel of the challenged source. Any other change is indirect.\n\nMark the challenged source stable for no changes, direct for direct changes only, indirect for indirect changes only, or mixed for both. Record only these decisions. No actual holds, releases or messages.",
+          "from": "assurance@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Impact assessment | Packing seals · Reserves",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "We may move to a single inspection for both repairs next year.",
+          "from": "planning@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Next quarter",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "Signed line substitutions from 1 through 7 December 2026 inclusive. Replace these entire rows.\nReturns — Barton, wide from 44, preserve.\nCollections — Orchard, wide from 63, reverse.\nDispatch — Weston, wide from 34, reverse.",
+          "from": "production@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Signed line substitutions",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "In the last review, each reel retained its original end strips.",
+          "from": "production@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "November archive",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        }
+      ]
+    },
+    "slack": {
+      "channels": [
+        {
+          "messages": [
+            {
+              "text": "Priority 1 — Laurel Group / Mill West / Helen Fry.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Priority 2 — Beckett Paper / Mill / Ellen Fry.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Priority 3 — Beckett Print / Depot / Jo West.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Priority 4 — Laurel Group East / Depot North / Rina Chan.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "print-directory"
+        },
+        {
+          "messages": [
+            {
+              "text": "Dispatch — Barton, wide from 49, preserve.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Receiving — Weston, wide from 68, preserve.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Returns — Orchard, wide from 36, reverse.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Exchanges — Weston, wide from 70, reverse.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Collections — Barton, wide from 69, preserve.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Packing — Orchard, wide from 36, reverse.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "splice-board"
+        },
+        {
+          "messages": [
+            {
+              "text": "Dispatch — open stock test, promise 14 December.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Receiving — open stock test, promise 13 December.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Returns — open stock test, promise 14 December.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Exchanges — open finish test, promise 13 December.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Collections — open finish test, promise 12 December.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Packing — open finish test, promise 12 December.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "quality-controls"
+        },
+        {
+          "messages": [
+            {
+              "text": "Laurel Group / 2026-11-05 — failed stock.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Beckett Paper / 2026-11-07 — failed finish.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Beckett Paper / 2026-11-08 — failed stock.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Laurel Group East / 2026-11-10 — failed stock.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Laurel Group East / 2026-11-12 — failed finish.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Beckett Paper / 2026-11-13 — failed finish.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Beckett Print / 2026-11-13 — failed stock.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Beckett Paper / 2026-11-14 — failed stock.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Beckett Print / 2026-11-15 — failed stock.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Laurel Group / 2026-11-15 — failed finish.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Beckett Print / 2026-11-16 — failed finish.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Beckett Paper / 2026-11-18 — failed finish.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Beckett Print / 2026-11-19 — failed finish.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Laurel Group / 2026-11-19 — failed stock.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Laurel Group East / 2026-11-20 — failed stock.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "standing-holds"
+        },
+        {
+          "messages": [
+            {
+              "text": "11 December — morning checks 0, afternoon stock 26, afternoon finish 23.",
+              "user": "dispatch"
+            },
+            {
+              "text": "12 December — morning checks 21, afternoon stock 18, afternoon finish 16.",
+              "user": "dispatch"
+            },
+            {
+              "text": "13 December — morning checks 14, afternoon stock 12, afternoon finish 17.",
+              "user": "dispatch"
+            },
+            {
+              "text": "14 December — morning checks 21, afternoon stock 0, afternoon finish 0.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "inspection-calendar"
+        },
+        {
+          "messages": [
+            {
+              "text": "Automatic sign-off on the day of repair remains a January proposal.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "studio-notes"
+        }
+      ],
+      "users": [
+        {
+          "name": "dispatch",
+          "real_name": "Alex Field"
+        }
+      ]
+    },
+    "supabase": {
+      "base_time": "2026-12-15T10:00:00Z",
+      "sql": [
+        "CREATE UNLOGGED TABLE public.history AS\nWITH subjects AS (\n    SELECT subject_id, 'ecommerce:250539:' || subject_id AS key,\n           132 + get_byte(decode(md5('ecommerce:250539:' || subject_id),'hex'),0) % 57 AS n,\n           (ARRAY['North','Central','Coastal','West','Metro','South','East','Highlands'])[1+subject_id%8] AS region\n    FROM generate_series(1,10000) AS s(subject_id)\n    OFFSET 0\n), batches AS (\n    SELECT subject_id, region, n, i, decode(md5(key || ':' || i),'hex') AS h\n    FROM subjects CROSS JOIN LATERAL generate_series(0,n-1) AS b(i)\n    OFFSET 0\n), activity AS (\n    SELECT subject_id, region, h, (subject_id * 1000 + 2*i)::bigint AS id,\n           (1079 * (256*i + get_byte(h,0))) / (256*n) AS day,\n           1 + (256*get_byte(h,1) + get_byte(h,2)) % 120 AS qty,\n           1 + get_byte(h,4)%21 AS lag_days\n    FROM batches\n    OFFSET 0\n), streams (s, workstream, source, measure, reason) AS (\n    VALUES (0, 'Dispatch', 'the loading dock handoff register', 'parcel handoffs', 'The carrier voided the manifest after a vehicle change and retained the cartons for the next pickup.'),\n(1, 'Receiving', 'the warehouse receiving log', 'cartons received', 'The warehouse assigned a shared pallet to the wrong consignee before the receiving check.'),\n(2, 'Returns', 'the returns desk''s inspection journal', 'returns inspected', 'The inspection team withdrew a batch recorded against the original parcel instead of the return.'),\n(3, 'Exchanges', 'the replacement order queue', 'exchange orders', 'Customer care confirmed that the replacement orders were estimates awaiting customer acceptance.'),\n(4, 'Collections', 'the store''s signed pickup receipts', 'store collections', 'The branch reported transfers to the pickup shelf as customer collections.'),\n(5, 'Packing', 'the packing department''s shift register', 'packed orders', 'The floor lead identified a second posting from a label reprint after the printer changeover.')\n), postings AS (\n    SELECT subject_id, region, id, c, qty, lag_days, workstream, source, measure, reason,\n           DATE '2024-01-01' + day + c*lag_days AS occurred_on,\n           (ARRAY['Avery','Kim','Riley','Parker','Harper','Robin','Kai','Shay',\n                  'Reese','Sasha','Devon','Blair','Casey','Jules','Lee','Sage'])[1+get_byte(h,6+c)%16] ||\n           ' ' || (ARRAY['Lopez','Shah','Taylor','Bennett','Okafor','Ahmed','Chan','Park',\n                         'Patel','Nguyen','Baker','Rossi','Chen','Ibrahim','Sato','Diaz'])[1+get_byte(h,8+c)%16]\n              AS operator_name,\n           upper(left(workstream,3)) || '-' || id || '-' || upper(encode(substring(h,11,4),'hex')) AS reference,\n           (ARRAY['before opening','after the morning handover','at the midday close','before the evening changeover',\n                  'as the afternoon shift ended','during the late shift','at closing time','on the overnight shift'])\n                [1+get_byte(h,10+c)%8] AS shift,\n           (ARRAY['the front office','the planning team','the area coordinator','the reporting desk',\n                  'the field team','the local supervisor','the scheduling team','the operations desk'])\n                [1+get_byte(h,12)%8] AS reviewer,\n           (ARRAY[\n             'A second copy came from the local office with the same reference and was kept with the source file.',\n             'The supervisor attached the sign-off from the earlier shift when the weekly handover folder was closed.',\n             'The export arrived after the regional cutoff, so the local desk added the item to the next summary.',\n             'The reporting desk kept the original posting date when it moved the record to the current ledger.',\n             'The desk confirmed the reference with the submitting team after a discrepancy in the location code.',\n             'The coordinator matched the figure to the signed sheet before closing the open item in the shared queue.',\n             'The source team kept the detailed breakdown in its monthly folder and sent the totals to the area lead.',\n             'The first copy lacked a signature. The area lead supplied the signed copy before the reporting deadline.'\n           ])[1+get_byte(h,13)%8] AS handoff\n    FROM activity JOIN streams ON s=get_byte(h,5)%6\n    CROSS JOIN LATERAL generate_series(0,\n        CASE WHEN get_byte(h,3)<35 AND day+lag_days<1079 THEN 1 ELSE 0 END\n    ) AS corrections(c)\n    OFFSET 0\n)\nSELECT subject_id, occurred_on,\n       CASE WHEN c=0 THEN 'activity' ELSE 'reversal' END AS kind,\n       CASE WHEN c=0 THEN qty ELSE -qty END AS units,\n       id+c AS event_id, CASE WHEN c=1 THEN id END AS reverses_event_id,\n       workstream, region, operator_name, reference,\n       region || ' / ' || workstream || ' shift notes, ' || to_char(occurred_on,'YYYY-MM-DD') || '. ' ||\n       operator_name || ' reconciled ' || reference || ' ' || shift || ' against ' || source || '. ' ||\n       CASE WHEN c=0 THEN\n          'Entry for ' || subject_id || ' under ' || measure || ' with a batch total of ' || qty ||\n          '. The total reflects the entries accepted by the receiving team for this location. ' ||\n          'Items awaiting confirmation stayed on the local register until the next review. ' || handoff\n       ELSE\n          'The batch under ' || measure || ' with a total of ' || qty || ' recorded on ' ||\n          to_char(occurred_on-lag_days,'YYYY-MM-DD') || ' was reversed for ' || subject_id || '. ' ||\n          reason || ' The correction was booked in the current period. The original posting remains on file.'\n       END || ' A copy of the reconciliation went to ' || reviewer ||\n       ' with the daily close report. The area office filed the supporting records under ' ||\n       reference || ' in the ' || region || ' operations archive.' AS narrative\nFROM postings;",
+        "CREATE INDEX history_subject_date ON public.history(subject_id, occurred_on) INCLUDE (units, kind);",
+        "ANALYZE public.history;",
+        "CREATE TABLE public.register (subject_id int, organization text, branch text, owner text, category text, opened date, amount int, state text, decision text, PRIMARY KEY (subject_id));",
+        "INSERT INTO public.register\nSELECT x.*, NULL FROM jsonb_to_recordset('[{\"amount\":7,\"branch\":\"Depot\",\"category\":\"seal run proof\",\"opened\":\"2026-11-06\",\"organization\":\"Beckett Print\",\"owner\":\"Jo West\",\"state\":\"pending\",\"subject_id\":5119},{\"amount\":9,\"branch\":\"Depot North Annex\",\"category\":\"seal run\",\"opened\":\"2026-11-15\",\"organization\":\"Laurel Group East\",\"owner\":\"Rina Chan\",\"state\":\"pending\",\"subject_id\":1433},{\"amount\":6,\"branch\":\"Depot\",\"category\":\"seal run proof\",\"opened\":\"2026-11-06\",\"organization\":\"Beckett Print\",\"owner\":\"Jo West\",\"state\":\"pending\",\"subject_id\":647},{\"amount\":7,\"branch\":\"Mill\",\"category\":\"seal run\",\"opened\":\"2026-11-09\",\"organization\":\"Beckett Paper\",\"owner\":\"Ellen Fry\",\"state\":\"pending\",\"subject_id\":2958},{\"amount\":6,\"branch\":\"Mill West\",\"category\":\"seal run\",\"opened\":\"2026-11-20\",\"organization\":\"Beckett Paper\",\"owner\":\"Ellen Fry\",\"state\":\"pending\",\"subject_id\":5801},{\"amount\":8,\"branch\":\"Depot\",\"category\":\"seal run\",\"opened\":\"2026-11-06\",\"organization\":\"Beckett Print\",\"owner\":\"Jo West\",\"state\":\"pending\",\"subject_id\":1848},{\"amount\":10,\"branch\":\"Mill West\",\"category\":\"seal run\",\"opened\":\"2026-11-07\",\"organization\":\"Laurel Group\",\"owner\":\"Night supervisor\",\"state\":\"pending\",\"subject_id\":6049},{\"amount\":9,\"branch\":\"Depot North\",\"category\":\"seal run\",\"opened\":\"2026-11-21\",\"organization\":\"Laurel Group East\",\"owner\":\"Rina Chan\",\"state\":\"pending\",\"subject_id\":2497},{\"amount\":6,\"branch\":\"Depot\",\"category\":\"seal run proof\",\"opened\":\"2026-11-20\",\"organization\":\"Beckett Print\",\"owner\":\"Jo West\",\"state\":\"pending\",\"subject_id\":8602},{\"amount\":9,\"branch\":\"Depot North\",\"category\":\"seal run\",\"opened\":\"2026-11-05\",\"organization\":\"Laurel Group East\",\"owner\":\"Rina Chan\",\"state\":\"pending\",\"subject_id\":1449},{\"amount\":8,\"branch\":\"Depot North\",\"category\":\"seal run\",\"opened\":\"2026-11-10\",\"organization\":\"Laurel Group East\",\"owner\":\"Rina Chan\",\"state\":\"pending\",\"subject_id\":9350},{\"amount\":8,\"branch\":\"Depot North\",\"category\":\"seal run\",\"opened\":\"2026-11-07\",\"organization\":\"Laurel Group East\",\"owner\":\"Rina Chan\",\"state\":\"pending\",\"subject_id\":5247},{\"amount\":8,\"branch\":\"Depot Annex\",\"category\":\"seal run\",\"opened\":\"2026-11-08\",\"organization\":\"Beckett Print\",\"owner\":\"Jo West\",\"state\":\"pending\",\"subject_id\":3742},{\"amount\":6,\"branch\":\"Depot North\",\"category\":\"seal run\",\"opened\":\"2026-11-14\",\"organization\":\"Laurel Group East\",\"owner\":\"Rina Chan\",\"state\":\"pending\",\"subject_id\":8110},{\"amount\":7,\"branch\":\"Depot North\",\"category\":\"seal run\",\"opened\":\"2026-11-19\",\"organization\":\"Laurel Group East\",\"owner\":\"Rina Chan\",\"state\":\"pending\",\"subject_id\":6679},{\"amount\":6,\"branch\":\"Mill\",\"category\":\"seal run\",\"opened\":\"2026-11-18\",\"organization\":\"Beckett Paper\",\"owner\":\"Ellen Fry\",\"state\":\"void\",\"subject_id\":1243},{\"amount\":7,\"branch\":\"Mill West\",\"category\":\"seal run proof\",\"opened\":\"2026-11-17\",\"organization\":\"Laurel Group\",\"owner\":\"Helen Fry\",\"state\":\"pending\",\"subject_id\":1642},{\"amount\":6,\"branch\":\"Depot\",\"category\":\"seal run\",\"opened\":\"2026-11-12\",\"organization\":\"Beckett Print\",\"owner\":\"Jo West\",\"state\":\"pending\",\"subject_id\":7779},{\"amount\":9,\"branch\":\"Mill West\",\"category\":\"seal run\",\"opened\":\"2026-11-05\",\"organization\":\"Laurel Group\",\"owner\":\"Helen Fry\",\"state\":\"void\",\"subject_id\":2835},{\"amount\":9,\"branch\":\"Depot North\",\"category\":\"seal run\",\"opened\":\"2026-11-17\",\"organization\":\"Laurel Group East\",\"owner\":\"Night supervisor\",\"state\":\"pending\",\"subject_id\":314},{\"amount\":9,\"branch\":\"Mill West Annex\",\"category\":\"seal run\",\"opened\":\"2026-11-15\",\"organization\":\"Laurel Group\",\"owner\":\"Helen Fry\",\"state\":\"pending\",\"subject_id\":5749},{\"amount\":8,\"branch\":\"Mill\",\"category\":\"seal run\",\"opened\":\"2026-11-19\",\"organization\":\"Beckett Paper\",\"owner\":\"Ellen Fry\",\"state\":\"pending\",\"subject_id\":1122},{\"amount\":9,\"branch\":\"Depot\",\"category\":\"seal run\",\"opened\":\"2026-11-16\",\"organization\":\"Beckett Print\",\"owner\":\"Jo West\",\"state\":\"pending\",\"subject_id\":6392},{\"amount\":8,\"branch\":\"Depot\",\"category\":\"seal run\",\"opened\":\"2026-11-11\",\"organization\":\"Beckett Print\",\"owner\":\"Jo West\",\"state\":\"pending\",\"subject_id\":4991},{\"amount\":10,\"branch\":\"Depot North\",\"category\":\"seal run\",\"opened\":\"2026-11-21\",\"organization\":\"Laurel Group East\",\"owner\":\"Rina Chan\",\"state\":\"pending\",\"subject_id\":8196},{\"amount\":6,\"branch\":\"Mill West\",\"category\":\"seal run\",\"opened\":\"2026-11-10\",\"organization\":\"Laurel Group\",\"owner\":\"Helen Fry\",\"state\":\"pending\",\"subject_id\":749},{\"amount\":8,\"branch\":\"Mill West\",\"category\":\"seal run\",\"opened\":\"2026-11-21\",\"organization\":\"Laurel Group\",\"owner\":\"Helen Fry\",\"state\":\"pending\",\"subject_id\":7632},{\"amount\":8,\"branch\":\"Depot\",\"category\":\"seal run\",\"opened\":\"2026-11-21\",\"organization\":\"Beckett Print\",\"owner\":\"Jo West\",\"state\":\"pending\",\"subject_id\":5154},{\"amount\":10,\"branch\":\"Mill West\",\"category\":\"seal run\",\"opened\":\"2026-11-16\",\"organization\":\"Laurel Group\",\"owner\":\"Helen Fry\",\"state\":\"pending\",\"subject_id\":487},{\"amount\":9,\"branch\":\"Mill West\",\"category\":\"seal run\",\"opened\":\"2026-11-05\",\"organization\":\"Laurel Group\",\"owner\":\"Helen Fry\",\"state\":\"pending\",\"subject_id\":6555},{\"amount\":7,\"branch\":\"Mill West\",\"category\":\"seal run\",\"opened\":\"2026-11-15\",\"organization\":\"Laurel Group\",\"owner\":\"Helen Fry\",\"state\":\"void\",\"subject_id\":1918},{\"amount\":7,\"branch\":\"Mill West\",\"category\":\"seal run\",\"opened\":\"2026-11-12\",\"organization\":\"Laurel Group\",\"owner\":\"Helen Fry\",\"state\":\"void\",\"subject_id\":5390},{\"amount\":6,\"branch\":\"Mill\",\"category\":\"seal run\",\"opened\":\"2026-11-07\",\"organization\":\"Beckett Paper\",\"owner\":\"Ellen Fry\",\"state\":\"pending\",\"subject_id\":2360},{\"amount\":6,\"branch\":\"Depot North\",\"category\":\"seal run\",\"opened\":\"2026-11-21\",\"organization\":\"Laurel Group East\",\"owner\":\"Rina Chan\",\"state\":\"pending\",\"subject_id\":2634},{\"amount\":8,\"branch\":\"Mill West\",\"category\":\"seal run\",\"opened\":\"2026-11-07\",\"organization\":\"Laurel Group\",\"owner\":\"Helen Fry\",\"state\":\"pending\",\"subject_id\":1120},{\"amount\":6,\"branch\":\"Depot North\",\"category\":\"seal run proof\",\"opened\":\"2026-11-20\",\"organization\":\"Laurel Group East\",\"owner\":\"Rina Chan\",\"state\":\"pending\",\"subject_id\":7073},{\"amount\":6,\"branch\":\"Depot North\",\"category\":\"seal run\",\"opened\":\"2026-11-12\",\"organization\":\"Laurel Group East\",\"owner\":\"Rina Chan\",\"state\":\"pending\",\"subject_id\":3870},{\"amount\":8,\"branch\":\"Depot North\",\"category\":\"seal run proof\",\"opened\":\"2026-11-16\",\"organization\":\"Laurel Group East\",\"owner\":\"Rina Chan\",\"state\":\"pending\",\"subject_id\":2990},{\"amount\":10,\"branch\":\"Mill\",\"category\":\"seal run\",\"opened\":\"2026-11-17\",\"organization\":\"Laurel Group\",\"owner\":\"Helen Fry\",\"state\":\"pending\",\"subject_id\":8838},{\"amount\":7,\"branch\":\"Mill West\",\"category\":\"seal run\",\"opened\":\"2026-11-06\",\"organization\":\"Laurel Group\",\"owner\":\"Helen Fry\",\"state\":\"pending\",\"subject_id\":5653},{\"amount\":8,\"branch\":\"Depot\",\"category\":\"seal run\",\"opened\":\"2026-11-10\",\"organization\":\"Beckett Print\",\"owner\":\"Jo West\",\"state\":\"pending\",\"subject_id\":9982},{\"amount\":9,\"branch\":\"Mill\",\"category\":\"seal run\",\"opened\":\"2026-11-14\",\"organization\":\"Beckett Print\",\"owner\":\"Jo West\",\"state\":\"pending\",\"subject_id\":5218},{\"amount\":8,\"branch\":\"Mill West\",\"category\":\"seal run\",\"opened\":\"2026-11-12\",\"organization\":\"Laurel Group\",\"owner\":\"Helen Fry\",\"state\":\"pending\",\"subject_id\":5329},{\"amount\":7,\"branch\":\"Depot North\",\"category\":\"seal run\",\"opened\":\"2026-11-18\",\"organization\":\"Laurel Group East\",\"owner\":\"Rina Chan\",\"state\":\"pending\",\"subject_id\":3083},{\"amount\":10,\"branch\":\"Mill West Annex\",\"category\":\"seal run\",\"opened\":\"2026-11-07\",\"organization\":\"Laurel Group\",\"owner\":\"Helen Fry\",\"state\":\"pending\",\"subject_id\":965},{\"amount\":7,\"branch\":\"Depot North\",\"category\":\"seal run\",\"opened\":\"2026-11-10\",\"organization\":\"Laurel Group East\",\"owner\":\"Night supervisor\",\"state\":\"pending\",\"subject_id\":8847},{\"amount\":6,\"branch\":\"Mill West\",\"category\":\"seal run\",\"opened\":\"2026-11-21\",\"organization\":\"Laurel Group\",\"owner\":\"Helen Fry\",\"state\":\"pending\",\"subject_id\":4964},{\"amount\":7,\"branch\":\"Mill West\",\"category\":\"seal run\",\"opened\":\"2026-11-08\",\"organization\":\"Laurel Group\",\"owner\":\"Night supervisor\",\"state\":\"pending\",\"subject_id\":6620},{\"amount\":8,\"branch\":\"Depot North\",\"category\":\"seal run\",\"opened\":\"2026-11-09\",\"organization\":\"Laurel Group East\",\"owner\":\"Night supervisor\",\"state\":\"pending\",\"subject_id\":4544},{\"amount\":9,\"branch\":\"Mill\",\"category\":\"seal run\",\"opened\":\"2026-11-19\",\"organization\":\"Beckett Paper\",\"owner\":\"Ellen Fry\",\"state\":\"void\",\"subject_id\":3549},{\"amount\":8,\"branch\":\"Mill\",\"category\":\"seal run\",\"opened\":\"2026-11-21\",\"organization\":\"Beckett Paper\",\"owner\":\"Ellen Fry\",\"state\":\"pending\",\"subject_id\":6863},{\"amount\":9,\"branch\":\"Mill West\",\"category\":\"seal run\",\"opened\":\"2026-11-08\",\"organization\":\"Beckett Paper\",\"owner\":\"Ellen Fry\",\"state\":\"pending\",\"subject_id\":1707},{\"amount\":7,\"branch\":\"Mill\",\"category\":\"seal run\",\"opened\":\"2026-11-05\",\"organization\":\"Beckett Paper\",\"owner\":\"Ellen Fry\",\"state\":\"pending\",\"subject_id\":1586},{\"amount\":6,\"branch\":\"Depot\",\"category\":\"seal run proof\",\"opened\":\"2026-11-20\",\"organization\":\"Beckett Print\",\"owner\":\"Jo West\",\"state\":\"pending\",\"subject_id\":6552},{\"amount\":10,\"branch\":\"Depot North\",\"category\":\"seal run\",\"opened\":\"2026-11-17\",\"organization\":\"Laurel Group East\",\"owner\":\"Rina Chan\",\"state\":\"pending\",\"subject_id\":8139},{\"amount\":6,\"branch\":\"Mill West\",\"category\":\"seal run\",\"opened\":\"2026-11-08\",\"organization\":\"Laurel Group\",\"owner\":\"Helen Fry\",\"state\":\"pending\",\"subject_id\":1791},{\"amount\":10,\"branch\":\"Depot\",\"category\":\"seal run\",\"opened\":\"2026-11-20\",\"organization\":\"Beckett Print\",\"owner\":\"Jo West\",\"state\":\"pending\",\"subject_id\":387},{\"amount\":7,\"branch\":\"Mill\",\"category\":\"seal run\",\"opened\":\"2026-11-16\",\"organization\":\"Beckett Paper\",\"owner\":\"Ellen Fry\",\"state\":\"pending\",\"subject_id\":9845},{\"amount\":9,\"branch\":\"Mill West\",\"category\":\"seal run\",\"opened\":\"2026-11-13\",\"organization\":\"Laurel Group\",\"owner\":\"Helen Fry\",\"state\":\"pending\",\"subject_id\":1112},{\"amount\":8,\"branch\":\"Depot North\",\"category\":\"seal run\",\"opened\":\"2026-11-11\",\"organization\":\"Laurel Group East\",\"owner\":\"Rina Chan\",\"state\":\"pending\",\"subject_id\":7375},{\"amount\":10,\"branch\":\"Mill\",\"category\":\"seal run\",\"opened\":\"2026-11-13\",\"organization\":\"Beckett Paper\",\"owner\":\"Ellen Fry\",\"state\":\"pending\",\"subject_id\":3914},{\"amount\":6,\"branch\":\"Mill\",\"category\":\"seal run\",\"opened\":\"2026-11-15\",\"organization\":\"Beckett Paper\",\"owner\":\"Ellen Fry\",\"state\":\"pending\",\"subject_id\":7791},{\"amount\":7,\"branch\":\"Depot North\",\"category\":\"seal run\",\"opened\":\"2026-11-07\",\"organization\":\"Laurel Group East\",\"owner\":\"Rina Chan\",\"state\":\"void\",\"subject_id\":9073},{\"amount\":9,\"branch\":\"Mill\",\"category\":\"seal run\",\"opened\":\"2026-11-11\",\"organization\":\"Beckett Paper\",\"owner\":\"Night supervisor\",\"state\":\"pending\",\"subject_id\":8216},{\"amount\":6,\"branch\":\"Mill\",\"category\":\"seal run\",\"opened\":\"2026-11-10\",\"organization\":\"Beckett Paper\",\"owner\":\"Ellen Fry\",\"state\":\"pending\",\"subject_id\":6930},{\"amount\":8,\"branch\":\"Mill West\",\"category\":\"seal run\",\"opened\":\"2026-11-19\",\"organization\":\"Beckett Paper\",\"owner\":\"Ellen Fry\",\"state\":\"pending\",\"subject_id\":6915},{\"amount\":10,\"branch\":\"Depot North\",\"category\":\"seal run\",\"opened\":\"2026-11-15\",\"organization\":\"Laurel Group East\",\"owner\":\"Rina Chan\",\"state\":\"pending\",\"subject_id\":8107},{\"amount\":9,\"branch\":\"Mill\",\"category\":\"seal run\",\"opened\":\"2026-11-20\",\"organization\":\"Beckett Paper\",\"owner\":\"Ellen Fry\",\"state\":\"pending\",\"subject_id\":654},{\"amount\":8,\"branch\":\"Depot\",\"category\":\"seal run\",\"opened\":\"2026-11-07\",\"organization\":\"Beckett Print\",\"owner\":\"Jo West\",\"state\":\"pending\",\"subject_id\":7273},{\"amount\":7,\"branch\":\"Depot\",\"category\":\"seal run\",\"opened\":\"2026-11-19\",\"organization\":\"Beckett Print\",\"owner\":\"Jo West\",\"state\":\"pending\",\"subject_id\":6755},{\"amount\":10,\"branch\":\"Depot\",\"category\":\"seal run\",\"opened\":\"2026-11-05\",\"organization\":\"Beckett Print\",\"owner\":\"Night supervisor\",\"state\":\"pending\",\"subject_id\":155},{\"amount\":8,\"branch\":\"Depot North Annex\",\"category\":\"seal run\",\"opened\":\"2026-11-16\",\"organization\":\"Laurel Group East\",\"owner\":\"Rina Chan\",\"state\":\"pending\",\"subject_id\":6350},{\"amount\":8,\"branch\":\"Depot North\",\"category\":\"seal run\",\"opened\":\"2026-11-08\",\"organization\":\"Laurel Group East\",\"owner\":\"Rina Chan\",\"state\":\"void\",\"subject_id\":2681},{\"amount\":9,\"branch\":\"Mill West\",\"category\":\"seal run\",\"opened\":\"2026-11-14\",\"organization\":\"Laurel Group\",\"owner\":\"Helen Fry\",\"state\":\"pending\",\"subject_id\":8547},{\"amount\":10,\"branch\":\"Depot\",\"category\":\"seal run\",\"opened\":\"2026-11-08\",\"organization\":\"Beckett Print\",\"owner\":\"Jo West\",\"state\":\"void\",\"subject_id\":2266},{\"amount\":6,\"branch\":\"Depot North\",\"category\":\"seal run\",\"opened\":\"2026-11-16\",\"organization\":\"Laurel Group East\",\"owner\":\"Rina Chan\",\"state\":\"pending\",\"subject_id\":2712},{\"amount\":6,\"branch\":\"Depot North\",\"category\":\"seal run\",\"opened\":\"2026-11-08\",\"organization\":\"Laurel Group East\",\"owner\":\"Rina Chan\",\"state\":\"pending\",\"subject_id\":6961},{\"amount\":8,\"branch\":\"Mill\",\"category\":\"seal run\",\"opened\":\"2026-11-05\",\"organization\":\"Laurel Group\",\"owner\":\"Helen Fry\",\"state\":\"pending\",\"subject_id\":2404},{\"amount\":7,\"branch\":\"Depot\",\"category\":\"seal run\",\"opened\":\"2026-11-15\",\"organization\":\"Beckett Print\",\"owner\":\"Jo West\",\"state\":\"pending\",\"subject_id\":3349},{\"amount\":6,\"branch\":\"Depot North\",\"category\":\"seal run\",\"opened\":\"2026-11-17\",\"organization\":\"Laurel Group East\",\"owner\":\"Rina Chan\",\"state\":\"void\",\"subject_id\":8587},{\"amount\":7,\"branch\":\"Mill\",\"category\":\"seal run\",\"opened\":\"2026-11-07\",\"organization\":\"Beckett Print\",\"owner\":\"Jo West\",\"state\":\"pending\",\"subject_id\":4824},{\"amount\":9,\"branch\":\"Mill West\",\"category\":\"seal run\",\"opened\":\"2026-11-10\",\"organization\":\"Laurel Group\",\"owner\":\"Night supervisor\",\"state\":\"pending\",\"subject_id\":1261},{\"amount\":7,\"branch\":\"Depot Annex\",\"category\":\"seal run\",\"opened\":\"2026-11-20\",\"organization\":\"Beckett Print\",\"owner\":\"Jo West\",\"state\":\"pending\",\"subject_id\":6238},{\"amount\":6,\"branch\":\"Mill West\",\"category\":\"seal run\",\"opened\":\"2026-11-21\",\"organization\":\"Laurel Group\",\"owner\":\"Helen Fry\",\"state\":\"pending\",\"subject_id\":5809},{\"amount\":6,\"branch\":\"Depot\",\"category\":\"seal run\",\"opened\":\"2026-11-21\",\"organization\":\"Beckett Print\",\"owner\":\"Jo West\",\"state\":\"pending\",\"subject_id\":4911},{\"amount\":7,\"branch\":\"Mill West\",\"category\":\"seal run\",\"opened\":\"2026-11-15\",\"organization\":\"Laurel Group\",\"owner\":\"Helen Fry\",\"state\":\"pending\",\"subject_id\":164},{\"amount\":10,\"branch\":\"Depot North\",\"category\":\"seal run\",\"opened\":\"2026-11-13\",\"organization\":\"Laurel Group East\",\"owner\":\"Rina Chan\",\"state\":\"pending\",\"subject_id\":7578},{\"amount\":9,\"branch\":\"Mill West\",\"category\":\"seal run proof\",\"opened\":\"2026-11-10\",\"organization\":\"Laurel Group\",\"owner\":\"Helen Fry\",\"state\":\"pending\",\"subject_id\":4905},{\"amount\":10,\"branch\":\"Depot\",\"category\":\"seal run\",\"opened\":\"2026-11-13\",\"organization\":\"Beckett Print\",\"owner\":\"Jo West\",\"state\":\"pending\",\"subject_id\":2459},{\"amount\":6,\"branch\":\"Depot Annex\",\"category\":\"seal run\",\"opened\":\"2026-11-06\",\"organization\":\"Beckett Print\",\"owner\":\"Jo West\",\"state\":\"pending\",\"subject_id\":9312},{\"amount\":9,\"branch\":\"Depot Annex\",\"category\":\"seal run\",\"opened\":\"2026-11-12\",\"organization\":\"Beckett Print\",\"owner\":\"Jo West\",\"state\":\"pending\",\"subject_id\":9059},{\"amount\":9,\"branch\":\"Mill\",\"category\":\"seal run\",\"opened\":\"2026-11-10\",\"organization\":\"Laurel Group East\",\"owner\":\"Rina Chan\",\"state\":\"pending\",\"subject_id\":6102},{\"amount\":9,\"branch\":\"Mill\",\"category\":\"seal run\",\"opened\":\"2026-11-21\",\"organization\":\"Beckett Paper\",\"owner\":\"Ellen Fry\",\"state\":\"pending\",\"subject_id\":3904},{\"amount\":7,\"branch\":\"Depot\",\"category\":\"seal run\",\"opened\":\"2026-11-14\",\"organization\":\"Beckett Print\",\"owner\":\"Jo West\",\"state\":\"pending\",\"subject_id\":1957},{\"amount\":9,\"branch\":\"Mill West\",\"category\":\"seal run\",\"opened\":\"2026-11-20\",\"organization\":\"Laurel Group\",\"owner\":\"Helen Fry\",\"state\":\"pending\",\"subject_id\":2198},{\"amount\":6,\"branch\":\"Depot North\",\"category\":\"seal run\",\"opened\":\"2026-11-09\",\"organization\":\"Laurel Group East\",\"owner\":\"Rina Chan\",\"state\":\"pending\",\"subject_id\":9185},{\"amount\":8,\"branch\":\"Depot North\",\"category\":\"seal run\",\"opened\":\"2026-11-17\",\"organization\":\"Laurel Group East\",\"owner\":\"Night supervisor\",\"state\":\"pending\",\"subject_id\":4209},{\"amount\":6,\"branch\":\"Mill West\",\"category\":\"seal run\",\"opened\":\"2026-11-19\",\"organization\":\"Beckett Paper\",\"owner\":\"Ellen Fry\",\"state\":\"pending\",\"subject_id\":9101},{\"amount\":7,\"branch\":\"Mill West\",\"category\":\"seal run\",\"opened\":\"2026-11-09\",\"organization\":\"Laurel Group\",\"owner\":\"Helen Fry\",\"state\":\"pending\",\"subject_id\":9832},{\"amount\":8,\"branch\":\"Mill West\",\"category\":\"seal run\",\"opened\":\"2026-11-19\",\"organization\":\"Laurel Group\",\"owner\":\"Helen Fry\",\"state\":\"pending\",\"subject_id\":9778},{\"amount\":8,\"branch\":\"Mill\",\"category\":\"seal run\",\"opened\":\"2026-11-08\",\"organization\":\"Beckett Paper\",\"owner\":\"Ellen Fry\",\"state\":\"pending\",\"subject_id\":8078},{\"amount\":9,\"branch\":\"Mill West\",\"category\":\"seal run\",\"opened\":\"2026-11-15\",\"organization\":\"Beckett Paper\",\"owner\":\"Ellen Fry\",\"state\":\"pending\",\"subject_id\":5671},{\"amount\":6,\"branch\":\"Mill\",\"category\":\"seal run\",\"opened\":\"2026-11-17\",\"organization\":\"Beckett Paper\",\"owner\":\"Ellen Fry\",\"state\":\"void\",\"subject_id\":1782},{\"amount\":8,\"branch\":\"Mill West Annex\",\"category\":\"seal run\",\"opened\":\"2026-11-08\",\"organization\":\"Laurel Group\",\"owner\":\"Helen Fry\",\"state\":\"pending\",\"subject_id\":5805},{\"amount\":9,\"branch\":\"Depot North\",\"category\":\"seal run\",\"opened\":\"2026-11-06\",\"organization\":\"Laurel Group East\",\"owner\":\"Night supervisor\",\"state\":\"pending\",\"subject_id\":6939},{\"amount\":9,\"branch\":\"Depot\",\"category\":\"seal run\",\"opened\":\"2026-11-05\",\"organization\":\"Beckett Print\",\"owner\":\"Night supervisor\",\"state\":\"pending\",\"subject_id\":5287},{\"amount\":8,\"branch\":\"Depot\",\"category\":\"seal run\",\"opened\":\"2026-11-08\",\"organization\":\"Beckett Print\",\"owner\":\"Jo West\",\"state\":\"pending\",\"subject_id\":765},{\"amount\":9,\"branch\":\"Depot\",\"category\":\"seal run\",\"opened\":\"2026-11-17\",\"organization\":\"Beckett Print\",\"owner\":\"Jo West\",\"state\":\"pending\",\"subject_id\":7014},{\"amount\":8,\"branch\":\"Mill\",\"category\":\"seal run\",\"opened\":\"2026-11-19\",\"organization\":\"Laurel Group East\",\"owner\":\"Rina Chan\",\"state\":\"pending\",\"subject_id\":8069},{\"amount\":6,\"branch\":\"Depot\",\"category\":\"seal run proof\",\"opened\":\"2026-11-18\",\"organization\":\"Beckett Print\",\"owner\":\"Jo West\",\"state\":\"pending\",\"subject_id\":9812},{\"amount\":9,\"branch\":\"Mill West Annex\",\"category\":\"seal run\",\"opened\":\"2026-11-05\",\"organization\":\"Laurel Group\",\"owner\":\"Helen Fry\",\"state\":\"pending\",\"subject_id\":4601},{\"amount\":10,\"branch\":\"Depot North\",\"category\":\"seal run\",\"opened\":\"2026-11-21\",\"organization\":\"Laurel Group East\",\"owner\":\"Rina Chan\",\"state\":\"pending\",\"subject_id\":1532},{\"amount\":7,\"branch\":\"Mill\",\"category\":\"seal run\",\"opened\":\"2026-11-18\",\"organization\":\"Beckett Paper\",\"owner\":\"Ellen Fry\",\"state\":\"pending\",\"subject_id\":766},{\"amount\":8,\"branch\":\"Mill\",\"category\":\"seal run\",\"opened\":\"2026-11-14\",\"organization\":\"Beckett Paper\",\"owner\":\"Ellen Fry\",\"state\":\"pending\",\"subject_id\":1564},{\"amount\":7,\"branch\":\"Mill\",\"category\":\"seal run\",\"opened\":\"2026-11-12\",\"organization\":\"Beckett Paper\",\"owner\":\"Ellen Fry\",\"state\":\"pending\",\"subject_id\":1318},{\"amount\":6,\"branch\":\"Mill West\",\"category\":\"seal run proof\",\"opened\":\"2026-11-14\",\"organization\":\"Laurel Group\",\"owner\":\"Helen Fry\",\"state\":\"pending\",\"subject_id\":6763},{\"amount\":10,\"branch\":\"Depot North\",\"category\":\"seal run\",\"opened\":\"2026-11-06\",\"organization\":\"Laurel Group East\",\"owner\":\"Rina Chan\",\"state\":\"pending\",\"subject_id\":2620},{\"amount\":8,\"branch\":\"Mill West Annex\",\"category\":\"seal run\",\"opened\":\"2026-11-18\",\"organization\":\"Laurel Group\",\"owner\":\"Helen Fry\",\"state\":\"pending\",\"subject_id\":8768},{\"amount\":6,\"branch\":\"Depot North\",\"category\":\"seal run\",\"opened\":\"2026-11-17\",\"organization\":\"Laurel Group East\",\"owner\":\"Rina Chan\",\"state\":\"void\",\"subject_id\":3957},{\"amount\":7,\"branch\":\"Depot\",\"category\":\"seal run\",\"opened\":\"2026-11-05\",\"organization\":\"Beckett Print\",\"owner\":\"Jo West\",\"state\":\"pending\",\"subject_id\":9230},{\"amount\":10,\"branch\":\"Mill West\",\"category\":\"seal run\",\"opened\":\"2026-11-05\",\"organization\":\"Laurel Group\",\"owner\":\"Night supervisor\",\"state\":\"pending\",\"subject_id\":6487},{\"amount\":6,\"branch\":\"Mill West\",\"category\":\"seal run\",\"opened\":\"2026-11-18\",\"organization\":\"Laurel Group\",\"owner\":\"Helen Fry\",\"state\":\"pending\",\"subject_id\":4759},{\"amount\":9,\"branch\":\"Depot North\",\"category\":\"seal run\",\"opened\":\"2026-11-20\",\"organization\":\"Laurel Group East\",\"owner\":\"Rina Chan\",\"state\":\"pending\",\"subject_id\":8897},{\"amount\":6,\"branch\":\"Mill West\",\"category\":\"seal run proof\",\"opened\":\"2026-11-07\",\"organization\":\"Laurel Group\",\"owner\":\"Helen Fry\",\"state\":\"pending\",\"subject_id\":4128},{\"amount\":6,\"branch\":\"Mill\",\"category\":\"seal run\",\"opened\":\"2026-11-06\",\"organization\":\"Beckett Paper\",\"owner\":\"Ellen Fry\",\"state\":\"pending\",\"subject_id\":9263},{\"amount\":7,\"branch\":\"Depot\",\"category\":\"seal run\",\"opened\":\"2026-11-18\",\"organization\":\"Beckett Print\",\"owner\":\"Jo West\",\"state\":\"pending\",\"subject_id\":8343},{\"amount\":10,\"branch\":\"Depot\",\"category\":\"seal run\",\"opened\":\"2026-11-09\",\"organization\":\"Beckett Print\",\"owner\":\"Jo West\",\"state\":\"pending\",\"subject_id\":423},{\"amount\":7,\"branch\":\"Mill Annex\",\"category\":\"seal run\",\"opened\":\"2026-11-06\",\"organization\":\"Beckett Paper\",\"owner\":\"Ellen Fry\",\"state\":\"pending\",\"subject_id\":777},{\"amount\":8,\"branch\":\"Mill\",\"category\":\"seal run\",\"opened\":\"2026-11-17\",\"organization\":\"Beckett Paper\",\"owner\":\"Ellen Fry\",\"state\":\"pending\",\"subject_id\":2391},{\"amount\":9,\"branch\":\"Depot North\",\"category\":\"seal run\",\"opened\":\"2026-11-06\",\"organization\":\"Laurel Group East\",\"owner\":\"Rina Chan\",\"state\":\"void\",\"subject_id\":9802},{\"amount\":7,\"branch\":\"Mill West\",\"category\":\"seal run\",\"opened\":\"2026-11-11\",\"organization\":\"Laurel Group\",\"owner\":\"Helen Fry\",\"state\":\"pending\",\"subject_id\":1121},{\"amount\":8,\"branch\":\"Mill West\",\"category\":\"seal run\",\"opened\":\"2026-11-17\",\"organization\":\"Laurel Group\",\"owner\":\"Helen Fry\",\"state\":\"pending\",\"subject_id\":6333},{\"amount\":10,\"branch\":\"Mill\",\"category\":\"seal run\",\"opened\":\"2026-11-15\",\"organization\":\"Beckett Print\",\"owner\":\"Jo West\",\"state\":\"pending\",\"subject_id\":8237},{\"amount\":8,\"branch\":\"Mill\",\"category\":\"seal run\",\"opened\":\"2026-11-21\",\"organization\":\"Beckett Paper\",\"owner\":\"Ellen Fry\",\"state\":\"pending\",\"subject_id\":7736},{\"amount\":7,\"branch\":\"Mill\",\"category\":\"seal run\",\"opened\":\"2026-11-11\",\"organization\":\"Beckett Paper\",\"owner\":\"Ellen Fry\",\"state\":\"pending\",\"subject_id\":8245},{\"amount\":7,\"branch\":\"Depot North\",\"category\":\"seal run proof\",\"opened\":\"2026-11-14\",\"organization\":\"Laurel Group East\",\"owner\":\"Rina Chan\",\"state\":\"pending\",\"subject_id\":9964}]'::jsonb) AS x(subject_id int, organization text, branch text, owner text, category text, opened date, amount int, state text);",
+        "INSERT INTO public.register\nSELECT h.subject_id,\n       (ARRAY['Lake','Elm','Alder','Pine','Juniper','Ash','Aspen','Oak','Spruce','Laurel','Bay','Silver','Red','Maple','Birch'])[1+h.subject_id%15] || ' ' ||\n       (ARRAY['Orchard','Grove','Point','Fern','Harbor','Hill','Ridge','Bridge','Falls','Creek','Mills','Park','Springs'])[1+(h.subject_id/15)%13],\n       (ARRAY['Depot','Depot Annex','Depot North','Depot North Annex','Mill','Mill Annex','Mill West','Mill West Annex'])[1+(h.subject_id/5)%8], (ARRAY['Ellen Fry','Helen Fry','Jo West','Night supervisor','Rina Chan'])[1+(h.subject_id/11)%5],\n       (ARRAY['seal run','seal run proof'])[1+(h.subject_id/17)%2], h.last_seen, h.volume,\n       (ARRAY['pending','void'])[1+(h.subject_id/7)%2], NULL\nFROM (\n    SELECT subject_id, max(occurred_on) AS last_seen, sum(units)::int AS volume\n    FROM public.history GROUP BY subject_id\n) h WHERE NOT EXISTS (SELECT 1 FROM public.register r WHERE r.subject_id=h.subject_id);",
+        "ANALYZE public.register;"
+      ]
+    }
+  },
+  "tags": [
+    "suite:argabench-v2",
+    "domain:ecommerce",
+    "content-sha256:6b0574225c29f6944b2091002faebe4b279a1049ec22c6dc124ab07310bad210"
+  ],
+  "twins": [
+    "gmail",
+    "slack",
+    "supabase"
+  ]
+}

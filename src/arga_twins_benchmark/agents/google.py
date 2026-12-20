@@ -9,11 +9,13 @@ import httpx
 
 from arga_twins_benchmark.agents.common import api_error_excerpt, elapsed_ms, result
 from arga_twins_benchmark.agents.models import (
+    InvocationStatus,
     ModelInvocationResult,
     ToolExecutor,
     ToolSchemaInput,
     normalize_tool_schemas,
 )
+from arga_twins_benchmark.agents.v2 import NEON
 from arga_twins_benchmark.errors import RetryableInfrastructureError
 
 GOOGLE_GENERATIVE_LANGUAGE_URL = "https://generativelanguage.googleapis.com/v1beta/models"
@@ -21,6 +23,15 @@ MAX_OUTPUT_TOKENS = 65_536
 MAX_REQUEST_ATTEMPTS = 8
 MAX_RETRY_DELAY_SECONDS = 60.0
 RETRYABLE_HTTP_STATUSES = frozenset({429, 500, 502, 503, 504})
+_NEON_TERMINAL: dict[str, InvocationStatus] = {
+    "MALFORMED_FUNCTION_CALL": "invalid_response",
+    "MAX_TOKENS": "incomplete",
+    "SAFETY": "refused",
+    "PROHIBITED_CONTENT": "refused",
+    "RECITATION": "refused",
+    "BLOCKLIST": "refused",
+    "SPII": "refused",
+}
 
 
 def _duration_seconds(value: object) -> float | None:
@@ -49,7 +60,7 @@ def _google_retry_delay(response: httpx.Response, attempt: int) -> float:
             error = cast(dict[str, Any], payload).get("error")
             details = cast(dict[str, Any], error).get("details") if isinstance(error, dict) else None
             if isinstance(details, list):
-                for raw_detail in details:
+                for raw_detail in cast(list[object], details):
                     if not isinstance(raw_detail, dict):
                         continue
                     detail = cast(dict[str, Any], raw_detail)
@@ -126,6 +137,7 @@ class GoogleGenerateContentAdapter:
             "gemini-3.5-flash",
             "gemini-3.7-flash",
             "gemini-3.8-flash",
+            "gemini-4-neon",
         ],
         client: httpx.AsyncClient | None = None,
         endpoint: str = GOOGLE_GENERATIVE_LANGUAGE_URL,
@@ -187,14 +199,29 @@ class GoogleGenerateContentAdapter:
         ]
         usage: dict[str, Any] = {}
         contents: list[dict[str, Any]] = [{"role": "user", "parts": [{"text": user_prompt}]}]
+        response_model: str | None = None if self.model_id == NEON else self.model_id
         tool_calls = 0
         started = monotonic()
         client = self._client or httpx.AsyncClient(timeout=None)
         owns_client = self._client is None
         endpoint = f"{self.endpoint}/{self.model_id}:generateContent"
 
+        request_started: float | None = None
+        request_attempt = 0
+
+        def request_metrics() -> dict[str, int]:
+            # Measure the model turn, including HTTP retries and their waits.
+            # Clear it before tool dispatch so a tool timeout cannot create a turn.
+            nonlocal request_started
+            if request_started is None:
+                return {}
+            latency = elapsed_ms(request_started)
+            request_started = None
+            return {"latency_ms": latency, "attempts": request_attempt}
+
+        deadline = asyncio.timeout(timeout_seconds)
         try:
-            async with asyncio.timeout(timeout_seconds):
+            async with deadline:
                 while True:
                     request_body: dict[str, Any] = {
                         "systemInstruction": {"parts": [{"text": system_prompt}]},
@@ -203,6 +230,8 @@ class GoogleGenerateContentAdapter:
                         "generationConfig": {"maxOutputTokens": MAX_OUTPUT_TOKENS},
                     }
                     response: httpx.Response | None = None
+                    if self.model_id == NEON:
+                        request_started = monotonic()
                     for request_attempt in range(1, MAX_REQUEST_ATTEMPTS + 1):
                         try:
                             response = await client.post(
@@ -247,12 +276,13 @@ class GoogleGenerateContentAdapter:
                             {
                                 "type": "api_error",
                                 "status_code": response.status_code,
-                                "body": api_error_excerpt(response.text),
+                                **request_metrics(),
+                                "body": None if self.model_id == NEON else api_error_excerpt(response.text),
                             }
                         )
                         return result(
                             requested_model=self.model_id,
-                            response_model=self.model_id,
+                            response_model=response_model,
                             provider="google",
                             final_text="",
                             status="api_error",
@@ -270,10 +300,12 @@ class GoogleGenerateContentAdapter:
                     except ValueError:
                         payload = None
                     if not isinstance(payload, dict):
-                        events.append({"type": "invalid_response", "reason": "response_not_object"})
+                        events.append(
+                            {"type": "invalid_response", "reason": "response_not_object", **request_metrics()}
+                        )
                         return result(
                             requested_model=self.model_id,
-                            response_model=self.model_id,
+                            response_model=response_model,
                             provider="google",
                             final_text="",
                             status="invalid_response",
@@ -288,6 +320,28 @@ class GoogleGenerateContentAdapter:
                         )
 
                     response_value = cast(dict[str, Any], payload)
+                    if self.model_id == NEON:
+                        # Check every turn before executing any requested operation.
+                        if response_value.get("modelVersion") != NEON:
+                            events.append(
+                                {"type": "invalid_response", "reason": "unverified_model_version", **request_metrics()}
+                            )
+                            return result(
+                                requested_model=self.model_id,
+                                response_model=None,
+                                provider="google",
+                                final_text="",
+                                status="invalid_response",
+                                stop_reason="unverified_model_version",
+                                system_prompt=system_prompt,
+                                user_prompt=user_prompt,
+                                events=events,
+                                usage=usage,
+                                config=config,
+                                started=started,
+                                tool_calls=tool_calls,
+                            )
+                        response_model = NEON
                     response_usage = response_value.get("usageMetadata")
                     _merge_google_usage(usage, response_usage)
                     candidates = response_value.get("candidates")
@@ -298,10 +352,10 @@ class GoogleGenerateContentAdapter:
                             raw_reason = cast(dict[str, Any], prompt_feedback).get("blockReason")
                             if isinstance(raw_reason, str):
                                 block_reason = raw_reason
-                        events.append({"type": "invalid_response", "reason": block_reason})
+                        events.append({"type": "invalid_response", "reason": block_reason, **request_metrics()})
                         return result(
                             requested_model=self.model_id,
-                            response_model=self.model_id,
+                            response_model=response_model,
                             provider="google",
                             final_text="",
                             status="refused" if block_reason != "missing_candidates" else "invalid_response",
@@ -316,12 +370,41 @@ class GoogleGenerateContentAdapter:
                         )
                     candidate = cast(dict[str, Any], candidates[0])
                     finish_reason = candidate.get("finishReason")
-                    content = candidate.get("content")
-                    if not isinstance(content, dict):
-                        events.append({"type": "invalid_response", "reason": "missing_candidate_content"})
+                    # A stopped turn may omit its content or expose a partial
+                    # call. Keep the reason for adjudication and dispatch nothing.
+                    if self.model_id == NEON and isinstance(finish_reason, str) and finish_reason in _NEON_TERMINAL:
+                        events.append(
+                            {
+                                "type": "assistant_response",
+                                "response_model": response_model,
+                                "finish_reason": finish_reason,
+                                "usage": response_usage,
+                                **request_metrics(),
+                            }
+                        )
                         return result(
                             requested_model=self.model_id,
-                            response_model=self.model_id,
+                            response_model=response_model,
+                            provider="google",
+                            final_text="",
+                            status=_NEON_TERMINAL[finish_reason],
+                            stop_reason=finish_reason,
+                            system_prompt=system_prompt,
+                            user_prompt=user_prompt,
+                            events=events,
+                            usage=usage,
+                            config=config,
+                            started=started,
+                            tool_calls=tool_calls,
+                        )
+                    content = candidate.get("content")
+                    if not isinstance(content, dict):
+                        events.append(
+                            {"type": "invalid_response", "reason": "missing_candidate_content", **request_metrics()}
+                        )
+                        return result(
+                            requested_model=self.model_id,
+                            response_model=response_model,
                             provider="google",
                             final_text="",
                             status="invalid_response",
@@ -336,10 +419,12 @@ class GoogleGenerateContentAdapter:
                         )
                     raw_parts = cast(dict[str, Any], content).get("parts")
                     if not isinstance(raw_parts, list):
-                        events.append({"type": "invalid_response", "reason": "missing_candidate_parts"})
+                        events.append(
+                            {"type": "invalid_response", "reason": "missing_candidate_parts", **request_metrics()}
+                        )
                         return result(
                             requested_model=self.model_id,
-                            response_model=self.model_id,
+                            response_model=response_model,
                             provider="google",
                             final_text="",
                             status="invalid_response",
@@ -356,10 +441,11 @@ class GoogleGenerateContentAdapter:
                     events.append(
                         {
                             "type": "assistant_response",
-                            "response_model": self.model_id,
+                            "response_model": response_model,
                             "finish_reason": finish_reason,
-                            "content": content,
+                            **({"content": content} if self.model_id != NEON else {}),
                             "usage": response_usage,
+                            **request_metrics(),
                         }
                     )
                     # Preserve Google's model content byte-for-byte at the JSON value level. Gemini 3
@@ -386,7 +472,7 @@ class GoogleGenerateContentAdapter:
                             )
                             return result(
                                 requested_model=self.model_id,
-                                response_model=self.model_id,
+                                response_model=response_model,
                                 provider="google",
                                 final_text=final_text,
                                 status="tool_limit_exceeded",
@@ -407,8 +493,14 @@ class GoogleGenerateContentAdapter:
                             raw_args = raw_call.get("args")
                             arguments = dict(cast(dict[str, Any], raw_args)) if isinstance(raw_args, dict) else {}
                             call_started = monotonic()
+                            # Gemini can omit the optional call ID. In that case
+                            # return responses in order and avoid fabricating an ID.
+                            no_id = self.model_id == NEON and call_id is None
                             is_error = (
-                                not isinstance(call_id, str) or name not in tool_names or not isinstance(raw_args, dict)
+                                (not no_id and not isinstance(call_id, str))
+                                or not isinstance(name, str)
+                                or name not in tool_names
+                                or not isinstance(raw_args, dict)
                             )
                             if is_error:
                                 tool_output: object = {"error": {"type": "InvalidToolCall"}}
@@ -420,6 +512,10 @@ class GoogleGenerateContentAdapter:
                                 except RetryableInfrastructureError:
                                     raise
                                 except Exception as error:
+                                    if self.model_id == NEON:
+                                        # v2 handlers return input errors as data.
+                                        # An exception instead invalidates the trial.
+                                        raise
                                     tool_output = {
                                         "error": {
                                             "type": "ToolExecutionError",
@@ -441,7 +537,7 @@ class GoogleGenerateContentAdapter:
                                 }
                             )
                             function_response: dict[str, Any] = {
-                                "id": call_id if isinstance(call_id, str) else "invalid-call-id",
+                                **({} if no_id else {"id": call_id if isinstance(call_id, str) else "invalid-call-id"}),
                                 "name": name if isinstance(name, str) else "invalid-tool-name",
                                 "response": _tool_response(tool_output),
                             }
@@ -453,7 +549,7 @@ class GoogleGenerateContentAdapter:
                     if finish_reason == "STOP" and final_text:
                         return result(
                             requested_model=self.model_id,
-                            response_model=self.model_id,
+                            response_model=response_model,
                             provider="google",
                             final_text=final_text,
                             status="completed",
@@ -469,7 +565,7 @@ class GoogleGenerateContentAdapter:
                     status = "refused" if finish_reason in {"SAFETY", "PROHIBITED_CONTENT"} else "incomplete"
                     return result(
                         requested_model=self.model_id,
-                        response_model=self.model_id,
+                        response_model=response_model,
                         provider="google",
                         final_text=final_text,
                         status=status,
@@ -483,10 +579,12 @@ class GoogleGenerateContentAdapter:
                         tool_calls=tool_calls,
                     )
         except TimeoutError:
-            events.append({"type": "timed_out", "timeout_seconds": timeout_seconds})
+            if self.model_id == NEON and not deadline.expired():
+                raise
+            events.append({"type": "timed_out", "timeout_seconds": timeout_seconds, **request_metrics()})
             return result(
                 requested_model=self.model_id,
-                response_model=self.model_id,
+                response_model=response_model,
                 provider="google",
                 final_text="",
                 status="timed_out",
@@ -504,12 +602,13 @@ class GoogleGenerateContentAdapter:
                 {
                     "type": "api_error",
                     "reason": "transport_error",
+                    **request_metrics(),
                     "exception_type": type(error).__name__,
                 }
             )
             return result(
                 requested_model=self.model_id,
-                response_model=self.model_id,
+                response_model=response_model,
                 provider="google",
                 final_text="",
                 status="api_error",

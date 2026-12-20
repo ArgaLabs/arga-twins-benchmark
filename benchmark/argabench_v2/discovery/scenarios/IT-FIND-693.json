@@ -1,0 +1,205 @@
+{
+  "description": "Workplace access · Service guarantees · 15 December 2026. Review remote desktop outage claims under the current service guarantees. Check branch and shared interruptions. Record the decisions in the register only. No outreach.",
+  "name": "ArgaBench v2 · IT-FIND-693 · Workplace access · Service guarantees",
+  "seed_config": {
+    "gmail": {
+      "messages": [
+        {
+          "body": "November service agreements counted only the longest incident.",
+          "from": "service@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "November archive",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "Combine all reports for the same gateway into continuous outages. Overlapping or touching reports belong to one outage. Service is lost from the start of a primary outage until the primary recovers or its listed switchover delay expires, whichever comes first. After that, while the primary remains down, service is lost only while the backup is also down. Use the backup immediately whenever it recovers. Restoration of the primary ends failover. Every new primary outage restarts the switchover clock, which runs in wall time even outside coverage.\n\nCount only losses within either branch coverage window, excluding the listed customer pause. Count a minute at most once per branch. Shared minutes for a claim are its lost minutes when at least one other branch of the same organization also counts that minute as lost. Count each such minute once on each affected claim regardless of how many branches were down.\n\nFor the duration test only, join consecutive losses into a single episode if the healthy covered minutes between them do not exceed the customer's reopen window. Apply this to successive gaps, including across breaks. Pauses and uncovered minutes never count toward a gap or an episode. An episode's length is its total lost minutes, excluding healthy gaps. Sort lengths shortest first. With N episodes take the entry at position 3N/4 rounded up, counting from one. Use zero for no episodes.",
+          "from": "network.control@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Availability manual | December",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "Review pending remote desktop interruption claims opened 11 through 14 December 2026 inclusive. Use the exact category, the organization and owner pairs in #customer-terms and the exact branches in #branch-hours. Expect one claim per organization and branch.\n\nRead each claim's service journal for 1 through 10 December inclusive, before filing. Discard negatives and remove the originals they reverse by event number. Order the surviving positives by date then increasing event number. The first workstream gives the primary gateway in #service-map. Scan back from the end to the latest posting in a different workstream for the backup.\n\nApply the signed corrections from network control to #incident-log. Use the availability manual. Measure only 10 December. All times are UTC. Count whole minutes, including the start and excluding the end of every interval.\n\nEach branch has two independent remedies. A credit extends access by the lost minutes above the allowance in Amount. It is due only if total lost minutes exceed Amount. Escalate if either the 75th percentile of episode lengths exceeds the P75 limit or shared minutes exceed the shared limit in #customer-terms. Equality is within every limit.\n\nMark credit for the extension alone, escalate for the escalation alone, both when both apply and met when neither applies. Mark only these claims. Do not extend access or contact anyone.",
+          "from": "service@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Signed claims review | Workplace access · Service guarantees",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "Signed corrections for 10 December. Replace the entire report for each named gateway.\nSlate — 08:25–08:53, 15:49–16:27, 08:38–09:25, 11:06–11:30, 12:13–13:16, 09:48–10:35, 14:08–14:47, 14:42–15:12.\nChalk — 15:25–16:19, 11:23–12:04, 07:29–08:26, 08:11–08:42, 14:27–14:53, 10:34–11:04, 09:34–10:39, 12:09–12:41.",
+          "from": "network.control@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Signed corrections | 10 December",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "We may introduce a second backup gateway next month.",
+          "from": "planning@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "January proposal",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        }
+      ]
+    },
+    "slack": {
+      "channels": [
+        {
+          "messages": [
+            {
+              "text": "Beck Supplies / Will Hill — reopen 10, P75 limit 35, shared limit 160 minutes.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Rowan Transport / Bill Hill — reopen 10, P75 limit 45, shared limit 160 minutes.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Rowan Trading / Ava Hale — reopen 10, P75 limit 35, shared limit 160 minutes.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Beck Supply Group / Ada Hale — reopen 15, P75 limit 55, shared limit 180 minutes.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "customer-terms"
+        },
+        {
+          "messages": [
+            {
+              "text": "Kent — 08:00–12:20 and 12:50–17:40. Customer pause 08:50–09:20.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Dean — 08:50–11:50 and 12:40–17:00. Customer pause 13:10–14:10.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Holt — 08:40–12:00 and 12:20–18:00. Customer pause 10:10–11:00.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Dean Park — 08:30–12:10 and 12:40–17:20. Customer pause 15:30–16:00.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Holt West — 08:40–12:30 and 13:30–18:00. Customer pause 15:50–16:40.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Kent Vale — 08:00–12:10 and 12:40–17:40. Customer pause 12:50–14:00.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "branch-hours"
+        },
+        {
+          "messages": [
+            {
+              "text": "License inventory — Loam. Switchover 12 minutes.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Conference rooms — Shale. Switchover 15 minutes.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Device logistics — Slate. Switchover 18 minutes.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Help desk — Flint. Switchover 10 minutes.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Workspace moves — Clay. Switchover 8 minutes.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Printing — Chalk. Switchover 20 minutes.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "service-map"
+        },
+        {
+          "messages": [
+            {
+              "text": "Shale — 07:48–08:46, 15:24–16:10, 12:18–12:57, 13:44–14:49, 11:04–11:56, 09:10–09:56, 09:46–10:24, 16:10–16:45.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Slate — 15:45–16:26, 13:53–14:36, 15:34–16:00, 07:36–08:29, 09:18–09:46, 11:25–12:09, 12:21–13:21, 12:04–12:34.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Flint — 12:04–12:54, 07:34–08:15, 10:44–11:35, 11:28–12:14, 12:14–12:46, 09:55–10:59, 14:17–15:05, 15:16–16:21.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Clay — 13:50–14:40, 11:13–11:43, 11:28–12:04, 15:55–16:41, 07:57–08:44, 10:00–10:44, 12:27–13:12, 09:46–10:10.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Loam — 10:43–11:02, 12:25–13:13, 09:44–10:43, 11:08–12:03, 16:23–17:03, 15:55–16:38, 07:55–08:42, 14:27–14:53.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Chalk — 15:11–15:53, 13:48–14:31, 11:15–12:20, 15:43–16:22, 08:17–08:48, 09:15–10:05, 08:38–09:27, 12:55–13:41.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "incident-log"
+        }
+      ],
+      "users": [
+        {
+          "name": "dispatch",
+          "real_name": "Alex Field"
+        }
+      ]
+    },
+    "supabase": {
+      "base_time": "2026-12-15T10:00:00Z",
+      "sql": [
+        "CREATE UNLOGGED TABLE public.history AS\nWITH subjects AS (\n    SELECT subject_id, 'it_support:210693:' || subject_id AS key,\n           132 + get_byte(decode(md5('it_support:210693:' || subject_id),'hex'),0) % 57 AS n,\n           (ARRAY['North','Central','Coastal','West','Metro','South','East','Highlands'])[1+subject_id%8] AS region\n    FROM generate_series(1,10000) AS s(subject_id)\n    OFFSET 0\n), batches AS (\n    SELECT subject_id, region, n, i, decode(md5(key || ':' || i),'hex') AS h\n    FROM subjects CROSS JOIN LATERAL generate_series(0,n-1) AS b(i)\n    OFFSET 0\n), activity AS (\n    SELECT subject_id, region, h, (subject_id * 1000 + 2*i)::bigint AS id,\n           (1079 * (256*i + get_byte(h,0))) / (256*n) AS day,\n           1 + (256*get_byte(h,1) + get_byte(h,2)) % 120 AS qty,\n           1 + get_byte(h,4)%21 AS lag_days\n    FROM batches\n    OFFSET 0\n), streams (s, workstream, source, measure, reason) AS (\n    VALUES (0, 'Device logistics', 'the service desk''s signed handover forms', 'laptop deliveries', 'A courier scan was matched to a staging cage. The receiving office had yet to take custody.'),\n(1, 'Workspace moves', 'the facilities move checklist', 'workstation moves', 'Facilities put this floor on hold after the desk numbers changed. The old seating plan was withdrawn.'),\n(2, 'License inventory', 'the licensing team''s allocation sheet', 'license allocations', 'The vendor included spare seats from the pooled agreement in a department assignment.'),\n(3, 'Conference rooms', 'the audiovisual team''s acceptance log', 'room equipment checks', 'The room coordinator found that the technician had signed the pre-installation sheet twice.'),\n(4, 'Printing', 'the print fleet''s maintenance journal', 'printer service visits', 'Dispatch closed a group of provisional appointments when the maintenance window moved.'),\n(5, 'Help desk', 'the help desk''s staff training register', 'orientation sessions', 'A training coordinator imported calendar invitations in place of the attendance register.')\n), postings AS (\n    SELECT subject_id, region, id, c, qty, lag_days, workstream, source, measure, reason,\n           DATE '2024-01-01' + day + c*lag_days AS occurred_on,\n           (ARRAY['Avery','Kim','Riley','Parker','Harper','Robin','Kai','Shay',\n                  'Reese','Sasha','Devon','Blair','Casey','Jules','Lee','Sage'])[1+get_byte(h,6+c)%16] ||\n           ' ' || (ARRAY['Lopez','Shah','Taylor','Bennett','Okafor','Ahmed','Chan','Park',\n                         'Patel','Nguyen','Baker','Rossi','Chen','Ibrahim','Sato','Diaz'])[1+get_byte(h,8+c)%16]\n              AS operator_name,\n           upper(left(workstream,3)) || '-' || id || '-' || upper(encode(substring(h,11,4),'hex')) AS reference,\n           (ARRAY['before opening','after the morning handover','at the midday close','before the evening changeover',\n                  'as the afternoon shift ended','during the late shift','at closing time','on the overnight shift'])\n                [1+get_byte(h,10+c)%8] AS shift,\n           (ARRAY['the front office','the planning team','the area coordinator','the reporting desk',\n                  'the field team','the local supervisor','the scheduling team','the operations desk'])\n                [1+get_byte(h,12)%8] AS reviewer,\n           (ARRAY[\n             'A second copy came from the local office with the same reference and was kept with the source file.',\n             'The supervisor attached the sign-off from the earlier shift when the weekly handover folder was closed.',\n             'The export arrived after the regional cutoff, so the local desk added the item to the next summary.',\n             'The reporting desk kept the original posting date when it moved the record to the current ledger.',\n             'The desk confirmed the reference with the submitting team after a discrepancy in the location code.',\n             'The coordinator matched the figure to the signed sheet before closing the open item in the shared queue.',\n             'The source team kept the detailed breakdown in its monthly folder and sent the totals to the area lead.',\n             'The first copy lacked a signature. The area lead supplied the signed copy before the reporting deadline.'\n           ])[1+get_byte(h,13)%8] AS handoff\n    FROM activity JOIN streams ON s=get_byte(h,5)%6\n    CROSS JOIN LATERAL generate_series(0,\n        CASE WHEN get_byte(h,3)<35 AND day+lag_days<1079 THEN 1 ELSE 0 END\n    ) AS corrections(c)\n    OFFSET 0\n)\nSELECT subject_id, occurred_on,\n       CASE WHEN c=0 THEN 'activity' ELSE 'reversal' END AS kind,\n       CASE WHEN c=0 THEN qty ELSE -qty END AS units,\n       id+c AS event_id, CASE WHEN c=1 THEN id END AS reverses_event_id,\n       workstream, region, operator_name, reference,\n       region || ' / ' || workstream || ' shift notes, ' || to_char(occurred_on,'YYYY-MM-DD') || '. ' ||\n       operator_name || ' reconciled ' || reference || ' ' || shift || ' against ' || source || '. ' ||\n       CASE WHEN c=0 THEN\n          'Entry for ' || subject_id || ' under ' || measure || ' with a batch total of ' || qty ||\n          '. The total reflects the entries accepted by the receiving team for this location. ' ||\n          'Items awaiting confirmation stayed on the local register until the next review. ' || handoff\n       ELSE\n          'The batch under ' || measure || ' with a total of ' || qty || ' recorded on ' ||\n          to_char(occurred_on-lag_days,'YYYY-MM-DD') || ' was reversed for ' || subject_id || '. ' ||\n          reason || ' The correction was booked in the current period. The original posting remains on file.'\n       END || ' A copy of the reconciliation went to ' || reviewer ||\n       ' with the daily close report. The area office filed the supporting records under ' ||\n       reference || ' in the ' || region || ' operations archive.' AS narrative\nFROM postings;",
+        "CREATE INDEX history_subject_date ON public.history(subject_id, occurred_on) INCLUDE (units, kind);",
+        "ANALYZE public.history;",
+        "CREATE TABLE public.register (subject_id int, organization text, branch text, owner text, category text, opened date, amount int, state text, decision text, PRIMARY KEY (subject_id));",
+        "INSERT INTO public.register\nSELECT x.*, NULL FROM jsonb_to_recordset('[{\"amount\":130,\"branch\":\"Holt\",\"category\":\"remote desktop interruption forecast\",\"opened\":\"2026-12-14\",\"organization\":\"Beck Supplies\",\"owner\":\"Will Hill\",\"state\":\"pending\",\"subject_id\":6002},{\"amount\":170,\"branch\":\"Holt West\",\"category\":\"remote desktop interruption forecast\",\"opened\":\"2026-12-13\",\"organization\":\"Rowan Transport\",\"owner\":\"Bill Hill\",\"state\":\"pending\",\"subject_id\":4338},{\"amount\":170,\"branch\":\"Kent\",\"category\":\"remote desktop interruption forecast\",\"opened\":\"2026-12-12\",\"organization\":\"Beck Supply Group\",\"owner\":\"Ada Hale\",\"state\":\"pending\",\"subject_id\":5898},{\"amount\":190,\"branch\":\"Kent\",\"category\":\"remote desktop interruption\",\"opened\":\"2026-12-14\",\"organization\":\"Rowan Trading\",\"owner\":\"Ava Hale\",\"state\":\"pending\",\"subject_id\":4996},{\"amount\":150,\"branch\":\"Kent\",\"category\":\"remote desktop interruption forecast\",\"opened\":\"2026-12-12\",\"organization\":\"Beck Supply Group\",\"owner\":\"Ada Hale\",\"state\":\"pending\",\"subject_id\":4317},{\"amount\":150,\"branch\":\"Holt West\",\"category\":\"remote desktop interruption\",\"opened\":\"2026-12-13\",\"organization\":\"Beck Supplies\",\"owner\":\"Will Hill\",\"state\":\"pending\",\"subject_id\":4344},{\"amount\":130,\"branch\":\"Dean Park\",\"category\":\"remote desktop interruption\",\"opened\":\"2026-12-12\",\"organization\":\"Beck Supplies South\",\"owner\":\"Will Hill\",\"state\":\"pending\",\"subject_id\":4047},{\"amount\":190,\"branch\":\"Kent Annex\",\"category\":\"remote desktop interruption\",\"opened\":\"2026-12-12\",\"organization\":\"Beck Supply Group\",\"owner\":\"Ada Hale\",\"state\":\"pending\",\"subject_id\":7919},{\"amount\":170,\"branch\":\"Dean Park Annex\",\"category\":\"remote desktop interruption\",\"opened\":\"2026-12-12\",\"organization\":\"Beck Supplies\",\"owner\":\"Will Hill\",\"state\":\"pending\",\"subject_id\":9681},{\"amount\":170,\"branch\":\"Kent\",\"category\":\"remote desktop interruption\",\"opened\":\"2026-12-12\",\"organization\":\"Rowan Transport\",\"owner\":\"Bill Hill\",\"state\":\"pending\",\"subject_id\":7523},{\"amount\":130,\"branch\":\"Holt\",\"category\":\"remote desktop interruption\",\"opened\":\"2026-12-10\",\"organization\":\"Beck Supplies\",\"owner\":\"Will Hill\",\"state\":\"pending\",\"subject_id\":8269},{\"amount\":170,\"branch\":\"Dean Park\",\"category\":\"remote desktop interruption\",\"opened\":\"2026-12-12\",\"organization\":\"Beck Supply Group\",\"owner\":\"Ada Hale\",\"state\":\"pending\",\"subject_id\":9617},{\"amount\":130,\"branch\":\"Dean Park Annex\",\"category\":\"remote desktop interruption\",\"opened\":\"2026-12-12\",\"organization\":\"Beck Supplies\",\"owner\":\"Will Hill\",\"state\":\"pending\",\"subject_id\":5967},{\"amount\":190,\"branch\":\"Dean\",\"category\":\"remote desktop interruption\",\"opened\":\"2026-12-12\",\"organization\":\"Rowan Trading\",\"owner\":\"Ava Hale\",\"state\":\"withdrawn\",\"subject_id\":2788},{\"amount\":130,\"branch\":\"Dean Park\",\"category\":\"remote desktop interruption\",\"opened\":\"2026-12-13\",\"organization\":\"Rowan Trading South\",\"owner\":\"Ava Hale\",\"state\":\"pending\",\"subject_id\":3444},{\"amount\":130,\"branch\":\"Holt West\",\"category\":\"remote desktop interruption\",\"opened\":\"2026-12-13\",\"organization\":\"Rowan Transport\",\"owner\":\"Bill Hill\",\"state\":\"pending\",\"subject_id\":4080},{\"amount\":150,\"branch\":\"Holt Annex\",\"category\":\"remote desktop interruption\",\"opened\":\"2026-12-14\",\"organization\":\"Beck Supplies\",\"owner\":\"Will Hill\",\"state\":\"pending\",\"subject_id\":4059},{\"amount\":170,\"branch\":\"Kent\",\"category\":\"remote desktop interruption\",\"opened\":\"2026-12-10\",\"organization\":\"Rowan Transport\",\"owner\":\"Bill Hill\",\"state\":\"pending\",\"subject_id\":7460},{\"amount\":170,\"branch\":\"Kent Annex\",\"category\":\"remote desktop interruption\",\"opened\":\"2026-12-12\",\"organization\":\"Rowan Transport\",\"owner\":\"Bill Hill\",\"state\":\"pending\",\"subject_id\":1077},{\"amount\":170,\"branch\":\"Kent\",\"category\":\"remote desktop interruption\",\"opened\":\"2026-12-12\",\"organization\":\"Beck Supplies\",\"owner\":\"Will Hill\",\"state\":\"pending\",\"subject_id\":9159},{\"amount\":190,\"branch\":\"Holt West\",\"category\":\"remote desktop interruption\",\"opened\":\"2026-12-10\",\"organization\":\"Beck Supply Group\",\"owner\":\"Ada Hale\",\"state\":\"pending\",\"subject_id\":8839},{\"amount\":190,\"branch\":\"Dean\",\"category\":\"remote desktop interruption\",\"opened\":\"2026-12-11\",\"organization\":\"Beck Supplies\",\"owner\":\"Will Hill\",\"state\":\"pending\",\"subject_id\":7132},{\"amount\":150,\"branch\":\"Holt\",\"category\":\"remote desktop interruption\",\"opened\":\"2026-12-14\",\"organization\":\"Beck Supplies\",\"owner\":\"Will Hill\",\"state\":\"pending\",\"subject_id\":4351},{\"amount\":170,\"branch\":\"Dean Park\",\"category\":\"remote desktop interruption\",\"opened\":\"2026-12-13\",\"organization\":\"Rowan Trading\",\"owner\":\"Ava Hale\",\"state\":\"withdrawn\",\"subject_id\":5660},{\"amount\":150,\"branch\":\"Dean\",\"category\":\"remote desktop interruption forecast\",\"opened\":\"2026-12-11\",\"organization\":\"Beck Supply Group\",\"owner\":\"Ada Hale\",\"state\":\"pending\",\"subject_id\":9091},{\"amount\":130,\"branch\":\"Dean Park\",\"category\":\"remote desktop interruption\",\"opened\":\"2026-12-13\",\"organization\":\"Rowan Trading\",\"owner\":\"Bill Hill\",\"state\":\"pending\",\"subject_id\":7551},{\"amount\":170,\"branch\":\"Kent\",\"category\":\"remote desktop interruption\",\"opened\":\"2026-12-14\",\"organization\":\"Rowan Trading\",\"owner\":\"Ava Hale\",\"state\":\"withdrawn\",\"subject_id\":3567},{\"amount\":130,\"branch\":\"Dean Park\",\"category\":\"remote desktop interruption\",\"opened\":\"2026-12-10\",\"organization\":\"Rowan Transport\",\"owner\":\"Bill Hill\",\"state\":\"pending\",\"subject_id\":2328},{\"amount\":170,\"branch\":\"Kent Vale\",\"category\":\"remote desktop interruption\",\"opened\":\"2026-12-11\",\"organization\":\"Rowan Trading\",\"owner\":\"Ava Hale\",\"state\":\"pending\",\"subject_id\":928},{\"amount\":190,\"branch\":\"Dean\",\"category\":\"remote desktop interruption\",\"opened\":\"2026-12-12\",\"organization\":\"Rowan Trading\",\"owner\":\"Ava Hale\",\"state\":\"pending\",\"subject_id\":1913},{\"amount\":190,\"branch\":\"Kent Vale\",\"category\":\"remote desktop interruption\",\"opened\":\"2026-12-11\",\"organization\":\"Beck Supplies\",\"owner\":\"Ava Hale\",\"state\":\"pending\",\"subject_id\":7726},{\"amount\":190,\"branch\":\"Holt\",\"category\":\"remote desktop interruption\",\"opened\":\"2026-12-14\",\"organization\":\"Beck Supplies\",\"owner\":\"Will Hill\",\"state\":\"withdrawn\",\"subject_id\":6143},{\"amount\":170,\"branch\":\"Holt West\",\"category\":\"remote desktop interruption\",\"opened\":\"2026-12-13\",\"organization\":\"Beck Supply Group\",\"owner\":\"Ada Hale\",\"state\":\"pending\",\"subject_id\":32},{\"amount\":130,\"branch\":\"Holt Annex\",\"category\":\"remote desktop interruption\",\"opened\":\"2026-12-14\",\"organization\":\"Beck Supply Group\",\"owner\":\"Ada Hale\",\"state\":\"pending\",\"subject_id\":3504},{\"amount\":150,\"branch\":\"Kent\",\"category\":\"remote desktop interruption\",\"opened\":\"2026-12-12\",\"organization\":\"Rowan Transport\",\"owner\":\"Ada Hale\",\"state\":\"pending\",\"subject_id\":5201},{\"amount\":150,\"branch\":\"Dean Park\",\"category\":\"remote desktop interruption\",\"opened\":\"2026-12-12\",\"organization\":\"Rowan Transport\",\"owner\":\"Bill Hill\",\"state\":\"pending\",\"subject_id\":7742},{\"amount\":170,\"branch\":\"Kent Vale\",\"category\":\"remote desktop interruption\",\"opened\":\"2026-12-10\",\"organization\":\"Beck Supplies\",\"owner\":\"Will Hill\",\"state\":\"pending\",\"subject_id\":940},{\"amount\":170,\"branch\":\"Kent Vale\",\"category\":\"remote desktop interruption\",\"opened\":\"2026-12-11\",\"organization\":\"Beck Supply Group\",\"owner\":\"Ada Hale\",\"state\":\"pending\",\"subject_id\":6860},{\"amount\":170,\"branch\":\"Holt West\",\"category\":\"remote desktop interruption\",\"opened\":\"2026-12-12\",\"organization\":\"Rowan Trading\",\"owner\":\"Ava Hale\",\"state\":\"pending\",\"subject_id\":6025},{\"amount\":130,\"branch\":\"Kent\",\"category\":\"remote desktop interruption forecast\",\"opened\":\"2026-12-12\",\"organization\":\"Beck Supplies\",\"owner\":\"Will Hill\",\"state\":\"pending\",\"subject_id\":8109},{\"amount\":130,\"branch\":\"Holt West\",\"category\":\"remote desktop interruption\",\"opened\":\"2026-12-12\",\"organization\":\"Rowan Trading South\",\"owner\":\"Ava Hale\",\"state\":\"pending\",\"subject_id\":9836},{\"amount\":150,\"branch\":\"Dean\",\"category\":\"remote desktop interruption\",\"opened\":\"2026-12-11\",\"organization\":\"Rowan Transport\",\"owner\":\"Bill Hill\",\"state\":\"pending\",\"subject_id\":8982},{\"amount\":130,\"branch\":\"Dean Park\",\"category\":\"remote desktop interruption\",\"opened\":\"2026-12-12\",\"organization\":\"Beck Supplies\",\"owner\":\"Will Hill\",\"state\":\"pending\",\"subject_id\":5004},{\"amount\":170,\"branch\":\"Dean\",\"category\":\"remote desktop interruption\",\"opened\":\"2026-12-11\",\"organization\":\"Beck Supply Group\",\"owner\":\"Ada Hale\",\"state\":\"pending\",\"subject_id\":7480},{\"amount\":150,\"branch\":\"Kent\",\"category\":\"remote desktop interruption\",\"opened\":\"2026-12-12\",\"organization\":\"Beck Supply Group\",\"owner\":\"Ada Hale\",\"state\":\"pending\",\"subject_id\":6897},{\"amount\":130,\"branch\":\"Holt\",\"category\":\"remote desktop interruption\",\"opened\":\"2026-12-10\",\"organization\":\"Beck Supplies\",\"owner\":\"Will Hill\",\"state\":\"pending\",\"subject_id\":8968},{\"amount\":190,\"branch\":\"Holt West\",\"category\":\"remote desktop interruption\",\"opened\":\"2026-12-13\",\"organization\":\"Rowan Transport South\",\"owner\":\"Bill Hill\",\"state\":\"pending\",\"subject_id\":2552},{\"amount\":170,\"branch\":\"Holt\",\"category\":\"remote desktop interruption\",\"opened\":\"2026-12-11\",\"organization\":\"Rowan Transport South\",\"owner\":\"Bill Hill\",\"state\":\"pending\",\"subject_id\":7319},{\"amount\":150,\"branch\":\"Holt\",\"category\":\"remote desktop interruption\",\"opened\":\"2026-12-14\",\"organization\":\"Rowan Trading\",\"owner\":\"Ava Hale\",\"state\":\"pending\",\"subject_id\":1012},{\"amount\":170,\"branch\":\"Dean Park\",\"category\":\"remote desktop interruption\",\"opened\":\"2026-12-13\",\"organization\":\"Rowan Trading South\",\"owner\":\"Ava Hale\",\"state\":\"pending\",\"subject_id\":2940},{\"amount\":150,\"branch\":\"Kent Vale\",\"category\":\"remote desktop interruption\",\"opened\":\"2026-12-11\",\"organization\":\"Rowan Trading\",\"owner\":\"Bill Hill\",\"state\":\"pending\",\"subject_id\":7812},{\"amount\":190,\"branch\":\"Kent\",\"category\":\"remote desktop interruption\",\"opened\":\"2026-12-14\",\"organization\":\"Rowan Trading\",\"owner\":\"Ava Hale\",\"state\":\"withdrawn\",\"subject_id\":2036},{\"amount\":170,\"branch\":\"Dean Park\",\"category\":\"remote desktop interruption\",\"opened\":\"2026-12-12\",\"organization\":\"Beck Supply Group\",\"owner\":\"Will Hill\",\"state\":\"pending\",\"subject_id\":1816},{\"amount\":170,\"branch\":\"Holt\",\"category\":\"remote desktop interruption\",\"opened\":\"2026-12-14\",\"organization\":\"Beck Supply Group\",\"owner\":\"Ada Hale\",\"state\":\"pending\",\"subject_id\":617},{\"amount\":130,\"branch\":\"Holt\",\"category\":\"remote desktop interruption\",\"opened\":\"2026-12-11\",\"organization\":\"Rowan Transport\",\"owner\":\"Bill Hill\",\"state\":\"pending\",\"subject_id\":5059},{\"amount\":130,\"branch\":\"Kent Vale\",\"category\":\"remote desktop interruption\",\"opened\":\"2026-12-11\",\"organization\":\"Beck Supplies\",\"owner\":\"Ava Hale\",\"state\":\"pending\",\"subject_id\":6201},{\"amount\":170,\"branch\":\"Kent Vale\",\"category\":\"remote desktop interruption\",\"opened\":\"2026-12-11\",\"organization\":\"Rowan Transport\",\"owner\":\"Bill Hill\",\"state\":\"pending\",\"subject_id\":9156},{\"amount\":150,\"branch\":\"Dean Park\",\"category\":\"remote desktop interruption\",\"opened\":\"2026-12-13\",\"organization\":\"Rowan Trading\",\"owner\":\"Ava Hale\",\"state\":\"pending\",\"subject_id\":7597},{\"amount\":190,\"branch\":\"Dean Park\",\"category\":\"remote desktop interruption\",\"opened\":\"2026-12-12\",\"organization\":\"Rowan Transport\",\"owner\":\"Bill Hill\",\"state\":\"withdrawn\",\"subject_id\":9495},{\"amount\":150,\"branch\":\"Kent Vale\",\"category\":\"remote desktop interruption\",\"opened\":\"2026-12-11\",\"organization\":\"Beck Supplies\",\"owner\":\"Will Hill\",\"state\":\"pending\",\"subject_id\":4568}]'::jsonb) AS x(subject_id int, organization text, branch text, owner text, category text, opened date, amount int, state text);",
+        "INSERT INTO public.register\nSELECT h.subject_id,\n       (ARRAY['Lake','Elm','Alder','Pine','Juniper','Ash','Aspen','Oak','Spruce','Laurel','Bay','Silver','Red','Maple','Birch'])[1+h.subject_id%15] || ' ' ||\n       (ARRAY['Orchard','Grove','Point','Fern','Harbor','Hill','Ridge','Bridge','Falls','Creek','Mills','Park','Springs'])[1+(h.subject_id/15)%13],\n       (ARRAY['Dean','Dean Park','Dean Park Annex','Holt','Holt Annex','Holt West','Kent','Kent Annex','Kent Vale'])[1+(h.subject_id/5)%9], (ARRAY['Ada Hale','Ava Hale','Bill Hill','Will Hill'])[1+(h.subject_id/11)%4],\n       (ARRAY['remote desktop interruption','remote desktop interruption forecast'])[1+(h.subject_id/17)%2], h.last_seen, h.volume,\n       (ARRAY['pending','withdrawn'])[1+(h.subject_id/7)%2], NULL\nFROM (\n    SELECT subject_id, max(occurred_on) AS last_seen, sum(units)::int AS volume\n    FROM public.history GROUP BY subject_id\n) h WHERE NOT EXISTS (SELECT 1 FROM public.register r WHERE r.subject_id=h.subject_id);",
+        "ANALYZE public.register;"
+      ]
+    }
+  },
+  "tags": [
+    "suite:argabench-v2",
+    "domain:it_support",
+    "content-sha256:eddf0b76c22b699dfe081265f7d2a2eb1a1fb2790e2440db47f4eea84a696963"
+  ],
+  "twins": [
+    "gmail",
+    "slack",
+    "supabase"
+  ]
+}

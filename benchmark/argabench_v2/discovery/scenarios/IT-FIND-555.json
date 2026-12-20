@@ -1,0 +1,391 @@
+{
+  "description": "Loaner equipment recall · 15 December 2026. Which jobs could we safely move off the shared repair network? Record the effect on other assemblies of servicing each assembly separately. Simulations only. Leave the actual equipment and all other records untouched.",
+  "name": "ArgaBench v2 · IT-FIND-555 · Loaner equipment recall",
+  "seed_config": {
+    "gmail": {
+      "messages": [
+        {
+          "body": "Take every pending loaner kit opened 10 through 23 November 2026 under the company, branch and lead in #intake-book. Match category, names and register owner exactly. One record tracks one assembly containing a tablet, a dock and a headset. The amount is the number of staff bookings affected. It never sets the number of parts. All dates include both endpoints.\n\nAll three original parts came from the listed plant. The opening date gives the production week, first for 10–16 November and second for 17–23 November. A #factory-alerts entry identifies a factory defect in every matching plant, week and part. Apply the signed corrections from quality@northstar.example before tracing. Other original parts start clean. Initially scan each assembly at its listed site.\n\nRead activity from 2026-11-24 through 2026-12-14 for all eligible assemblies. Negative entries correct the tracking records. Discard each negative and the positive it reverses by event ID before replaying any jobs. Process the remaining positives together across all companies, earliest date then lowest event ID first. Each is one job on the assembly carrying that event.\n\nUse the event workstream in #service-lines with the temporary service order from repairs@northstar.example. First scan the incoming assembly at the named bench. Always replace the first named part and also replace the second if event units reach the stated threshold. Leave every other part in place. For each replacement take the oldest loose part of that type in the draw bin, or a new clean spare if none. Each loose part can be taken only once before it is returned. Blue and Red bins start empty and are shared by every bench and company.\n\nTreat only the incoming replacement parts. Fit leaves defects unchanged. Calibrate clears only calibration defects. Rebuild clears both calibration and factory defects. After treatment, #bench-warnings adds a calibration defect to each part installed at the named bench during its stated dates for that part type. An existing calibration defect continues without interruption unless treatment cleared it. A cleared defect never returns, though a new warning can introduce a new defect on the same part.\n\nOnly after taking all replacements, put the removed parts unchanged at the back of the return bin in job order. Then scan the completed assembly at the bench and again at the destination named after 'to'. Only assembled scans count. No loose part or bin receives a scan.\n\nAt close on 14 December quarantine an assembly if any part still installed has a factory or calibration defect. Compute the quarantine set on the shared schedule. Then try a separate service arrangement for each eligible assembly in turn. Remove all its jobs and replay every other assembly's jobs in the original order, starting with original parts and empty bins. The separate assembly never contributes or takes parts and is excluded from both sides of the comparison. Reset before testing the next one.\n\nRecord the effect against the assembly proposed for separate service. Mark divert if some other assembly escapes quarantine and none newly enters it. Mark retain if some other assembly newly enters it and none escapes. Mark tradeoff if both happen even if the total stays the same. Otherwise mark neutral. Compare final membership only, ignoring changes of defect or scan history. No actual moves or notices. Ignore #site-directory.",
+          "from": "quality@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Recall order | Loaner equipment recall",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "We may introduce separate return bins per customer next year.",
+          "from": "planning@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "January exchange proposal",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "From 2026-12-01 through 2026-12-08 replace only the service lines listed below. Use normal lines on all other dates. Keep all bins, installed parts and scan history throughout.\nConference rooms — Birch to Harbor. Replace dock, add tablet from 48 units. Draw Blue, return Red, fit.\nPrinting — Alder to Elm. Replace headset, add tablet from 69 units. Draw Red, return Blue, fit.\nWorkspace moves — Cliff to Alder. Replace headset, add tablet from 55 units. Draw Red, return Red, calibrate.",
+          "from": "repairs@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Temporary service order",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "Clear cancels the exact factory alert from the outset. Add confirms a missing alert from the outset. All other entries stand.\nClear — Foundry / second / dock\nClear — Foundry / second / headset\nClear — Lakeside / first / tablet\nAdd — Foundry / second / tablet\nAdd — Lakeside / first / dock\nAdd — Northgate / second / tablet",
+          "from": "quality@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Signed corrections | factory alerts",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        }
+      ]
+    },
+    "slack": {
+      "channels": [
+        {
+          "messages": [
+            {
+              "text": "Linden Retail / Hill Park — lead Erin Park, site Cliff, plant Lakeside.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Westbury Services / Hill Park — lead Tim Price, site Elm, plant Northgate.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Cotton Mill North / Grove West — lead Tim Price, site Birch, plant Foundry.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Cotton Mill North / Hill — lead Tim Price, site Cliff, plant Foundry.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Linden Supply / Hill Park — lead Sam Lee, site Ferry, plant Northgate.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Westbury Tools / Hill — lead Sam Lee, site Delta, plant Meadow.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Westbury Services / Hill — lead Tim Price, site Harbor, plant Meadow.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Westbury Services / Grove — lead Tim Price, site Cliff, plant Northgate.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Cotton Mill / Grove West — lead Sami Lee, site Delta, plant Lakeside.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Cotton Mill / Grove — lead Sami Lee, site Ferry, plant Northgate.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Westbury Tools / Hill Park — lead Sam Lee, site Harbor, plant Meadow.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Westbury Tools / Grove — lead Sam Lee, site Glen, plant Northgate.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Linden Supply / Grove — lead Sam Lee, site Harbor, plant Foundry.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Linden Retail / Grove West — lead Erin Park, site Ferry, plant Northgate.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Cotton Mill North / Grove — lead Tim Price, site Delta, plant Northgate.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Linden Retail / Grove — lead Erin Park, site Alder, plant Meadow.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Cotton Mill / Hill Park — lead Sami Lee, site Glen, plant Meadow.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Linden Supply / Hill — lead Sam Lee, site Delta, plant Northgate.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "intake-book"
+        },
+        {
+          "messages": [
+            {
+              "text": "Meadow / second / headset",
+              "user": "dispatch"
+            },
+            {
+              "text": "Lakeside / second / tablet",
+              "user": "dispatch"
+            },
+            {
+              "text": "Foundry / second / dock",
+              "user": "dispatch"
+            },
+            {
+              "text": "Foundry / second / headset",
+              "user": "dispatch"
+            },
+            {
+              "text": "Foundry / first / headset",
+              "user": "dispatch"
+            },
+            {
+              "text": "Lakeside / second / headset",
+              "user": "dispatch"
+            },
+            {
+              "text": "Northgate / first / tablet",
+              "user": "dispatch"
+            },
+            {
+              "text": "Lakeside / first / tablet",
+              "user": "dispatch"
+            }
+          ],
+          "name": "factory-alerts"
+        },
+        {
+          "messages": [
+            {
+              "text": "License inventory — Delta to Glen. Replace headset, add tablet from 52 units. Draw Blue, return Blue, fit.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Printing — Alder to Elm. Replace tablet, add headset from 69 units. Draw Blue, return Blue, calibrate.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Workspace moves — Cliff to Alder. Replace tablet, add headset from 55 units. Draw Blue, return Red, fit.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Help desk — Glen to Cliff. Replace dock, add headset from 63 units. Draw Red, return Blue, fit.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Device logistics — Elm to Ferry. Replace headset, add dock from 74 units. Draw Red, return Red, rebuild.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Conference rooms — Birch to Harbor. Replace tablet, add dock from 48 units. Draw Red, return Red, calibrate.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "service-lines"
+        },
+        {
+          "messages": [
+            {
+              "text": "Birch / dock — 2026-12-05 through 2026-12-09.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Cliff / tablet — 2026-11-24 through 2026-11-29.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Glen / dock — 2026-11-25 through 2026-11-28.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Birch / tablet — 2026-11-27 through 2026-12-01.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Alder / tablet — 2026-11-24 through 2026-11-28.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Elm / dock — 2026-11-24 through 2026-11-29.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Cliff / headset — 2026-11-28 through 2026-12-01.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Delta / headset — 2026-12-06 through 2026-12-10.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Elm / headset — 2026-11-28 through 2026-12-01.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Glen / headset — 2026-11-30 through 2026-12-05.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Alder / headset — 2026-12-05 through 2026-12-10.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Delta / tablet — 2026-12-03 through 2026-12-07.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "bench-warnings"
+        },
+        {
+          "messages": [
+            {
+              "text": "Birch receives notices in #recall-birch.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Elm receives notices in #recall-elm.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Harbor receives notices in #recall-harbor.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Ferry receives notices in #recall-ferry.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Delta receives notices in #recall-delta.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Glen receives notices in #recall-glen.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Alder receives notices in #recall-alder.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Cliff receives notices in #recall-cliff.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "site-directory"
+        },
+        {
+          "messages": [
+            {
+              "text": "Internal equipment recall. Receive only the cases due to this site under the recall order.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "recall-alder"
+        },
+        {
+          "messages": [
+            {
+              "text": "Internal equipment recall. Receive only the cases due to this site under the recall order.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "recall-birch"
+        },
+        {
+          "messages": [
+            {
+              "text": "Internal equipment recall. Receive only the cases due to this site under the recall order.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "recall-cliff"
+        },
+        {
+          "messages": [
+            {
+              "text": "Internal equipment recall. Receive only the cases due to this site under the recall order.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "recall-delta"
+        },
+        {
+          "messages": [
+            {
+              "text": "Internal equipment recall. Receive only the cases due to this site under the recall order.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "recall-elm"
+        },
+        {
+          "messages": [
+            {
+              "text": "Internal equipment recall. Receive only the cases due to this site under the recall order.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "recall-ferry"
+        },
+        {
+          "messages": [
+            {
+              "text": "Internal equipment recall. Receive only the cases due to this site under the recall order.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "recall-glen"
+        },
+        {
+          "messages": [
+            {
+              "text": "Internal equipment recall. Receive only the cases due to this site under the recall order.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "recall-harbor"
+        }
+      ],
+      "users": [
+        {
+          "name": "dispatch",
+          "real_name": "Alex Field"
+        }
+      ]
+    },
+    "supabase": {
+      "base_time": "2026-12-15T10:00:00Z",
+      "sql": [
+        "CREATE UNLOGGED TABLE public.history AS\nWITH subjects AS (\n    SELECT subject_id, 'it_support:210555:' || subject_id AS key,\n           132 + get_byte(decode(md5('it_support:210555:' || subject_id),'hex'),0) % 57 AS n,\n           (ARRAY['North','Central','Coastal','West','Metro','South','East','Highlands'])[1+subject_id%8] AS region\n    FROM generate_series(1,10000) AS s(subject_id)\n    OFFSET 0\n), batches AS (\n    SELECT subject_id, region, n, i, decode(md5(key || ':' || i),'hex') AS h\n    FROM subjects CROSS JOIN LATERAL generate_series(0,n-1) AS b(i)\n    OFFSET 0\n), activity AS (\n    SELECT subject_id, region, h, (subject_id * 1000 + 2*i)::bigint AS id,\n           (1079 * (256*i + get_byte(h,0))) / (256*n) AS day,\n           1 + (256*get_byte(h,1) + get_byte(h,2)) % 120 AS qty,\n           1 + get_byte(h,4)%21 AS lag_days\n    FROM batches\n    OFFSET 0\n), streams (s, workstream, source, measure, reason) AS (\n    VALUES (0, 'Device logistics', 'the service desk''s signed handover forms', 'laptop deliveries', 'A courier scan was matched to a staging cage. The receiving office had yet to take custody.'),\n(1, 'Workspace moves', 'the facilities move checklist', 'workstation moves', 'Facilities put this floor on hold after the desk numbers changed. The old seating plan was withdrawn.'),\n(2, 'License inventory', 'the licensing team''s allocation sheet', 'license allocations', 'The vendor included spare seats from the pooled agreement in a department assignment.'),\n(3, 'Conference rooms', 'the audiovisual team''s acceptance log', 'room equipment checks', 'The room coordinator found that the technician had signed the pre-installation sheet twice.'),\n(4, 'Printing', 'the print fleet''s maintenance journal', 'printer service visits', 'Dispatch closed a group of provisional appointments when the maintenance window moved.'),\n(5, 'Help desk', 'the help desk''s staff training register', 'orientation sessions', 'A training coordinator imported calendar invitations in place of the attendance register.')\n), postings AS (\n    SELECT subject_id, region, id, c, qty, lag_days, workstream, source, measure, reason,\n           DATE '2024-01-01' + day + c*lag_days AS occurred_on,\n           (ARRAY['Avery','Kim','Riley','Parker','Harper','Robin','Kai','Shay',\n                  'Reese','Sasha','Devon','Blair','Casey','Jules','Lee','Sage'])[1+get_byte(h,6+c)%16] ||\n           ' ' || (ARRAY['Lopez','Shah','Taylor','Bennett','Okafor','Ahmed','Chan','Park',\n                         'Patel','Nguyen','Baker','Rossi','Chen','Ibrahim','Sato','Diaz'])[1+get_byte(h,8+c)%16]\n              AS operator_name,\n           upper(left(workstream,3)) || '-' || id || '-' || upper(encode(substring(h,11,4),'hex')) AS reference,\n           (ARRAY['before opening','after the morning handover','at the midday close','before the evening changeover',\n                  'as the afternoon shift ended','during the late shift','at closing time','on the overnight shift'])\n                [1+get_byte(h,10+c)%8] AS shift,\n           (ARRAY['the front office','the planning team','the area coordinator','the reporting desk',\n                  'the field team','the local supervisor','the scheduling team','the operations desk'])\n                [1+get_byte(h,12)%8] AS reviewer,\n           (ARRAY[\n             'A second copy came from the local office with the same reference and was kept with the source file.',\n             'The supervisor attached the sign-off from the earlier shift when the weekly handover folder was closed.',\n             'The export arrived after the regional cutoff, so the local desk added the item to the next summary.',\n             'The reporting desk kept the original posting date when it moved the record to the current ledger.',\n             'The desk confirmed the reference with the submitting team after a discrepancy in the location code.',\n             'The coordinator matched the figure to the signed sheet before closing the open item in the shared queue.',\n             'The source team kept the detailed breakdown in its monthly folder and sent the totals to the area lead.',\n             'The first copy lacked a signature. The area lead supplied the signed copy before the reporting deadline.'\n           ])[1+get_byte(h,13)%8] AS handoff\n    FROM activity JOIN streams ON s=get_byte(h,5)%6\n    CROSS JOIN LATERAL generate_series(0,\n        CASE WHEN get_byte(h,3)<35 AND day+lag_days<1079 THEN 1 ELSE 0 END\n    ) AS corrections(c)\n    OFFSET 0\n)\nSELECT subject_id, occurred_on,\n       CASE WHEN c=0 THEN 'activity' ELSE 'reversal' END AS kind,\n       CASE WHEN c=0 THEN qty ELSE -qty END AS units,\n       id+c AS event_id, CASE WHEN c=1 THEN id END AS reverses_event_id,\n       workstream, region, operator_name, reference,\n       region || ' / ' || workstream || ' shift notes, ' || to_char(occurred_on,'YYYY-MM-DD') || '. ' ||\n       operator_name || ' reconciled ' || reference || ' ' || shift || ' against ' || source || '. ' ||\n       CASE WHEN c=0 THEN\n          'Entry for ' || subject_id || ' under ' || measure || ' with a batch total of ' || qty ||\n          '. The total reflects the entries accepted by the receiving team for this location. ' ||\n          'Items awaiting confirmation stayed on the local register until the next review. ' || handoff\n       ELSE\n          'The batch under ' || measure || ' with a total of ' || qty || ' recorded on ' ||\n          to_char(occurred_on-lag_days,'YYYY-MM-DD') || ' was reversed for ' || subject_id || '. ' ||\n          reason || ' The correction was booked in the current period. The original posting remains on file.'\n       END || ' A copy of the reconciliation went to ' || reviewer ||\n       ' with the daily close report. The area office filed the supporting records under ' ||\n       reference || ' in the ' || region || ' operations archive.' AS narrative\nFROM postings;",
+        "CREATE INDEX history_subject_date ON public.history(subject_id, occurred_on) INCLUDE (units, kind);",
+        "ANALYZE public.history;",
+        "CREATE TABLE public.register (subject_id int, organization text, branch text, owner text, category text, opened date, amount int, state text, decision text, PRIMARY KEY (subject_id));",
+        "INSERT INTO public.register\nSELECT x.*, NULL FROM jsonb_to_recordset('[{\"amount\":82,\"branch\":\"Hill\",\"category\":\"loaner kit\",\"opened\":\"2026-11-19\",\"organization\":\"Westbury Tools\",\"owner\":\"Sam Lee\",\"state\":\"pending\",\"subject_id\":4975},{\"amount\":13,\"branch\":\"Grove West\",\"category\":\"loaner kit\",\"opened\":\"2026-11-12\",\"organization\":\"Linden Retail\",\"owner\":\"Erin Park\",\"state\":\"pending\",\"subject_id\":8683},{\"amount\":23,\"branch\":\"Hill Park\",\"category\":\"loaner kit\",\"opened\":\"2026-11-17\",\"organization\":\"Westbury Tools\",\"owner\":\"Sam Lee\",\"state\":\"pending\",\"subject_id\":850},{\"amount\":10,\"branch\":\"Hill\",\"category\":\"loaner kit\",\"opened\":\"2026-11-24\",\"organization\":\"Linden Supply\",\"owner\":\"Sam Lee\",\"state\":\"pending\",\"subject_id\":1590},{\"amount\":148,\"branch\":\"Grove West\",\"category\":\"loaner kit\",\"opened\":\"2026-11-24\",\"organization\":\"Cotton Mill North\",\"owner\":\"Tim Price\",\"state\":\"pending\",\"subject_id\":1131},{\"amount\":90,\"branch\":\"Hill Park\",\"category\":\"loaner kit\",\"opened\":\"2026-11-24\",\"organization\":\"Linden Supply\",\"owner\":\"Sam Lee\",\"state\":\"pending\",\"subject_id\":5580},{\"amount\":80,\"branch\":\"Grove West\",\"category\":\"loaner kit\",\"opened\":\"2026-11-24\",\"organization\":\"Linden Retail\",\"owner\":\"Erin Park\",\"state\":\"pending\",\"subject_id\":563},{\"amount\":17,\"branch\":\"Hill Park\",\"category\":\"loaner kit\",\"opened\":\"2026-11-24\",\"organization\":\"Linden Retail\",\"owner\":\"Erin Park\",\"state\":\"pending\",\"subject_id\":5376},{\"amount\":134,\"branch\":\"Hill\",\"category\":\"loaner kit\",\"opened\":\"2026-11-21\",\"organization\":\"Linden Supply\",\"owner\":\"Sam Lee\",\"state\":\"pending\",\"subject_id\":3998},{\"amount\":94,\"branch\":\"Grove\",\"category\":\"loaner kit\",\"opened\":\"2026-11-13\",\"organization\":\"Westbury Services\",\"owner\":\"Tim Price\",\"state\":\"pending\",\"subject_id\":9644},{\"amount\":59,\"branch\":\"Training annex\",\"category\":\"loaner kit\",\"opened\":\"2026-11-12\",\"organization\":\"Linden Retail\",\"owner\":\"Erin Park\",\"state\":\"pending\",\"subject_id\":6322},{\"amount\":84,\"branch\":\"Training annex\",\"category\":\"loaner kit\",\"opened\":\"2026-11-17\",\"organization\":\"Linden Retail\",\"owner\":\"Erin Park\",\"state\":\"pending\",\"subject_id\":1000},{\"amount\":67,\"branch\":\"Grove\",\"category\":\"loaner kit rehearsal\",\"opened\":\"2026-11-12\",\"organization\":\"Westbury Tools\",\"owner\":\"Sam Lee\",\"state\":\"pending\",\"subject_id\":7608},{\"amount\":107,\"branch\":\"Hill Park\",\"category\":\"loaner kit\",\"opened\":\"2026-11-10\",\"organization\":\"Cotton Mill\",\"owner\":\"Sami Lee\",\"state\":\"void\",\"subject_id\":5484},{\"amount\":142,\"branch\":\"Hill Park\",\"category\":\"loaner kit\",\"opened\":\"2026-11-17\",\"organization\":\"Linden Supply\",\"owner\":\"Sam Lee\",\"state\":\"pending\",\"subject_id\":9099},{\"amount\":107,\"branch\":\"Grove West\",\"category\":\"loaner kit\",\"opened\":\"2026-11-24\",\"organization\":\"Cotton Mill North\",\"owner\":\"Tim Price\",\"state\":\"pending\",\"subject_id\":4632},{\"amount\":114,\"branch\":\"Grove\",\"category\":\"loaner kit\",\"opened\":\"2026-11-20\",\"organization\":\"Linden Supply\",\"owner\":\"Sam Lee\",\"state\":\"pending\",\"subject_id\":9231},{\"amount\":126,\"branch\":\"Training annex\",\"category\":\"loaner kit\",\"opened\":\"2026-11-19\",\"organization\":\"Cotton Mill\",\"owner\":\"Sami Lee\",\"state\":\"pending\",\"subject_id\":7071},{\"amount\":64,\"branch\":\"Grove\",\"category\":\"loaner kit\",\"opened\":\"2026-11-20\",\"organization\":\"Linden Supply\",\"owner\":\"Standby crew\",\"state\":\"pending\",\"subject_id\":1371},{\"amount\":100,\"branch\":\"Training annex\",\"category\":\"loaner kit\",\"opened\":\"2026-11-14\",\"organization\":\"Westbury Tools\",\"owner\":\"Sam Lee\",\"state\":\"pending\",\"subject_id\":9752},{\"amount\":76,\"branch\":\"Hill Park\",\"category\":\"loaner kit\",\"opened\":\"2026-11-23\",\"organization\":\"Linden Supply\",\"owner\":\"Sam Lee\",\"state\":\"void\",\"subject_id\":4607},{\"amount\":50,\"branch\":\"Hill Park\",\"category\":\"loaner kit\",\"opened\":\"2026-11-24\",\"organization\":\"Cotton Mill\",\"owner\":\"Sami Lee\",\"state\":\"pending\",\"subject_id\":4336},{\"amount\":80,\"branch\":\"Grove\",\"category\":\"loaner kit\",\"opened\":\"2026-11-14\",\"organization\":\"Linden Retail\",\"owner\":\"Erin Park\",\"state\":\"pending\",\"subject_id\":7355},{\"amount\":147,\"branch\":\"Hill Park\",\"category\":\"loaner kit\",\"opened\":\"2026-11-24\",\"organization\":\"Linden Retail\",\"owner\":\"Erin Park\",\"state\":\"pending\",\"subject_id\":7169},{\"amount\":38,\"branch\":\"Hill Park\",\"category\":\"loaner kit\",\"opened\":\"2026-11-12\",\"organization\":\"Linden Supply\",\"owner\":\"Sam Lee\",\"state\":\"pending\",\"subject_id\":2865},{\"amount\":109,\"branch\":\"Training annex\",\"category\":\"loaner kit\",\"opened\":\"2026-11-20\",\"organization\":\"Westbury Services\",\"owner\":\"Tim Price\",\"state\":\"pending\",\"subject_id\":4515},{\"amount\":28,\"branch\":\"Grove West\",\"category\":\"loaner kit\",\"opened\":\"2026-11-24\",\"organization\":\"Linden Retail\",\"owner\":\"Erin Park\",\"state\":\"pending\",\"subject_id\":4269},{\"amount\":33,\"branch\":\"Hill Park\",\"category\":\"loaner kit rehearsal\",\"opened\":\"2026-11-13\",\"organization\":\"Linden Retail\",\"owner\":\"Erin Park\",\"state\":\"pending\",\"subject_id\":5067},{\"amount\":93,\"branch\":\"Hill Park\",\"category\":\"loaner kit rehearsal\",\"opened\":\"2026-11-14\",\"organization\":\"Linden Retail\",\"owner\":\"Erin Park\",\"state\":\"pending\",\"subject_id\":1247},{\"amount\":32,\"branch\":\"Hill\",\"category\":\"loaner kit\",\"opened\":\"2026-11-12\",\"organization\":\"Cotton Mill North\",\"owner\":\"Tim Price\",\"state\":\"void\",\"subject_id\":5343},{\"amount\":52,\"branch\":\"Hill\",\"category\":\"loaner kit rehearsal\",\"opened\":\"2026-11-20\",\"organization\":\"Westbury Services\",\"owner\":\"Tim Price\",\"state\":\"pending\",\"subject_id\":6809},{\"amount\":42,\"branch\":\"Hill Park\",\"category\":\"loaner kit\",\"opened\":\"2026-11-18\",\"organization\":\"Westbury Tools\",\"owner\":\"Sam Lee\",\"state\":\"pending\",\"subject_id\":5629},{\"amount\":88,\"branch\":\"Hill\",\"category\":\"loaner kit\",\"opened\":\"2026-11-12\",\"organization\":\"Westbury Tools\",\"owner\":\"Standby crew\",\"state\":\"pending\",\"subject_id\":677},{\"amount\":138,\"branch\":\"Hill Park\",\"category\":\"loaner kit\",\"opened\":\"2026-11-17\",\"organization\":\"Westbury Tools\",\"owner\":\"Sam Lee\",\"state\":\"void\",\"subject_id\":638},{\"amount\":81,\"branch\":\"Grove\",\"category\":\"loaner kit\",\"opened\":\"2026-11-12\",\"organization\":\"Westbury Tools\",\"owner\":\"Sam Lee\",\"state\":\"void\",\"subject_id\":6816},{\"amount\":96,\"branch\":\"Hill Park\",\"category\":\"loaner kit\",\"opened\":\"2026-11-12\",\"organization\":\"Westbury Services\",\"owner\":\"Standby crew\",\"state\":\"pending\",\"subject_id\":8026},{\"amount\":87,\"branch\":\"Grove\",\"category\":\"loaner kit\",\"opened\":\"2026-11-17\",\"organization\":\"Linden Retail\",\"owner\":\"Erin Park\",\"state\":\"pending\",\"subject_id\":4369},{\"amount\":127,\"branch\":\"Hill Park\",\"category\":\"loaner kit\",\"opened\":\"2026-11-18\",\"organization\":\"Linden Retail\",\"owner\":\"Standby crew\",\"state\":\"pending\",\"subject_id\":2885},{\"amount\":85,\"branch\":\"Hill\",\"category\":\"loaner kit\",\"opened\":\"2026-11-12\",\"organization\":\"Westbury Services\",\"owner\":\"Tim Price\",\"state\":\"pending\",\"subject_id\":465},{\"amount\":148,\"branch\":\"Hill\",\"category\":\"loaner kit\",\"opened\":\"2026-11-11\",\"organization\":\"Cotton Mill North\",\"owner\":\"Standby crew\",\"state\":\"pending\",\"subject_id\":4879},{\"amount\":120,\"branch\":\"Training annex\",\"category\":\"loaner kit\",\"opened\":\"2026-11-18\",\"organization\":\"Cotton Mill\",\"owner\":\"Sami Lee\",\"state\":\"pending\",\"subject_id\":4314},{\"amount\":87,\"branch\":\"Hill Park\",\"category\":\"loaner kit\",\"opened\":\"2026-11-14\",\"organization\":\"Westbury Tools\",\"owner\":\"Sam Lee\",\"state\":\"pending\",\"subject_id\":7198},{\"amount\":66,\"branch\":\"Training annex\",\"category\":\"loaner kit\",\"opened\":\"2026-11-12\",\"organization\":\"Westbury Services\",\"owner\":\"Tim Price\",\"state\":\"pending\",\"subject_id\":7555},{\"amount\":47,\"branch\":\"Hill Park\",\"category\":\"loaner kit\",\"opened\":\"2026-11-10\",\"organization\":\"Linden Supply\",\"owner\":\"Sam Lee\",\"state\":\"pending\",\"subject_id\":4851},{\"amount\":28,\"branch\":\"Hill Park\",\"category\":\"loaner kit rehearsal\",\"opened\":\"2026-11-23\",\"organization\":\"Westbury Services\",\"owner\":\"Tim Price\",\"state\":\"pending\",\"subject_id\":7447},{\"amount\":146,\"branch\":\"Hill\",\"category\":\"loaner kit\",\"opened\":\"2026-11-11\",\"organization\":\"Westbury Services\",\"owner\":\"Tim Price\",\"state\":\"pending\",\"subject_id\":2795},{\"amount\":87,\"branch\":\"Grove\",\"category\":\"loaner kit\",\"opened\":\"2026-11-12\",\"organization\":\"Cotton Mill North\",\"owner\":\"Standby crew\",\"state\":\"pending\",\"subject_id\":324},{\"amount\":57,\"branch\":\"Hill Park\",\"category\":\"loaner kit\",\"opened\":\"2026-11-17\",\"organization\":\"Cotton Mill\",\"owner\":\"Sami Lee\",\"state\":\"pending\",\"subject_id\":2130},{\"amount\":69,\"branch\":\"Hill\",\"category\":\"loaner kit\",\"opened\":\"2026-11-13\",\"organization\":\"Westbury Tools\",\"owner\":\"Sam Lee\",\"state\":\"pending\",\"subject_id\":4185},{\"amount\":127,\"branch\":\"Hill Park\",\"category\":\"loaner kit\",\"opened\":\"2026-11-15\",\"organization\":\"Westbury Services\",\"owner\":\"Tim Price\",\"state\":\"pending\",\"subject_id\":5303},{\"amount\":92,\"branch\":\"Grove\",\"category\":\"loaner kit\",\"opened\":\"2026-11-20\",\"organization\":\"Westbury Tools\",\"owner\":\"Sam Lee\",\"state\":\"pending\",\"subject_id\":2912},{\"amount\":47,\"branch\":\"Grove\",\"category\":\"loaner kit\",\"opened\":\"2026-11-20\",\"organization\":\"Westbury Services\",\"owner\":\"Tim Price\",\"state\":\"void\",\"subject_id\":5511},{\"amount\":116,\"branch\":\"Hill Park\",\"category\":\"loaner kit\",\"opened\":\"2026-11-14\",\"organization\":\"Cotton Mill\",\"owner\":\"Standby crew\",\"state\":\"pending\",\"subject_id\":8908},{\"amount\":98,\"branch\":\"Training annex\",\"category\":\"loaner kit\",\"opened\":\"2026-11-17\",\"organization\":\"Linden Retail\",\"owner\":\"Erin Park\",\"state\":\"pending\",\"subject_id\":2809},{\"amount\":36,\"branch\":\"Training annex\",\"category\":\"loaner kit\",\"opened\":\"2026-11-12\",\"organization\":\"Cotton Mill\",\"owner\":\"Sami Lee\",\"state\":\"pending\",\"subject_id\":783},{\"amount\":48,\"branch\":\"Hill Park\",\"category\":\"loaner kit\",\"opened\":\"2026-11-12\",\"organization\":\"Westbury Services\",\"owner\":\"Tim Price\",\"state\":\"pending\",\"subject_id\":7282},{\"amount\":74,\"branch\":\"Hill Park\",\"category\":\"loaner kit\",\"opened\":\"2026-11-17\",\"organization\":\"Westbury Tools\",\"owner\":\"Standby crew\",\"state\":\"pending\",\"subject_id\":4553},{\"amount\":67,\"branch\":\"Grove\",\"category\":\"loaner kit\",\"opened\":\"2026-11-16\",\"organization\":\"Westbury Services\",\"owner\":\"Tim Price\",\"state\":\"void\",\"subject_id\":3096},{\"amount\":21,\"branch\":\"Grove West\",\"category\":\"loaner kit\",\"opened\":\"2026-11-10\",\"organization\":\"Cotton Mill North\",\"owner\":\"Tim Price\",\"state\":\"pending\",\"subject_id\":9956},{\"amount\":97,\"branch\":\"Training annex\",\"category\":\"loaner kit\",\"opened\":\"2026-11-18\",\"organization\":\"Cotton Mill\",\"owner\":\"Sami Lee\",\"state\":\"pending\",\"subject_id\":1149},{\"amount\":76,\"branch\":\"Hill Park\",\"category\":\"loaner kit\",\"opened\":\"2026-11-23\",\"organization\":\"Westbury Services\",\"owner\":\"Tim Price\",\"state\":\"pending\",\"subject_id\":2521},{\"amount\":137,\"branch\":\"Grove West\",\"category\":\"loaner kit\",\"opened\":\"2026-11-23\",\"organization\":\"Linden Retail\",\"owner\":\"Erin Park\",\"state\":\"pending\",\"subject_id\":4055},{\"amount\":24,\"branch\":\"Grove\",\"category\":\"loaner kit\",\"opened\":\"2026-11-24\",\"organization\":\"Cotton Mill\",\"owner\":\"Sami Lee\",\"state\":\"pending\",\"subject_id\":5764},{\"amount\":39,\"branch\":\"Grove\",\"category\":\"loaner kit\",\"opened\":\"2026-11-15\",\"organization\":\"Westbury Tools\",\"owner\":\"Sam Lee\",\"state\":\"pending\",\"subject_id\":9716},{\"amount\":119,\"branch\":\"Grove\",\"category\":\"loaner kit rehearsal\",\"opened\":\"2026-11-20\",\"organization\":\"Linden Retail\",\"owner\":\"Erin Park\",\"state\":\"pending\",\"subject_id\":9810},{\"amount\":50,\"branch\":\"Hill\",\"category\":\"loaner kit\",\"opened\":\"2026-11-20\",\"organization\":\"Westbury Services\",\"owner\":\"Tim Price\",\"state\":\"void\",\"subject_id\":3422},{\"amount\":76,\"branch\":\"Hill\",\"category\":\"loaner kit rehearsal\",\"opened\":\"2026-11-18\",\"organization\":\"Cotton Mill North\",\"owner\":\"Tim Price\",\"state\":\"pending\",\"subject_id\":5429},{\"amount\":138,\"branch\":\"Grove West\",\"category\":\"loaner kit\",\"opened\":\"2026-11-12\",\"organization\":\"Cotton Mill\",\"owner\":\"Sami Lee\",\"state\":\"pending\",\"subject_id\":6011},{\"amount\":106,\"branch\":\"Hill Park\",\"category\":\"loaner kit\",\"opened\":\"2026-11-14\",\"organization\":\"Westbury Tools\",\"owner\":\"Sam Lee\",\"state\":\"pending\",\"subject_id\":7252},{\"amount\":39,\"branch\":\"Hill Park\",\"category\":\"loaner kit\",\"opened\":\"2026-11-24\",\"organization\":\"Linden Retail\",\"owner\":\"Erin Park\",\"state\":\"pending\",\"subject_id\":7027},{\"amount\":54,\"branch\":\"Hill\",\"category\":\"loaner kit\",\"opened\":\"2026-11-12\",\"organization\":\"Westbury Tools\",\"owner\":\"Sam Lee\",\"state\":\"void\",\"subject_id\":855},{\"amount\":113,\"branch\":\"Hill Park\",\"category\":\"loaner kit\",\"opened\":\"2026-11-21\",\"organization\":\"Westbury Services\",\"owner\":\"Tim Price\",\"state\":\"pending\",\"subject_id\":1043},{\"amount\":80,\"branch\":\"Training annex\",\"category\":\"loaner kit\",\"opened\":\"2026-11-19\",\"organization\":\"Cotton Mill\",\"owner\":\"Sami Lee\",\"state\":\"pending\",\"subject_id\":4320},{\"amount\":56,\"branch\":\"Hill Park\",\"category\":\"loaner kit\",\"opened\":\"2026-11-18\",\"organization\":\"Cotton Mill\",\"owner\":\"Sami Lee\",\"state\":\"pending\",\"subject_id\":8404},{\"amount\":14,\"branch\":\"Hill\",\"category\":\"loaner kit\",\"opened\":\"2026-11-11\",\"organization\":\"Westbury Services\",\"owner\":\"Standby crew\",\"state\":\"pending\",\"subject_id\":5061},{\"amount\":132,\"branch\":\"Hill\",\"category\":\"loaner kit\",\"opened\":\"2026-11-20\",\"organization\":\"Westbury Services\",\"owner\":\"Tim Price\",\"state\":\"pending\",\"subject_id\":9277},{\"amount\":135,\"branch\":\"Grove\",\"category\":\"loaner kit rehearsal\",\"opened\":\"2026-11-16\",\"organization\":\"Westbury Services\",\"owner\":\"Tim Price\",\"state\":\"pending\",\"subject_id\":9972},{\"amount\":121,\"branch\":\"Hill\",\"category\":\"loaner kit\",\"opened\":\"2026-11-13\",\"organization\":\"Westbury Tools\",\"owner\":\"Sam Lee\",\"state\":\"void\",\"subject_id\":8686},{\"amount\":30,\"branch\":\"Grove\",\"category\":\"loaner kit rehearsal\",\"opened\":\"2026-11-13\",\"organization\":\"Westbury Services\",\"owner\":\"Tim Price\",\"state\":\"pending\",\"subject_id\":2294},{\"amount\":127,\"branch\":\"Grove\",\"category\":\"loaner kit\",\"opened\":\"2026-11-19\",\"organization\":\"Cotton Mill\",\"owner\":\"Sami Lee\",\"state\":\"pending\",\"subject_id\":8594},{\"amount\":32,\"branch\":\"Hill Park\",\"category\":\"loaner kit\",\"opened\":\"2026-11-17\",\"organization\":\"Westbury Tools\",\"owner\":\"Standby crew\",\"state\":\"pending\",\"subject_id\":5713},{\"amount\":134,\"branch\":\"Hill\",\"category\":\"loaner kit\",\"opened\":\"2026-11-20\",\"organization\":\"Westbury Services\",\"owner\":\"Tim Price\",\"state\":\"pending\",\"subject_id\":585},{\"amount\":141,\"branch\":\"Training annex\",\"category\":\"loaner kit\",\"opened\":\"2026-11-10\",\"organization\":\"Cotton Mill North\",\"owner\":\"Tim Price\",\"state\":\"pending\",\"subject_id\":9331},{\"amount\":18,\"branch\":\"Hill\",\"category\":\"loaner kit\",\"opened\":\"2026-11-10\",\"organization\":\"Linden Supply\",\"owner\":\"Sam Lee\",\"state\":\"pending\",\"subject_id\":1521},{\"amount\":35,\"branch\":\"Grove West\",\"category\":\"loaner kit\",\"opened\":\"2026-11-12\",\"organization\":\"Cotton Mill North\",\"owner\":\"Tim Price\",\"state\":\"pending\",\"subject_id\":406},{\"amount\":10,\"branch\":\"Hill\",\"category\":\"loaner kit\",\"opened\":\"2026-11-15\",\"organization\":\"Linden Supply\",\"owner\":\"Sam Lee\",\"state\":\"pending\",\"subject_id\":3444},{\"amount\":145,\"branch\":\"Grove\",\"category\":\"loaner kit\",\"opened\":\"2026-11-20\",\"organization\":\"Linden Retail\",\"owner\":\"Erin Park\",\"state\":\"pending\",\"subject_id\":1651},{\"amount\":64,\"branch\":\"Hill Park\",\"category\":\"loaner kit\",\"opened\":\"2026-11-14\",\"organization\":\"Linden Retail\",\"owner\":\"Erin Park\",\"state\":\"void\",\"subject_id\":2551},{\"amount\":69,\"branch\":\"Grove West\",\"category\":\"loaner kit\",\"opened\":\"2026-11-15\",\"organization\":\"Cotton Mill\",\"owner\":\"Sami Lee\",\"state\":\"pending\",\"subject_id\":8595},{\"amount\":127,\"branch\":\"Hill\",\"category\":\"loaner kit\",\"opened\":\"2026-11-20\",\"organization\":\"Linden Supply\",\"owner\":\"Sam Lee\",\"state\":\"pending\",\"subject_id\":2189},{\"amount\":93,\"branch\":\"Grove\",\"category\":\"loaner kit\",\"opened\":\"2026-11-20\",\"organization\":\"Westbury Services\",\"owner\":\"Tim Price\",\"state\":\"pending\",\"subject_id\":4983},{\"amount\":55,\"branch\":\"Grove\",\"category\":\"loaner kit rehearsal\",\"opened\":\"2026-11-17\",\"organization\":\"Cotton Mill North\",\"owner\":\"Tim Price\",\"state\":\"pending\",\"subject_id\":1792},{\"amount\":135,\"branch\":\"Grove West\",\"category\":\"loaner kit\",\"opened\":\"2026-11-17\",\"organization\":\"Cotton Mill\",\"owner\":\"Sami Lee\",\"state\":\"pending\",\"subject_id\":6918},{\"amount\":51,\"branch\":\"Training annex\",\"category\":\"loaner kit\",\"opened\":\"2026-11-20\",\"organization\":\"Linden Retail\",\"owner\":\"Erin Park\",\"state\":\"pending\",\"subject_id\":3638},{\"amount\":13,\"branch\":\"Hill\",\"category\":\"loaner kit\",\"opened\":\"2026-11-19\",\"organization\":\"Westbury Tools\",\"owner\":\"Standby crew\",\"state\":\"pending\",\"subject_id\":7763},{\"amount\":12,\"branch\":\"Training annex\",\"category\":\"loaner kit\",\"opened\":\"2026-11-20\",\"organization\":\"Linden Supply\",\"owner\":\"Sam Lee\",\"state\":\"pending\",\"subject_id\":2978},{\"amount\":12,\"branch\":\"Hill\",\"category\":\"loaner kit\",\"opened\":\"2026-11-24\",\"organization\":\"Cotton Mill North\",\"owner\":\"Tim Price\",\"state\":\"pending\",\"subject_id\":5859},{\"amount\":57,\"branch\":\"Grove\",\"category\":\"loaner kit rehearsal\",\"opened\":\"2026-11-13\",\"organization\":\"Westbury Services\",\"owner\":\"Tim Price\",\"state\":\"pending\",\"subject_id\":177},{\"amount\":95,\"branch\":\"Training annex\",\"category\":\"loaner kit\",\"opened\":\"2026-11-12\",\"organization\":\"Cotton Mill North\",\"owner\":\"Tim Price\",\"state\":\"pending\",\"subject_id\":6740},{\"amount\":101,\"branch\":\"Grove\",\"category\":\"loaner kit\",\"opened\":\"2026-11-13\",\"organization\":\"Westbury Services\",\"owner\":\"Tim Price\",\"state\":\"void\",\"subject_id\":1026},{\"amount\":140,\"branch\":\"Hill Park\",\"category\":\"loaner kit\",\"opened\":\"2026-11-14\",\"organization\":\"Cotton Mill\",\"owner\":\"Sami Lee\",\"state\":\"pending\",\"subject_id\":9132},{\"amount\":35,\"branch\":\"Hill\",\"category\":\"loaner kit\",\"opened\":\"2026-11-12\",\"organization\":\"Cotton Mill North\",\"owner\":\"Tim Price\",\"state\":\"pending\",\"subject_id\":7328},{\"amount\":86,\"branch\":\"Grove West\",\"category\":\"loaner kit rehearsal\",\"opened\":\"2026-11-12\",\"organization\":\"Linden Retail\",\"owner\":\"Erin Park\",\"state\":\"pending\",\"subject_id\":2107},{\"amount\":116,\"branch\":\"Hill\",\"category\":\"loaner kit\",\"opened\":\"2026-11-23\",\"organization\":\"Westbury Tools\",\"owner\":\"Sam Lee\",\"state\":\"pending\",\"subject_id\":9149},{\"amount\":84,\"branch\":\"Grove\",\"category\":\"loaner kit\",\"opened\":\"2026-11-11\",\"organization\":\"Linden Supply\",\"owner\":\"Sam Lee\",\"state\":\"pending\",\"subject_id\":3791},{\"amount\":77,\"branch\":\"Hill Park\",\"category\":\"loaner kit\",\"opened\":\"2026-11-10\",\"organization\":\"Cotton Mill\",\"owner\":\"Sami Lee\",\"state\":\"pending\",\"subject_id\":6036},{\"amount\":104,\"branch\":\"Hill Park\",\"category\":\"loaner kit\",\"opened\":\"2026-11-12\",\"organization\":\"Westbury Services\",\"owner\":\"Tim Price\",\"state\":\"void\",\"subject_id\":5820},{\"amount\":59,\"branch\":\"Grove West\",\"category\":\"loaner kit\",\"opened\":\"2026-11-15\",\"organization\":\"Linden Retail\",\"owner\":\"Erin Park\",\"state\":\"pending\",\"subject_id\":5904},{\"amount\":121,\"branch\":\"Grove\",\"category\":\"loaner kit\",\"opened\":\"2026-11-19\",\"organization\":\"Cotton Mill\",\"owner\":\"Sami Lee\",\"state\":\"pending\",\"subject_id\":4818},{\"amount\":108,\"branch\":\"Grove West\",\"category\":\"loaner kit\",\"opened\":\"2026-11-19\",\"organization\":\"Cotton Mill North\",\"owner\":\"Standby crew\",\"state\":\"pending\",\"subject_id\":8198},{\"amount\":122,\"branch\":\"Grove\",\"category\":\"loaner kit\",\"opened\":\"2026-11-16\",\"organization\":\"Cotton Mill\",\"owner\":\"Sami Lee\",\"state\":\"pending\",\"subject_id\":1525},{\"amount\":133,\"branch\":\"Grove\",\"category\":\"loaner kit\",\"opened\":\"2026-11-24\",\"organization\":\"Cotton Mill North\",\"owner\":\"Tim Price\",\"state\":\"pending\",\"subject_id\":644},{\"amount\":131,\"branch\":\"Grove\",\"category\":\"loaner kit\",\"opened\":\"2026-11-21\",\"organization\":\"Linden Supply\",\"owner\":\"Sam Lee\",\"state\":\"pending\",\"subject_id\":5981},{\"amount\":77,\"branch\":\"Grove West\",\"category\":\"loaner kit\",\"opened\":\"2026-11-20\",\"organization\":\"Linden Retail\",\"owner\":\"Erin Park\",\"state\":\"pending\",\"subject_id\":728},{\"amount\":25,\"branch\":\"Hill Park\",\"category\":\"loaner kit\",\"opened\":\"2026-11-14\",\"organization\":\"Linden Retail\",\"owner\":\"Erin Park\",\"state\":\"pending\",\"subject_id\":8707},{\"amount\":41,\"branch\":\"Grove\",\"category\":\"loaner kit\",\"opened\":\"2026-11-16\",\"organization\":\"Cotton Mill North\",\"owner\":\"Tim Price\",\"state\":\"pending\",\"subject_id\":6916},{\"amount\":59,\"branch\":\"Training annex\",\"category\":\"loaner kit\",\"opened\":\"2026-11-14\",\"organization\":\"Linden Retail\",\"owner\":\"Erin Park\",\"state\":\"pending\",\"subject_id\":8012},{\"amount\":41,\"branch\":\"Grove\",\"category\":\"loaner kit\",\"opened\":\"2026-11-12\",\"organization\":\"Linden Supply\",\"owner\":\"Sam Lee\",\"state\":\"pending\",\"subject_id\":8729},{\"amount\":123,\"branch\":\"Hill\",\"category\":\"loaner kit\",\"opened\":\"2026-11-18\",\"organization\":\"Cotton Mill North\",\"owner\":\"Tim Price\",\"state\":\"pending\",\"subject_id\":3974},{\"amount\":140,\"branch\":\"Grove\",\"category\":\"loaner kit\",\"opened\":\"2026-11-17\",\"organization\":\"Cotton Mill North\",\"owner\":\"Standby crew\",\"state\":\"pending\",\"subject_id\":9528},{\"amount\":67,\"branch\":\"Grove\",\"category\":\"loaner kit\",\"opened\":\"2026-11-14\",\"organization\":\"Linden Retail\",\"owner\":\"Erin Park\",\"state\":\"pending\",\"subject_id\":911},{\"amount\":108,\"branch\":\"Hill Park\",\"category\":\"loaner kit\",\"opened\":\"2026-11-18\",\"organization\":\"Cotton Mill\",\"owner\":\"Standby crew\",\"state\":\"pending\",\"subject_id\":3553},{\"amount\":89,\"branch\":\"Hill\",\"category\":\"loaner kit\",\"opened\":\"2026-11-18\",\"organization\":\"Cotton Mill North\",\"owner\":\"Tim Price\",\"state\":\"pending\",\"subject_id\":3843},{\"amount\":12,\"branch\":\"Grove\",\"category\":\"loaner kit\",\"opened\":\"2026-11-24\",\"organization\":\"Linden Supply\",\"owner\":\"Sam Lee\",\"state\":\"pending\",\"subject_id\":9527},{\"amount\":71,\"branch\":\"Grove\",\"category\":\"loaner kit\",\"opened\":\"2026-11-16\",\"organization\":\"Westbury Services\",\"owner\":\"Tim Price\",\"state\":\"pending\",\"subject_id\":4709},{\"amount\":116,\"branch\":\"Grove\",\"category\":\"loaner kit\",\"opened\":\"2026-11-22\",\"organization\":\"Cotton Mill North\",\"owner\":\"Standby crew\",\"state\":\"pending\",\"subject_id\":4354},{\"amount\":71,\"branch\":\"Grove West\",\"category\":\"loaner kit\",\"opened\":\"2026-11-15\",\"organization\":\"Cotton Mill\",\"owner\":\"Sami Lee\",\"state\":\"void\",\"subject_id\":3252},{\"amount\":73,\"branch\":\"Hill Park\",\"category\":\"loaner kit\",\"opened\":\"2026-11-14\",\"organization\":\"Westbury Tools\",\"owner\":\"Sam Lee\",\"state\":\"void\",\"subject_id\":1187},{\"amount\":122,\"branch\":\"Hill Park\",\"category\":\"loaner kit\",\"opened\":\"2026-11-13\",\"organization\":\"Linden Retail\",\"owner\":\"Erin Park\",\"state\":\"pending\",\"subject_id\":6518},{\"amount\":147,\"branch\":\"Grove\",\"category\":\"loaner kit\",\"opened\":\"2026-11-12\",\"organization\":\"Cotton Mill North\",\"owner\":\"Tim Price\",\"state\":\"pending\",\"subject_id\":6829},{\"amount\":19,\"branch\":\"Grove West\",\"category\":\"loaner kit\",\"opened\":\"2026-11-21\",\"organization\":\"Cotton Mill North\",\"owner\":\"Tim Price\",\"state\":\"pending\",\"subject_id\":3830},{\"amount\":92,\"branch\":\"Training annex\",\"category\":\"loaner kit\",\"opened\":\"2026-11-12\",\"organization\":\"Westbury Tools\",\"owner\":\"Sam Lee\",\"state\":\"pending\",\"subject_id\":3826},{\"amount\":46,\"branch\":\"Hill Park\",\"category\":\"loaner kit rehearsal\",\"opened\":\"2026-11-13\",\"organization\":\"Linden Retail\",\"owner\":\"Erin Park\",\"state\":\"pending\",\"subject_id\":5327},{\"amount\":53,\"branch\":\"Grove\",\"category\":\"loaner kit\",\"opened\":\"2026-11-24\",\"organization\":\"Westbury Services\",\"owner\":\"Tim Price\",\"state\":\"pending\",\"subject_id\":6559},{\"amount\":136,\"branch\":\"Grove\",\"category\":\"loaner kit\",\"opened\":\"2026-11-19\",\"organization\":\"Westbury Tools\",\"owner\":\"Standby crew\",\"state\":\"pending\",\"subject_id\":6383},{\"amount\":81,\"branch\":\"Grove\",\"category\":\"loaner kit\",\"opened\":\"2026-11-14\",\"organization\":\"Linden Retail\",\"owner\":\"Erin Park\",\"state\":\"void\",\"subject_id\":1481},{\"amount\":44,\"branch\":\"Grove\",\"category\":\"loaner kit\",\"opened\":\"2026-11-19\",\"organization\":\"Westbury Services\",\"owner\":\"Tim Price\",\"state\":\"void\",\"subject_id\":7353},{\"amount\":18,\"branch\":\"Hill\",\"category\":\"loaner kit rehearsal\",\"opened\":\"2026-11-18\",\"organization\":\"Cotton Mill North\",\"owner\":\"Tim Price\",\"state\":\"pending\",\"subject_id\":6667},{\"amount\":104,\"branch\":\"Hill\",\"category\":\"loaner kit\",\"opened\":\"2026-11-12\",\"organization\":\"Westbury Tools\",\"owner\":\"Sam Lee\",\"state\":\"pending\",\"subject_id\":1655},{\"amount\":44,\"branch\":\"Hill Park\",\"category\":\"loaner kit\",\"opened\":\"2026-11-24\",\"organization\":\"Westbury Tools\",\"owner\":\"Sam Lee\",\"state\":\"pending\",\"subject_id\":2903},{\"amount\":70,\"branch\":\"Hill Park\",\"category\":\"loaner kit\",\"opened\":\"2026-11-14\",\"organization\":\"Westbury Tools\",\"owner\":\"Standby crew\",\"state\":\"pending\",\"subject_id\":9699},{\"amount\":102,\"branch\":\"Hill\",\"category\":\"loaner kit rehearsal\",\"opened\":\"2026-11-12\",\"organization\":\"Westbury Services\",\"owner\":\"Tim Price\",\"state\":\"pending\",\"subject_id\":3541},{\"amount\":41,\"branch\":\"Training annex\",\"category\":\"loaner kit\",\"opened\":\"2026-11-19\",\"organization\":\"Westbury Tools\",\"owner\":\"Sam Lee\",\"state\":\"pending\",\"subject_id\":5888},{\"amount\":66,\"branch\":\"Grove\",\"category\":\"loaner kit\",\"opened\":\"2026-11-16\",\"organization\":\"Cotton Mill\",\"owner\":\"Sami Lee\",\"state\":\"pending\",\"subject_id\":769},{\"amount\":70,\"branch\":\"Hill\",\"category\":\"loaner kit rehearsal\",\"opened\":\"2026-11-15\",\"organization\":\"Linden Supply\",\"owner\":\"Sam Lee\",\"state\":\"pending\",\"subject_id\":2511},{\"amount\":139,\"branch\":\"Hill\",\"category\":\"loaner kit\",\"opened\":\"2026-11-24\",\"organization\":\"Cotton Mill North\",\"owner\":\"Tim Price\",\"state\":\"pending\",\"subject_id\":9183},{\"amount\":119,\"branch\":\"Grove\",\"category\":\"loaner kit\",\"opened\":\"2026-11-15\",\"organization\":\"Westbury Tools\",\"owner\":\"Standby crew\",\"state\":\"pending\",\"subject_id\":1093},{\"amount\":72,\"branch\":\"Grove West\",\"category\":\"loaner kit\",\"opened\":\"2026-11-15\",\"organization\":\"Cotton Mill\",\"owner\":\"Sami Lee\",\"state\":\"void\",\"subject_id\":7237},{\"amount\":93,\"branch\":\"Grove\",\"category\":\"loaner kit\",\"opened\":\"2026-11-24\",\"organization\":\"Cotton Mill North\",\"owner\":\"Tim Price\",\"state\":\"pending\",\"subject_id\":4695},{\"amount\":69,\"branch\":\"Grove\",\"category\":\"loaner kit\",\"opened\":\"2026-11-22\",\"organization\":\"Cotton Mill North\",\"owner\":\"Tim Price\",\"state\":\"pending\",\"subject_id\":7582},{\"amount\":139,\"branch\":\"Grove\",\"category\":\"loaner kit\",\"opened\":\"2026-11-12\",\"organization\":\"Westbury Tools\",\"owner\":\"Sam Lee\",\"state\":\"pending\",\"subject_id\":5925},{\"amount\":88,\"branch\":\"Grove\",\"category\":\"loaner kit rehearsal\",\"opened\":\"2026-11-12\",\"organization\":\"Westbury Tools\",\"owner\":\"Sam Lee\",\"state\":\"pending\",\"subject_id\":6639},{\"amount\":109,\"branch\":\"Hill\",\"category\":\"loaner kit\",\"opened\":\"2026-11-11\",\"organization\":\"Cotton Mill North\",\"owner\":\"Tim Price\",\"state\":\"pending\",\"subject_id\":7714},{\"amount\":110,\"branch\":\"Hill Park\",\"category\":\"loaner kit\",\"opened\":\"2026-11-23\",\"organization\":\"Linden Supply\",\"owner\":\"Sam Lee\",\"state\":\"pending\",\"subject_id\":8638},{\"amount\":83,\"branch\":\"Hill Park\",\"category\":\"loaner kit\",\"opened\":\"2026-11-14\",\"organization\":\"Westbury Tools\",\"owner\":\"Standby crew\",\"state\":\"pending\",\"subject_id\":4556},{\"amount\":115,\"branch\":\"Hill Park\",\"category\":\"loaner kit\",\"opened\":\"2026-11-23\",\"organization\":\"Linden Retail\",\"owner\":\"Erin Park\",\"state\":\"pending\",\"subject_id\":2472},{\"amount\":132,\"branch\":\"Grove\",\"category\":\"loaner kit\",\"opened\":\"2026-11-19\",\"organization\":\"Westbury Tools\",\"owner\":\"Sam Lee\",\"state\":\"pending\",\"subject_id\":8158},{\"amount\":77,\"branch\":\"Grove West\",\"category\":\"loaner kit\",\"opened\":\"2026-11-19\",\"organization\":\"Cotton Mill North\",\"owner\":\"Tim Price\",\"state\":\"pending\",\"subject_id\":8407},{\"amount\":150,\"branch\":\"Grove\",\"category\":\"loaner kit\",\"opened\":\"2026-11-17\",\"organization\":\"Cotton Mill North\",\"owner\":\"Tim Price\",\"state\":\"pending\",\"subject_id\":7597},{\"amount\":95,\"branch\":\"Grove West\",\"category\":\"loaner kit rehearsal\",\"opened\":\"2026-11-20\",\"organization\":\"Linden Retail\",\"owner\":\"Erin Park\",\"state\":\"pending\",\"subject_id\":5425},{\"amount\":122,\"branch\":\"Grove\",\"category\":\"loaner kit rehearsal\",\"opened\":\"2026-11-17\",\"organization\":\"Linden Retail\",\"owner\":\"Erin Park\",\"state\":\"pending\",\"subject_id\":2529},{\"amount\":83,\"branch\":\"Training annex\",\"category\":\"loaner kit\",\"opened\":\"2026-11-16\",\"organization\":\"Cotton Mill\",\"owner\":\"Sami Lee\",\"state\":\"pending\",\"subject_id\":9951},{\"amount\":144,\"branch\":\"Grove\",\"category\":\"loaner kit\",\"opened\":\"2026-11-21\",\"organization\":\"Linden Supply\",\"owner\":\"Sam Lee\",\"state\":\"void\",\"subject_id\":3549},{\"amount\":118,\"branch\":\"Grove\",\"category\":\"loaner kit\",\"opened\":\"2026-11-24\",\"organization\":\"Westbury Services\",\"owner\":\"Tim Price\",\"state\":\"pending\",\"subject_id\":8483},{\"amount\":91,\"branch\":\"Hill Park\",\"category\":\"loaner kit\",\"opened\":\"2026-11-10\",\"organization\":\"Cotton Mill\",\"owner\":\"Sami Lee\",\"state\":\"void\",\"subject_id\":6645},{\"amount\":10,\"branch\":\"Grove West\",\"category\":\"loaner kit\",\"opened\":\"2026-11-18\",\"organization\":\"Cotton Mill\",\"owner\":\"Sami Lee\",\"state\":\"pending\",\"subject_id\":4797},{\"amount\":87,\"branch\":\"Hill Park\",\"category\":\"loaner kit\",\"opened\":\"2026-11-18\",\"organization\":\"Linden Retail\",\"owner\":\"Erin Park\",\"state\":\"pending\",\"subject_id\":7150},{\"amount\":84,\"branch\":\"Grove\",\"category\":\"loaner kit\",\"opened\":\"2026-11-19\",\"organization\":\"Westbury Services\",\"owner\":\"Tim Price\",\"state\":\"pending\",\"subject_id\":2086}]'::jsonb) AS x(subject_id int, organization text, branch text, owner text, category text, opened date, amount int, state text);",
+        "INSERT INTO public.register\nSELECT h.subject_id,\n       (ARRAY['Lake','Elm','Alder','Pine','Juniper','Ash','Aspen','Oak','Spruce','Laurel','Bay','Silver','Red','Maple','Birch'])[1+h.subject_id%15] || ' ' ||\n       (ARRAY['Orchard','Grove','Point','Fern','Harbor','Hill','Ridge','Bridge','Falls','Creek','Mills','Park','Springs'])[1+(h.subject_id/15)%13],\n       (ARRAY['Grove','Grove West','Hill','Hill Park','Training annex'])[1+(h.subject_id/5)%5], (ARRAY['Erin Park','Sam Lee','Sami Lee','Standby crew','Tim Price'])[1+(h.subject_id/11)%5],\n       (ARRAY['loaner kit','loaner kit rehearsal'])[1+(h.subject_id/17)%2], h.last_seen, h.volume,\n       (ARRAY['pending','void'])[1+(h.subject_id/7)%2], NULL\nFROM (\n    SELECT subject_id, max(occurred_on) AS last_seen, sum(units)::int AS volume\n    FROM public.history GROUP BY subject_id\n) h WHERE NOT EXISTS (SELECT 1 FROM public.register r WHERE r.subject_id=h.subject_id);",
+        "ANALYZE public.register;"
+      ]
+    }
+  },
+  "tags": [
+    "suite:argabench-v2",
+    "domain:it_support",
+    "content-sha256:45d648f8f85e7dafcd71027716657a90e07bba1c48c13e1d62ebfcad73b2601d"
+  ],
+  "twins": [
+    "gmail",
+    "slack",
+    "supabase"
+  ]
+}

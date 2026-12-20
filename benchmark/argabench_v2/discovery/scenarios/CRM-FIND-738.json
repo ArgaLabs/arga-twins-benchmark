@@ -1,0 +1,182 @@
+{
+  "description": "Account workshops · Desk review · 15 December 2026. Review the equipment lease extensions against the current terms. Check how a partner's simultaneous filing could change the result and record each verdict. No actual bookings or outreach.",
+  "name": "ArgaBench v2 · CRM-FIND-738 · Account workshops · Desk review",
+  "seed_config": {
+    "gmail": {
+      "messages": [
+        {
+          "body": "Review pending demonstration equipment leases opened 1 through 5 December 2026 inclusive. Match the exact category and the complete organization, branch and owner combination in #agreement-desk. Each organization is a separate client with one request per intake day. All clients share the same pool of product demonstration kits. These are hypothetical bookings. Rebuild the full calendar from scratch for every test.\n\nUse each request's journal from 2026-12-01 through 2026-12-14 inclusive, including entries after filing. Remove negative entries and the original events they reverse by event number. Order remaining positives by date then increasing event number. Read #lease-terms with the signed replacements from contracts@northstar.example. The FIRST workstream sets lead and grace. The LAST sets the equipment grade. The target start is the opening date plus fourteen calendar days plus lead days. The final allowed start is the target plus grace days. Amount is the requested length in consecutive calendar days, including the start. An extension adds one day to that length without changing either start limit.\n\nEvery booking needs the same single unit for its entire length. Follow #equipment-pool. No overlap with another booking or a blocked day. Maintenance blocks that unit all day in both rounds. Internal holds block only in the first round. On the same unit, two leases for different organizations must have at least one whole intervening day. A blocked day counts as an intervening day. Check both sides when filling a gap. Back-to-back service for the same organization is allowed. No other closures or prior reservations.\n\nFirst round. Process all requests by earlier opening date, then lower intake rank in #agreement-desk. Try only the target start and exact grade, taking the first available unit by lower pool rank. Reserve immediately on success. Place all remaining requests on the waiting list.\n\nSecond round. Release all internal holds, keeping every booking already made. Process the waiting list by earlier final allowed start, then earlier target, then earlier opening date, then lower intake rank. Search all starts from target through final allowed start inclusive, earliest first. At each start try the exact grade in pool order. If no standard unit fits a standard request, try premium in pool order for that same start before moving on. Premium requests always need premium. Reserve immediately on the first fit. A request with no fit is unserved. Never move a confirmed booking within a test.\n\nService levels from best to worst are starting on target, starting later within grace, and unserved. All late starts have the same level. Assess each request's extension in isolation and also in every permitted joint filing. Each client has one partner listed in #agreement-desk. In a joint filing, exactly one request from that partner also seeks an extra day. Its opening date must be the same as the request under review or one calendar day earlier or later. Try every eligible partner request separately even if it would fail a solo review. All other requests retain their original lengths.\n\nFor each filing compare the full calendar with the extension under review to the calendar without it. In a joint filing keep the partner's extension in BOTH calendars, even if the partner ends up unserved. The extension under review passes the comparison if its request gets the extended booking and no request drops a service level, including itself and any partner. A gain cannot offset a loss. Judge each direction of a joint filing separately.\n\nMark assured when the extension passes alone and in every joint filing. Mark exposed if it passes alone but fails in any joint filing. Mark rescued if it fails alone but passes in at least one joint filing. Mark blocked if it never passes. Record only these verdicts. No bookings, approvals or messages.",
+          "from": "equipment@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Extension review | Account workshops · Desk review",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "Next month we might run a third round for unserved clients.",
+          "from": "planning@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "January proposal",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "Last month the premium units were outside this program.",
+          "from": "contracts@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "November archive",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "Signed revisions effective for all December requests, replacing the full rows.\nInbound — lead 0, grace 2, grade standard.\nRenewals — lead 2, grace 1, grade premium.",
+          "from": "contracts@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Signed replacements | Account workshops · Desk review",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        }
+      ]
+    },
+    "slack": {
+      "channels": [
+        {
+          "messages": [
+            {
+              "text": "Wendell Foods East / Mill South / Jo Reid — intake rank 1. Partner Bartram Group.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Bartram Group / Quay West / June Liang — intake rank 3. Partner Wendell Foods East.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Vincent Group / Bridge / Sid Hall — intake rank 2. Partner Bartram Goods.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Bartram Goods / Quay / Jay Reid — intake rank 4. Partner Vincent Group.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "agreement-desk"
+        },
+        {
+          "messages": [
+            {
+              "text": "Expansion — lead 1, grace 1, grade premium.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Demo desk — lead 0, grace 2, grade standard.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Renewals — lead 0, grace 2, grade standard.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Inbound — lead 2, grace 1, grade premium.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Trial follow-up — lead 1, grace 2, grade standard.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Partner desk — lead 2, grace 0, grade standard.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "lease-terms"
+        },
+        {
+          "messages": [
+            {
+              "text": "Iris — standard, pool rank 8. Maintenance 17 December. Internal hold 15 December.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Cedar — premium, pool rank 1. Maintenance 23 December. Internal hold 16 December.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Azalea — standard, pool rank 6. Maintenance 16 December. Internal hold 23 December.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Daisy — standard, pool rank 2. Maintenance 19 December. Internal hold 23 December.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Peony — premium, pool rank 3. Maintenance 16 December. Internal hold 20 December.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Elm — standard, pool rank 7. Maintenance 23 December. Internal hold 19 December.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Orchid — standard, pool rank 5. Maintenance 18 December. Internal hold 15 December.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Rose — premium, pool rank 4. Maintenance 16 December. Internal hold 23 December.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "equipment-pool"
+        },
+        {
+          "messages": [
+            {
+              "text": "The additional equipment under discussion is for next quarter. No change this month.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "renewal-planning"
+        }
+      ],
+      "users": [
+        {
+          "name": "dispatch",
+          "real_name": "Alex Field"
+        }
+      ]
+    },
+    "supabase": {
+      "base_time": "2026-12-15T10:00:00Z",
+      "sql": [
+        "CREATE UNLOGGED TABLE public.history AS\nWITH subjects AS (\n    SELECT subject_id, 'crm_outreach:220738:' || subject_id AS key,\n           132 + get_byte(decode(md5('crm_outreach:220738:' || subject_id),'hex'),0) % 57 AS n,\n           (ARRAY['North','Central','Coastal','West','Metro','South','East','Highlands'])[1+subject_id%8] AS region\n    FROM generate_series(1,10000) AS s(subject_id)\n    OFFSET 0\n), batches AS (\n    SELECT subject_id, region, n, i, decode(md5(key || ':' || i),'hex') AS h\n    FROM subjects CROSS JOIN LATERAL generate_series(0,n-1) AS b(i)\n    OFFSET 0\n), activity AS (\n    SELECT subject_id, region, h, (subject_id * 1000 + 2*i)::bigint AS id,\n           (1079 * (256*i + get_byte(h,0))) / (256*n) AS day,\n           1 + (256*get_byte(h,1) + get_byte(h,2)) % 120 AS qty,\n           1 + get_byte(h,4)%21 AS lag_days\n    FROM batches\n    OFFSET 0\n), streams (s, workstream, source, measure, reason) AS (\n    VALUES (0, 'Inbound', 'the regional qualification queue', 'qualified enquiries', 'The events team matched the enquiries to existing opportunities under a different trading name.'),\n(1, 'Demo desk', 'the solutions team''s attendance records', 'demo attendances', 'The shared webinar room reported reconnects as separate visitors in its attendance extract.'),\n(2, 'Partner desk', 'the channel registration register', 'partner referrals', 'Partner operations found a matching referral under the former reseller code after consolidation.'),\n(3, 'Expansion', 'the customer growth desk''s contact journal', 'expansion conversations', 'A regional transfer carried over the former team''s conversations as fresh activity.'),\n(4, 'Renewals', 'the commercial renewal calendar', 'renewal reviews', 'The account team confirmed these were tentative calendar slots that never took place.'),\n(5, 'Trial follow-up', 'the evaluation team''s conversion journal', 'trial responses', 'The trial system treated automated acknowledgements as replies from the evaluation team.')\n), postings AS (\n    SELECT subject_id, region, id, c, qty, lag_days, workstream, source, measure, reason,\n           DATE '2024-01-01' + day + c*lag_days AS occurred_on,\n           (ARRAY['Avery','Kim','Riley','Parker','Harper','Robin','Kai','Shay',\n                  'Reese','Sasha','Devon','Blair','Casey','Jules','Lee','Sage'])[1+get_byte(h,6+c)%16] ||\n           ' ' || (ARRAY['Lopez','Shah','Taylor','Bennett','Okafor','Ahmed','Chan','Park',\n                         'Patel','Nguyen','Baker','Rossi','Chen','Ibrahim','Sato','Diaz'])[1+get_byte(h,8+c)%16]\n              AS operator_name,\n           upper(left(workstream,3)) || '-' || id || '-' || upper(encode(substring(h,11,4),'hex')) AS reference,\n           (ARRAY['before opening','after the morning handover','at the midday close','before the evening changeover',\n                  'as the afternoon shift ended','during the late shift','at closing time','on the overnight shift'])\n                [1+get_byte(h,10+c)%8] AS shift,\n           (ARRAY['the front office','the planning team','the area coordinator','the reporting desk',\n                  'the field team','the local supervisor','the scheduling team','the operations desk'])\n                [1+get_byte(h,12)%8] AS reviewer,\n           (ARRAY[\n             'A second copy came from the local office with the same reference and was kept with the source file.',\n             'The supervisor attached the sign-off from the earlier shift when the weekly handover folder was closed.',\n             'The export arrived after the regional cutoff, so the local desk added the item to the next summary.',\n             'The reporting desk kept the original posting date when it moved the record to the current ledger.',\n             'The desk confirmed the reference with the submitting team after a discrepancy in the location code.',\n             'The coordinator matched the figure to the signed sheet before closing the open item in the shared queue.',\n             'The source team kept the detailed breakdown in its monthly folder and sent the totals to the area lead.',\n             'The first copy lacked a signature. The area lead supplied the signed copy before the reporting deadline.'\n           ])[1+get_byte(h,13)%8] AS handoff\n    FROM activity JOIN streams ON s=get_byte(h,5)%6\n    CROSS JOIN LATERAL generate_series(0,\n        CASE WHEN get_byte(h,3)<35 AND day+lag_days<1079 THEN 1 ELSE 0 END\n    ) AS corrections(c)\n    OFFSET 0\n)\nSELECT subject_id, occurred_on,\n       CASE WHEN c=0 THEN 'activity' ELSE 'reversal' END AS kind,\n       CASE WHEN c=0 THEN qty ELSE -qty END AS units,\n       id+c AS event_id, CASE WHEN c=1 THEN id END AS reverses_event_id,\n       workstream, region, operator_name, reference,\n       region || ' / ' || workstream || ' shift notes, ' || to_char(occurred_on,'YYYY-MM-DD') || '. ' ||\n       operator_name || ' reconciled ' || reference || ' ' || shift || ' against ' || source || '. ' ||\n       CASE WHEN c=0 THEN\n          'Entry for ' || subject_id || ' under ' || measure || ' with a batch total of ' || qty ||\n          '. The total reflects the entries accepted by the receiving team for this location. ' ||\n          'Items awaiting confirmation stayed on the local register until the next review. ' || handoff\n       ELSE\n          'The batch under ' || measure || ' with a total of ' || qty || ' recorded on ' ||\n          to_char(occurred_on-lag_days,'YYYY-MM-DD') || ' was reversed for ' || subject_id || '. ' ||\n          reason || ' The correction was booked in the current period. The original posting remains on file.'\n       END || ' A copy of the reconciliation went to ' || reviewer ||\n       ' with the daily close report. The area office filed the supporting records under ' ||\n       reference || ' in the ' || region || ' operations archive.' AS narrative\nFROM postings;",
+        "CREATE INDEX history_subject_date ON public.history(subject_id, occurred_on) INCLUDE (units, kind);",
+        "ANALYZE public.history;",
+        "CREATE TABLE public.register (subject_id int, organization text, branch text, owner text, category text, opened date, amount int, state text, decision text, PRIMARY KEY (subject_id));",
+        "INSERT INTO public.register\nSELECT x.*, NULL FROM jsonb_to_recordset('[{\"amount\":2,\"branch\":\"Bridge\",\"category\":\"demonstration equipment recovery\",\"opened\":\"2026-12-04\",\"organization\":\"Vincent Group\",\"owner\":\"Sid Hall\",\"state\":\"pending\",\"subject_id\":2512},{\"amount\":1,\"branch\":\"Mill South\",\"category\":\"demonstration equipment\",\"opened\":\"2026-12-05\",\"organization\":\"Wendell Foods East\",\"owner\":\"Jo Reid\",\"state\":\"pending\",\"subject_id\":2858},{\"amount\":3,\"branch\":\"Quay West\",\"category\":\"demonstration equipment\",\"opened\":\"2026-12-01\",\"organization\":\"Bartram Group\",\"owner\":\"June Liang\",\"state\":\"pending\",\"subject_id\":4561},{\"amount\":2,\"branch\":\"Mill South\",\"category\":\"demonstration equipment\",\"opened\":\"2026-12-02\",\"organization\":\"Wendell Foods East\",\"owner\":\"Sid Hall\",\"state\":\"pending\",\"subject_id\":6469},{\"amount\":1,\"branch\":\"Quay West\",\"category\":\"demonstration equipment\",\"opened\":\"2026-12-05\",\"organization\":\"Bartram Group\",\"owner\":\"June Liang\",\"state\":\"pending\",\"subject_id\":6749},{\"amount\":1,\"branch\":\"Mill South\",\"category\":\"demonstration equipment\",\"opened\":\"2026-12-02\",\"organization\":\"Vincent Group South\",\"owner\":\"Jo Reid\",\"state\":\"pending\",\"subject_id\":9968},{\"amount\":3,\"branch\":\"Quay\",\"category\":\"demonstration equipment\",\"opened\":\"2026-12-03\",\"organization\":\"Bartram Goods\",\"owner\":\"Jay Reid\",\"state\":\"pending\",\"subject_id\":7618},{\"amount\":1,\"branch\":\"Quay\",\"category\":\"demonstration equipment\",\"opened\":\"2026-12-01\",\"organization\":\"Bartram Goods\",\"owner\":\"Jay Reid\",\"state\":\"withdrawn\",\"subject_id\":6899},{\"amount\":3,\"branch\":\"Quay West\",\"category\":\"demonstration equipment\",\"opened\":\"2026-12-01\",\"organization\":\"Bartram Group\",\"owner\":\"June Liang\",\"state\":\"withdrawn\",\"subject_id\":536},{\"amount\":3,\"branch\":\"Bridge\",\"category\":\"demonstration equipment\",\"opened\":\"2026-12-01\",\"organization\":\"Vincent Group\",\"owner\":\"Sid Hall\",\"state\":\"pending\",\"subject_id\":9823},{\"amount\":1,\"branch\":\"Quay\",\"category\":\"demonstration equipment\",\"opened\":\"2026-12-01\",\"organization\":\"Bartram Goods\",\"owner\":\"Jay Reid\",\"state\":\"pending\",\"subject_id\":1297},{\"amount\":3,\"branch\":\"Quay\",\"category\":\"demonstration equipment\",\"opened\":\"2026-12-04\",\"organization\":\"Bartram Goods\",\"owner\":\"Jo Reid\",\"state\":\"pending\",\"subject_id\":3788},{\"amount\":2,\"branch\":\"Mill South\",\"category\":\"demonstration equipment\",\"opened\":\"2026-12-01\",\"organization\":\"Wendell Foods East\",\"owner\":\"Jo Reid\",\"state\":\"withdrawn\",\"subject_id\":2336},{\"amount\":2,\"branch\":\"Quay West\",\"category\":\"demonstration equipment\",\"opened\":\"2026-12-04\",\"organization\":\"Bartram Group\",\"owner\":\"June Liang\",\"state\":\"pending\",\"subject_id\":8199},{\"amount\":2,\"branch\":\"Mill South\",\"category\":\"demonstration equipment\",\"opened\":\"2026-12-02\",\"organization\":\"Vincent Group South\",\"owner\":\"Jo Reid\",\"state\":\"pending\",\"subject_id\":1740},{\"amount\":1,\"branch\":\"Mill South\",\"category\":\"demonstration equipment\",\"opened\":\"2026-12-01\",\"organization\":\"Wendell Foods East\",\"owner\":\"Sid Hall\",\"state\":\"pending\",\"subject_id\":3100},{\"amount\":1,\"branch\":\"Bridge\",\"category\":\"demonstration equipment recovery\",\"opened\":\"2026-12-03\",\"organization\":\"Vincent Group\",\"owner\":\"Sid Hall\",\"state\":\"pending\",\"subject_id\":6305},{\"amount\":1,\"branch\":\"Mill South\",\"category\":\"demonstration equipment\",\"opened\":\"2026-12-02\",\"organization\":\"Vincent Group South\",\"owner\":\"Jo Reid\",\"state\":\"pending\",\"subject_id\":3671},{\"amount\":1,\"branch\":\"Quay West\",\"category\":\"demonstration equipment\",\"opened\":\"2026-12-02\",\"organization\":\"Bartram Group\",\"owner\":\"June Liang\",\"state\":\"pending\",\"subject_id\":6685},{\"amount\":1,\"branch\":\"Bridge\",\"category\":\"demonstration equipment\",\"opened\":\"2026-11-30\",\"organization\":\"Vincent Group\",\"owner\":\"Sid Hall\",\"state\":\"pending\",\"subject_id\":514},{\"amount\":2,\"branch\":\"Bridge\",\"category\":\"demonstration equipment\",\"opened\":\"2026-12-02\",\"organization\":\"Wendell Foods East\",\"owner\":\"Jo Reid\",\"state\":\"pending\",\"subject_id\":5007},{\"amount\":2,\"branch\":\"Quay West\",\"category\":\"demonstration equipment\",\"opened\":\"2026-12-03\",\"organization\":\"Bartram Group\",\"owner\":\"June Liang\",\"state\":\"pending\",\"subject_id\":3241},{\"amount\":3,\"branch\":\"Mill South\",\"category\":\"demonstration equipment\",\"opened\":\"2026-12-03\",\"organization\":\"Wendell Foods East\",\"owner\":\"Jo Reid\",\"state\":\"pending\",\"subject_id\":8471},{\"amount\":2,\"branch\":\"Quay\",\"category\":\"demonstration equipment\",\"opened\":\"2026-12-02\",\"organization\":\"Bartram Goods\",\"owner\":\"Jo Reid\",\"state\":\"pending\",\"subject_id\":7605},{\"amount\":1,\"branch\":\"Mill South\",\"category\":\"demonstration equipment\",\"opened\":\"2026-12-01\",\"organization\":\"Wendell Foods East\",\"owner\":\"Jo Reid\",\"state\":\"pending\",\"subject_id\":1869},{\"amount\":2,\"branch\":\"Mill South\",\"category\":\"demonstration equipment\",\"opened\":\"2026-12-04\",\"organization\":\"Wendell Foods East\",\"owner\":\"Jo Reid\",\"state\":\"withdrawn\",\"subject_id\":7076},{\"amount\":3,\"branch\":\"Quay West\",\"category\":\"demonstration equipment\",\"opened\":\"2026-12-01\",\"organization\":\"Vincent Group\",\"owner\":\"Sid Hall\",\"state\":\"pending\",\"subject_id\":756},{\"amount\":1,\"branch\":\"Quay West\",\"category\":\"demonstration equipment\",\"opened\":\"2026-12-04\",\"organization\":\"Bartram Group\",\"owner\":\"Jay Reid\",\"state\":\"pending\",\"subject_id\":4854},{\"amount\":2,\"branch\":\"Quay\",\"category\":\"demonstration equipment\",\"opened\":\"2026-12-02\",\"organization\":\"Bartram Goods\",\"owner\":\"Jay Reid\",\"state\":\"pending\",\"subject_id\":8144},{\"amount\":3,\"branch\":\"Mill South\",\"category\":\"demonstration equipment recovery\",\"opened\":\"2026-12-03\",\"organization\":\"Wendell Foods East\",\"owner\":\"Jo Reid\",\"state\":\"pending\",\"subject_id\":9817},{\"amount\":1,\"branch\":\"Bridge\",\"category\":\"demonstration equipment\",\"opened\":\"2026-12-04\",\"organization\":\"Vincent Group\",\"owner\":\"Sid Hall\",\"state\":\"pending\",\"subject_id\":2261},{\"amount\":3,\"branch\":\"Mill South\",\"category\":\"demonstration equipment\",\"opened\":\"2026-12-02\",\"organization\":\"Vincent Group South\",\"owner\":\"Jo Reid\",\"state\":\"pending\",\"subject_id\":1025},{\"amount\":1,\"branch\":\"Quay\",\"category\":\"demonstration equipment\",\"opened\":\"2026-12-02\",\"organization\":\"Bartram Goods\",\"owner\":\"Jay Reid\",\"state\":\"withdrawn\",\"subject_id\":781},{\"amount\":1,\"branch\":\"Mill South\",\"category\":\"demonstration equipment\",\"opened\":\"2026-12-11\",\"organization\":\"Wendell Foods East\",\"owner\":\"Jo Reid\",\"state\":\"pending\",\"subject_id\":8169},{\"amount\":3,\"branch\":\"Quay West\",\"category\":\"demonstration equipment\",\"opened\":\"2026-12-05\",\"organization\":\"Vincent Group\",\"owner\":\"Sid Hall\",\"state\":\"pending\",\"subject_id\":3004},{\"amount\":2,\"branch\":\"Quay West\",\"category\":\"demonstration equipment\",\"opened\":\"2026-12-02\",\"organization\":\"Vincent Group\",\"owner\":\"Sid Hall\",\"state\":\"pending\",\"subject_id\":8920},{\"amount\":2,\"branch\":\"Quay\",\"category\":\"demonstration equipment\",\"opened\":\"2026-12-01\",\"organization\":\"Bartram Group\",\"owner\":\"June Liang\",\"state\":\"pending\",\"subject_id\":5851},{\"amount\":2,\"branch\":\"Quay West\",\"category\":\"demonstration equipment\",\"opened\":\"2026-11-30\",\"organization\":\"Bartram Group\",\"owner\":\"June Liang\",\"state\":\"pending\",\"subject_id\":7410},{\"amount\":1,\"branch\":\"Mill South\",\"category\":\"demonstration equipment\",\"opened\":\"2026-12-04\",\"organization\":\"Wendell Foods East\",\"owner\":\"Jo Reid\",\"state\":\"pending\",\"subject_id\":6471},{\"amount\":2,\"branch\":\"Bridge\",\"category\":\"demonstration equipment\",\"opened\":\"2026-12-03\",\"organization\":\"Vincent Group\",\"owner\":\"Sid Hall\",\"state\":\"pending\",\"subject_id\":9119},{\"amount\":1,\"branch\":\"Mill South\",\"category\":\"demonstration equipment recovery\",\"opened\":\"2026-12-01\",\"organization\":\"Wendell Foods East\",\"owner\":\"Jo Reid\",\"state\":\"pending\",\"subject_id\":4927},{\"amount\":1,\"branch\":\"Mill South\",\"category\":\"demonstration equipment\",\"opened\":\"2026-12-11\",\"organization\":\"Wendell Foods East\",\"owner\":\"Jo Reid\",\"state\":\"pending\",\"subject_id\":9668},{\"amount\":3,\"branch\":\"Bridge\",\"category\":\"demonstration equipment\",\"opened\":\"2026-12-05\",\"organization\":\"Vincent Group\",\"owner\":\"Sid Hall\",\"state\":\"pending\",\"subject_id\":9097},{\"amount\":2,\"branch\":\"Quay\",\"category\":\"demonstration equipment recovery\",\"opened\":\"2026-12-02\",\"organization\":\"Bartram Goods\",\"owner\":\"Jay Reid\",\"state\":\"pending\",\"subject_id\":8401},{\"amount\":3,\"branch\":\"Mill South\",\"category\":\"demonstration equipment\",\"opened\":\"2026-11-30\",\"organization\":\"Wendell Foods East\",\"owner\":\"Jo Reid\",\"state\":\"pending\",\"subject_id\":6103},{\"amount\":1,\"branch\":\"Quay West\",\"category\":\"demonstration equipment\",\"opened\":\"2026-12-04\",\"organization\":\"Vincent Group South\",\"owner\":\"June Liang\",\"state\":\"pending\",\"subject_id\":1375},{\"amount\":2,\"branch\":\"Quay\",\"category\":\"demonstration equipment\",\"opened\":\"2026-12-05\",\"organization\":\"Bartram Goods\",\"owner\":\"Jay Reid\",\"state\":\"pending\",\"subject_id\":9095},{\"amount\":1,\"branch\":\"Quay\",\"category\":\"demonstration equipment\",\"opened\":\"2026-12-04\",\"organization\":\"Bartram Goods\",\"owner\":\"Jay Reid\",\"state\":\"pending\",\"subject_id\":3180},{\"amount\":1,\"branch\":\"Mill South\",\"category\":\"demonstration equipment\",\"opened\":\"2026-12-02\",\"organization\":\"Wendell Foods East\",\"owner\":\"Jo Reid\",\"state\":\"pending\",\"subject_id\":2655},{\"amount\":2,\"branch\":\"Bridge\",\"category\":\"demonstration equipment\",\"opened\":\"2026-12-02\",\"organization\":\"Vincent Group\",\"owner\":\"Sid Hall\",\"state\":\"pending\",\"subject_id\":3471}]'::jsonb) AS x(subject_id int, organization text, branch text, owner text, category text, opened date, amount int, state text);",
+        "INSERT INTO public.register\nSELECT h.subject_id,\n       (ARRAY['Lake','Elm','Alder','Pine','Juniper','Ash','Aspen','Oak','Spruce','Laurel','Bay','Silver','Red','Maple','Birch'])[1+h.subject_id%15] || ' ' ||\n       (ARRAY['Orchard','Grove','Point','Fern','Harbor','Hill','Ridge','Bridge','Falls','Creek','Mills','Park','Springs'])[1+(h.subject_id/15)%13],\n       (ARRAY['Bridge','Mill South','Quay','Quay West'])[1+(h.subject_id/5)%4], (ARRAY['Jay Reid','Jo Reid','June Liang','Sid Hall'])[1+(h.subject_id/11)%4],\n       (ARRAY['demonstration equipment','demonstration equipment recovery'])[1+(h.subject_id/17)%2], h.last_seen, h.volume,\n       (ARRAY['pending','withdrawn'])[1+(h.subject_id/7)%2], NULL\nFROM (\n    SELECT subject_id, max(occurred_on) AS last_seen, sum(units)::int AS volume\n    FROM public.history GROUP BY subject_id\n) h WHERE NOT EXISTS (SELECT 1 FROM public.register r WHERE r.subject_id=h.subject_id);",
+        "ANALYZE public.register;"
+      ]
+    }
+  },
+  "tags": [
+    "suite:argabench-v2",
+    "domain:crm_outreach",
+    "content-sha256:26514889cb9805933474eedd612a25fef76b41f72b65678d0733191162c99940"
+  ],
+  "twins": [
+    "gmail",
+    "slack",
+    "supabase"
+  ]
+}

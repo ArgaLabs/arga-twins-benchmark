@@ -21,6 +21,7 @@ from arga_twins_benchmark.agents.models import (
     ToolSchemaInput,
     normalize_tool_schemas,
 )
+from arga_twins_benchmark.agents.v2 import ASTRA
 from arga_twins_benchmark.errors import RetryableInfrastructureError
 
 OPENAI_RESPONSES_URL = "https://api.openai.com/v1/responses"
@@ -32,7 +33,9 @@ class OpenAIResponsesAdapter:
         self,
         *,
         api_key: str,
-        model_id: Literal["gpt-5.6-sol", "gpt-5.6-terra", "gpt-5.6-luna", "gpt-6-astra"] = "gpt-5.6-sol",
+        model_id: Literal[
+            "gpt-5.6-sol", "gpt-5.6-terra", "gpt-5.6-luna", "gpt-6-astra", "gpt-6.3-astra"
+        ] = "gpt-5.6-sol",
         effort: Literal["low", "medium", "high", "xhigh", "max"] = "high",
         client: httpx.AsyncClient | None = None,
         endpoint: str = OPENAI_RESPONSES_URL,
@@ -82,6 +85,7 @@ class OpenAIResponsesAdapter:
                 "name": tool.name,
                 "description": tool.description,
                 "parameters": tool.input_schema,
+                **({"strict": False} if self.model_id == ASTRA else {}),
             }
             for tool in tools
         ]
@@ -102,8 +106,9 @@ class OpenAIResponsesAdapter:
         client = self._client or httpx.AsyncClient(timeout=None)
         owns_client = self._client is None
 
+        deadline = asyncio.timeout(timeout_seconds)
         try:
-            async with asyncio.timeout(timeout_seconds):
+            async with deadline:
                 while True:
                     request_body = {
                         "model": self.model_id,
@@ -146,7 +151,7 @@ class OpenAIResponsesAdapter:
                             {
                                 "type": "api_error",
                                 "status_code": response.status_code,
-                                "body": api_error_excerpt(response.text),
+                                "body": None if self.model_id == ASTRA else api_error_excerpt(response.text),
                             }
                         )
                         return result(
@@ -188,6 +193,22 @@ class OpenAIResponsesAdapter:
 
                     response_value = cast(dict[str, Any], payload)
                     raw_model = response_value.get("model")
+                    if self.model_id == ASTRA and raw_model != ASTRA:
+                        return result(
+                            requested_model=self.model_id,
+                            response_model=None,
+                            provider="openai",
+                            final_text="",
+                            status="invalid_response",
+                            stop_reason="unverified_model_version",
+                            system_prompt=system_prompt,
+                            user_prompt=user_prompt,
+                            events=events,
+                            usage=usage,
+                            config=config,
+                            started=started,
+                            tool_calls=tool_calls,
+                        )
                     if isinstance(raw_model, str):
                         response_model = raw_model
                     response_status = response_value.get("status")
@@ -229,7 +250,7 @@ class OpenAIResponsesAdapter:
                             "type": "assistant_response",
                             "response_model": response_model,
                             "status": response_status,
-                            "output": output,
+                            **({"output": output} if self.model_id != ASTRA else {}),
                             "usage": response_usage,
                             "incomplete_details": response_value.get("incomplete_details"),
                             "error": response_value.get("error"),
@@ -318,6 +339,10 @@ class OpenAIResponsesAdapter:
                                 except RetryableInfrastructureError:
                                     raise
                                 except Exception as error:
+                                    if self.model_id == ASTRA:
+                                        # v2 handlers return input errors as data.
+                                        # An exception instead invalidates the trial.
+                                        raise
                                     tool_output = {
                                         "error": {
                                             "type": "ToolExecutionError",
@@ -400,6 +425,8 @@ class OpenAIResponsesAdapter:
                         tool_calls=tool_calls,
                     )
         except TimeoutError:
+            if self.model_id == ASTRA and not deadline.expired():
+                raise
             events.append({"type": "timed_out", "timeout_seconds": timeout_seconds})
             return result(
                 requested_model=self.model_id,

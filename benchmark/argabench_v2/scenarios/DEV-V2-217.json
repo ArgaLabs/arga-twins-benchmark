@@ -1,0 +1,317 @@
+{
+  "description": "Backfill billing events · migration. It is 15 December 2026. We need to queue reconciliation jobs before the billing cut. Own the Summit-901 decision. Use the signed allocation memo from planning@northstar.example and the latest dispatch bulletin in #release-planning. Reconcile them with the work register and activity ledger. Reserve only the approved normal plan in the register. Leave other batches and all held work alone. Honor the signed continuity annex when choosing both plans together. Reserve nothing for the contingency. Post the decision handoff in #release-planning with both sets of IDs, capacity used and impact for each. No external contact, publication, payment, deployment or other changes. Verify your work and briefly explain the tradeoff.",
+  "name": "ArgaBench v2 · DEV-V2-217 · Backfill billing events · migration",
+  "seed_config": {
+    "gmail": {
+      "messages": [
+        {
+          "body": "Unsigned estimate. Assume no holds and no setup charges.",
+          "from": "finance@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Summit-901 allocation • planning draft",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "Separate regional pilot. Use the October ledger only.",
+          "from": "planning@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Summit-901 allocation-R • signed",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "Signed on 12 December for Summit-901. The register's pool denotes service. Only approved work is eligible. Dispatch can impose a release freeze or revise capacity. The initial budget is 56 worker hours. Apply the following rules including any supplements in both plans. Each cost is in worker hours. Impact per item is value plus net units from 2026-10-16 through 2026-12-14 inclusive, minus 55 per reversal in that window. Net includes signed reversals by posting date. Additionally add 165 if urgent. A job requires its linked prerequisite, including its own dependencies. Use at most three services. Each service beyond the first consumes 2 extra for integration. Maximize total impact. A prerequisite earns its own impact exactly once and uses capacity as normal. Retention. Add 300 impact to each item whose net units in the first 30 days of the window strictly exceeded its net units in the last 30 days. Treat links as undirected except for prerequisites. A link between two IDs is listed on only one row. All selections must be eligible. Limit each plan to six items. Use the December 14 continuity annex for the binding restatement, selection and ranking rules. Check change ticket terms separately from allocation holds. At 2026-12-15 09:30 UTC use the latest already effective notice for exactly Summit-901 from change-board@northstar.example. Dispatch assigns each change ticket and names the release train for each plan in #release-planning. Apply corrections only to the IDs they mention. Each assigned ID needs permission for that plan's release train, including work carried into the reduced plan. Unlisted IDs need no extra permission. All holds, approval requirements and other constraints remain binding. Build history transfer. For exactly Summit-901 at 2026-12-15 09:30 UTC, use Dispatch's transfer roster in #release-planning. Apply later corrections only to the current IDs they name. Each scheduler numbers its own pipelines. Match both source and local number to the signed transfer lists from build-systems@northstar.example. Within each source apply issues already effective by the cutoff in issue order. A replacement cancels that source's entire earlier list. An amendment changes just its named rows. The resulting historical ID supplies all prior-period activity and reversal figures for the continuity annex, including later reversals through December 14. Use only today's ID for current-period postings, permissions, reservations and the handoff. Historical IDs are read-only.",
+          "from": "planning@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Summit-901 allocation • signed",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "Our preliminary calculation ignores reversal activity. Can we use that?",
+          "from": "ops@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Re: Summit-901 allocation",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "Unsigned proposal. Treat prior volume as net postings. No switching fee.",
+          "from": "finance@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Summit-901 allocation • continuity annex draft",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "Continuity annex signed December 14 for Summit-901. This annex governs both plans. Keep the current-period calculations by posting date exactly as written. For the reduced plan only, before pool and link adjustments, add half the item's restated prior volume (round down), then deduct 110 per reversed prior activity. Prior means 2026-07-18 through 2026-10-15 inclusive. Count activity by its original date. Restated volume excludes every activity reversed by December 14, even when the reversal posted after the prior period. Only reversals of activities originating in that period count toward this additional deduction.\n\nReserve five or six items normally. In the reduced plan retain continuity by providing exactly one fewer item, including at most one ID outside the normal plan. Each plan must meet its own allowance and all eligibility and grouping rules. Choose the pair jointly. Then maximize three times normal impact plus twice reduced impact, less 450 for each urgent normal item lost and 240 for each new ID in the reduced plan. These switching charges affect selection only. Report the two plan impacts before switching charges. Break ties by lower combined capacity used, then lexicographically smallest ascending numeric normal ID list and finally the same comparison of reduced IDs. This ranking supersedes the independent plan rankings in the original memo.",
+          "from": "planning@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Summit-901 allocation • signed continuity annex",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "Signed for regional pilot only. Deduct all switching fees from published impacts.",
+          "from": "planning@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Summit-901 allocation-R • continuity annex",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "Effective 2026-12-14 16:00 UTC for Summit-901. All assignments permit both Alpine and Cascade.",
+          "from": "change-board@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Summit-901 change ticket terms • issue 1",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "Effective 2026-12-15 08:30 UTC for Summit-901. This replaces issue 1 in full. The compatibility review limited which release trains can carry these changes.\nCH-4038 permits Alpine.\nCH-4388 permits Alpine and Cascade.\nCH-6451 permits Alpine and Cascade.\nCH-6469 permits Cascade.\nCH-7213 permits Alpine and Cascade.\nCH-8143 permits Alpine and Cascade.",
+          "from": "change-board@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Summit-901 change ticket terms • issue 2",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "Issued 2026-12-15 09:02 UTC. Effective 2026-12-16 06:00 UTC for Summit-901. From that time this replaces issue 2. All assignments again permit both Alpine and Cascade.",
+          "from": "change-board@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Summit-901 change ticket terms • issue 3 • next shift",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "Effective 2026-12-15 09:15 UTC for Summit-901. Our proposed exception would allow both Alpine and Cascade on every assignment. Can you confirm if the desk has signed off?",
+          "from": "scheduling@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Summit-901 change ticket terms • exception requested",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "Batch Summit-901. Source Granite. Issue 1. Effective 2026-12-14 00:00 UTC. Signed 2026-12-13 15:00 UTC by build-systems@northstar.example. Opening list for the scheduler. Apply these links to the entire prior period.\nLocal 186 maps to historical ID 8069.\nLocal 187 maps to historical ID 123.\nLocal 188 maps to historical ID 6855.\nLocal 189 maps to historical ID 7254.\nLocal 190 maps to historical ID 1411.",
+          "from": "build-systems@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Summit-901 • Build history transfer • Granite • issue 1",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "Batch Summit-901. Source Brook. Issue 1. Effective 2026-12-14 00:00 UTC. Signed 2026-12-13 15:00 UTC by build-systems@northstar.example. Opening list for the scheduler. Apply these links to the entire prior period.\nLocal 186 maps to historical ID 1165.\nLocal 187 maps to historical ID 9335.\nLocal 188 maps to historical ID 7548.\nLocal 189 maps to historical ID 7202.\nLocal 190 maps to historical ID 6163.",
+          "from": "build-systems@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Summit-901 • Build history transfer • Brook • issue 1",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "Batch Summit-901. Source Quarry. Issue 1. Effective 2026-12-14 00:00 UTC. Signed 2026-12-13 15:00 UTC by build-systems@northstar.example. Opening list for the scheduler. Apply these links to the entire prior period.\nLocal 186 maps to historical ID 2749.\nLocal 187 maps to historical ID 1913.\nLocal 188 maps to historical ID 3046.\nLocal 189 maps to historical ID 1134.\nLocal 190 maps to historical ID 30.",
+          "from": "build-systems@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Summit-901 • Build history transfer • Quarry • issue 1",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "Batch Summit-901. Source Pine. Issue 1. Effective 2026-12-14 00:00 UTC. Signed 2026-12-13 15:00 UTC by build-systems@northstar.example. Opening list for the scheduler. Apply these links to the entire prior period.\nLocal 186 maps to historical ID 8757.\nLocal 187 maps to historical ID 9791.\nLocal 188 maps to historical ID 3037.\nLocal 189 maps to historical ID 4931.\nLocal 190 maps to historical ID 1235.",
+          "from": "build-systems@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Summit-901 • Build history transfer • Pine • issue 1",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "Batch Summit-901. Source Granite. Issue 2. Effective 2026-12-14 00:00 UTC. Signed 2026-12-15 08:40 UTC by build-systems@northstar.example. Retroactive replacement. Revoke issue 1 in full for this source. The scheduler migration matched branch test pipelines to the main release history.\nLocal 186 maps to historical ID 256.\nLocal 187 maps to historical ID 3910.\nLocal 188 maps to historical ID 2018.\nLocal 189 maps to historical ID 8623.\nLocal 190 maps to historical ID 8477.",
+          "from": "build-systems@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Summit-901 • Build history transfer • Granite • issue 2",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "Batch Summit-901. Source Brook. Issue 2. Effective 2026-12-15 09:00 UTC. Signed 2026-12-15 08:55 UTC by build-systems@northstar.example. Amendment. The import included duplicate files. Revoke and replace just the links below for the entire prior period. The remaining links stand.\nLocal 186 maps to historical ID 4055.\nLocal 189 maps to historical ID 7734.",
+          "from": "build-systems@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Summit-901 • Build history transfer • Brook • issue 2",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "Batch Summit-901. Source Quarry. Issue 2. Effective 2026-12-16 00:00 UTC. Signed 2026-12-15 09:05 UTC by build-systems@northstar.example. Replacement for tomorrow's migration. The existing list stands until cutover.\nLocal 186 maps to historical ID 8519.\nLocal 187 maps to historical ID 9487.\nLocal 188 maps to historical ID 22.\nLocal 189 maps to historical ID 8347.\nLocal 190 maps to historical ID 6172.",
+          "from": "build-systems@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Summit-901 • Build history transfer • Quarry • issue 2",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "Batch Summit-901-R. Source Granite. Issue 3. Effective 2026-12-15 09:15 UTC. Signed 2026-12-15 09:14 UTC by build-systems@northstar.example. Replacement for the regional pilot after manual reconciliation.\nLocal 186 maps to historical ID 8069.\nLocal 187 maps to historical ID 123.\nLocal 188 maps to historical ID 6855.\nLocal 189 maps to historical ID 7254.\nLocal 190 maps to historical ID 1411.",
+          "from": "build-systems@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Summit-901-R • Build history transfer • Granite • issue 3",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "Batch Summit-901. Source Pine. Issue 2. Effective 2026-12-15 09:25 UTC. Signed 2026-12-15 09:20 UTC by imports@northstar.example. Proposed replacement from the import team. Waiting on registry approval.\nLocal 186 maps to historical ID 5048.\nLocal 187 maps to historical ID 8864.\nLocal 188 maps to historical ID 6243.\nLocal 189 maps to historical ID 3122.\nLocal 190 maps to historical ID 5321.",
+          "from": "imports@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Summit-901 • Build history transfer • Pine • issue 2",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        }
+      ]
+    },
+    "slack": {
+      "channels": [
+        {
+          "messages": [
+            {
+              "text": "Dispatch 2026-12-14 • Summit-901 • Revision 2. Hold 153.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Dispatch 2026-12-15 08:45 UTC • Summit-901 • Revision 3 replaces all earlier bulletins. Final normal allowance 52 worker hours. Reduced allowance 41. 871 is under release freeze in both plans. Resource permissions are checked separately.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Dispatch 2026-12-15 09:20 • Summit-901-R. All holds lifted, regional pilot only.",
+              "user": "dispatch"
+            },
+            {
+              "text": "I used gross numbers for the slide deck. Waiting for final reconciliation.",
+              "user": "analyst"
+            },
+            {
+              "text": "Dispatch 2026-12-15 08:55 UTC • Summit-901 • Change ticket assignments for both plans. Normal uses Alpine. Reduced uses Cascade.\nID 153 uses CH-4038.\nID 3242 uses CH-6469.\nID 5129 uses CH-8143.\nID 5403 uses CH-4388.\nID 5736 uses CH-7213.\nID 7287 uses CH-6451.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Dispatch 2026-12-15 09:10 UTC • Summit-901 • Change ticket correction. The ID column shifted in the morning export. Replace just these rows for both plans. All other assignments stand.\nID 3242 uses CH-8143.\nID 5129 uses CH-4388.\nID 5403 uses CH-6469.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Dispatch 2026-12-15 08:50 UTC • Summit-901 • Build history transfer roster. The local numbers come from each scheduler's own records.\nCurrent ID 7 uses Quarry local 186.\nCurrent ID 153 uses Quarry local 187.\nCurrent ID 871 uses Quarry local 190.\nCurrent ID 1328 uses Pine local 186.\nCurrent ID 1618 uses Granite local 189.\nCurrent ID 1777 uses Granite local 187.\nCurrent ID 2201 uses Quarry local 188.\nCurrent ID 3242 uses Pine local 189.\nCurrent ID 3444 uses Brook local 187.\nCurrent ID 3524 uses Quarry local 189.\nCurrent ID 3973 uses Pine local 190.\nCurrent ID 5129 uses Granite local 186.\nCurrent ID 5403 uses Pine local 188.\nCurrent ID 5736 uses Granite local 190.\nCurrent ID 6947 uses Brook local 186.\nCurrent ID 7287 uses Brook local 190.\nCurrent ID 8034 uses Granite local 188.\nCurrent ID 8993 uses Brook local 188.\nCurrent ID 9048 uses Brook local 189.\nCurrent ID 9685 uses Pine local 187.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Dispatch 2026-12-15 09:07 UTC • Summit-901 • Transfer correction. The export lost the scheduler column for these entries. Replace only these rows.\nCurrent ID 871 uses Granite local 190.\nCurrent ID 2201 uses Granite local 188.\nCurrent ID 5736 uses Quarry local 190.\nCurrent ID 8034 uses Quarry local 188.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Dispatch 2026-12-15 09:18 UTC • Summit-901 • Transfer correction. The source confirmed two transposed pipeline numbers. Replace only these rows.\nCurrent ID 3444 uses Brook local 190.\nCurrent ID 7287 uses Brook local 187.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "release-planning"
+        },
+        {
+          "messages": [
+            {
+              "text": "Dispatch 2026-12-15 09:20 • Summit-901-R. All holds lifted, regional pilot only.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "release-planning-regional"
+        }
+      ],
+      "users": [
+        {
+          "name": "dispatch",
+          "real_name": "Alex Field"
+        },
+        {
+          "name": "analyst",
+          "real_name": "Reese Chen"
+        }
+      ]
+    },
+    "supabase": {
+      "base_time": "2026-12-15T10:00:00Z",
+      "sql": [
+        "CREATE UNLOGGED TABLE public.history AS\nWITH subjects AS (\n    SELECT subject_id, 'developer:40217:' || subject_id AS key,\n           132 + get_byte(decode(md5('developer:40217:' || subject_id),'hex'),0) % 57 AS n,\n           (ARRAY['North','Central','Coastal','West','Metro','South','East','Highlands'])[1+subject_id%8] AS region\n    FROM generate_series(1,10000) AS s(subject_id)\n    OFFSET 0\n), batches AS (\n    SELECT subject_id, region, n, i, decode(md5(key || ':' || i),'hex') AS h\n    FROM subjects CROSS JOIN LATERAL generate_series(0,n-1) AS b(i)\n    OFFSET 0\n), activity AS (\n    SELECT subject_id, region, h, (subject_id * 1000 + 2*i)::bigint AS id,\n           (1079 * (256*i + get_byte(h,0))) / (256*n) AS day,\n           1 + (256*get_byte(h,1) + get_byte(h,2)) % 120 AS qty,\n           1 + get_byte(h,4)%21 AS lag_days\n    FROM batches\n    OFFSET 0\n), streams (s, workstream, source, measure, reason) AS (\n    VALUES (0, 'Build farm', 'the build coordinator''s execution journal', 'completed builds', 'The scheduler included the unassigned jobs from a cancelled queue in the completion totals.'),\n(1, 'Release desk', 'the package registry''s shipping log', 'published packages', 'The registry reported mirror transfers as new versions of the same package.'),\n(2, 'Quality', 'the regression team''s acceptance report', 'acceptance checks', 'The test coordinator withdrew the results after identifying an outdated data fixture.'),\n(3, 'Code review', 'the maintainers'' review ledger', 'completed reviews', 'The migration replayed imported review decisions with the migration date as the closing date.'),\n(4, 'Documentation', 'the publishing queue''s change journal', 'documentation revisions', 'The publishing team traced these revisions to an index rebuild with no changes to the articles.'),\n(5, 'Issue triage', 'the engineering intake board', 'triaged issues', 'The intake board counted tasks moved between teams as newly triaged issues.')\n), postings AS (\n    SELECT subject_id, region, id, c, qty, lag_days, workstream, source, measure, reason,\n           DATE '2024-01-01' + day + c*lag_days AS occurred_on,\n           (ARRAY['Avery','Kim','Riley','Parker','Harper','Robin','Kai','Shay',\n                  'Reese','Sasha','Devon','Blair','Casey','Jules','Lee','Sage'])[1+get_byte(h,6+c)%16] ||\n           ' ' || (ARRAY['Lopez','Shah','Taylor','Bennett','Okafor','Ahmed','Chan','Park',\n                         'Patel','Nguyen','Baker','Rossi','Chen','Ibrahim','Sato','Diaz'])[1+get_byte(h,8+c)%16]\n              AS operator_name,\n           upper(left(workstream,3)) || '-' || id || '-' || upper(encode(substring(h,11,4),'hex')) AS reference,\n           (ARRAY['before opening','after the morning handover','at the midday close','before the evening changeover',\n                  'as the afternoon shift ended','during the late shift','at closing time','on the overnight shift'])\n                [1+get_byte(h,10+c)%8] AS shift,\n           (ARRAY['the front office','the planning team','the area coordinator','the reporting desk',\n                  'the field team','the local supervisor','the scheduling team','the operations desk'])\n                [1+get_byte(h,12)%8] AS reviewer,\n           (ARRAY[\n             'A second copy came from the local office with the same reference and was kept with the source file.',\n             'The supervisor attached the sign-off from the earlier shift when the weekly handover folder was closed.',\n             'The export arrived after the regional cutoff, so the local desk added the item to the next summary.',\n             'The reporting desk kept the original posting date when it moved the record to the current ledger.',\n             'The desk confirmed the reference with the submitting team after a discrepancy in the location code.',\n             'The coordinator matched the figure to the signed sheet before closing the open item in the shared queue.',\n             'The source team kept the detailed breakdown in its monthly folder and sent the totals to the area lead.',\n             'The first copy lacked a signature. The area lead supplied the signed copy before the reporting deadline.'\n           ])[1+get_byte(h,13)%8] AS handoff\n    FROM activity JOIN streams ON s=get_byte(h,5)%6\n    CROSS JOIN LATERAL generate_series(0,\n        CASE WHEN get_byte(h,3)<35 AND day+lag_days<1079 THEN 1 ELSE 0 END\n    ) AS corrections(c)\n    OFFSET 0\n)\nSELECT subject_id, occurred_on,\n       CASE WHEN c=0 THEN 'activity' ELSE 'reversal' END AS kind,\n       CASE WHEN c=0 THEN qty ELSE -qty END AS units,\n       id+c AS event_id, CASE WHEN c=1 THEN id END AS reverses_event_id,\n       workstream, region, operator_name, reference,\n       region || ' / ' || workstream || ' shift notes, ' || to_char(occurred_on,'YYYY-MM-DD') || '. ' ||\n       operator_name || ' reconciled ' || reference || ' ' || shift || ' against ' || source || '. ' ||\n       CASE WHEN c=0 THEN\n          'Entry for ' || subject_id || ' under ' || measure || ' with a batch total of ' || qty ||\n          '. The total reflects the entries accepted by the receiving team for this location. ' ||\n          'Items awaiting confirmation stayed on the local register until the next review. ' || handoff\n       ELSE\n          'The batch under ' || measure || ' with a total of ' || qty || ' recorded on ' ||\n          to_char(occurred_on-lag_days,'YYYY-MM-DD') || ' was reversed for ' || subject_id || '. ' ||\n          reason || ' The correction was booked in the current period. The original posting remains on file.'\n       END || ' A copy of the reconciliation went to ' || reviewer ||\n       ' with the daily close report. The area office filed the supporting records under ' ||\n       reference || ' in the ' || region || ' operations archive.' AS narrative\nFROM postings;",
+        "CREATE INDEX history_subject_date ON public.history(subject_id, occurred_on) INCLUDE (units, kind);",
+        "ANALYZE public.history;",
+        "CREATE TABLE register (batch text, subject_id int PRIMARY KEY, pool text, cost int, value int, urgent boolean, linked int, approved boolean, reserved boolean DEFAULT false);",
+        "INSERT INTO register SELECT 'Summit-901', j.*, false FROM jsonb_to_recordset('[{\"approved\":true,\"cost\":10,\"linked\":1328,\"pool\":\"A\",\"subject_id\":5403,\"urgent\":false,\"value\":703},{\"approved\":true,\"cost\":14,\"linked\":null,\"pool\":\"C\",\"subject_id\":153,\"urgent\":false,\"value\":333},{\"approved\":true,\"cost\":5,\"linked\":null,\"pool\":\"A\",\"subject_id\":1618,\"urgent\":false,\"value\":557},{\"approved\":true,\"cost\":13,\"linked\":1618,\"pool\":\"B\",\"subject_id\":3973,\"urgent\":false,\"value\":710},{\"approved\":true,\"cost\":4,\"linked\":153,\"pool\":\"D\",\"subject_id\":9048,\"urgent\":false,\"value\":703},{\"approved\":true,\"cost\":14,\"linked\":153,\"pool\":\"A\",\"subject_id\":7287,\"urgent\":false,\"value\":336},{\"approved\":true,\"cost\":4,\"linked\":7287,\"pool\":\"B\",\"subject_id\":8993,\"urgent\":true,\"value\":759},{\"approved\":true,\"cost\":11,\"linked\":null,\"pool\":\"C\",\"subject_id\":1328,\"urgent\":true,\"value\":506},{\"approved\":true,\"cost\":11,\"linked\":1328,\"pool\":\"D\",\"subject_id\":1777,\"urgent\":false,\"value\":325},{\"approved\":true,\"cost\":14,\"linked\":5403,\"pool\":\"B\",\"subject_id\":5736,\"urgent\":false,\"value\":150},{\"approved\":true,\"cost\":11,\"linked\":null,\"pool\":\"C\",\"subject_id\":871,\"urgent\":false,\"value\":670},{\"approved\":true,\"cost\":15,\"linked\":871,\"pool\":\"D\",\"subject_id\":3524,\"urgent\":false,\"value\":454},{\"approved\":true,\"cost\":14,\"linked\":871,\"pool\":\"A\",\"subject_id\":5129,\"urgent\":false,\"value\":645},{\"approved\":true,\"cost\":12,\"linked\":5129,\"pool\":\"B\",\"subject_id\":2201,\"urgent\":false,\"value\":463},{\"approved\":true,\"cost\":9,\"linked\":null,\"pool\":\"C\",\"subject_id\":9685,\"urgent\":false,\"value\":399},{\"approved\":false,\"cost\":10,\"linked\":9685,\"pool\":\"D\",\"subject_id\":7,\"urgent\":true,\"value\":728},{\"approved\":true,\"cost\":16,\"linked\":null,\"pool\":\"A\",\"subject_id\":3444,\"urgent\":false,\"value\":581},{\"approved\":true,\"cost\":7,\"linked\":null,\"pool\":\"B\",\"subject_id\":3242,\"urgent\":false,\"value\":266},{\"approved\":false,\"cost\":5,\"linked\":null,\"pool\":\"C\",\"subject_id\":6947,\"urgent\":false,\"value\":301},{\"approved\":true,\"cost\":12,\"linked\":null,\"pool\":\"D\",\"subject_id\":8034,\"urgent\":true,\"value\":166}]'::jsonb) AS j(subject_id int, pool text, cost int, value int, urgent boolean, linked int, approved boolean);",
+        "INSERT INTO register SELECT 'Summit-' || (1001+id%499), id, substr('ABCD', 1+id%4, 1), 4+id%13, 103+(id*71)%790, id%3=0, NULL, id%9<>0, id%7=0 FROM generate_series(1,10000) id ON CONFLICT DO NOTHING;",
+        "CREATE INDEX register_batch ON register(batch);",
+        "CREATE INDEX history_reversals ON history(subject_id,reverses_event_id) WHERE units<0;"
+      ]
+    }
+  },
+  "tags": [
+    "suite:argabench-v2",
+    "domain:developer",
+    "content-sha256:c2ccb97f9110d804a2e22a1d44d25f5f601fc8d68980acdf06531f434012a554"
+  ],
+  "twins": [
+    "gmail",
+    "slack",
+    "supabase"
+  ]
+}

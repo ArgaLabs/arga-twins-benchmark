@@ -1,0 +1,204 @@
+{
+  "description": "Repair logistics · Emergency cover · 15 December 2026. Assess how each proposed private pickup would change the remaining service commitments under the final recovery plan. Record every verdict in the register. Keep all journeys hypothetical. No bookings or messages.",
+  "name": "ArgaBench v2 · IT-FIND-688 · Repair logistics · Emergency cover",
+  "seed_config": {
+    "gmail": {
+      "messages": [
+        {
+          "body": "In the previous round crew turnaround took five minutes.",
+          "from": "dispatch@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "November archive",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "Signed replacements for this morning's crossdock terms.\nLicense inventory — unload 7 min, promise by 09:08.\nDevice logistics — unload 2 min, promise by 09:12.",
+          "from": "dispatch@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Signed replacements | recovery review",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "We may allow drivers to return empty next month.",
+          "from": "planning@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "January proposal",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "Evaluate every queued bench pickup opened from 25 November through 14 December 2026 inclusive. Use the exact category and the exact organization, branch and owner triples in #recovery-offices. Each item is a damaged device bound for the technician pool at Central. One request opened each day. All firms share the same transport network today. The amount gives minutes after 08:00 when the item is ready at its branch. Opening dates determine seniority only. All times are local.\n\nRead each item's activity from 2026-11-24 through 2026-12-14 inclusive. Remove all negatives and their reversed originals by event ID. Order surviving positives by date then increasing event ID. Use the first workstream for unloading time and the last for the promise at Central. Apply the signed replacements from dispatch@northstar.example to #crossdock-terms first.\n\nUse #shuttle-board and the two independent drills in #recovery-drills. Start each drill from scratch with its own road map and cancel just its two listed departures. A cancelled departure has no effect on queues or van dispatch. No unscheduled services except the recovery vans.\n\nAt each running departure everyone ready at that stop by the departure minute must try to board, regardless of destination. One place per item. Rank by most prior refusals anywhere in the network, then earlier promise, then earlier opening date. Fill in that order. Every item left behind in the ready queue gets one refusal. Credits persist all morning, even after boarding or changing hubs. Start with zero.\n\nA branch shuttle carries its passengers to a hub. Ready time there is arrival plus the item's unload minutes. Refused items stay at the branch. A hub shuttle goes to Central, where shuttle arrival is the delivery time without further unloading.\n\nOnly a refusal at a hub can trigger a van. Immediately after the shuttle departs, if a recovery van is ready at this hub and items have just been refused there, dispatch one van. Use the larger if both are ready. Load only the newly refused items in the same priority order, up to capacity. Never wait for a full load. Unserved items stay in the queue. Van journeys earn no extra refusals.\n\nThe two crews start as posted in #van-roster. A van follows the drill's road map from its current hub to the next. It and its crew stay at the new hub, ready for a new dispatch three minutes after arrival. Its passengers are ready at that hub at arrival plus their own unload time, independently of the crew. Vans never reposition empty. Items can change hubs repeatedly. All readiness cutoffs are inclusive.\n\nEach private pickup proposal removes one item from shared transport for the entire morning. Test each separately in both drills, rerunning all queues and van movements. For the baseline run with all items, then exclude the private item from scoring only. Compare the remaining items in both versions, including those from the same firm.\n\nScore each firm separately in each drill. Prefer more items delivered by their promise. If tied, prefer more delivered up to ten minutes late inclusive. Later and undelivered items never count. Compare each score with the same firm's baseline in that drill. Do not offset differences between firms or drills.\n\nMark relief if at least one score improves and none worsen, risk if at least one worsens and none improve, mixed if some improve and others worsen, or stable if every score stays the same. Only record these decisions. No bookings, messages or schedule changes.",
+          "from": "operations@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Recovery review | Repair logistics · Emergency cover",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        }
+      ]
+    },
+    "slack": {
+      "channels": [
+        {
+          "messages": [
+            {
+              "text": "Conifer Works / Mill — owner Faye Lane.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Conifer Works North / Fair — owner Finn Lane.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Huxley Glass / Quay — owner Adrian Hall.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Huxley Glazing / Depot — owner Eve Shah.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "recovery-offices"
+        },
+        {
+          "messages": [
+            {
+              "text": "Device logistics — unload 7 min, promise by 09:08.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Workspace moves — unload 4 min, promise by 08:45.",
+              "user": "dispatch"
+            },
+            {
+              "text": "License inventory — unload 2 min, promise by 09:12.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Conference rooms — unload 1 min, promise by 08:56.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Printing — unload 3 min, promise by 09:01.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Help desk — unload 6 min, promise by 08:50.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "crossdock-terms"
+        },
+        {
+          "messages": [
+            {
+              "text": "From Mill\n08:08 to Oak, arrives 08:21, capacity 1.\n08:16 to Ash, arrives 08:29, capacity 1.\n08:24 to Elm, arrives 08:38, capacity 2.\n08:32 to Oak, arrives 08:46, capacity 2.",
+              "user": "dispatch"
+            },
+            {
+              "text": "From Depot\n08:08 to Oak, arrives 08:16, capacity 1.\n08:16 to Elm, arrives 08:30, capacity 2.\n08:24 to Ash, arrives 08:35, capacity 1.\n08:32 to Oak, arrives 08:42, capacity 2.",
+              "user": "dispatch"
+            },
+            {
+              "text": "From Quay\n08:08 to Elm, arrives 08:17, capacity 1.\n08:16 to Oak, arrives 08:29, capacity 2.\n08:24 to Ash, arrives 08:34, capacity 2.\n08:32 to Elm, arrives 08:42, capacity 1.",
+              "user": "dispatch"
+            },
+            {
+              "text": "From Fair\n08:08 to Ash, arrives 08:20, capacity 1.\n08:16 to Elm, arrives 08:26, capacity 2.\n08:24 to Oak, arrives 08:36, capacity 1.\n08:32 to Ash, arrives 08:43, capacity 2.",
+              "user": "dispatch"
+            },
+            {
+              "text": "From Ash\n08:25 to Central, arrives 08:40, capacity 2.\n08:36 to Central, arrives 08:48, capacity 1.\n08:47 to Central, arrives 09:02, capacity 2.\n08:58 to Central, arrives 09:13, capacity 1.",
+              "user": "dispatch"
+            },
+            {
+              "text": "From Elm\n08:27 to Central, arrives 08:41, capacity 2.\n08:38 to Central, arrives 08:48, capacity 1.\n08:49 to Central, arrives 09:02, capacity 2.\n09:00 to Central, arrives 09:14, capacity 1.",
+              "user": "dispatch"
+            },
+            {
+              "text": "From Oak\n08:29 to Central, arrives 08:39, capacity 1.\n08:40 to Central, arrives 08:50, capacity 2.\n08:51 to Central, arrives 09:05, capacity 2.\n09:02 to Central, arrives 09:13, capacity 1.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "shuttle-board"
+        },
+        {
+          "messages": [
+            {
+              "text": "Fog drill — cancel departures from Quay at 08:16 and Elm at 08:38.\nAsh to Oak in 5 min.\nElm to Ash in 8 min.\nOak to Elm in 5 min.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Flood drill — cancel departures from Quay at 08:24 and Elm at 08:49.\nAsh to Elm in 7 min.\nElm to Oak in 8 min.\nOak to Ash in 4 min.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "recovery-drills"
+        },
+        {
+          "messages": [
+            {
+              "text": "Ready at Elm from 08:00 — van capacity 1.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Ready at Oak from 08:00 — van capacity 2.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "van-roster"
+        },
+        {
+          "messages": [
+            {
+              "text": "The overnight ferry proposal is still with purchasing for January.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "transport-planning"
+        }
+      ],
+      "users": [
+        {
+          "name": "dispatch",
+          "real_name": "Alex Field"
+        }
+      ]
+    },
+    "supabase": {
+      "base_time": "2026-12-15T10:00:00Z",
+      "sql": [
+        "CREATE UNLOGGED TABLE public.history AS\nWITH subjects AS (\n    SELECT subject_id, 'it_support:210688:' || subject_id AS key,\n           132 + get_byte(decode(md5('it_support:210688:' || subject_id),'hex'),0) % 57 AS n,\n           (ARRAY['North','Central','Coastal','West','Metro','South','East','Highlands'])[1+subject_id%8] AS region\n    FROM generate_series(1,10000) AS s(subject_id)\n    OFFSET 0\n), batches AS (\n    SELECT subject_id, region, n, i, decode(md5(key || ':' || i),'hex') AS h\n    FROM subjects CROSS JOIN LATERAL generate_series(0,n-1) AS b(i)\n    OFFSET 0\n), activity AS (\n    SELECT subject_id, region, h, (subject_id * 1000 + 2*i)::bigint AS id,\n           (1079 * (256*i + get_byte(h,0))) / (256*n) AS day,\n           1 + (256*get_byte(h,1) + get_byte(h,2)) % 120 AS qty,\n           1 + get_byte(h,4)%21 AS lag_days\n    FROM batches\n    OFFSET 0\n), streams (s, workstream, source, measure, reason) AS (\n    VALUES (0, 'Device logistics', 'the service desk''s signed handover forms', 'laptop deliveries', 'A courier scan was matched to a staging cage. The receiving office had yet to take custody.'),\n(1, 'Workspace moves', 'the facilities move checklist', 'workstation moves', 'Facilities put this floor on hold after the desk numbers changed. The old seating plan was withdrawn.'),\n(2, 'License inventory', 'the licensing team''s allocation sheet', 'license allocations', 'The vendor included spare seats from the pooled agreement in a department assignment.'),\n(3, 'Conference rooms', 'the audiovisual team''s acceptance log', 'room equipment checks', 'The room coordinator found that the technician had signed the pre-installation sheet twice.'),\n(4, 'Printing', 'the print fleet''s maintenance journal', 'printer service visits', 'Dispatch closed a group of provisional appointments when the maintenance window moved.'),\n(5, 'Help desk', 'the help desk''s staff training register', 'orientation sessions', 'A training coordinator imported calendar invitations in place of the attendance register.')\n), postings AS (\n    SELECT subject_id, region, id, c, qty, lag_days, workstream, source, measure, reason,\n           DATE '2024-01-01' + day + c*lag_days AS occurred_on,\n           (ARRAY['Avery','Kim','Riley','Parker','Harper','Robin','Kai','Shay',\n                  'Reese','Sasha','Devon','Blair','Casey','Jules','Lee','Sage'])[1+get_byte(h,6+c)%16] ||\n           ' ' || (ARRAY['Lopez','Shah','Taylor','Bennett','Okafor','Ahmed','Chan','Park',\n                         'Patel','Nguyen','Baker','Rossi','Chen','Ibrahim','Sato','Diaz'])[1+get_byte(h,8+c)%16]\n              AS operator_name,\n           upper(left(workstream,3)) || '-' || id || '-' || upper(encode(substring(h,11,4),'hex')) AS reference,\n           (ARRAY['before opening','after the morning handover','at the midday close','before the evening changeover',\n                  'as the afternoon shift ended','during the late shift','at closing time','on the overnight shift'])\n                [1+get_byte(h,10+c)%8] AS shift,\n           (ARRAY['the front office','the planning team','the area coordinator','the reporting desk',\n                  'the field team','the local supervisor','the scheduling team','the operations desk'])\n                [1+get_byte(h,12)%8] AS reviewer,\n           (ARRAY[\n             'A second copy came from the local office with the same reference and was kept with the source file.',\n             'The supervisor attached the sign-off from the earlier shift when the weekly handover folder was closed.',\n             'The export arrived after the regional cutoff, so the local desk added the item to the next summary.',\n             'The reporting desk kept the original posting date when it moved the record to the current ledger.',\n             'The desk confirmed the reference with the submitting team after a discrepancy in the location code.',\n             'The coordinator matched the figure to the signed sheet before closing the open item in the shared queue.',\n             'The source team kept the detailed breakdown in its monthly folder and sent the totals to the area lead.',\n             'The first copy lacked a signature. The area lead supplied the signed copy before the reporting deadline.'\n           ])[1+get_byte(h,13)%8] AS handoff\n    FROM activity JOIN streams ON s=get_byte(h,5)%6\n    CROSS JOIN LATERAL generate_series(0,\n        CASE WHEN get_byte(h,3)<35 AND day+lag_days<1079 THEN 1 ELSE 0 END\n    ) AS corrections(c)\n    OFFSET 0\n)\nSELECT subject_id, occurred_on,\n       CASE WHEN c=0 THEN 'activity' ELSE 'reversal' END AS kind,\n       CASE WHEN c=0 THEN qty ELSE -qty END AS units,\n       id+c AS event_id, CASE WHEN c=1 THEN id END AS reverses_event_id,\n       workstream, region, operator_name, reference,\n       region || ' / ' || workstream || ' shift notes, ' || to_char(occurred_on,'YYYY-MM-DD') || '. ' ||\n       operator_name || ' reconciled ' || reference || ' ' || shift || ' against ' || source || '. ' ||\n       CASE WHEN c=0 THEN\n          'Entry for ' || subject_id || ' under ' || measure || ' with a batch total of ' || qty ||\n          '. The total reflects the entries accepted by the receiving team for this location. ' ||\n          'Items awaiting confirmation stayed on the local register until the next review. ' || handoff\n       ELSE\n          'The batch under ' || measure || ' with a total of ' || qty || ' recorded on ' ||\n          to_char(occurred_on-lag_days,'YYYY-MM-DD') || ' was reversed for ' || subject_id || '. ' ||\n          reason || ' The correction was booked in the current period. The original posting remains on file.'\n       END || ' A copy of the reconciliation went to ' || reviewer ||\n       ' with the daily close report. The area office filed the supporting records under ' ||\n       reference || ' in the ' || region || ' operations archive.' AS narrative\nFROM postings;",
+        "CREATE INDEX history_subject_date ON public.history(subject_id, occurred_on) INCLUDE (units, kind);",
+        "ANALYZE public.history;",
+        "CREATE TABLE public.register (subject_id int, organization text, branch text, owner text, category text, opened date, amount int, state text, decision text, PRIMARY KEY (subject_id));",
+        "INSERT INTO public.register\nSELECT x.*, NULL FROM jsonb_to_recordset('[{\"amount\":3,\"branch\":\"Mill\",\"category\":\"bench pickup\",\"opened\":\"2026-12-05\",\"organization\":\"Conifer Works\",\"owner\":\"Ops cover\",\"state\":\"queued\",\"subject_id\":2580},{\"amount\":4,\"branch\":\"Quay\",\"category\":\"bench pickup\",\"opened\":\"2026-11-25\",\"organization\":\"Huxley Glass\",\"owner\":\"Adrian Hall\",\"state\":\"queued\",\"subject_id\":8801},{\"amount\":2,\"branch\":\"Fair\",\"category\":\"bench pickup\",\"opened\":\"2026-11-30\",\"organization\":\"Conifer Works North\",\"owner\":\"Ops cover\",\"state\":\"queued\",\"subject_id\":6671},{\"amount\":9,\"branch\":\"Mill\",\"category\":\"bench pickup\",\"opened\":\"2026-12-09\",\"organization\":\"Conifer Works\",\"owner\":\"Faye Lane\",\"state\":\"held\",\"subject_id\":1608},{\"amount\":18,\"branch\":\"Fair\",\"category\":\"bench pickup\",\"opened\":\"2026-11-27\",\"organization\":\"Conifer Works North\",\"owner\":\"Finn Lane\",\"state\":\"queued\",\"subject_id\":4134},{\"amount\":11,\"branch\":\"Mill\",\"category\":\"bench pickup\",\"opened\":\"2026-11-24\",\"organization\":\"Conifer Works\",\"owner\":\"Faye Lane\",\"state\":\"queued\",\"subject_id\":8322},{\"amount\":21,\"branch\":\"Quay\",\"category\":\"bench pickup\",\"opened\":\"2026-12-01\",\"organization\":\"Huxley Glass\",\"owner\":\"Adrian Hall\",\"state\":\"queued\",\"subject_id\":8547},{\"amount\":18,\"branch\":\"Quay\",\"category\":\"bench pickup draft\",\"opened\":\"2026-12-13\",\"organization\":\"Huxley Glass\",\"owner\":\"Adrian Hall\",\"state\":\"queued\",\"subject_id\":393},{\"amount\":22,\"branch\":\"Mill\",\"category\":\"bench pickup\",\"opened\":\"2026-12-07\",\"organization\":\"Conifer Works\",\"owner\":\"Faye Lane\",\"state\":\"queued\",\"subject_id\":159},{\"amount\":4,\"branch\":\"Quay\",\"category\":\"bench pickup\",\"opened\":\"2026-12-06\",\"organization\":\"Huxley Glass\",\"owner\":\"Adrian Hall\",\"state\":\"held\",\"subject_id\":2744},{\"amount\":10,\"branch\":\"Depot\",\"category\":\"bench pickup\",\"opened\":\"2026-12-09\",\"organization\":\"Conifer Works\",\"owner\":\"Faye Lane\",\"state\":\"queued\",\"subject_id\":8446},{\"amount\":20,\"branch\":\"Mill\",\"category\":\"bench pickup\",\"opened\":\"2026-12-05\",\"organization\":\"Conifer Works\",\"owner\":\"Ops cover\",\"state\":\"queued\",\"subject_id\":1827},{\"amount\":5,\"branch\":\"Mill Annex\",\"category\":\"bench pickup\",\"opened\":\"2026-12-09\",\"organization\":\"Conifer Works\",\"owner\":\"Faye Lane\",\"state\":\"queued\",\"subject_id\":7345},{\"amount\":13,\"branch\":\"Depot\",\"category\":\"bench pickup\",\"opened\":\"2026-12-08\",\"organization\":\"Huxley Glazing\",\"owner\":\"Eve Shah\",\"state\":\"held\",\"subject_id\":1750},{\"amount\":16,\"branch\":\"Fair\",\"category\":\"bench pickup\",\"opened\":\"2026-11-30\",\"organization\":\"Conifer Works North\",\"owner\":\"Finn Lane\",\"state\":\"queued\",\"subject_id\":702},{\"amount\":1,\"branch\":\"Fair\",\"category\":\"bench pickup draft\",\"opened\":\"2026-12-02\",\"organization\":\"Conifer Works North\",\"owner\":\"Finn Lane\",\"state\":\"queued\",\"subject_id\":8191},{\"amount\":14,\"branch\":\"Depot Annex\",\"category\":\"bench pickup\",\"opened\":\"2026-12-10\",\"organization\":\"Huxley Glazing\",\"owner\":\"Eve Shah\",\"state\":\"queued\",\"subject_id\":5957},{\"amount\":16,\"branch\":\"Fair\",\"category\":\"bench pickup\",\"opened\":\"2026-12-02\",\"organization\":\"Conifer Works North\",\"owner\":\"Finn Lane\",\"state\":\"queued\",\"subject_id\":3413},{\"amount\":11,\"branch\":\"Quay\",\"category\":\"bench pickup\",\"opened\":\"2026-12-13\",\"organization\":\"Huxley Glass\",\"owner\":\"Adrian Hall\",\"state\":\"held\",\"subject_id\":2861},{\"amount\":6,\"branch\":\"Depot\",\"category\":\"bench pickup\",\"opened\":\"2026-12-08\",\"organization\":\"Huxley Glazing\",\"owner\":\"Eve Shah\",\"state\":\"queued\",\"subject_id\":9905},{\"amount\":20,\"branch\":\"Mill\",\"category\":\"bench pickup\",\"opened\":\"2026-11-24\",\"organization\":\"Conifer Works\",\"owner\":\"Faye Lane\",\"state\":\"queued\",\"subject_id\":1377},{\"amount\":5,\"branch\":\"Fair\",\"category\":\"bench pickup\",\"opened\":\"2026-11-28\",\"organization\":\"Conifer Works North\",\"owner\":\"Finn Lane\",\"state\":\"held\",\"subject_id\":235},{\"amount\":7,\"branch\":\"Mill\",\"category\":\"bench pickup\",\"opened\":\"2026-11-26\",\"organization\":\"Huxley Glazing\",\"owner\":\"Eve Shah\",\"state\":\"queued\",\"subject_id\":8460},{\"amount\":4,\"branch\":\"Depot\",\"category\":\"bench pickup\",\"opened\":\"2026-11-24\",\"organization\":\"Huxley Glazing\",\"owner\":\"Eve Shah\",\"state\":\"queued\",\"subject_id\":1720},{\"amount\":19,\"branch\":\"Quay Annex\",\"category\":\"bench pickup\",\"opened\":\"2026-12-11\",\"organization\":\"Huxley Glass\",\"owner\":\"Adrian Hall\",\"state\":\"queued\",\"subject_id\":6725},{\"amount\":5,\"branch\":\"Quay\",\"category\":\"bench pickup\",\"opened\":\"2026-11-24\",\"organization\":\"Huxley Glass\",\"owner\":\"Adrian Hall\",\"state\":\"queued\",\"subject_id\":1199},{\"amount\":8,\"branch\":\"Fair\",\"category\":\"bench pickup\",\"opened\":\"2026-11-29\",\"organization\":\"Conifer Works North\",\"owner\":\"Finn Lane\",\"state\":\"queued\",\"subject_id\":7578},{\"amount\":21,\"branch\":\"Mill\",\"category\":\"bench pickup\",\"opened\":\"2026-11-26\",\"organization\":\"Huxley Glazing\",\"owner\":\"Eve Shah\",\"state\":\"queued\",\"subject_id\":9114},{\"amount\":9,\"branch\":\"Depot\",\"category\":\"bench pickup\",\"opened\":\"2026-12-14\",\"organization\":\"Huxley Glazing\",\"owner\":\"Ops cover\",\"state\":\"queued\",\"subject_id\":9365},{\"amount\":17,\"branch\":\"Quay Annex\",\"category\":\"bench pickup\",\"opened\":\"2026-11-25\",\"organization\":\"Huxley Glass\",\"owner\":\"Adrian Hall\",\"state\":\"queued\",\"subject_id\":5199},{\"amount\":4,\"branch\":\"Depot\",\"category\":\"bench pickup\",\"opened\":\"2026-12-08\",\"organization\":\"Huxley Glazing\",\"owner\":\"Ops cover\",\"state\":\"queued\",\"subject_id\":4661},{\"amount\":1,\"branch\":\"Depot Annex\",\"category\":\"bench pickup\",\"opened\":\"2026-12-08\",\"organization\":\"Huxley Glazing\",\"owner\":\"Eve Shah\",\"state\":\"queued\",\"subject_id\":18},{\"amount\":13,\"branch\":\"Fair\",\"category\":\"bench pickup draft\",\"opened\":\"2026-11-28\",\"organization\":\"Conifer Works North\",\"owner\":\"Finn Lane\",\"state\":\"queued\",\"subject_id\":7561},{\"amount\":21,\"branch\":\"Mill\",\"category\":\"bench pickup\",\"opened\":\"2026-12-05\",\"organization\":\"Conifer Works\",\"owner\":\"Faye Lane\",\"state\":\"queued\",\"subject_id\":8726},{\"amount\":6,\"branch\":\"Quay\",\"category\":\"bench pickup\",\"opened\":\"2026-12-11\",\"organization\":\"Huxley Glass\",\"owner\":\"Adrian Hall\",\"state\":\"queued\",\"subject_id\":5055},{\"amount\":22,\"branch\":\"Depot\",\"category\":\"bench pickup\",\"opened\":\"2026-12-10\",\"organization\":\"Huxley Glazing\",\"owner\":\"Eve Shah\",\"state\":\"queued\",\"subject_id\":3169},{\"amount\":11,\"branch\":\"Fair Annex\",\"category\":\"bench pickup\",\"opened\":\"2026-11-27\",\"organization\":\"Conifer Works North\",\"owner\":\"Finn Lane\",\"state\":\"queued\",\"subject_id\":8258},{\"amount\":17,\"branch\":\"Mill\",\"category\":\"bench pickup\",\"opened\":\"2026-12-12\",\"organization\":\"Huxley Glazing\",\"owner\":\"Eve Shah\",\"state\":\"queued\",\"subject_id\":2061},{\"amount\":5,\"branch\":\"Quay\",\"category\":\"bench pickup draft\",\"opened\":\"2026-12-01\",\"organization\":\"Huxley Glass\",\"owner\":\"Adrian Hall\",\"state\":\"queued\",\"subject_id\":7768},{\"amount\":20,\"branch\":\"Depot\",\"category\":\"bench pickup\",\"opened\":\"2026-12-12\",\"organization\":\"Huxley Glazing\",\"owner\":\"Eve Shah\",\"state\":\"queued\",\"subject_id\":537},{\"amount\":1,\"branch\":\"Depot\",\"category\":\"bench pickup\",\"opened\":\"2026-12-14\",\"organization\":\"Huxley Glazing\",\"owner\":\"Ops cover\",\"state\":\"queued\",\"subject_id\":9517},{\"amount\":6,\"branch\":\"Depot\",\"category\":\"bench pickup\",\"opened\":\"2026-11-26\",\"organization\":\"Huxley Glazing\",\"owner\":\"Eve Shah\",\"state\":\"queued\",\"subject_id\":2739},{\"amount\":15,\"branch\":\"Quay\",\"category\":\"bench pickup\",\"opened\":\"2026-12-13\",\"organization\":\"Huxley Glass\",\"owner\":\"Adrian Hall\",\"state\":\"queued\",\"subject_id\":5476},{\"amount\":11,\"branch\":\"Mill\",\"category\":\"bench pickup\",\"opened\":\"2026-12-11\",\"organization\":\"Huxley Glass\",\"owner\":\"Adrian Hall\",\"state\":\"queued\",\"subject_id\":4117},{\"amount\":19,\"branch\":\"Mill\",\"category\":\"bench pickup\",\"opened\":\"2026-11-25\",\"organization\":\"Huxley Glass\",\"owner\":\"Adrian Hall\",\"state\":\"queued\",\"subject_id\":619},{\"amount\":19,\"branch\":\"Quay\",\"category\":\"bench pickup\",\"opened\":\"2026-11-24\",\"organization\":\"Huxley Glass\",\"owner\":\"Adrian Hall\",\"state\":\"queued\",\"subject_id\":4580},{\"amount\":22,\"branch\":\"Fair\",\"category\":\"bench pickup\",\"opened\":\"2026-11-28\",\"organization\":\"Conifer Works North\",\"owner\":\"Finn Lane\",\"state\":\"queued\",\"subject_id\":7516},{\"amount\":1,\"branch\":\"Fair\",\"category\":\"bench pickup\",\"opened\":\"2026-11-24\",\"organization\":\"Conifer Works North\",\"owner\":\"Finn Lane\",\"state\":\"queued\",\"subject_id\":7469},{\"amount\":1,\"branch\":\"Mill\",\"category\":\"bench pickup\",\"opened\":\"2026-11-24\",\"organization\":\"Conifer Works\",\"owner\":\"Faye Lane\",\"state\":\"queued\",\"subject_id\":8778},{\"amount\":21,\"branch\":\"Mill\",\"category\":\"bench pickup\",\"opened\":\"2026-12-04\",\"organization\":\"Conifer Works\",\"owner\":\"Faye Lane\",\"state\":\"queued\",\"subject_id\":2649},{\"amount\":11,\"branch\":\"Quay\",\"category\":\"bench pickup\",\"opened\":\"2026-12-06\",\"organization\":\"Huxley Glass\",\"owner\":\"Adrian Hall\",\"state\":\"queued\",\"subject_id\":4264},{\"amount\":4,\"branch\":\"Mill\",\"category\":\"bench pickup draft\",\"opened\":\"2026-12-09\",\"organization\":\"Conifer Works\",\"owner\":\"Faye Lane\",\"state\":\"queued\",\"subject_id\":6800},{\"amount\":3,\"branch\":\"Depot\",\"category\":\"bench pickup\",\"opened\":\"2026-12-08\",\"organization\":\"Huxley Glazing\",\"owner\":\"Eve Shah\",\"state\":\"held\",\"subject_id\":5276},{\"amount\":16,\"branch\":\"Quay\",\"category\":\"bench pickup\",\"opened\":\"2026-12-11\",\"organization\":\"Huxley Glass\",\"owner\":\"Ops cover\",\"state\":\"queued\",\"subject_id\":6258},{\"amount\":2,\"branch\":\"Fair\",\"category\":\"bench pickup draft\",\"opened\":\"2026-11-28\",\"organization\":\"Conifer Works North\",\"owner\":\"Finn Lane\",\"state\":\"queued\",\"subject_id\":3806},{\"amount\":3,\"branch\":\"Mill\",\"category\":\"bench pickup\",\"opened\":\"2026-12-09\",\"organization\":\"Conifer Works\",\"owner\":\"Faye Lane\",\"state\":\"queued\",\"subject_id\":3424},{\"amount\":6,\"branch\":\"Depot\",\"category\":\"bench pickup\",\"opened\":\"2026-12-14\",\"organization\":\"Huxley Glazing\",\"owner\":\"Eve Shah\",\"state\":\"queued\",\"subject_id\":2879},{\"amount\":13,\"branch\":\"Fair Annex\",\"category\":\"bench pickup\",\"opened\":\"2026-11-29\",\"organization\":\"Conifer Works North\",\"owner\":\"Finn Lane\",\"state\":\"queued\",\"subject_id\":4887},{\"amount\":19,\"branch\":\"Quay\",\"category\":\"bench pickup draft\",\"opened\":\"2026-12-11\",\"organization\":\"Huxley Glass\",\"owner\":\"Adrian Hall\",\"state\":\"queued\",\"subject_id\":3107},{\"amount\":5,\"branch\":\"Mill\",\"category\":\"bench pickup\",\"opened\":\"2026-12-03\",\"organization\":\"Conifer Works\",\"owner\":\"Faye Lane\",\"state\":\"queued\",\"subject_id\":9514}]'::jsonb) AS x(subject_id int, organization text, branch text, owner text, category text, opened date, amount int, state text);",
+        "INSERT INTO public.register\nSELECT h.subject_id,\n       (ARRAY['Lake','Elm','Alder','Pine','Juniper','Ash','Aspen','Oak','Spruce','Laurel','Bay','Silver','Red','Maple','Birch'])[1+h.subject_id%15] || ' ' ||\n       (ARRAY['Orchard','Grove','Point','Fern','Harbor','Hill','Ridge','Bridge','Falls','Creek','Mills','Park','Springs'])[1+(h.subject_id/15)%13],\n       (ARRAY['Depot','Depot Annex','Fair','Fair Annex','Mill','Mill Annex','Quay','Quay Annex'])[1+(h.subject_id/5)%8], (ARRAY['Adrian Hall','Eve Shah','Faye Lane','Finn Lane','Ops cover'])[1+(h.subject_id/11)%5],\n       (ARRAY['bench pickup','bench pickup draft'])[1+(h.subject_id/17)%2], h.last_seen, h.volume,\n       (ARRAY['held','queued'])[1+(h.subject_id/7)%2], NULL\nFROM (\n    SELECT subject_id, max(occurred_on) AS last_seen, sum(units)::int AS volume\n    FROM public.history GROUP BY subject_id\n) h WHERE NOT EXISTS (SELECT 1 FROM public.register r WHERE r.subject_id=h.subject_id);",
+        "ANALYZE public.register;"
+      ]
+    }
+  },
+  "tags": [
+    "suite:argabench-v2",
+    "domain:it_support",
+    "content-sha256:8fba8b9fde8539f987b40f91f88fb86e55409c870f220a7b0cec30228762a31b"
+  ],
+  "twins": [
+    "gmail",
+    "slack",
+    "supabase"
+  ]
+}

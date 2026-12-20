@@ -1,0 +1,495 @@
+{
+  "description": "Lead routing investigation · 15 December 2026. Two account desks followed up with the same prospects during a routing outage. Reconstruct yesterday's incident and publish the verified timelines to the authorized review rooms. Preserve the register and all source evidence. No other communications.",
+  "name": "ArgaBench v2 · CRM-FIND-348 · Lead routing investigation",
+  "seed_config": {
+    "gmail": {
+      "messages": [
+        {
+          "body": "Use every pending lead transfer record opened 2026-12-14 for the exact company, branch and owner combinations in #station-roster. Require that exact category. The owner identifies the shift. The register amount is the station clock's minute after midnight when the observation reached its recorder. A station name and that local reading identify exactly one eligible event. Replays, voids and unlisted combinations are outside the incident.\n\nReconstruct when events happened, which can differ from arrival order. Each station kept a constant offset within a shift. The restart between shifts changed offsets. Each #clock-tests pulse lists two simultaneous clock readings, unaffected by queues. Correct the pulses and receipts using the signed findings from audit@northstar.example. The reference for each shift kept UTC throughout that shift — early reference Cliff, relief reference Maple. For example, if the reference read 510 when another clock read 513, subtract three minutes from that clock's readings in that shift.\n\nFor each eligible record read its case history from 2026-11-24 through 2026-12-14 inclusive. Ignore negative entries and all originals they reverse by event ID. The latest remaining positive identifies the source workstream. Use the highest event ID on the latest date. With none, use Manual intake. Every event occurred between zero and its source's maximum delay in #queue-limits before its corrected arrival minute, both endpoints included. Times give definite order only when windows do not overlap. Sharing even a boundary minute leaves the order open.\n\nMatch #transfer-out and #transfer-in by transfer tag after corrections. Each send event happened strictly before its receipt. All #floor-interviews observations are confirmed and also give strict order. Neither relation implies adjacency. Combine these observations and disjoint windows to find the single sequence, even within a minute. Never infer order from filing, message position or IDs.\n\nSend one timeline to each room below, listing register IDs once each in actual event order, earliest first. No register changes. No other posts.\n#routing-incident receives the entire incident.\n#prospect-intake receives all events from Inbound or Partner desk and the senders of transfers received at those events. Add direct senders only, without expanding again.\n#partner-handoffs receives both ends of every transfer between different registered companies. A branch change alone does not count. Interviews imply no transfers.",
+          "from": "incident@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Investigation order | Lead routing investigation",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "The training room scans use a separate copy of the register.",
+          "from": "training@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Yesterday's rehearsal",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "The pulse sheet and receipt log contained transcription errors. Replace each pulse for the named shift and pair with the complete reading below. Replace each indicated tag's receiving event only. All other entries stand.\nrelief pulse — Maple 683 with Birch 673\nearly pulse — Birch 520 with Maple 524\nT613 received at Oak 558\nT842 received at Lake 750\nT896 received at Maple 751\nT393 received at Fern 566",
+          "from": "audit@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Signed findings | Lead routing investigation",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "Could we just use the local arrival order?",
+          "from": "planning@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Unverified working theory",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        }
+      ]
+    },
+    "slack": {
+      "channels": [
+        {
+          "messages": [
+            {
+              "text": "Cliff — Forest Mills / Yard South. Early Ivy Wu. Relief Tom Ray.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Lake — Forest Millworks / Yard. Early Tam Ray. Relief Tom Ray.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Maple — Forest Mills / Yard. Early Ian Wu. Relief Tom Ray.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Fern — Forest Millworks / Yard South. Early Omar Bell. Relief Ivy Wu.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Birch — Camden Goods / Yard. Early Mira Cho. Relief Tom Ray.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Pine — Camden Goods West / Harbor East. Early Ian Wu. Relief Tom Ray.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Oak — Camden Goods / Harbor. Early Ian Wu. Relief Mina Cho.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Vale — Camden Goods West / Yard South. Early Omar Bell. Relief Ian Wu.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "station-roster"
+        },
+        {
+          "messages": [
+            {
+              "text": "Partner desk — 1 min",
+              "user": "dispatch"
+            },
+            {
+              "text": "Manual intake — 2 min",
+              "user": "dispatch"
+            },
+            {
+              "text": "Renewals — 3 min",
+              "user": "dispatch"
+            },
+            {
+              "text": "Demo desk — 4 min",
+              "user": "dispatch"
+            },
+            {
+              "text": "Inbound — 2 min",
+              "user": "dispatch"
+            },
+            {
+              "text": "Trial follow-up — 2 min",
+              "user": "dispatch"
+            },
+            {
+              "text": "Expansion — 1 min",
+              "user": "dispatch"
+            }
+          ],
+          "name": "queue-limits"
+        },
+        {
+          "messages": [
+            {
+              "text": "early pulse — Maple 501 with Oak 503",
+              "user": "dispatch"
+            },
+            {
+              "text": "early pulse — Vale 524 with Lake 525",
+              "user": "dispatch"
+            },
+            {
+              "text": "relief pulse — Vale 652 with Fern 668",
+              "user": "dispatch"
+            },
+            {
+              "text": "early pulse — Lake 513 with Pine 510",
+              "user": "dispatch"
+            },
+            {
+              "text": "early pulse — Cliff 501 with Birch 492",
+              "user": "dispatch"
+            },
+            {
+              "text": "early pulse — Birch 520 with Maple 515",
+              "user": "dispatch"
+            },
+            {
+              "text": "relief pulse — Pine 680 with Maple 668",
+              "user": "dispatch"
+            },
+            {
+              "text": "relief pulse — Oak 693 with Lake 680",
+              "user": "dispatch"
+            },
+            {
+              "text": "relief pulse — Cliff 673 with Vale 676",
+              "user": "dispatch"
+            },
+            {
+              "text": "early pulse — Oak 509 with Fern 517",
+              "user": "dispatch"
+            },
+            {
+              "text": "relief pulse — Maple 683 with Birch 682",
+              "user": "dispatch"
+            },
+            {
+              "text": "early pulse — Pine 518 with Cliff 510",
+              "user": "dispatch"
+            },
+            {
+              "text": "relief pulse — Birch 673 with Cliff 672",
+              "user": "dispatch"
+            },
+            {
+              "text": "relief pulse — Lake 663 with Pine 677",
+              "user": "dispatch"
+            }
+          ],
+          "name": "clock-tests"
+        },
+        {
+          "messages": [
+            {
+              "text": "T353 sent at Pine 733",
+              "user": "dispatch"
+            },
+            {
+              "text": "T123 sent at Oak 736",
+              "user": "dispatch"
+            },
+            {
+              "text": "T186 sent at Cliff 558",
+              "user": "dispatch"
+            },
+            {
+              "text": "T393 sent at Maple 548",
+              "user": "dispatch"
+            },
+            {
+              "text": "T890 sent at Vale 582",
+              "user": "dispatch"
+            },
+            {
+              "text": "T924 sent at Oak 750",
+              "user": "dispatch"
+            },
+            {
+              "text": "T613 sent at Fern 566",
+              "user": "dispatch"
+            },
+            {
+              "text": "T185 sent at Maple 751",
+              "user": "dispatch"
+            },
+            {
+              "text": "T911 sent at Fern 583",
+              "user": "dispatch"
+            },
+            {
+              "text": "T262 sent at Fern 730",
+              "user": "dispatch"
+            },
+            {
+              "text": "T184 sent at Pine 594",
+              "user": "dispatch"
+            },
+            {
+              "text": "T790 sent at Vale 731",
+              "user": "dispatch"
+            },
+            {
+              "text": "T347 sent at Maple 728",
+              "user": "dispatch"
+            },
+            {
+              "text": "T169 sent at Fern 742",
+              "user": "dispatch"
+            },
+            {
+              "text": "T563 sent at Vale 591",
+              "user": "dispatch"
+            },
+            {
+              "text": "T317 sent at Cliff 712",
+              "user": "dispatch"
+            },
+            {
+              "text": "T499 sent at Vale 716",
+              "user": "dispatch"
+            },
+            {
+              "text": "T520 sent at Oak 568",
+              "user": "dispatch"
+            },
+            {
+              "text": "T896 sent at Vale 743",
+              "user": "dispatch"
+            },
+            {
+              "text": "T842 sent at Birch 744",
+              "user": "dispatch"
+            },
+            {
+              "text": "T516 sent at Cliff 586",
+              "user": "dispatch"
+            }
+          ],
+          "name": "transfer-out"
+        },
+        {
+          "messages": [
+            {
+              "text": "T123 received at Maple 728",
+              "user": "dispatch"
+            },
+            {
+              "text": "T890 received at Oak 568",
+              "user": "dispatch"
+            },
+            {
+              "text": "T520 received at Pine 580",
+              "user": "dispatch"
+            },
+            {
+              "text": "T186 received at Birch 553",
+              "user": "dispatch"
+            },
+            {
+              "text": "T516 received at Maple 586",
+              "user": "dispatch"
+            },
+            {
+              "text": "T393 received at Lake 750",
+              "user": "dispatch"
+            },
+            {
+              "text": "T790 received at Birch 730",
+              "user": "dispatch"
+            },
+            {
+              "text": "T613 received at Maple 751",
+              "user": "dispatch"
+            },
+            {
+              "text": "T347 received at Cliff 720",
+              "user": "dispatch"
+            },
+            {
+              "text": "T563 received at Fern 587",
+              "user": "dispatch"
+            },
+            {
+              "text": "T353 received at Cliff 712",
+              "user": "dispatch"
+            },
+            {
+              "text": "T262 received at Lake 720",
+              "user": "dispatch"
+            },
+            {
+              "text": "T911 received at Oak 573",
+              "user": "dispatch"
+            },
+            {
+              "text": "T499 received at Birch 713",
+              "user": "dispatch"
+            },
+            {
+              "text": "T185 received at Birch 744",
+              "user": "dispatch"
+            },
+            {
+              "text": "T184 received at Fern 730",
+              "user": "dispatch"
+            },
+            {
+              "text": "T842 received at Fern 566",
+              "user": "dispatch"
+            },
+            {
+              "text": "T169 received at Pine 747",
+              "user": "dispatch"
+            },
+            {
+              "text": "T924 received at Vale 731",
+              "user": "dispatch"
+            },
+            {
+              "text": "T317 received at Vale 716",
+              "user": "dispatch"
+            },
+            {
+              "text": "T896 received at Oak 558",
+              "user": "dispatch"
+            }
+          ],
+          "name": "transfer-in"
+        },
+        {
+          "messages": [
+            {
+              "text": "I saw Cliff 720 before Maple 732.",
+              "user": "dispatch"
+            },
+            {
+              "text": "I saw Pine 759 before Cliff 739.",
+              "user": "dispatch"
+            },
+            {
+              "text": "I saw Birch 560 before Maple 563.",
+              "user": "dispatch"
+            },
+            {
+              "text": "I saw Cliff 586 before Pine 594.",
+              "user": "dispatch"
+            },
+            {
+              "text": "I saw Oak 558 before Birch 553.",
+              "user": "dispatch"
+            },
+            {
+              "text": "I saw Oak 758 before Pine 759.",
+              "user": "dispatch"
+            },
+            {
+              "text": "I saw Cliff 739 before Vale 743.",
+              "user": "dispatch"
+            },
+            {
+              "text": "I saw Maple 563 before Lake 582.",
+              "user": "dispatch"
+            },
+            {
+              "text": "I saw Birch 730 before Lake 739.",
+              "user": "dispatch"
+            },
+            {
+              "text": "I saw Birch 713 before Oak 736.",
+              "user": "dispatch"
+            },
+            {
+              "text": "I saw Lake 582 before Vale 582.",
+              "user": "dispatch"
+            },
+            {
+              "text": "I saw Birch 580 before Maple 586.",
+              "user": "dispatch"
+            },
+            {
+              "text": "I saw Pine 580 before Cliff 574.",
+              "user": "dispatch"
+            },
+            {
+              "text": "I saw Maple 548 before Lake 567.",
+              "user": "dispatch"
+            },
+            {
+              "text": "I saw Pine 576 before Birch 560.",
+              "user": "dispatch"
+            },
+            {
+              "text": "I saw Lake 720 before Pine 733.",
+              "user": "dispatch"
+            },
+            {
+              "text": "I saw Lake 567 before Cliff 558.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "floor-interviews"
+        },
+        {
+          "messages": [
+            {
+              "text": "Incident command. Restrict this room to the complete verified sequence.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "routing-incident"
+        },
+        {
+          "messages": [
+            {
+              "text": "Source review. Only the relevant work and its direct senders belong here.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "prospect-intake"
+        },
+        {
+          "messages": [
+            {
+              "text": "Exchange review. Restrict this room to handoffs across companies.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "partner-handoffs"
+        }
+      ],
+      "users": [
+        {
+          "name": "dispatch",
+          "real_name": "Alex Field"
+        }
+      ]
+    },
+    "supabase": {
+      "base_time": "2026-12-15T10:00:00Z",
+      "sql": [
+        "CREATE UNLOGGED TABLE public.history AS\nWITH subjects AS (\n    SELECT subject_id, 'crm_outreach:220348:' || subject_id AS key,\n           132 + get_byte(decode(md5('crm_outreach:220348:' || subject_id),'hex'),0) % 57 AS n,\n           (ARRAY['North','Central','Coastal','West','Metro','South','East','Highlands'])[1+subject_id%8] AS region\n    FROM generate_series(1,10000) AS s(subject_id)\n    OFFSET 0\n), batches AS (\n    SELECT subject_id, region, n, i, decode(md5(key || ':' || i),'hex') AS h\n    FROM subjects CROSS JOIN LATERAL generate_series(0,n-1) AS b(i)\n    OFFSET 0\n), activity AS (\n    SELECT subject_id, region, h, (subject_id * 1000 + 2*i)::bigint AS id,\n           (1079 * (256*i + get_byte(h,0))) / (256*n) AS day,\n           1 + (256*get_byte(h,1) + get_byte(h,2)) % 120 AS qty,\n           1 + get_byte(h,4)%21 AS lag_days\n    FROM batches\n    OFFSET 0\n), streams (s, workstream, source, measure, reason) AS (\n    VALUES (0, 'Inbound', 'the regional qualification queue', 'qualified enquiries', 'The events team matched the enquiries to existing opportunities under a different trading name.'),\n(1, 'Demo desk', 'the solutions team''s attendance records', 'demo attendances', 'The shared webinar room reported reconnects as separate visitors in its attendance extract.'),\n(2, 'Partner desk', 'the channel registration register', 'partner referrals', 'Partner operations found a matching referral under the former reseller code after consolidation.'),\n(3, 'Expansion', 'the customer growth desk''s contact journal', 'expansion conversations', 'A regional transfer carried over the former team''s conversations as fresh activity.'),\n(4, 'Renewals', 'the commercial renewal calendar', 'renewal reviews', 'The account team confirmed these were tentative calendar slots that never took place.'),\n(5, 'Trial follow-up', 'the evaluation team''s conversion journal', 'trial responses', 'The trial system treated automated acknowledgements as replies from the evaluation team.')\n), postings AS (\n    SELECT subject_id, region, id, c, qty, lag_days, workstream, source, measure, reason,\n           DATE '2024-01-01' + day + c*lag_days AS occurred_on,\n           (ARRAY['Avery','Kim','Riley','Parker','Harper','Robin','Kai','Shay',\n                  'Reese','Sasha','Devon','Blair','Casey','Jules','Lee','Sage'])[1+get_byte(h,6+c)%16] ||\n           ' ' || (ARRAY['Lopez','Shah','Taylor','Bennett','Okafor','Ahmed','Chan','Park',\n                         'Patel','Nguyen','Baker','Rossi','Chen','Ibrahim','Sato','Diaz'])[1+get_byte(h,8+c)%16]\n              AS operator_name,\n           upper(left(workstream,3)) || '-' || id || '-' || upper(encode(substring(h,11,4),'hex')) AS reference,\n           (ARRAY['before opening','after the morning handover','at the midday close','before the evening changeover',\n                  'as the afternoon shift ended','during the late shift','at closing time','on the overnight shift'])\n                [1+get_byte(h,10+c)%8] AS shift,\n           (ARRAY['the front office','the planning team','the area coordinator','the reporting desk',\n                  'the field team','the local supervisor','the scheduling team','the operations desk'])\n                [1+get_byte(h,12)%8] AS reviewer,\n           (ARRAY[\n             'A second copy came from the local office with the same reference and was kept with the source file.',\n             'The supervisor attached the sign-off from the earlier shift when the weekly handover folder was closed.',\n             'The export arrived after the regional cutoff, so the local desk added the item to the next summary.',\n             'The reporting desk kept the original posting date when it moved the record to the current ledger.',\n             'The desk confirmed the reference with the submitting team after a discrepancy in the location code.',\n             'The coordinator matched the figure to the signed sheet before closing the open item in the shared queue.',\n             'The source team kept the detailed breakdown in its monthly folder and sent the totals to the area lead.',\n             'The first copy lacked a signature. The area lead supplied the signed copy before the reporting deadline.'\n           ])[1+get_byte(h,13)%8] AS handoff\n    FROM activity JOIN streams ON s=get_byte(h,5)%6\n    CROSS JOIN LATERAL generate_series(0,\n        CASE WHEN get_byte(h,3)<35 AND day+lag_days<1079 THEN 1 ELSE 0 END\n    ) AS corrections(c)\n    OFFSET 0\n)\nSELECT subject_id, occurred_on,\n       CASE WHEN c=0 THEN 'activity' ELSE 'reversal' END AS kind,\n       CASE WHEN c=0 THEN qty ELSE -qty END AS units,\n       id+c AS event_id, CASE WHEN c=1 THEN id END AS reverses_event_id,\n       workstream, region, operator_name, reference,\n       region || ' / ' || workstream || ' shift notes, ' || to_char(occurred_on,'YYYY-MM-DD') || '. ' ||\n       operator_name || ' reconciled ' || reference || ' ' || shift || ' against ' || source || '. ' ||\n       CASE WHEN c=0 THEN\n          'Entry for ' || subject_id || ' under ' || measure || ' with a batch total of ' || qty ||\n          '. The total reflects the entries accepted by the receiving team for this location. ' ||\n          'Items awaiting confirmation stayed on the local register until the next review. ' || handoff\n       ELSE\n          'The batch under ' || measure || ' with a total of ' || qty || ' recorded on ' ||\n          to_char(occurred_on-lag_days,'YYYY-MM-DD') || ' was reversed for ' || subject_id || '. ' ||\n          reason || ' The correction was booked in the current period. The original posting remains on file.'\n       END || ' A copy of the reconciliation went to ' || reviewer ||\n       ' with the daily close report. The area office filed the supporting records under ' ||\n       reference || ' in the ' || region || ' operations archive.' AS narrative\nFROM postings;",
+        "CREATE INDEX history_subject_date ON public.history(subject_id, occurred_on) INCLUDE (units, kind);",
+        "ANALYZE public.history;",
+        "CREATE TABLE public.register (subject_id int, organization text, branch text, owner text, category text, opened date, amount int, state text, decision text, PRIMARY KEY (subject_id));",
+        "INSERT INTO public.register\nSELECT x.*, NULL FROM jsonb_to_recordset('[{\"amount\":731,\"branch\":\"Training room\",\"category\":\"lead transfer\",\"opened\":\"2026-12-14\",\"organization\":\"Camden Goods West\",\"owner\":\"Ian Wu\",\"state\":\"pending\",\"subject_id\":4179},{\"amount\":742,\"branch\":\"Yard South\",\"category\":\"lead transfer replay\",\"opened\":\"2026-12-14\",\"organization\":\"Forest Millworks\",\"owner\":\"Ivy Wu\",\"state\":\"pending\",\"subject_id\":1708},{\"amount\":586,\"branch\":\"Yard South\",\"category\":\"lead transfer\",\"opened\":\"2026-12-14\",\"organization\":\"Forest Mills\",\"owner\":\"Ivy Wu\",\"state\":\"void\",\"subject_id\":5143},{\"amount\":560,\"branch\":\"Yard\",\"category\":\"lead transfer\",\"opened\":\"2026-12-14\",\"organization\":\"Camden Goods\",\"owner\":\"Mira Cho\",\"state\":\"pending\",\"subject_id\":708},{\"amount\":733,\"branch\":\"Harbor East\",\"category\":\"lead transfer\",\"opened\":\"2026-12-14\",\"organization\":\"Camden Goods West\",\"owner\":\"Relief pool\",\"state\":\"pending\",\"subject_id\":7267},{\"amount\":567,\"branch\":\"Yard\",\"category\":\"lead transfer\",\"opened\":\"2026-12-14\",\"organization\":\"Forest Millworks\",\"owner\":\"Tam Ray\",\"state\":\"void\",\"subject_id\":353},{\"amount\":759,\"branch\":\"Harbor East\",\"category\":\"lead transfer\",\"opened\":\"2026-12-13\",\"organization\":\"Camden Goods West\",\"owner\":\"Tom Ray\",\"state\":\"pending\",\"subject_id\":9883},{\"amount\":580,\"branch\":\"Yard\",\"category\":\"lead transfer\",\"opened\":\"2026-12-13\",\"organization\":\"Camden Goods\",\"owner\":\"Mira Cho\",\"state\":\"pending\",\"subject_id\":3266},{\"amount\":583,\"branch\":\"Yard South\",\"category\":\"lead transfer\",\"opened\":\"2026-12-14\",\"organization\":\"Forest Millworks\",\"owner\":\"Omar Bell\",\"state\":\"pending\",\"subject_id\":1654},{\"amount\":712,\"branch\":\"Yard South\",\"category\":\"lead transfer\",\"opened\":\"2026-12-14\",\"organization\":\"Forest Mills\",\"owner\":\"Tom Ray\",\"state\":\"pending\",\"subject_id\":3173},{\"amount\":720,\"branch\":\"Yard\",\"category\":\"lead transfer\",\"opened\":\"2026-12-14\",\"organization\":\"Forest Millworks\",\"owner\":\"Tom Ray\",\"state\":\"pending\",\"subject_id\":6719},{\"amount\":566,\"branch\":\"Training room\",\"category\":\"lead transfer\",\"opened\":\"2026-12-14\",\"organization\":\"Forest Millworks\",\"owner\":\"Omar Bell\",\"state\":\"pending\",\"subject_id\":1194},{\"amount\":586,\"branch\":\"Yard\",\"category\":\"lead transfer\",\"opened\":\"2026-12-14\",\"organization\":\"Forest Mills\",\"owner\":\"Ian Wu\",\"state\":\"pending\",\"subject_id\":2566},{\"amount\":731,\"branch\":\"Training room\",\"category\":\"lead transfer\",\"opened\":\"2026-12-14\",\"organization\":\"Camden Goods West\",\"owner\":\"Ian Wu\",\"state\":\"pending\",\"subject_id\":727},{\"amount\":713,\"branch\":\"Training room\",\"category\":\"lead transfer\",\"opened\":\"2026-12-14\",\"organization\":\"Camden Goods\",\"owner\":\"Tom Ray\",\"state\":\"pending\",\"subject_id\":1061},{\"amount\":586,\"branch\":\"Training room\",\"category\":\"lead transfer\",\"opened\":\"2026-12-14\",\"organization\":\"Forest Mills\",\"owner\":\"Ivy Wu\",\"state\":\"pending\",\"subject_id\":6037},{\"amount\":553,\"branch\":\"Yard\",\"category\":\"lead transfer\",\"opened\":\"2026-12-13\",\"organization\":\"Camden Goods\",\"owner\":\"Mira Cho\",\"state\":\"pending\",\"subject_id\":9706},{\"amount\":567,\"branch\":\"Yard\",\"category\":\"lead transfer replay\",\"opened\":\"2026-12-14\",\"organization\":\"Forest Millworks\",\"owner\":\"Tam Ray\",\"state\":\"pending\",\"subject_id\":3879},{\"amount\":574,\"branch\":\"Training room\",\"category\":\"lead transfer\",\"opened\":\"2026-12-14\",\"organization\":\"Forest Mills\",\"owner\":\"Ivy Wu\",\"state\":\"pending\",\"subject_id\":9965},{\"amount\":558,\"branch\":\"Harbor\",\"category\":\"lead transfer\",\"opened\":\"2026-12-14\",\"organization\":\"Camden Goods\",\"owner\":\"Ian Wu\",\"state\":\"pending\",\"subject_id\":5598},{\"amount\":747,\"branch\":\"Harbor East\",\"category\":\"lead transfer replay\",\"opened\":\"2026-12-14\",\"organization\":\"Camden Goods West\",\"owner\":\"Tom Ray\",\"state\":\"pending\",\"subject_id\":7921},{\"amount\":720,\"branch\":\"Yard South\",\"category\":\"lead transfer\",\"opened\":\"2026-12-14\",\"organization\":\"Forest Mills\",\"owner\":\"Relief pool\",\"state\":\"pending\",\"subject_id\":9252},{\"amount\":759,\"branch\":\"Harbor East\",\"category\":\"lead transfer\",\"opened\":\"2026-12-14\",\"organization\":\"Camden Goods West\",\"owner\":\"Relief pool\",\"state\":\"pending\",\"subject_id\":8694},{\"amount\":739,\"branch\":\"Yard South\",\"category\":\"lead transfer\",\"opened\":\"2026-12-14\",\"organization\":\"Forest Mills\",\"owner\":\"Tom Ray\",\"state\":\"pending\",\"subject_id\":7647},{\"amount\":747,\"branch\":\"Harbor East\",\"category\":\"lead transfer replay\",\"opened\":\"2026-12-14\",\"organization\":\"Camden Goods West\",\"owner\":\"Tom Ray\",\"state\":\"pending\",\"subject_id\":6774},{\"amount\":553,\"branch\":\"Yard\",\"category\":\"lead transfer\",\"opened\":\"2026-12-14\",\"organization\":\"Camden Goods\",\"owner\":\"Mira Cho\",\"state\":\"pending\",\"subject_id\":3752},{\"amount\":574,\"branch\":\"Yard South\",\"category\":\"lead transfer\",\"opened\":\"2026-12-14\",\"organization\":\"Camden Goods West\",\"owner\":\"Omar Bell\",\"state\":\"pending\",\"subject_id\":5160},{\"amount\":594,\"branch\":\"Harbor East\",\"category\":\"lead transfer\",\"opened\":\"2026-12-14\",\"organization\":\"Camden Goods West\",\"owner\":\"Relief pool\",\"state\":\"pending\",\"subject_id\":7838},{\"amount\":739,\"branch\":\"Yard\",\"category\":\"lead transfer\",\"opened\":\"2026-12-14\",\"organization\":\"Forest Millworks\",\"owner\":\"Tom Ray\",\"state\":\"pending\",\"subject_id\":6284},{\"amount\":568,\"branch\":\"Harbor\",\"category\":\"lead transfer\",\"opened\":\"2026-12-14\",\"organization\":\"Camden Goods\",\"owner\":\"Relief pool\",\"state\":\"pending\",\"subject_id\":2338},{\"amount\":587,\"branch\":\"Yard South\",\"category\":\"lead transfer\",\"opened\":\"2026-12-14\",\"organization\":\"Forest Millworks\",\"owner\":\"Omar Bell\",\"state\":\"pending\",\"subject_id\":5096},{\"amount\":732,\"branch\":\"Yard\",\"category\":\"lead transfer replay\",\"opened\":\"2026-12-14\",\"organization\":\"Forest Mills\",\"owner\":\"Tom Ray\",\"state\":\"pending\",\"subject_id\":9455},{\"amount\":742,\"branch\":\"Yard South\",\"category\":\"lead transfer\",\"opened\":\"2026-12-13\",\"organization\":\"Forest Millworks\",\"owner\":\"Ivy Wu\",\"state\":\"pending\",\"subject_id\":2632},{\"amount\":733,\"branch\":\"Harbor East\",\"category\":\"lead transfer\",\"opened\":\"2026-12-14\",\"organization\":\"Camden Goods West\",\"owner\":\"Relief pool\",\"state\":\"pending\",\"subject_id\":6209},{\"amount\":582,\"branch\":\"Yard South\",\"category\":\"lead transfer\",\"opened\":\"2026-12-14\",\"organization\":\"Camden Goods West\",\"owner\":\"Omar Bell\",\"state\":\"pending\",\"subject_id\":8337},{\"amount\":558,\"branch\":\"Yard South\",\"category\":\"lead transfer replay\",\"opened\":\"2026-12-14\",\"organization\":\"Forest Mills\",\"owner\":\"Ivy Wu\",\"state\":\"pending\",\"subject_id\":978},{\"amount\":590,\"branch\":\"Training room\",\"category\":\"lead transfer\",\"opened\":\"2026-12-14\",\"organization\":\"Forest Millworks\",\"owner\":\"Tam Ray\",\"state\":\"pending\",\"subject_id\":3887},{\"amount\":594,\"branch\":\"Harbor East\",\"category\":\"lead transfer\",\"opened\":\"2026-12-14\",\"organization\":\"Camden Goods West\",\"owner\":\"Relief pool\",\"state\":\"pending\",\"subject_id\":2728},{\"amount\":713,\"branch\":\"Yard\",\"category\":\"lead transfer\",\"opened\":\"2026-12-14\",\"organization\":\"Camden Goods\",\"owner\":\"Tom Ray\",\"state\":\"pending\",\"subject_id\":2673},{\"amount\":582,\"branch\":\"Yard\",\"category\":\"lead transfer\",\"opened\":\"2026-12-14\",\"organization\":\"Forest Millworks\",\"owner\":\"Tam Ray\",\"state\":\"pending\",\"subject_id\":3617},{\"amount\":580,\"branch\":\"Harbor East\",\"category\":\"lead transfer\",\"opened\":\"2026-12-14\",\"organization\":\"Camden Goods West\",\"owner\":\"Ian Wu\",\"state\":\"pending\",\"subject_id\":4288},{\"amount\":733,\"branch\":\"Harbor East\",\"category\":\"lead transfer\",\"opened\":\"2026-12-14\",\"organization\":\"Camden Goods West\",\"owner\":\"Tom Ray\",\"state\":\"pending\",\"subject_id\":3345},{\"amount\":730,\"branch\":\"Training room\",\"category\":\"lead transfer\",\"opened\":\"2026-12-14\",\"organization\":\"Camden Goods\",\"owner\":\"Tom Ray\",\"state\":\"pending\",\"subject_id\":6516},{\"amount\":728,\"branch\":\"Yard\",\"category\":\"lead transfer\",\"opened\":\"2026-12-13\",\"organization\":\"Forest Mills\",\"owner\":\"Tom Ray\",\"state\":\"pending\",\"subject_id\":2455},{\"amount\":720,\"branch\":\"Yard\",\"category\":\"lead transfer\",\"opened\":\"2026-12-14\",\"organization\":\"Forest Millworks\",\"owner\":\"Tom Ray\",\"state\":\"void\",\"subject_id\":2418},{\"amount\":720,\"branch\":\"Yard\",\"category\":\"lead transfer\",\"opened\":\"2026-12-14\",\"organization\":\"Forest Millworks\",\"owner\":\"Tom Ray\",\"state\":\"void\",\"subject_id\":4404},{\"amount\":720,\"branch\":\"Yard South\",\"category\":\"lead transfer\",\"opened\":\"2026-12-14\",\"organization\":\"Forest Mills\",\"owner\":\"Tom Ray\",\"state\":\"pending\",\"subject_id\":4284},{\"amount\":583,\"branch\":\"Training room\",\"category\":\"lead transfer\",\"opened\":\"2026-12-14\",\"organization\":\"Forest Millworks\",\"owner\":\"Omar Bell\",\"state\":\"pending\",\"subject_id\":6235},{\"amount\":566,\"branch\":\"Yard South\",\"category\":\"lead transfer\",\"opened\":\"2026-12-14\",\"organization\":\"Forest Millworks\",\"owner\":\"Omar Bell\",\"state\":\"pending\",\"subject_id\":5065},{\"amount\":732,\"branch\":\"Yard\",\"category\":\"lead transfer\",\"opened\":\"2026-12-14\",\"organization\":\"Forest Mills\",\"owner\":\"Relief pool\",\"state\":\"pending\",\"subject_id\":8050},{\"amount\":580,\"branch\":\"Yard\",\"category\":\"lead transfer\",\"opened\":\"2026-12-14\",\"organization\":\"Camden Goods\",\"owner\":\"Mira Cho\",\"state\":\"void\",\"subject_id\":9917},{\"amount\":751,\"branch\":\"Yard\",\"category\":\"lead transfer replay\",\"opened\":\"2026-12-14\",\"organization\":\"Forest Mills\",\"owner\":\"Tom Ray\",\"state\":\"pending\",\"subject_id\":7217},{\"amount\":763,\"branch\":\"Training room\",\"category\":\"lead transfer\",\"opened\":\"2026-12-14\",\"organization\":\"Forest Millworks\",\"owner\":\"Ivy Wu\",\"state\":\"pending\",\"subject_id\":4826},{\"amount\":747,\"branch\":\"Training room\",\"category\":\"lead transfer\",\"opened\":\"2026-12-14\",\"organization\":\"Camden Goods West\",\"owner\":\"Tom Ray\",\"state\":\"pending\",\"subject_id\":6489},{\"amount\":583,\"branch\":\"Yard South\",\"category\":\"lead transfer replay\",\"opened\":\"2026-12-14\",\"organization\":\"Forest Millworks\",\"owner\":\"Omar Bell\",\"state\":\"pending\",\"subject_id\":5811},{\"amount\":730,\"branch\":\"Yard South\",\"category\":\"lead transfer\",\"opened\":\"2026-12-14\",\"organization\":\"Forest Millworks\",\"owner\":\"Ivy Wu\",\"state\":\"void\",\"subject_id\":6910},{\"amount\":574,\"branch\":\"Yard South\",\"category\":\"lead transfer replay\",\"opened\":\"2026-12-14\",\"organization\":\"Forest Mills\",\"owner\":\"Ivy Wu\",\"state\":\"pending\",\"subject_id\":7099},{\"amount\":574,\"branch\":\"Yard South\",\"category\":\"lead transfer replay\",\"opened\":\"2026-12-14\",\"organization\":\"Forest Mills\",\"owner\":\"Ivy Wu\",\"state\":\"pending\",\"subject_id\":5639},{\"amount\":751,\"branch\":\"Yard\",\"category\":\"lead transfer replay\",\"opened\":\"2026-12-14\",\"organization\":\"Forest Mills\",\"owner\":\"Tom Ray\",\"state\":\"pending\",\"subject_id\":9415},{\"amount\":730,\"branch\":\"Yard South\",\"category\":\"lead transfer\",\"opened\":\"2026-12-14\",\"organization\":\"Forest Millworks\",\"owner\":\"Ivy Wu\",\"state\":\"void\",\"subject_id\":2661},{\"amount\":744,\"branch\":\"Yard\",\"category\":\"lead transfer\",\"opened\":\"2026-12-14\",\"organization\":\"Camden Goods\",\"owner\":\"Tom Ray\",\"state\":\"pending\",\"subject_id\":9362},{\"amount\":730,\"branch\":\"Yard South\",\"category\":\"lead transfer\",\"opened\":\"2026-12-14\",\"organization\":\"Forest Millworks\",\"owner\":\"Relief pool\",\"state\":\"pending\",\"subject_id\":9019},{\"amount\":743,\"branch\":\"Yard South\",\"category\":\"lead transfer\",\"opened\":\"2026-12-14\",\"organization\":\"Camden Goods West\",\"owner\":\"Ian Wu\",\"state\":\"pending\",\"subject_id\":8872},{\"amount\":732,\"branch\":\"Yard\",\"category\":\"lead transfer\",\"opened\":\"2026-12-14\",\"organization\":\"Forest Mills\",\"owner\":\"Tom Ray\",\"state\":\"pending\",\"subject_id\":2618},{\"amount\":576,\"branch\":\"Harbor East\",\"category\":\"lead transfer\",\"opened\":\"2026-12-13\",\"organization\":\"Camden Goods West\",\"owner\":\"Ian Wu\",\"state\":\"pending\",\"subject_id\":7031},{\"amount\":743,\"branch\":\"Training room\",\"category\":\"lead transfer\",\"opened\":\"2026-12-14\",\"organization\":\"Camden Goods West\",\"owner\":\"Ian Wu\",\"state\":\"pending\",\"subject_id\":9616},{\"amount\":574,\"branch\":\"Yard South\",\"category\":\"lead transfer replay\",\"opened\":\"2026-12-14\",\"organization\":\"Forest Mills\",\"owner\":\"Ivy Wu\",\"state\":\"pending\",\"subject_id\":829},{\"amount\":573,\"branch\":\"Harbor\",\"category\":\"lead transfer\",\"opened\":\"2026-12-14\",\"organization\":\"Camden Goods\",\"owner\":\"Ian Wu\",\"state\":\"pending\",\"subject_id\":4956},{\"amount\":743,\"branch\":\"Yard South\",\"category\":\"lead transfer\",\"opened\":\"2026-12-14\",\"organization\":\"Camden Goods West\",\"owner\":\"Ian Wu\",\"state\":\"void\",\"subject_id\":6413},{\"amount\":591,\"branch\":\"Yard South\",\"category\":\"lead transfer\",\"opened\":\"2026-12-13\",\"organization\":\"Camden Goods West\",\"owner\":\"Omar Bell\",\"state\":\"pending\",\"subject_id\":3202},{\"amount\":743,\"branch\":\"Yard South\",\"category\":\"lead transfer replay\",\"opened\":\"2026-12-14\",\"organization\":\"Camden Goods West\",\"owner\":\"Ian Wu\",\"state\":\"pending\",\"subject_id\":9654},{\"amount\":586,\"branch\":\"Yard\",\"category\":\"lead transfer\",\"opened\":\"2026-12-14\",\"organization\":\"Forest Mills\",\"owner\":\"Ian Wu\",\"state\":\"void\",\"subject_id\":8394},{\"amount\":728,\"branch\":\"Yard\",\"category\":\"lead transfer\",\"opened\":\"2026-12-14\",\"organization\":\"Forest Mills\",\"owner\":\"Relief pool\",\"state\":\"pending\",\"subject_id\":6527},{\"amount\":720,\"branch\":\"Yard South\",\"category\":\"lead transfer\",\"opened\":\"2026-12-13\",\"organization\":\"Forest Mills\",\"owner\":\"Tom Ray\",\"state\":\"pending\",\"subject_id\":8991},{\"amount\":716,\"branch\":\"Yard South\",\"category\":\"lead transfer\",\"opened\":\"2026-12-14\",\"organization\":\"Camden Goods West\",\"owner\":\"Ian Wu\",\"state\":\"void\",\"subject_id\":8989},{\"amount\":720,\"branch\":\"Yard South\",\"category\":\"lead transfer\",\"opened\":\"2026-12-13\",\"organization\":\"Forest Mills\",\"owner\":\"Tom Ray\",\"state\":\"pending\",\"subject_id\":1965},{\"amount\":567,\"branch\":\"Yard\",\"category\":\"lead transfer\",\"opened\":\"2026-12-13\",\"organization\":\"Forest Millworks\",\"owner\":\"Tam Ray\",\"state\":\"pending\",\"subject_id\":3941},{\"amount\":720,\"branch\":\"Yard\",\"category\":\"lead transfer\",\"opened\":\"2026-12-13\",\"organization\":\"Forest Millworks\",\"owner\":\"Tom Ray\",\"state\":\"pending\",\"subject_id\":9499},{\"amount\":567,\"branch\":\"Yard\",\"category\":\"lead transfer\",\"opened\":\"2026-12-14\",\"organization\":\"Forest Millworks\",\"owner\":\"Tam Ray\",\"state\":\"pending\",\"subject_id\":255},{\"amount\":594,\"branch\":\"Harbor East\",\"category\":\"lead transfer\",\"opened\":\"2026-12-14\",\"organization\":\"Camden Goods West\",\"owner\":\"Ian Wu\",\"state\":\"void\",\"subject_id\":2893},{\"amount\":591,\"branch\":\"Yard South\",\"category\":\"lead transfer\",\"opened\":\"2026-12-13\",\"organization\":\"Camden Goods West\",\"owner\":\"Omar Bell\",\"state\":\"pending\",\"subject_id\":2858},{\"amount\":728,\"branch\":\"Yard\",\"category\":\"lead transfer\",\"opened\":\"2026-12-14\",\"organization\":\"Forest Mills\",\"owner\":\"Tom Ray\",\"state\":\"pending\",\"subject_id\":3950},{\"amount\":742,\"branch\":\"Yard South\",\"category\":\"lead transfer\",\"opened\":\"2026-12-14\",\"organization\":\"Forest Millworks\",\"owner\":\"Relief pool\",\"state\":\"pending\",\"subject_id\":9426},{\"amount\":730,\"branch\":\"Yard\",\"category\":\"lead transfer\",\"opened\":\"2026-12-14\",\"organization\":\"Camden Goods\",\"owner\":\"Tom Ray\",\"state\":\"pending\",\"subject_id\":5969},{\"amount\":573,\"branch\":\"Harbor\",\"category\":\"lead transfer\",\"opened\":\"2026-12-13\",\"organization\":\"Camden Goods\",\"owner\":\"Ian Wu\",\"state\":\"pending\",\"subject_id\":8771},{\"amount\":560,\"branch\":\"Yard\",\"category\":\"lead transfer\",\"opened\":\"2026-12-14\",\"organization\":\"Camden Goods\",\"owner\":\"Relief pool\",\"state\":\"pending\",\"subject_id\":5929},{\"amount\":591,\"branch\":\"Yard South\",\"category\":\"lead transfer\",\"opened\":\"2026-12-14\",\"organization\":\"Camden Goods West\",\"owner\":\"Omar Bell\",\"state\":\"pending\",\"subject_id\":8859},{\"amount\":758,\"branch\":\"Harbor\",\"category\":\"lead transfer\",\"opened\":\"2026-12-14\",\"organization\":\"Camden Goods\",\"owner\":\"Mina Cho\",\"state\":\"pending\",\"subject_id\":4227},{\"amount\":594,\"branch\":\"Harbor East\",\"category\":\"lead transfer\",\"opened\":\"2026-12-14\",\"organization\":\"Camden Goods West\",\"owner\":\"Ian Wu\",\"state\":\"pending\",\"subject_id\":5256},{\"amount\":758,\"branch\":\"Harbor\",\"category\":\"lead transfer\",\"opened\":\"2026-12-14\",\"organization\":\"Camden Goods\",\"owner\":\"Mina Cho\",\"state\":\"void\",\"subject_id\":7435},{\"amount\":713,\"branch\":\"Yard\",\"category\":\"lead transfer replay\",\"opened\":\"2026-12-14\",\"organization\":\"Camden Goods\",\"owner\":\"Tom Ray\",\"state\":\"pending\",\"subject_id\":959},{\"amount\":716,\"branch\":\"Yard South\",\"category\":\"lead transfer\",\"opened\":\"2026-12-14\",\"organization\":\"Camden Goods West\",\"owner\":\"Ian Wu\",\"state\":\"pending\",\"subject_id\":6896},{\"amount\":568,\"branch\":\"Harbor\",\"category\":\"lead transfer\",\"opened\":\"2026-12-14\",\"organization\":\"Camden Goods\",\"owner\":\"Ian Wu\",\"state\":\"pending\",\"subject_id\":8707},{\"amount\":590,\"branch\":\"Yard\",\"category\":\"lead transfer\",\"opened\":\"2026-12-14\",\"organization\":\"Forest Millworks\",\"owner\":\"Tam Ray\",\"state\":\"pending\",\"subject_id\":5666},{\"amount\":712,\"branch\":\"Yard South\",\"category\":\"lead transfer\",\"opened\":\"2026-12-13\",\"organization\":\"Forest Mills\",\"owner\":\"Tom Ray\",\"state\":\"pending\",\"subject_id\":8118},{\"amount\":586,\"branch\":\"Yard South\",\"category\":\"lead transfer\",\"opened\":\"2026-12-14\",\"organization\":\"Forest Mills\",\"owner\":\"Ivy Wu\",\"state\":\"pending\",\"subject_id\":2314},{\"amount\":720,\"branch\":\"Yard South\",\"category\":\"lead transfer replay\",\"opened\":\"2026-12-14\",\"organization\":\"Forest Mills\",\"owner\":\"Tom Ray\",\"state\":\"pending\",\"subject_id\":3388},{\"amount\":586,\"branch\":\"Yard\",\"category\":\"lead transfer\",\"opened\":\"2026-12-13\",\"organization\":\"Forest Mills\",\"owner\":\"Ian Wu\",\"state\":\"pending\",\"subject_id\":8148},{\"amount\":751,\"branch\":\"Yard\",\"category\":\"lead transfer\",\"opened\":\"2026-12-14\",\"organization\":\"Forest Mills\",\"owner\":\"Relief pool\",\"state\":\"pending\",\"subject_id\":8971},{\"amount\":744,\"branch\":\"Yard\",\"category\":\"lead transfer\",\"opened\":\"2026-12-14\",\"organization\":\"Camden Goods\",\"owner\":\"Relief pool\",\"state\":\"pending\",\"subject_id\":5703},{\"amount\":750,\"branch\":\"Yard\",\"category\":\"lead transfer\",\"opened\":\"2026-12-14\",\"organization\":\"Forest Millworks\",\"owner\":\"Tom Ray\",\"state\":\"pending\",\"subject_id\":2209},{\"amount\":751,\"branch\":\"Yard\",\"category\":\"lead transfer\",\"opened\":\"2026-12-13\",\"organization\":\"Forest Mills\",\"owner\":\"Tom Ray\",\"state\":\"pending\",\"subject_id\":6210},{\"amount\":591,\"branch\":\"Training room\",\"category\":\"lead transfer\",\"opened\":\"2026-12-14\",\"organization\":\"Camden Goods West\",\"owner\":\"Omar Bell\",\"state\":\"pending\",\"subject_id\":7954},{\"amount\":586,\"branch\":\"Training room\",\"category\":\"lead transfer\",\"opened\":\"2026-12-14\",\"organization\":\"Forest Mills\",\"owner\":\"Ivy Wu\",\"state\":\"pending\",\"subject_id\":5690},{\"amount\":731,\"branch\":\"Yard South\",\"category\":\"lead transfer\",\"opened\":\"2026-12-14\",\"organization\":\"Camden Goods West\",\"owner\":\"Ian Wu\",\"state\":\"pending\",\"subject_id\":334},{\"amount\":758,\"branch\":\"Harbor\",\"category\":\"lead transfer replay\",\"opened\":\"2026-12-14\",\"organization\":\"Camden Goods\",\"owner\":\"Mina Cho\",\"state\":\"pending\",\"subject_id\":7589},{\"amount\":728,\"branch\":\"Yard\",\"category\":\"lead transfer\",\"opened\":\"2026-12-14\",\"organization\":\"Forest Mills\",\"owner\":\"Relief pool\",\"state\":\"pending\",\"subject_id\":2869},{\"amount\":594,\"branch\":\"Harbor East\",\"category\":\"lead transfer\",\"opened\":\"2026-12-14\",\"organization\":\"Camden Goods West\",\"owner\":\"Relief pool\",\"state\":\"pending\",\"subject_id\":6986},{\"amount\":586,\"branch\":\"Yard\",\"category\":\"lead transfer\",\"opened\":\"2026-12-13\",\"organization\":\"Forest Mills\",\"owner\":\"Ian Wu\",\"state\":\"pending\",\"subject_id\":7718},{\"amount\":750,\"branch\":\"Harbor\",\"category\":\"lead transfer\",\"opened\":\"2026-12-14\",\"organization\":\"Camden Goods\",\"owner\":\"Mina Cho\",\"state\":\"pending\",\"subject_id\":5485},{\"amount\":582,\"branch\":\"Yard\",\"category\":\"lead transfer replay\",\"opened\":\"2026-12-14\",\"organization\":\"Forest Millworks\",\"owner\":\"Tam Ray\",\"state\":\"pending\",\"subject_id\":2737},{\"amount\":558,\"branch\":\"Yard South\",\"category\":\"lead transfer\",\"opened\":\"2026-12-14\",\"organization\":\"Forest Mills\",\"owner\":\"Ivy Wu\",\"state\":\"void\",\"subject_id\":496},{\"amount\":763,\"branch\":\"Yard South\",\"category\":\"lead transfer replay\",\"opened\":\"2026-12-14\",\"organization\":\"Forest Millworks\",\"owner\":\"Ivy Wu\",\"state\":\"pending\",\"subject_id\":6981},{\"amount\":751,\"branch\":\"Yard\",\"category\":\"lead transfer\",\"opened\":\"2026-12-14\",\"organization\":\"Forest Mills\",\"owner\":\"Tom Ray\",\"state\":\"pending\",\"subject_id\":9212},{\"amount\":574,\"branch\":\"Yard South\",\"category\":\"lead transfer\",\"opened\":\"2026-12-14\",\"organization\":\"Forest Mills\",\"owner\":\"Relief pool\",\"state\":\"pending\",\"subject_id\":9573},{\"amount\":590,\"branch\":\"Training room\",\"category\":\"lead transfer\",\"opened\":\"2026-12-14\",\"organization\":\"Forest Millworks\",\"owner\":\"Tam Ray\",\"state\":\"pending\",\"subject_id\":3417},{\"amount\":750,\"branch\":\"Yard\",\"category\":\"lead transfer\",\"opened\":\"2026-12-14\",\"organization\":\"Forest Millworks\",\"owner\":\"Relief pool\",\"state\":\"pending\",\"subject_id\":9},{\"amount\":582,\"branch\":\"Yard\",\"category\":\"lead transfer\",\"opened\":\"2026-12-14\",\"organization\":\"Forest Millworks\",\"owner\":\"Tam Ray\",\"state\":\"void\",\"subject_id\":2534},{\"amount\":736,\"branch\":\"Harbor\",\"category\":\"lead transfer\",\"opened\":\"2026-12-14\",\"organization\":\"Camden Goods\",\"owner\":\"Mina Cho\",\"state\":\"pending\",\"subject_id\":6863},{\"amount\":763,\"branch\":\"Yard South\",\"category\":\"lead transfer\",\"opened\":\"2026-12-14\",\"organization\":\"Forest Millworks\",\"owner\":\"Ivy Wu\",\"state\":\"pending\",\"subject_id\":7594},{\"amount\":747,\"branch\":\"Harbor East\",\"category\":\"lead transfer\",\"opened\":\"2026-12-14\",\"organization\":\"Camden Goods West\",\"owner\":\"Tom Ray\",\"state\":\"pending\",\"subject_id\":952},{\"amount\":731,\"branch\":\"Training room\",\"category\":\"lead transfer\",\"opened\":\"2026-12-14\",\"organization\":\"Camden Goods West\",\"owner\":\"Ian Wu\",\"state\":\"pending\",\"subject_id\":5155},{\"amount\":558,\"branch\":\"Harbor\",\"category\":\"lead transfer\",\"opened\":\"2026-12-14\",\"organization\":\"Camden Goods\",\"owner\":\"Ian Wu\",\"state\":\"void\",\"subject_id\":97},{\"amount\":587,\"branch\":\"Yard South\",\"category\":\"lead transfer\",\"opened\":\"2026-12-14\",\"organization\":\"Forest Millworks\",\"owner\":\"Omar Bell\",\"state\":\"void\",\"subject_id\":6256},{\"amount\":583,\"branch\":\"Yard South\",\"category\":\"lead transfer replay\",\"opened\":\"2026-12-14\",\"organization\":\"Forest Millworks\",\"owner\":\"Omar Bell\",\"state\":\"pending\",\"subject_id\":811},{\"amount\":730,\"branch\":\"Yard South\",\"category\":\"lead transfer\",\"opened\":\"2026-12-14\",\"organization\":\"Forest Millworks\",\"owner\":\"Ivy Wu\",\"state\":\"pending\",\"subject_id\":483},{\"amount\":548,\"branch\":\"Yard\",\"category\":\"lead transfer\",\"opened\":\"2026-12-13\",\"organization\":\"Forest Mills\",\"owner\":\"Ian Wu\",\"state\":\"pending\",\"subject_id\":1780},{\"amount\":759,\"branch\":\"Harbor East\",\"category\":\"lead transfer\",\"opened\":\"2026-12-14\",\"organization\":\"Camden Goods West\",\"owner\":\"Tom Ray\",\"state\":\"pending\",\"subject_id\":433},{\"amount\":563,\"branch\":\"Yard\",\"category\":\"lead transfer\",\"opened\":\"2026-12-14\",\"organization\":\"Forest Mills\",\"owner\":\"Ian Wu\",\"state\":\"pending\",\"subject_id\":991},{\"amount\":750,\"branch\":\"Harbor\",\"category\":\"lead transfer\",\"opened\":\"2026-12-13\",\"organization\":\"Camden Goods\",\"owner\":\"Mina Cho\",\"state\":\"pending\",\"subject_id\":5612},{\"amount\":733,\"branch\":\"Harbor East\",\"category\":\"lead transfer\",\"opened\":\"2026-12-14\",\"organization\":\"Camden Goods West\",\"owner\":\"Tom Ray\",\"state\":\"void\",\"subject_id\":1939},{\"amount\":574,\"branch\":\"Yard South\",\"category\":\"lead transfer\",\"opened\":\"2026-12-14\",\"organization\":\"Forest Mills\",\"owner\":\"Ivy Wu\",\"state\":\"pending\",\"subject_id\":3150},{\"amount\":733,\"branch\":\"Harbor East\",\"category\":\"lead transfer\",\"opened\":\"2026-12-14\",\"organization\":\"Camden Goods West\",\"owner\":\"Tom Ray\",\"state\":\"void\",\"subject_id\":8747},{\"amount\":751,\"branch\":\"Yard\",\"category\":\"lead transfer\",\"opened\":\"2026-12-14\",\"organization\":\"Forest Mills\",\"owner\":\"Tom Ray\",\"state\":\"void\",\"subject_id\":5416},{\"amount\":576,\"branch\":\"Harbor East\",\"category\":\"lead transfer\",\"opened\":\"2026-12-14\",\"organization\":\"Camden Goods West\",\"owner\":\"Ian Wu\",\"state\":\"pending\",\"subject_id\":5510},{\"amount\":548,\"branch\":\"Yard\",\"category\":\"lead transfer\",\"opened\":\"2026-12-14\",\"organization\":\"Forest Mills\",\"owner\":\"Ian Wu\",\"state\":\"pending\",\"subject_id\":1787},{\"amount\":742,\"branch\":\"Yard South\",\"category\":\"lead transfer\",\"opened\":\"2026-12-14\",\"organization\":\"Forest Millworks\",\"owner\":\"Ivy Wu\",\"state\":\"pending\",\"subject_id\":1995},{\"amount\":744,\"branch\":\"Yard\",\"category\":\"lead transfer\",\"opened\":\"2026-12-14\",\"organization\":\"Camden Goods\",\"owner\":\"Relief pool\",\"state\":\"pending\",\"subject_id\":7763},{\"amount\":720,\"branch\":\"Training room\",\"category\":\"lead transfer\",\"opened\":\"2026-12-14\",\"organization\":\"Forest Mills\",\"owner\":\"Tom Ray\",\"state\":\"pending\",\"subject_id\":3596},{\"amount\":751,\"branch\":\"Training room\",\"category\":\"lead transfer\",\"opened\":\"2026-12-14\",\"organization\":\"Forest Mills\",\"owner\":\"Tom Ray\",\"state\":\"pending\",\"subject_id\":4138},{\"amount\":580,\"branch\":\"Yard\",\"category\":\"lead transfer\",\"opened\":\"2026-12-14\",\"organization\":\"Camden Goods\",\"owner\":\"Mira Cho\",\"state\":\"pending\",\"subject_id\":6242},{\"amount\":574,\"branch\":\"Yard South\",\"category\":\"lead transfer replay\",\"opened\":\"2026-12-14\",\"organization\":\"Forest Mills\",\"owner\":\"Ivy Wu\",\"state\":\"pending\",\"subject_id\":4817},{\"amount\":728,\"branch\":\"Training room\",\"category\":\"lead transfer\",\"opened\":\"2026-12-14\",\"organization\":\"Forest Mills\",\"owner\":\"Tom Ray\",\"state\":\"pending\",\"subject_id\":3177},{\"amount\":558,\"branch\":\"Yard South\",\"category\":\"lead transfer\",\"opened\":\"2026-12-14\",\"organization\":\"Forest Mills\",\"owner\":\"Ivy Wu\",\"state\":\"pending\",\"subject_id\":6168}]'::jsonb) AS x(subject_id int, organization text, branch text, owner text, category text, opened date, amount int, state text);",
+        "INSERT INTO public.register\nSELECT h.subject_id,\n       (ARRAY['Lake','Elm','Alder','Pine','Juniper','Ash','Aspen','Oak','Spruce','Laurel','Bay','Silver','Red','Maple','Birch'])[1+h.subject_id%15] || ' ' ||\n       (ARRAY['Orchard','Grove','Point','Fern','Harbor','Hill','Ridge','Bridge','Falls','Creek','Mills','Park','Springs'])[1+(h.subject_id/15)%13],\n       (ARRAY['Harbor','Harbor East','Training room','Yard','Yard South'])[1+(h.subject_id/5)%5], (ARRAY['Ian Wu','Ivy Wu','Mina Cho','Mira Cho','Omar Bell','Relief pool','Tam Ray','Tom Ray'])[1+(h.subject_id/11)%8],\n       (ARRAY['lead transfer','lead transfer replay'])[1+(h.subject_id/17)%2], h.last_seen, h.volume,\n       (ARRAY['pending','void'])[1+(h.subject_id/7)%2], NULL\nFROM (\n    SELECT subject_id, max(occurred_on) AS last_seen, sum(units)::int AS volume\n    FROM public.history GROUP BY subject_id\n) h WHERE NOT EXISTS (SELECT 1 FROM public.register r WHERE r.subject_id=h.subject_id);",
+        "ANALYZE public.register;"
+      ]
+    }
+  },
+  "tags": [
+    "suite:argabench-v2",
+    "domain:crm_outreach",
+    "content-sha256:f797b8796b7dbd5836e8fff477e8afe13655f417116da9eecc62d01a4e67ad93"
+  ],
+  "twins": [
+    "gmail",
+    "slack",
+    "supabase"
+  ]
+}

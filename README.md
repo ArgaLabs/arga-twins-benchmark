@@ -13,6 +13,40 @@ The task index is in
 machine-readable suite is in
 [`benchmark/argabench_40/suite.json`](benchmark/argabench_40/suite.json).
 
+## ArgaBench v2
+
+The [40-task decision release](benchmark/argabench_v2/DECISIONS.md) covers 18 procedures and eight distinct workflows in each of five domains. The [fixed manifest](benchmark/argabench_v2/decisions.json) contains 28 register-only tasks, ten primary plans and two tasks with secondary notices. Every brief requires discovery across service twins.
+
+On a fresh replay Astra 6.3 passed **58/117 scored trials (49.6%)**. Three slots timed out twice. Of 59 scored misses, one was solely about a secondary communication. Calibration favored tasks with initial misses and repeated some initial successes. Both releases scored 46/120 under that selection process. Gemini 4 Neon passed 40/41 scored trials, all on register-only tasks. The other 79 slots were unscored, leaving too little coverage for a ranking. See the [results and sensitivity checks](reports/argabench-v2-decisions.md) and [runbook with worked examples](docs/argabench-decisions.md).
+
+### Earlier workflows
+
+The [40-task workflow release](benchmark/argabench_v2/WORKFLOWS.md) has **16 decision
+procedures** and eight distinct workflows in each of the five domains. It replaces
+35 of the original tasks and retains one shared-cost case. The [manifest](benchmark/argabench_v2/workflows.json)
+binds each brief to an exact Scenario. Agents discover the relevant records in
+Gmail, Slack and Supabase without batch names or record IDs in the prompt.
+Each environment includes more than one GiB of synthetic operational history.
+
+Astra 6.3 passed 46/120 calibration trials and 14/40 tasks by majority. The three
+repeat pass counts were 0, 24 and 22. The pilot followed up first-repeat misses.
+The [verifier audit](reports/argabench-v2-workflows.md#verifier-audit) breaks down
+5,030 correct decisions out of 5,118 and 309 correct publications out of 417.
+Gemini 4 Neon produced 31 business decisions and exhausted both attempts in 89
+slots. Read the [calibration report](reports/argabench-v2-workflows.md) for
+selection effects and coverage, and the [runbook](docs/argabench-workflows.md)
+for fixed-panel replay.
+
+The [decision audit](docs/argabench-decisions.md) traces the original Astra misses to
+wrong register decisions, planning mistakes, decisions corrected after publication,
+and errors confined to secondary reports. It includes worked examples and the
+selection protocol for tasks that require only primary actions.
+
+The [original discovery release](benchmark/argabench_v2/SELECTED.md),
+[original results](reports/argabench-v2-discovery.md), [earlier pilot](reports/argabench-v2-pilot.md)
+and [discovery runbook](docs/argabench-discovery.md) remain available. The results
+and commands below cover v1.
+
 ## Quick start
 
 Install dependencies, validate the suite, and run the tests:

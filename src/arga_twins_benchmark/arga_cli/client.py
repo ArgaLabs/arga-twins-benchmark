@@ -19,10 +19,10 @@ class ArgaCliError(RuntimeError):
 @dataclass(frozen=True)
 class ProvisionedTwin:
     name: str
-    base_url: str
-    admin_url: str | None = None
-    env_vars: dict[str, str] = field(default_factory=lambda: dict[str, str]())
-    mcp_url: str | None = None
+    base_url: str = field(repr=False)
+    admin_url: str | None = field(default=None, repr=False)
+    env_vars: dict[str, str] = field(default_factory=lambda: dict[str, str](), repr=False)
+    mcp_url: str | None = field(default=None, repr=False)
 
     def candidate_access(self, *, blocked_values: frozenset[str] = frozenset()) -> dict[str, object]:
         blocked_names = {"PROXY_TOKEN"}
@@ -46,8 +46,8 @@ class TwinRun:
     status: str
     twins: dict[str, ProvisionedTwin]
     is_public: bool
-    proxy_token: str | None = None
-    seed_results: object | None = None
+    proxy_token: str | None = field(default=None, repr=False)
+    seed_results: object | None = field(default=None, repr=False)
     raw: Mapping[str, Any] = field(default_factory=lambda: dict[str, Any](), repr=False)
 
     @classmethod
@@ -106,15 +106,25 @@ class SubprocessArgaCli:
         self.transient_retry_attempts = transient_retry_attempts
         self.transient_retry_base_seconds = transient_retry_base_seconds
         self._credential_home: tempfile.TemporaryDirectory[str] | None = None
-        self._subprocess_env = os.environ.copy()
+        self._config_input: bytes | None = None
+        # Keep provider credentials out of the CLI environment.
+        self._subprocess_env = {
+            key: value
+            for key, value in os.environ.items()
+            if not key.upper().endswith(("_API_KEY", "_AUTH_TOKEN", "_ACCESS_TOKEN"))
+        }
         supplied_key = api_key or os.environ.get("ARGA_API_KEY")
         if supplied_key:
+            if os.name != "posix" or not Path("/dev/fd").is_dir():
+                raise ArgaCliError("Supplied keys require /dev/fd. Use an authenticated Arga CLI on this platform.")
             self._credential_home = tempfile.TemporaryDirectory(prefix="arga-bench-cli-")
             config_dir = Path(self._credential_home.name) / ".config" / "arga"
             config_dir.mkdir(parents=True, mode=0o700)
-            config_path = config_dir / "config.json"
-            config_path.write_text(json.dumps({"api_key": supplied_key}) + "\n")
-            config_path.chmod(0o600)
+            # The CLI reads its config once per command. Point that read at
+            # the child's private stdin pipe. No credential file is created,
+            # and simultaneous commands and retries each get their own pipe.
+            (config_dir / "config.json").symlink_to("/dev/fd/0")
+            self._config_input = json.dumps({"api_key": supplied_key}).encode()
             self._subprocess_env["HOME"] = self._credential_home.name
 
     async def __aenter__(self) -> SubprocessArgaCli:
@@ -125,6 +135,7 @@ class SubprocessArgaCli:
 
     def close(self) -> None:
         if self._credential_home is not None:
+            self._config_input = None
             self._credential_home.cleanup()
             self._credential_home = None
 
@@ -157,6 +168,10 @@ class SubprocessArgaCli:
                 raise ArgaCliError(f"Arga CLI scenario list item {index} must be an object")
             scenarios.append(cast(dict[str, Any], item))
         return scenarios
+
+    async def get_scenario(self, scenario_id: str) -> Mapping[str, Any]:
+        # Unlike import/list, get is always JSON and rejects --json.
+        return await self._run_json("test-runner", "scenarios", "get", "--api-url", self.api_url, scenario_id)
 
     async def import_scenario(self, scenario_file: Path) -> Mapping[str, Any]:
         return await self._run_json(
@@ -241,11 +256,12 @@ class SubprocessArgaCli:
         for attempt in range(self.transient_retry_attempts):
             process = await asyncio.create_subprocess_exec(
                 *self.command(*arguments),
+                stdin=asyncio.subprocess.PIPE if self._config_input else None,
                 stdout=asyncio.subprocess.PIPE,
                 stderr=asyncio.subprocess.PIPE,
                 env=self._subprocess_env,
             )
-            stdout, stderr = await process.communicate()
+            stdout, stderr = await process.communicate(input=self._config_input)
             if process.returncode == 0:
                 break
             message = stderr.decode(errors="replace").strip() or stdout.decode(errors="replace").strip()

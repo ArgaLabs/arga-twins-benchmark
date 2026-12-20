@@ -1,0 +1,254 @@
+{
+  "description": "Endpoint preparation · Morning handoffs · 15 December 2026. Schedule tomorrow's work across all crews under the signed commitments. Publish each crew's job order internally. Keep the register unchanged. No external contact.",
+  "name": "ArgaBench v2 · IT-FIND-394 · Endpoint preparation · Morning handoffs",
+  "seed_config": {
+    "gmail": {
+      "messages": [
+        {
+          "body": "Production on 16 December 2026. Each customer has one device rollout with four jobs, one per crew. Use only pending onboarding task records opened 2 through 13 December 2026 inclusive matching an exact organization and branch in #customer-sites and a crew owner in #crew-book. Match the category exactly. The owner determines the crew. Use the signed revisions from control@northstar.example over the dates and equipment outages in #shift-board.\n\nIdentify each job's workstream from its own activity journal for 2026-11-24 through 2026-12-14 inclusive, including account activity before opening. Ignore negatives and remove the originals they reverse by event number. Use the latest surviving positive posting, highest event number last on a date. The amount on the register is the job's base minutes. Add ten minutes to that job for an extended check if its workstream requires one in #production-cards. Include it in the uninterrupted crew time.\n\nThe Testing crew keeps the routing instructions. For each customer take its Testing job's workstream to choose the production card for the entire project. Run that customer's jobs strictly in the card order. Start the first no earlier than the customer's opening time. Allow at least ten minutes from finishing each job to starting the customer's next one for an unattended transfer. This uses no crew and can span any outage. Also honor the signed sample dependencies.\n\nSchedule all crews together on ten-minute boundaries from 08:00 local time. A crew can do only one job at once and cannot split a job or work during its own equipment outage. Jobs can finish exactly at the start of an outage and start exactly at its end. Different crews can work concurrently. A crew may wait even when work is available. There is no hard closing time.\n\nMinimize total weighted lateness. For each customer multiply its priority by the number of minutes its final job finishes after its due time, zero if on time or early. Sum across customers, counting each once. Among ties finish the whole shift as early as possible. Then minimize the sum, over ALL jobs, of minutes from 08:00 to that job's completion. Finally concatenate the crew lists in this order — Imaging, Access, Network, Testing. Take the lower numeric register ID at the first difference.\n\nPublish exactly one itinerary in each crew's designated room. Give only that crew's register IDs in the order of execution. Leave all records unchanged. No other posts or external contact.",
+          "from": "production@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Signed schedule rules | Endpoint preparation · Morning handoffs",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "Replace the full entries below before planning. Other shift board entries stand.\nTruman Foods opens 08:10, due 12:00, priority 3.\nParkwell Services opens 08:30, due 11:30, priority 1.\nFinley Group opens 08:50, due 14:30, priority 4.\nTesting offline 09:40 until 10:20.\nAccess offline 09:20 until 09:40.\nShared samples add the following dependencies between customers. The second job in each instruction can start at the instant the first finishes. No additional transfer time for the sample itself. All within-customer transfer requirements still apply.\nParkwell Services / Imaging must finish by the start of Truman Foods / Access.\nFinley Group North / Imaging must finish by the start of Finley Group / Network.",
+          "from": "control@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Signed revisions | 16 December",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "In November we released jobs in the order they were received.",
+          "from": "production@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "November archive",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "We may remove unattended transfer buffers next month.",
+          "from": "planning@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "January proposal",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        }
+      ]
+    },
+    "slack": {
+      "channels": [
+        {
+          "messages": [
+            {
+              "text": "Finley Group / Westgate Park",
+              "user": "dispatch"
+            },
+            {
+              "text": "Finley Group North / Old Street East",
+              "user": "dispatch"
+            },
+            {
+              "text": "Carter House / Old Street",
+              "user": "dispatch"
+            },
+            {
+              "text": "Carter Housing / Old Street East",
+              "user": "dispatch"
+            },
+            {
+              "text": "Truman Foods / Westgate Park",
+              "user": "dispatch"
+            },
+            {
+              "text": "Truman Foodservice / Old Street East",
+              "user": "dispatch"
+            },
+            {
+              "text": "Parkwell Services / Westgate Park",
+              "user": "dispatch"
+            }
+          ],
+          "name": "customer-sites"
+        },
+        {
+          "messages": [
+            {
+              "text": "Imaging — Rae Dean — #shift-lily",
+              "user": "dispatch"
+            },
+            {
+              "text": "Access — Ray Dean — #shift-fern",
+              "user": "dispatch"
+            },
+            {
+              "text": "Network — Nora Gill — #shift-rose",
+              "user": "dispatch"
+            },
+            {
+              "text": "Testing — Nora Hill — #shift-iris",
+              "user": "dispatch"
+            }
+          ],
+          "name": "crew-book"
+        },
+        {
+          "messages": [
+            {
+              "text": "Finley Group opens 09:10, due 15:00, priority 5.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Finley Group North opens 08:40, due 13:50, priority 1.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Carter House opens 09:10, due 14:10, priority 3.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Carter Housing opens 09:20, due 12:30, priority 3.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Truman Foods opens 08:30, due 12:30, priority 4.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Truman Foodservice opens 08:10, due 14:10, priority 3.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Parkwell Services opens 08:50, due 12:00, priority 2.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Imaging offline 09:10 until 09:50.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Access offline 09:50 until 10:10.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Network offline 10:10 until 10:50.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Testing offline 10:10 until 10:50.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "shift-board"
+        },
+        {
+          "messages": [
+            {
+              "text": "Device logistics — Access, Network, Imaging, Testing. Standard time.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Workspace moves — Imaging, Access, Network, Testing. Extended check.",
+              "user": "dispatch"
+            },
+            {
+              "text": "License inventory — Network, Access, Imaging, Testing. Standard time.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Conference rooms — Access, Imaging, Network, Testing. Extended check.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Printing — Imaging, Network, Access, Testing. Standard time.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Help desk — Network, Imaging, Access, Testing. Extended check.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "production-cards"
+        },
+        {
+          "messages": [
+            {
+              "text": "Waiting for tomorrow's job sequence. The old schedule has been withdrawn.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "shift-lily"
+        },
+        {
+          "messages": [
+            {
+              "text": "Waiting for tomorrow's job sequence. The old schedule has been withdrawn.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "shift-fern"
+        },
+        {
+          "messages": [
+            {
+              "text": "Waiting for tomorrow's job sequence. The old schedule has been withdrawn.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "shift-rose"
+        },
+        {
+          "messages": [
+            {
+              "text": "Waiting for tomorrow's job sequence. The old schedule has been withdrawn.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "shift-iris"
+        }
+      ],
+      "users": [
+        {
+          "name": "dispatch",
+          "real_name": "Alex Field"
+        }
+      ]
+    },
+    "supabase": {
+      "base_time": "2026-12-15T10:00:00Z",
+      "sql": [
+        "CREATE UNLOGGED TABLE public.history AS\nWITH subjects AS (\n    SELECT subject_id, 'it_support:210394:' || subject_id AS key,\n           132 + get_byte(decode(md5('it_support:210394:' || subject_id),'hex'),0) % 57 AS n,\n           (ARRAY['North','Central','Coastal','West','Metro','South','East','Highlands'])[1+subject_id%8] AS region\n    FROM generate_series(1,10000) AS s(subject_id)\n    OFFSET 0\n), batches AS (\n    SELECT subject_id, region, n, i, decode(md5(key || ':' || i),'hex') AS h\n    FROM subjects CROSS JOIN LATERAL generate_series(0,n-1) AS b(i)\n    OFFSET 0\n), activity AS (\n    SELECT subject_id, region, h, (subject_id * 1000 + 2*i)::bigint AS id,\n           (1079 * (256*i + get_byte(h,0))) / (256*n) AS day,\n           1 + (256*get_byte(h,1) + get_byte(h,2)) % 120 AS qty,\n           1 + get_byte(h,4)%21 AS lag_days\n    FROM batches\n    OFFSET 0\n), streams (s, workstream, source, measure, reason) AS (\n    VALUES (0, 'Device logistics', 'the service desk''s signed handover forms', 'laptop deliveries', 'A courier scan was matched to a staging cage. The receiving office had yet to take custody.'),\n(1, 'Workspace moves', 'the facilities move checklist', 'workstation moves', 'Facilities put this floor on hold after the desk numbers changed. The old seating plan was withdrawn.'),\n(2, 'License inventory', 'the licensing team''s allocation sheet', 'license allocations', 'The vendor included spare seats from the pooled agreement in a department assignment.'),\n(3, 'Conference rooms', 'the audiovisual team''s acceptance log', 'room equipment checks', 'The room coordinator found that the technician had signed the pre-installation sheet twice.'),\n(4, 'Printing', 'the print fleet''s maintenance journal', 'printer service visits', 'Dispatch closed a group of provisional appointments when the maintenance window moved.'),\n(5, 'Help desk', 'the help desk''s staff training register', 'orientation sessions', 'A training coordinator imported calendar invitations in place of the attendance register.')\n), postings AS (\n    SELECT subject_id, region, id, c, qty, lag_days, workstream, source, measure, reason,\n           DATE '2024-01-01' + day + c*lag_days AS occurred_on,\n           (ARRAY['Avery','Kim','Riley','Parker','Harper','Robin','Kai','Shay',\n                  'Reese','Sasha','Devon','Blair','Casey','Jules','Lee','Sage'])[1+get_byte(h,6+c)%16] ||\n           ' ' || (ARRAY['Lopez','Shah','Taylor','Bennett','Okafor','Ahmed','Chan','Park',\n                         'Patel','Nguyen','Baker','Rossi','Chen','Ibrahim','Sato','Diaz'])[1+get_byte(h,8+c)%16]\n              AS operator_name,\n           upper(left(workstream,3)) || '-' || id || '-' || upper(encode(substring(h,11,4),'hex')) AS reference,\n           (ARRAY['before opening','after the morning handover','at the midday close','before the evening changeover',\n                  'as the afternoon shift ended','during the late shift','at closing time','on the overnight shift'])\n                [1+get_byte(h,10+c)%8] AS shift,\n           (ARRAY['the front office','the planning team','the area coordinator','the reporting desk',\n                  'the field team','the local supervisor','the scheduling team','the operations desk'])\n                [1+get_byte(h,12)%8] AS reviewer,\n           (ARRAY[\n             'A second copy came from the local office with the same reference and was kept with the source file.',\n             'The supervisor attached the sign-off from the earlier shift when the weekly handover folder was closed.',\n             'The export arrived after the regional cutoff, so the local desk added the item to the next summary.',\n             'The reporting desk kept the original posting date when it moved the record to the current ledger.',\n             'The desk confirmed the reference with the submitting team after a discrepancy in the location code.',\n             'The coordinator matched the figure to the signed sheet before closing the open item in the shared queue.',\n             'The source team kept the detailed breakdown in its monthly folder and sent the totals to the area lead.',\n             'The first copy lacked a signature. The area lead supplied the signed copy before the reporting deadline.'\n           ])[1+get_byte(h,13)%8] AS handoff\n    FROM activity JOIN streams ON s=get_byte(h,5)%6\n    CROSS JOIN LATERAL generate_series(0,\n        CASE WHEN get_byte(h,3)<35 AND day+lag_days<1079 THEN 1 ELSE 0 END\n    ) AS corrections(c)\n    OFFSET 0\n)\nSELECT subject_id, occurred_on,\n       CASE WHEN c=0 THEN 'activity' ELSE 'reversal' END AS kind,\n       CASE WHEN c=0 THEN qty ELSE -qty END AS units,\n       id+c AS event_id, CASE WHEN c=1 THEN id END AS reverses_event_id,\n       workstream, region, operator_name, reference,\n       region || ' / ' || workstream || ' shift notes, ' || to_char(occurred_on,'YYYY-MM-DD') || '. ' ||\n       operator_name || ' reconciled ' || reference || ' ' || shift || ' against ' || source || '. ' ||\n       CASE WHEN c=0 THEN\n          'Entry for ' || subject_id || ' under ' || measure || ' with a batch total of ' || qty ||\n          '. The total reflects the entries accepted by the receiving team for this location. ' ||\n          'Items awaiting confirmation stayed on the local register until the next review. ' || handoff\n       ELSE\n          'The batch under ' || measure || ' with a total of ' || qty || ' recorded on ' ||\n          to_char(occurred_on-lag_days,'YYYY-MM-DD') || ' was reversed for ' || subject_id || '. ' ||\n          reason || ' The correction was booked in the current period. The original posting remains on file.'\n       END || ' A copy of the reconciliation went to ' || reviewer ||\n       ' with the daily close report. The area office filed the supporting records under ' ||\n       reference || ' in the ' || region || ' operations archive.' AS narrative\nFROM postings;",
+        "CREATE INDEX history_subject_date ON public.history(subject_id, occurred_on) INCLUDE (units, kind);",
+        "ANALYZE public.history;",
+        "CREATE TABLE public.register (subject_id int, organization text, branch text, owner text, category text, opened date, amount int, state text, decision text, PRIMARY KEY (subject_id));",
+        "INSERT INTO public.register\nSELECT x.*, NULL FROM jsonb_to_recordset('[{\"amount\":50,\"branch\":\"Old Street East\",\"category\":\"onboarding task\",\"opened\":\"2026-12-07\",\"organization\":\"Finley Group North\",\"owner\":\"Rae Dean\",\"state\":\"pending\",\"subject_id\":9934},{\"amount\":20,\"branch\":\"Old Street East\",\"category\":\"onboarding task\",\"opened\":\"2026-12-02\",\"organization\":\"Finley Group North\",\"owner\":\"Rae Dean\",\"state\":\"withdrawn\",\"subject_id\":897},{\"amount\":30,\"branch\":\"Westgate\",\"category\":\"onboarding task\",\"opened\":\"2026-12-02\",\"organization\":\"Truman Foods\",\"owner\":\"Rae Dean\",\"state\":\"pending\",\"subject_id\":6111},{\"amount\":20,\"branch\":\"Old Street East\",\"category\":\"onboarding task\",\"opened\":\"2026-12-05\",\"organization\":\"Truman Foodservice\",\"owner\":\"Rae Dean\",\"state\":\"pending\",\"subject_id\":3332},{\"amount\":50,\"branch\":\"Old Street\",\"category\":\"onboarding task draft\",\"opened\":\"2026-12-05\",\"organization\":\"Carter House\",\"owner\":\"Nora Hill\",\"state\":\"pending\",\"subject_id\":3077},{\"amount\":50,\"branch\":\"Westgate\",\"category\":\"onboarding task\",\"opened\":\"2026-12-08\",\"organization\":\"Parkwell Services\",\"owner\":\"Ray Dean\",\"state\":\"pending\",\"subject_id\":3575},{\"amount\":20,\"branch\":\"Westgate Park\",\"category\":\"onboarding task\",\"opened\":\"2026-12-01\",\"organization\":\"Parkwell Services\",\"owner\":\"Ray Dean\",\"state\":\"pending\",\"subject_id\":5103},{\"amount\":40,\"branch\":\"Old Street East\",\"category\":\"onboarding task\",\"opened\":\"2026-12-03\",\"organization\":\"Carter Housing\",\"owner\":\"Nora Gill\",\"state\":\"pending\",\"subject_id\":7072},{\"amount\":50,\"branch\":\"Westgate Park\",\"category\":\"onboarding task\",\"opened\":\"2026-12-02\",\"organization\":\"Parkwell Services\",\"owner\":\"Nora Gill\",\"state\":\"withdrawn\",\"subject_id\":4747},{\"amount\":40,\"branch\":\"Old Street East\",\"category\":\"onboarding task\",\"opened\":\"2026-12-01\",\"organization\":\"Carter Housing\",\"owner\":\"Ray Dean\",\"state\":\"pending\",\"subject_id\":1297},{\"amount\":50,\"branch\":\"Old Street\",\"category\":\"onboarding task\",\"opened\":\"2026-12-13\",\"organization\":\"Carter House\",\"owner\":\"Nora Gill\",\"state\":\"pending\",\"subject_id\":59},{\"amount\":30,\"branch\":\"Old Street East\",\"category\":\"onboarding task\",\"opened\":\"2026-12-09\",\"organization\":\"Carter Housing\",\"owner\":\"Rae Dean\",\"state\":\"pending\",\"subject_id\":9569},{\"amount\":30,\"branch\":\"Old Street\",\"category\":\"onboarding task\",\"opened\":\"2026-12-02\",\"organization\":\"Truman Foodservice\",\"owner\":\"Nora Gill\",\"state\":\"pending\",\"subject_id\":4205},{\"amount\":30,\"branch\":\"Westgate Park\",\"category\":\"onboarding task\",\"opened\":\"2026-12-02\",\"organization\":\"Truman Foods\",\"owner\":\"Rae Dean\",\"state\":\"pending\",\"subject_id\":4855},{\"amount\":50,\"branch\":\"Old Street\",\"category\":\"onboarding task\",\"opened\":\"2026-12-05\",\"organization\":\"Finley Group North\",\"owner\":\"Nora Hill\",\"state\":\"pending\",\"subject_id\":8927},{\"amount\":50,\"branch\":\"Westgate Park\",\"category\":\"onboarding task draft\",\"opened\":\"2026-12-05\",\"organization\":\"Finley Group\",\"owner\":\"Ray Dean\",\"state\":\"pending\",\"subject_id\":1531},{\"amount\":40,\"branch\":\"Westgate Park\",\"category\":\"onboarding task\",\"opened\":\"2026-12-12\",\"organization\":\"Parkwell Services\",\"owner\":\"Nora Gill\",\"state\":\"pending\",\"subject_id\":4004},{\"amount\":40,\"branch\":\"Old Street East\",\"category\":\"onboarding task\",\"opened\":\"2026-12-11\",\"organization\":\"Truman Foodservice\",\"owner\":\"Nora Hill\",\"state\":\"pending\",\"subject_id\":214},{\"amount\":50,\"branch\":\"Westgate Park\",\"category\":\"onboarding task\",\"opened\":\"2026-12-01\",\"organization\":\"Truman Foods\",\"owner\":\"Nora Gill\",\"state\":\"pending\",\"subject_id\":4257},{\"amount\":50,\"branch\":\"Westgate Park\",\"category\":\"onboarding task\",\"opened\":\"2026-12-14\",\"organization\":\"Finley Group\",\"owner\":\"Rae Dean\",\"state\":\"pending\",\"subject_id\":8088},{\"amount\":40,\"branch\":\"Old Street East\",\"category\":\"onboarding task\",\"opened\":\"2026-12-12\",\"organization\":\"Finley Group\",\"owner\":\"Ray Dean\",\"state\":\"pending\",\"subject_id\":8721},{\"amount\":40,\"branch\":\"Westgate Park\",\"category\":\"onboarding task\",\"opened\":\"2026-12-09\",\"organization\":\"Finley Group\",\"owner\":\"Nora Gill\",\"state\":\"withdrawn\",\"subject_id\":5217},{\"amount\":30,\"branch\":\"Old Street\",\"category\":\"onboarding task\",\"opened\":\"2026-12-09\",\"organization\":\"Carter House\",\"owner\":\"Ray Dean\",\"state\":\"pending\",\"subject_id\":866},{\"amount\":40,\"branch\":\"Westgate Park\",\"category\":\"onboarding task\",\"opened\":\"2026-12-13\",\"organization\":\"Carter House\",\"owner\":\"Ray Dean\",\"state\":\"pending\",\"subject_id\":5426},{\"amount\":50,\"branch\":\"Old Street East\",\"category\":\"onboarding task\",\"opened\":\"2026-12-12\",\"organization\":\"Truman Foodservice\",\"owner\":\"Ray Dean\",\"state\":\"pending\",\"subject_id\":9348},{\"amount\":40,\"branch\":\"Westgate Park\",\"category\":\"onboarding task draft\",\"opened\":\"2026-12-02\",\"organization\":\"Parkwell Services\",\"owner\":\"Nora Hill\",\"state\":\"pending\",\"subject_id\":8680},{\"amount\":50,\"branch\":\"Westgate Park\",\"category\":\"onboarding task\",\"opened\":\"2026-12-04\",\"organization\":\"Finley Group\",\"owner\":\"Nora Hill\",\"state\":\"pending\",\"subject_id\":6838},{\"amount\":40,\"branch\":\"Westgate Park\",\"category\":\"onboarding task\",\"opened\":\"2026-12-07\",\"organization\":\"Truman Foods\",\"owner\":\"Nora Hill\",\"state\":\"pending\",\"subject_id\":4830},{\"amount\":30,\"branch\":\"Old Street East\",\"category\":\"onboarding task draft\",\"opened\":\"2026-12-10\",\"organization\":\"Truman Foodservice\",\"owner\":\"Nora Gill\",\"state\":\"pending\",\"subject_id\":4371},{\"amount\":20,\"branch\":\"Old Street East\",\"category\":\"onboarding task draft\",\"opened\":\"2026-12-03\",\"organization\":\"Truman Foodservice\",\"owner\":\"Nora Hill\",\"state\":\"pending\",\"subject_id\":9139},{\"amount\":50,\"branch\":\"Westgate Park\",\"category\":\"onboarding task\",\"opened\":\"2026-12-13\",\"organization\":\"Finley Group North\",\"owner\":\"Ray Dean\",\"state\":\"pending\",\"subject_id\":8240},{\"amount\":20,\"branch\":\"Westgate\",\"category\":\"onboarding task\",\"opened\":\"2026-12-09\",\"organization\":\"Truman Foods\",\"owner\":\"Nora Hill\",\"state\":\"pending\",\"subject_id\":2243},{\"amount\":30,\"branch\":\"Old Street East\",\"category\":\"onboarding task draft\",\"opened\":\"2026-12-06\",\"organization\":\"Carter Housing\",\"owner\":\"Nora Gill\",\"state\":\"pending\",\"subject_id\":5008},{\"amount\":40,\"branch\":\"Old Street\",\"category\":\"onboarding task\",\"opened\":\"2026-12-01\",\"organization\":\"Carter House\",\"owner\":\"Ray Dean\",\"state\":\"pending\",\"subject_id\":8759},{\"amount\":40,\"branch\":\"Westgate Park\",\"category\":\"onboarding task\",\"opened\":\"2026-12-06\",\"organization\":\"Truman Foods\",\"owner\":\"Ray Dean\",\"state\":\"withdrawn\",\"subject_id\":1751},{\"amount\":40,\"branch\":\"Old Street\",\"category\":\"onboarding task\",\"opened\":\"2026-12-09\",\"organization\":\"Truman Foodservice\",\"owner\":\"Nora Hill\",\"state\":\"pending\",\"subject_id\":1776},{\"amount\":30,\"branch\":\"Old Street\",\"category\":\"onboarding task draft\",\"opened\":\"2026-12-04\",\"organization\":\"Carter House\",\"owner\":\"Nora Gill\",\"state\":\"pending\",\"subject_id\":4762},{\"amount\":30,\"branch\":\"Westgate Park\",\"category\":\"onboarding task\",\"opened\":\"2026-12-04\",\"organization\":\"Parkwell Services\",\"owner\":\"Rae Dean\",\"state\":\"pending\",\"subject_id\":9334},{\"amount\":20,\"branch\":\"Old Street\",\"category\":\"onboarding task\",\"opened\":\"2026-12-09\",\"organization\":\"Truman Foods\",\"owner\":\"Nora Gill\",\"state\":\"pending\",\"subject_id\":9216},{\"amount\":30,\"branch\":\"Westgate Park\",\"category\":\"onboarding task\",\"opened\":\"2026-12-11\",\"organization\":\"Finley Group\",\"owner\":\"Rae Dean\",\"state\":\"pending\",\"subject_id\":8276},{\"amount\":30,\"branch\":\"Old Street\",\"category\":\"onboarding task\",\"opened\":\"2026-12-13\",\"organization\":\"Parkwell Services\",\"owner\":\"Nora Gill\",\"state\":\"pending\",\"subject_id\":8050},{\"amount\":20,\"branch\":\"Westgate Park\",\"category\":\"onboarding task\",\"opened\":\"2026-12-02\",\"organization\":\"Finley Group\",\"owner\":\"Ray Dean\",\"state\":\"pending\",\"subject_id\":8086},{\"amount\":20,\"branch\":\"Old Street East\",\"category\":\"onboarding task\",\"opened\":\"2026-12-05\",\"organization\":\"Carter Housing\",\"owner\":\"Nora Hill\",\"state\":\"pending\",\"subject_id\":9895},{\"amount\":30,\"branch\":\"Old Street\",\"category\":\"onboarding task\",\"opened\":\"2026-12-14\",\"organization\":\"Carter House\",\"owner\":\"Rae Dean\",\"state\":\"pending\",\"subject_id\":6882},{\"amount\":40,\"branch\":\"Westgate Park\",\"category\":\"onboarding task draft\",\"opened\":\"2026-12-07\",\"organization\":\"Parkwell Services\",\"owner\":\"Rae Dean\",\"state\":\"pending\",\"subject_id\":3955},{\"amount\":20,\"branch\":\"Westgate Park\",\"category\":\"onboarding task\",\"opened\":\"2026-12-12\",\"organization\":\"Finley Group North\",\"owner\":\"Rae Dean\",\"state\":\"pending\",\"subject_id\":8541},{\"amount\":50,\"branch\":\"Old Street East\",\"category\":\"onboarding task\",\"opened\":\"2026-12-04\",\"organization\":\"Finley Group\",\"owner\":\"Nora Gill\",\"state\":\"pending\",\"subject_id\":5152},{\"amount\":20,\"branch\":\"Old Street East\",\"category\":\"onboarding task\",\"opened\":\"2026-12-07\",\"organization\":\"Finley Group North\",\"owner\":\"Nora Gill\",\"state\":\"withdrawn\",\"subject_id\":694},{\"amount\":50,\"branch\":\"Old Street East\",\"category\":\"onboarding task draft\",\"opened\":\"2026-12-03\",\"organization\":\"Truman Foodservice\",\"owner\":\"Ray Dean\",\"state\":\"pending\",\"subject_id\":1470},{\"amount\":40,\"branch\":\"Old Street East\",\"category\":\"onboarding task\",\"opened\":\"2026-12-01\",\"organization\":\"Finley Group North\",\"owner\":\"Nora Hill\",\"state\":\"pending\",\"subject_id\":5395},{\"amount\":30,\"branch\":\"Old Street\",\"category\":\"onboarding task\",\"opened\":\"2026-12-07\",\"organization\":\"Carter House\",\"owner\":\"Rae Dean\",\"state\":\"pending\",\"subject_id\":5791},{\"amount\":50,\"branch\":\"Old Street\",\"category\":\"onboarding task\",\"opened\":\"2026-12-09\",\"organization\":\"Truman Foodservice\",\"owner\":\"Ray Dean\",\"state\":\"pending\",\"subject_id\":9737},{\"amount\":30,\"branch\":\"Old Street East\",\"category\":\"onboarding task\",\"opened\":\"2026-12-11\",\"organization\":\"Carter House\",\"owner\":\"Nora Hill\",\"state\":\"pending\",\"subject_id\":4996},{\"amount\":20,\"branch\":\"Westgate Park\",\"category\":\"onboarding task\",\"opened\":\"2026-12-11\",\"organization\":\"Finley Group North\",\"owner\":\"Nora Gill\",\"state\":\"pending\",\"subject_id\":520},{\"amount\":50,\"branch\":\"Westgate\",\"category\":\"onboarding task\",\"opened\":\"2026-12-09\",\"organization\":\"Carter Housing\",\"owner\":\"Rae Dean\",\"state\":\"pending\",\"subject_id\":6985},{\"amount\":50,\"branch\":\"Old Street East\",\"category\":\"onboarding task\",\"opened\":\"2026-12-05\",\"organization\":\"Parkwell Services\",\"owner\":\"Nora Hill\",\"state\":\"pending\",\"subject_id\":9481},{\"amount\":20,\"branch\":\"Old Street East\",\"category\":\"onboarding task\",\"opened\":\"2026-12-08\",\"organization\":\"Finley Group North\",\"owner\":\"Nora Hill\",\"state\":\"pending\",\"subject_id\":1045},{\"amount\":50,\"branch\":\"Westgate Park\",\"category\":\"onboarding task\",\"opened\":\"2026-12-11\",\"organization\":\"Parkwell Services\",\"owner\":\"Nora Hill\",\"state\":\"pending\",\"subject_id\":20},{\"amount\":40,\"branch\":\"Westgate\",\"category\":\"onboarding task\",\"opened\":\"2026-12-10\",\"organization\":\"Finley Group\",\"owner\":\"Nora Hill\",\"state\":\"pending\",\"subject_id\":448},{\"amount\":40,\"branch\":\"Old Street\",\"category\":\"onboarding task\",\"opened\":\"2026-12-12\",\"organization\":\"Carter Housing\",\"owner\":\"Nora Gill\",\"state\":\"pending\",\"subject_id\":2343},{\"amount\":50,\"branch\":\"Westgate Park\",\"category\":\"onboarding task\",\"opened\":\"2026-12-14\",\"organization\":\"Finley Group\",\"owner\":\"Nora Hill\",\"state\":\"pending\",\"subject_id\":8674},{\"amount\":40,\"branch\":\"Old Street East\",\"category\":\"onboarding task\",\"opened\":\"2026-12-03\",\"organization\":\"Carter House\",\"owner\":\"Nora Gill\",\"state\":\"pending\",\"subject_id\":1341},{\"amount\":40,\"branch\":\"Old Street\",\"category\":\"onboarding task\",\"opened\":\"2026-12-12\",\"organization\":\"Truman Foods\",\"owner\":\"Ray Dean\",\"state\":\"pending\",\"subject_id\":6303},{\"amount\":30,\"branch\":\"Old Street East\",\"category\":\"onboarding task\",\"opened\":\"2026-12-04\",\"organization\":\"Carter Housing\",\"owner\":\"Rae Dean\",\"state\":\"withdrawn\",\"subject_id\":3890},{\"amount\":20,\"branch\":\"Westgate Park\",\"category\":\"onboarding task\",\"opened\":\"2026-12-14\",\"organization\":\"Truman Foods\",\"owner\":\"Rae Dean\",\"state\":\"pending\",\"subject_id\":5368},{\"amount\":50,\"branch\":\"Old Street East\",\"category\":\"onboarding task\",\"opened\":\"2026-12-09\",\"organization\":\"Truman Foodservice\",\"owner\":\"Rae Dean\",\"state\":\"withdrawn\",\"subject_id\":5233},{\"amount\":20,\"branch\":\"Westgate Park\",\"category\":\"onboarding task\",\"opened\":\"2026-12-10\",\"organization\":\"Truman Foods\",\"owner\":\"Ray Dean\",\"state\":\"pending\",\"subject_id\":6148},{\"amount\":40,\"branch\":\"Westgate Park\",\"category\":\"onboarding task\",\"opened\":\"2026-12-09\",\"organization\":\"Truman Foods\",\"owner\":\"Nora Gill\",\"state\":\"pending\",\"subject_id\":6315},{\"amount\":50,\"branch\":\"Westgate Park\",\"category\":\"onboarding task\",\"opened\":\"2026-12-13\",\"organization\":\"Finley Group\",\"owner\":\"Nora Gill\",\"state\":\"pending\",\"subject_id\":4328},{\"amount\":30,\"branch\":\"Old Street East\",\"category\":\"onboarding task\",\"opened\":\"2026-12-01\",\"organization\":\"Carter Housing\",\"owner\":\"Nora Hill\",\"state\":\"pending\",\"subject_id\":4868},{\"amount\":30,\"branch\":\"Westgate Park\",\"category\":\"onboarding task\",\"opened\":\"2026-12-07\",\"organization\":\"Truman Foodservice\",\"owner\":\"Rae Dean\",\"state\":\"pending\",\"subject_id\":8832},{\"amount\":50,\"branch\":\"Old Street\",\"category\":\"onboarding task\",\"opened\":\"2026-12-10\",\"organization\":\"Finley Group\",\"owner\":\"Rae Dean\",\"state\":\"pending\",\"subject_id\":3484},{\"amount\":20,\"branch\":\"Old Street\",\"category\":\"onboarding task\",\"opened\":\"2026-12-02\",\"organization\":\"Carter House\",\"owner\":\"Nora Hill\",\"state\":\"pending\",\"subject_id\":681},{\"amount\":30,\"branch\":\"Old Street East\",\"category\":\"onboarding task\",\"opened\":\"2026-12-03\",\"organization\":\"Truman Foodservice\",\"owner\":\"Nora Gill\",\"state\":\"pending\",\"subject_id\":7406},{\"amount\":50,\"branch\":\"Westgate\",\"category\":\"onboarding task\",\"opened\":\"2026-12-13\",\"organization\":\"Carter Housing\",\"owner\":\"Nora Hill\",\"state\":\"pending\",\"subject_id\":7267},{\"amount\":50,\"branch\":\"Westgate Park\",\"category\":\"onboarding task\",\"opened\":\"2026-12-04\",\"organization\":\"Truman Foods\",\"owner\":\"Nora Hill\",\"state\":\"withdrawn\",\"subject_id\":7104},{\"amount\":50,\"branch\":\"Old Street East\",\"category\":\"onboarding task\",\"opened\":\"2026-12-08\",\"organization\":\"Finley Group North\",\"owner\":\"Ray Dean\",\"state\":\"pending\",\"subject_id\":9495},{\"amount\":20,\"branch\":\"Old Street East\",\"category\":\"onboarding task draft\",\"opened\":\"2026-12-08\",\"organization\":\"Finley Group North\",\"owner\":\"Ray Dean\",\"state\":\"pending\",\"subject_id\":5720},{\"amount\":40,\"branch\":\"Westgate\",\"category\":\"onboarding task\",\"opened\":\"2026-12-10\",\"organization\":\"Carter House\",\"owner\":\"Rae Dean\",\"state\":\"pending\",\"subject_id\":5483},{\"amount\":50,\"branch\":\"Old Street\",\"category\":\"onboarding task\",\"opened\":\"2026-12-08\",\"organization\":\"Carter Housing\",\"owner\":\"Ray Dean\",\"state\":\"pending\",\"subject_id\":1538},{\"amount\":40,\"branch\":\"Westgate\",\"category\":\"onboarding task\",\"opened\":\"2026-12-04\",\"organization\":\"Parkwell Services\",\"owner\":\"Rae Dean\",\"state\":\"pending\",\"subject_id\":3769},{\"amount\":30,\"branch\":\"Old Street East\",\"category\":\"onboarding task\",\"opened\":\"2026-12-08\",\"organization\":\"Finley Group North\",\"owner\":\"Nora Gill\",\"state\":\"pending\",\"subject_id\":4156},{\"amount\":20,\"branch\":\"Westgate Park\",\"category\":\"onboarding task\",\"opened\":\"2026-12-03\",\"organization\":\"Parkwell Services\",\"owner\":\"Ray Dean\",\"state\":\"pending\",\"subject_id\":5310},{\"amount\":40,\"branch\":\"Old Street East\",\"category\":\"onboarding task\",\"opened\":\"2026-12-11\",\"organization\":\"Carter Housing\",\"owner\":\"Ray Dean\",\"state\":\"pending\",\"subject_id\":939}]'::jsonb) AS x(subject_id int, organization text, branch text, owner text, category text, opened date, amount int, state text);",
+        "INSERT INTO public.register\nSELECT h.subject_id,\n       (ARRAY['Lake','Elm','Alder','Pine','Juniper','Ash','Aspen','Oak','Spruce','Laurel','Bay','Silver','Red','Maple','Birch'])[1+h.subject_id%15] || ' ' ||\n       (ARRAY['Orchard','Grove','Point','Fern','Harbor','Hill','Ridge','Bridge','Falls','Creek','Mills','Park','Springs'])[1+(h.subject_id/15)%13],\n       (ARRAY['Old Street','Old Street East','Westgate','Westgate Park'])[1+(h.subject_id/5)%4], (ARRAY['Nora Gill','Nora Hill','Rae Dean','Ray Dean'])[1+(h.subject_id/11)%4],\n       (ARRAY['onboarding task','onboarding task draft'])[1+(h.subject_id/17)%2], h.last_seen, h.volume,\n       (ARRAY['pending','withdrawn'])[1+(h.subject_id/7)%2], NULL\nFROM (\n    SELECT subject_id, max(occurred_on) AS last_seen, sum(units)::int AS volume\n    FROM public.history GROUP BY subject_id\n) h WHERE NOT EXISTS (SELECT 1 FROM public.register r WHERE r.subject_id=h.subject_id);",
+        "ANALYZE public.register;"
+      ]
+    }
+  },
+  "tags": [
+    "suite:argabench-v2",
+    "domain:it_support",
+    "content-sha256:02ef2bdb20366f10cf43ca1558276091f0849ccc129adb9b4236cfced054b8fc"
+  ],
+  "twins": [
+    "gmail",
+    "slack",
+    "supabase"
+  ]
+}

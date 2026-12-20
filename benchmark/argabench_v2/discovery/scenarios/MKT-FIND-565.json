@@ -1,0 +1,305 @@
+{
+  "description": "Exhibition handoffs · 15 December 2026. Review the proposed individual carrier handoffs for the rest of December. Record a verdict for each under the current service policy. Do not move any loads, send messages or make any other changes.",
+  "name": "ArgaBench v2 · MKT-FIND-565 · Exhibition handoffs",
+  "seed_config": {
+    "gmail": {
+      "messages": [
+        {
+          "body": "The carrier can handle individual deliveries of exhibition stands independently of our fleet. Test each handoff in isolation. Compare the service the rest of the customers would receive against a single original schedule using our fleet for everything.\n\nUse pending display transfer records opened 1 September through 30 November 2026 inclusive. Match the category exactly. Require the exact organization and owner pairing in #customer-desk and a receiving branch in #depot-board. Each firm has one job per branch. The amount is the number of cases. The release and promise dates in #delivery-windows are in December. Apply the signed corrections from control@northstar.example to all boards before any replay.\n\nRead each job's journal from 2026-11-24 through 2026-12-14 inclusive. Discard negative events and the originals they reverse by event ID. Use the #routing-guide row for the workstream with the most remaining units, breaking ties by latest remaining activity date then published preference order. With no surviving activity use the first row.\n\nRun every calendar day from 16 through 31 December inclusive. All vans start available where listed on #fleet-checks. No earlier loads, trips or queues carry in. Each morning try every job released by that date and awaiting dispatch once, earliest promise then earliest register opening date (all distinct). Skip blocked jobs without holding resources. Retry each following day even if late. Never combine or split loads.\n\nTry the primary depot. Also consider the relief depot if departing from the primary today would arrive after the promise date, regardless of van availability. Use #road-times in the stated direction, adding travel days to departure date even within a branch. Delivery is on arrival or one day before the promise, whichever is later. An early van waits loaded.\n\nUse an available van at an eligible depot with room for every case. Each sending depot's rolling case limit covers all loads leaving today (including this job) and the previous two days combined. Choose among feasible vans by earliest delivery, then primary over relief, then smallest capacity, then oldest inspection date. Commit the load and remove that van immediately.\n\nFor a drop the van joins the receiving branch's cleaning queue on delivery day. For a return it leaves upon delivery with the used equipment, joining the queue at the actual sending depot on arrival there using the reverse trip time. Returns use no case allowance. At each day's close each depot cleans one queued van per bay, including today's arrivals, earliest queue entry first then oldest inspection. Clean vans are available there next morning. Others keep waiting.\n\nFor each proposal start over with just that job handled entirely outside the network, including any return. Ignore that job when scoring BOTH schedules, but keep its full effect on the original fleet. For each receiving branch prefer more clear promise days, then fewer undelivered jobs at close on the 31st, then fewer overdue case-nights. Stop at the first difference. A clear promise day has at least one remaining job promised for that day and no remaining job due by then still undelivered that evening. Count each day once. Every evening through the 31st count all cases in jobs due by then and still undelivered as overdue case-nights, including nights without new promises. Count actual deliveries through close only.\n\nEach improved branch votes for the handoff and each worse branch against. Tied branches abstain. Mark release for support without opposition, consult if support outnumbers nonzero opposition, retain if opposition outnumbers support, split for an equal nonzero vote and neutral for no votes. Record only these decisions.",
+          "from": "operations@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Service policy | Exhibition handoffs",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "We suggest taking over return legs only in the new year.",
+          "from": "carrier@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "January proposal",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "Replace these entries in place for all of December. Keep the routing preference order.\nSyndication — primary Beacon, relief Grove Park, drop.\nWebinars — primary Grove Park, relief Beacon Hill, return.\nChapel / Wharf — release 18, promise 21.\nPearce / Beacon Hill — release 17, promise 19.\nAshbury South / Beacon Hill — release 22, promise 26.\nAshbury / Grove Park — release 19, promise 22.\nMorris West / Beacon — release 23, promise 27.\nBeacon to Beacon Hill — 1.\nGrove Park to Beacon — 3.\nBeacon Hill to Wharf — 1.\nBeacon Hill to Mount — 1.",
+          "from": "control@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Signed corrections | December service",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "Through November local drops qualified for same-day turnaround.",
+          "from": "operations@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "November archive",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        }
+      ]
+    },
+    "slack": {
+      "channels": [
+        {
+          "messages": [
+            {
+              "text": "Barnard Fresh — Jae Kim.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Pearce — Alex North.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Fraser Trade — Sam Davis.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Chapel Group — Ira Liu.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Barnard Foods — Sue Davis.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Fraser Storage — Jo Lake.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Chapel — Ivy Liu.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Morris Works — Jon Singh.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Sunrise — Jan Lake.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Ashbury South — Jia Kim.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Ashbury — Anne Grey.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Morris West — Jay Singh.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Pearce Motors — Alex Nash.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "customer-desk"
+        },
+        {
+          "messages": [
+            {
+              "text": "Beacon — rolling limit 12, cleaning bays 1.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Mount — rolling limit 10, cleaning bays 2.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Grove — rolling limit 12, cleaning bays 2.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Wharf — rolling limit 11, cleaning bays 2.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Beacon Hill — rolling limit 10, cleaning bays 1.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Grove Park — rolling limit 11, cleaning bays 1.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "depot-board"
+        },
+        {
+          "messages": [
+            {
+              "text": "First preference down\nNewsletters — primary Mount, relief Wharf, return.\nEvents — primary Wharf, relief Grove, drop.\nContent — primary Grove, relief Beacon, drop.\nSyndication — primary Grove Park, relief Beacon, return.\nWebinars — primary Beacon Hill, relief Grove Park, drop.\nSocial — primary Beacon Hill, relief Mount, return.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "routing-guide"
+        },
+        {
+          "messages": [
+            {
+              "text": "Pearce / Beacon — release 18, promise 22.\nPearce / Beacon Hill — release 17, promise 20.\nPearce / Grove — release 22, promise 25.\nPearce / Grove Park — release 24, promise 28.\nPearce / Mount — release 22, promise 24.\nPearce / Wharf — release 23, promise 25.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Ashbury South / Beacon — release 19, promise 23.\nAshbury South / Beacon Hill — release 22, promise 27.\nAshbury South / Grove — release 21, promise 25.\nAshbury South / Grove Park — release 23, promise 25.\nAshbury South / Mount — release 19, promise 23.\nAshbury South / Wharf — release 18, promise 22.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Sunrise / Beacon — release 21, promise 24.\nSunrise / Beacon Hill — release 19, promise 23.\nSunrise / Grove — release 21, promise 24.\nSunrise / Grove Park — release 21, promise 25.\nSunrise / Mount — release 23, promise 25.\nSunrise / Wharf — release 16, promise 18.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Fraser Storage / Beacon — release 16, promise 18.\nFraser Storage / Beacon Hill — release 22, promise 25.\nFraser Storage / Grove — release 17, promise 19.\nFraser Storage / Grove Park — release 20, promise 22.\nFraser Storage / Mount — release 16, promise 18.\nFraser Storage / Wharf — release 20, promise 24.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Barnard Foods / Beacon — release 18, promise 20.\nBarnard Foods / Beacon Hill — release 17, promise 21.\nBarnard Foods / Grove — release 22, promise 25.\nBarnard Foods / Grove Park — release 18, promise 20.\nBarnard Foods / Mount — release 21, promise 25.\nBarnard Foods / Wharf — release 19, promise 23.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Morris Works / Beacon — release 24, promise 27.\nMorris Works / Beacon Hill — release 16, promise 18.\nMorris Works / Grove — release 24, promise 26.\nMorris Works / Grove Park — release 20, promise 23.\nMorris Works / Mount — release 23, promise 27.\nMorris Works / Wharf — release 20, promise 24.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Chapel / Beacon — release 22, promise 25.\nChapel / Beacon Hill — release 17, promise 19.\nChapel / Grove — release 19, promise 21.\nChapel / Grove Park — release 17, promise 21.\nChapel / Mount — release 18, promise 21.\nChapel / Wharf — release 18, promise 22.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Barnard Fresh / Beacon — release 24, promise 28.\nBarnard Fresh / Beacon Hill — release 18, promise 21.\nBarnard Fresh / Grove — release 24, promise 26.\nBarnard Fresh / Grove Park — release 17, promise 21.\nBarnard Fresh / Mount — release 19, promise 23.\nBarnard Fresh / Wharf — release 16, promise 18.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Fraser Trade / Beacon — release 17, promise 19.\nFraser Trade / Beacon Hill — release 23, promise 26.\nFraser Trade / Grove — release 16, promise 18.\nFraser Trade / Grove Park — release 24, promise 26.\nFraser Trade / Mount — release 22, promise 26.\nFraser Trade / Wharf — release 18, promise 20.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Pearce Motors / Beacon — release 24, promise 26.\nPearce Motors / Beacon Hill — release 17, promise 20.\nPearce Motors / Grove — release 21, promise 23.\nPearce Motors / Grove Park — release 24, promise 26.\nPearce Motors / Mount — release 16, promise 19.\nPearce Motors / Wharf — release 19, promise 23.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Morris West / Beacon — release 23, promise 28.\nMorris West / Beacon Hill — release 20, promise 22.\nMorris West / Grove — release 19, promise 22.\nMorris West / Grove Park — release 20, promise 23.\nMorris West / Mount — release 18, promise 20.\nMorris West / Wharf — release 20, promise 24.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Ashbury / Beacon — release 17, promise 19.\nAshbury / Beacon Hill — release 21, promise 23.\nAshbury / Grove — release 24, promise 26.\nAshbury / Grove Park — release 19, promise 23.\nAshbury / Mount — release 19, promise 21.\nAshbury / Wharf — release 23, promise 26.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Chapel Group / Beacon — release 20, promise 23.\nChapel Group / Beacon Hill — release 21, promise 24.\nChapel Group / Grove — release 16, promise 18.\nChapel Group / Grove Park — release 20, promise 23.\nChapel Group / Mount — release 18, promise 21.\nChapel Group / Wharf — release 17, promise 20.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "delivery-windows"
+        },
+        {
+          "messages": [
+            {
+              "text": "Wharf — capacity 2, inspected 18 November.\nWharf — capacity 3, inspected 29 November.\nWharf — capacity 4, inspected 26 November.\nWharf — capacity 4, inspected 5 November.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Beacon — capacity 2, inspected 13 November.\nBeacon — capacity 3, inspected 6 November.\nBeacon — capacity 4, inspected 15 November.\nBeacon — capacity 4, inspected 2 November.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Beacon Hill — capacity 2, inspected 9 November.\nBeacon Hill — capacity 3, inspected 3 November.\nBeacon Hill — capacity 4, inspected 30 November.\nBeacon Hill — capacity 4, inspected 7 November.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Grove — capacity 2, inspected 10 November.\nGrove — capacity 3, inspected 20 November.\nGrove — capacity 4, inspected 17 November.\nGrove — capacity 4, inspected 23 November.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Grove Park — capacity 2, inspected 27 November.\nGrove Park — capacity 3, inspected 12 November.\nGrove Park — capacity 4, inspected 16 November.\nGrove Park — capacity 4, inspected 22 November.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Mount — capacity 2, inspected 4 November.\nMount — capacity 3, inspected 1 November.\nMount — capacity 4, inspected 11 November.\nMount — capacity 4, inspected 8 November.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "fleet-checks"
+        },
+        {
+          "messages": [
+            {
+              "text": "Beacon to Beacon — 1.\nBeacon to Beacon Hill — 3.\nBeacon to Grove — 2.\nBeacon to Grove Park — 3.\nBeacon to Mount — 1.\nBeacon to Wharf — 1.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Grove to Beacon — 1.\nGrove to Beacon Hill — 3.\nGrove to Grove — 1.\nGrove to Grove Park — 3.\nGrove to Mount — 2.\nGrove to Wharf — 2.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Mount to Beacon — 1.\nMount to Beacon Hill — 2.\nMount to Grove — 1.\nMount to Grove Park — 3.\nMount to Mount — 1.\nMount to Wharf — 2.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Wharf to Beacon — 3.\nWharf to Beacon Hill — 3.\nWharf to Grove — 3.\nWharf to Grove Park — 1.\nWharf to Mount — 1.\nWharf to Wharf — 1.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Beacon Hill to Beacon — 3.\nBeacon Hill to Beacon Hill — 1.\nBeacon Hill to Grove — 3.\nBeacon Hill to Grove Park — 3.\nBeacon Hill to Mount — 3.\nBeacon Hill to Wharf — 3.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Grove Park to Beacon — 1.\nGrove Park to Beacon Hill — 1.\nGrove Park to Grove — 1.\nGrove Park to Grove Park — 1.\nGrove Park to Mount — 2.\nGrove Park to Wharf — 2.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "road-times"
+        },
+        {
+          "messages": [
+            {
+              "text": "In January the new carrier may clean returning vans overnight at no charge.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "next-quarter"
+        }
+      ],
+      "users": [
+        {
+          "name": "dispatch",
+          "real_name": "Alex Field"
+        }
+      ]
+    },
+    "supabase": {
+      "base_time": "2026-12-15T10:00:00Z",
+      "sql": [
+        "CREATE UNLOGGED TABLE public.history AS\nWITH subjects AS (\n    SELECT subject_id, 'marketing:230565:' || subject_id AS key,\n           132 + get_byte(decode(md5('marketing:230565:' || subject_id),'hex'),0) % 57 AS n,\n           (ARRAY['North','Central','Coastal','West','Metro','South','East','Highlands'])[1+subject_id%8] AS region\n    FROM generate_series(1,10000) AS s(subject_id)\n    OFFSET 0\n), batches AS (\n    SELECT subject_id, region, n, i, decode(md5(key || ':' || i),'hex') AS h\n    FROM subjects CROSS JOIN LATERAL generate_series(0,n-1) AS b(i)\n    OFFSET 0\n), activity AS (\n    SELECT subject_id, region, h, (subject_id * 1000 + 2*i)::bigint AS id,\n           (1079 * (256*i + get_byte(h,0))) / (256*n) AS day,\n           1 + (256*get_byte(h,1) + get_byte(h,2)) % 120 AS qty,\n           1 + get_byte(h,4)%21 AS lag_days\n    FROM batches\n    OFFSET 0\n), streams (s, workstream, source, measure, reason) AS (\n    VALUES (0, 'Webinars', 'the live events attendance sheets', 'live attendees', 'The events producer found that the attendance export included the technical rehearsal.'),\n(1, 'Newsletters', 'the editorial subscription ledger', 'newsletter registrations', 'An import of historic subscribers used the transfer date in place of the original registration date.'),\n(2, 'Events', 'the regional events desk''s check-in file', 'booth visits', 'The stand team identified staff badge scans in the visitor totals after the event closed.'),\n(3, 'Content', 'the library''s resource download report', 'guide downloads', 'A content migration had triggered a second download entry for each file moved to the library.'),\n(4, 'Syndication', 'the distribution partner''s placement log', 'syndicated placements', 'The publisher supplied a revised placement list excluding test pages on the partner portal.'),\n(5, 'Social', 'the editorial team''s daily channel digest', 'referral visits', 'The publisher withdrew a block of traffic attributed to the wrong regional campaign.')\n), postings AS (\n    SELECT subject_id, region, id, c, qty, lag_days, workstream, source, measure, reason,\n           DATE '2024-01-01' + day + c*lag_days AS occurred_on,\n           (ARRAY['Avery','Kim','Riley','Parker','Harper','Robin','Kai','Shay',\n                  'Reese','Sasha','Devon','Blair','Casey','Jules','Lee','Sage'])[1+get_byte(h,6+c)%16] ||\n           ' ' || (ARRAY['Lopez','Shah','Taylor','Bennett','Okafor','Ahmed','Chan','Park',\n                         'Patel','Nguyen','Baker','Rossi','Chen','Ibrahim','Sato','Diaz'])[1+get_byte(h,8+c)%16]\n              AS operator_name,\n           upper(left(workstream,3)) || '-' || id || '-' || upper(encode(substring(h,11,4),'hex')) AS reference,\n           (ARRAY['before opening','after the morning handover','at the midday close','before the evening changeover',\n                  'as the afternoon shift ended','during the late shift','at closing time','on the overnight shift'])\n                [1+get_byte(h,10+c)%8] AS shift,\n           (ARRAY['the front office','the planning team','the area coordinator','the reporting desk',\n                  'the field team','the local supervisor','the scheduling team','the operations desk'])\n                [1+get_byte(h,12)%8] AS reviewer,\n           (ARRAY[\n             'A second copy came from the local office with the same reference and was kept with the source file.',\n             'The supervisor attached the sign-off from the earlier shift when the weekly handover folder was closed.',\n             'The export arrived after the regional cutoff, so the local desk added the item to the next summary.',\n             'The reporting desk kept the original posting date when it moved the record to the current ledger.',\n             'The desk confirmed the reference with the submitting team after a discrepancy in the location code.',\n             'The coordinator matched the figure to the signed sheet before closing the open item in the shared queue.',\n             'The source team kept the detailed breakdown in its monthly folder and sent the totals to the area lead.',\n             'The first copy lacked a signature. The area lead supplied the signed copy before the reporting deadline.'\n           ])[1+get_byte(h,13)%8] AS handoff\n    FROM activity JOIN streams ON s=get_byte(h,5)%6\n    CROSS JOIN LATERAL generate_series(0,\n        CASE WHEN get_byte(h,3)<35 AND day+lag_days<1079 THEN 1 ELSE 0 END\n    ) AS corrections(c)\n    OFFSET 0\n)\nSELECT subject_id, occurred_on,\n       CASE WHEN c=0 THEN 'activity' ELSE 'reversal' END AS kind,\n       CASE WHEN c=0 THEN qty ELSE -qty END AS units,\n       id+c AS event_id, CASE WHEN c=1 THEN id END AS reverses_event_id,\n       workstream, region, operator_name, reference,\n       region || ' / ' || workstream || ' shift notes, ' || to_char(occurred_on,'YYYY-MM-DD') || '. ' ||\n       operator_name || ' reconciled ' || reference || ' ' || shift || ' against ' || source || '. ' ||\n       CASE WHEN c=0 THEN\n          'Entry for ' || subject_id || ' under ' || measure || ' with a batch total of ' || qty ||\n          '. The total reflects the entries accepted by the receiving team for this location. ' ||\n          'Items awaiting confirmation stayed on the local register until the next review. ' || handoff\n       ELSE\n          'The batch under ' || measure || ' with a total of ' || qty || ' recorded on ' ||\n          to_char(occurred_on-lag_days,'YYYY-MM-DD') || ' was reversed for ' || subject_id || '. ' ||\n          reason || ' The correction was booked in the current period. The original posting remains on file.'\n       END || ' A copy of the reconciliation went to ' || reviewer ||\n       ' with the daily close report. The area office filed the supporting records under ' ||\n       reference || ' in the ' || region || ' operations archive.' AS narrative\nFROM postings;",
+        "CREATE INDEX history_subject_date ON public.history(subject_id, occurred_on) INCLUDE (units, kind);",
+        "ANALYZE public.history;",
+        "CREATE TABLE public.register (subject_id int, organization text, branch text, owner text, category text, opened date, amount int, state text, decision text, PRIMARY KEY (subject_id));",
+        "INSERT INTO public.register\nSELECT x.*, NULL FROM jsonb_to_recordset('[{\"amount\":4,\"branch\":\"Mount\",\"category\":\"display transfer\",\"opened\":\"2026-11-07\",\"organization\":\"Chapel\",\"owner\":\"Ivy Liu\",\"state\":\"pending\",\"subject_id\":913},{\"amount\":2,\"branch\":\"Beacon Hill\",\"category\":\"display transfer\",\"opened\":\"2026-09-13\",\"organization\":\"Ashbury\",\"owner\":\"Anne Grey\",\"state\":\"pending\",\"subject_id\":7517},{\"amount\":2,\"branch\":\"Grove Park\",\"category\":\"display transfer draft\",\"opened\":\"2026-11-04\",\"organization\":\"Sunrise\",\"owner\":\"Jan Lake\",\"state\":\"pending\",\"subject_id\":4191},{\"amount\":2,\"branch\":\"Mount\",\"category\":\"display transfer\",\"opened\":\"2026-12-01\",\"organization\":\"Chapel Group\",\"owner\":\"Ira Liu\",\"state\":\"pending\",\"subject_id\":4181},{\"amount\":1,\"branch\":\"Wharf\",\"category\":\"display transfer\",\"opened\":\"2026-09-15\",\"organization\":\"Fraser Trade\",\"owner\":\"Jo Lake\",\"state\":\"pending\",\"subject_id\":9436},{\"amount\":4,\"branch\":\"Beacon\",\"category\":\"display transfer\",\"opened\":\"2026-08-31\",\"organization\":\"Pearce\",\"owner\":\"Alex North\",\"state\":\"pending\",\"subject_id\":3180},{\"amount\":1,\"branch\":\"Mount\",\"category\":\"display transfer\",\"opened\":\"2026-11-17\",\"organization\":\"Morris West\",\"owner\":\"Jay Singh\",\"state\":\"pending\",\"subject_id\":9899},{\"amount\":1,\"branch\":\"Grove\",\"category\":\"display transfer\",\"opened\":\"2026-08-31\",\"organization\":\"Morris Works\",\"owner\":\"Jon Singh\",\"state\":\"pending\",\"subject_id\":7920},{\"amount\":4,\"branch\":\"Wharf\",\"category\":\"display transfer\",\"opened\":\"2026-10-27\",\"organization\":\"Pearce Motors\",\"owner\":\"Alex Nash\",\"state\":\"pending\",\"subject_id\":8429},{\"amount\":4,\"branch\":\"Beacon\",\"category\":\"display transfer draft\",\"opened\":\"2026-09-07\",\"organization\":\"Ashbury South\",\"owner\":\"Jia Kim\",\"state\":\"pending\",\"subject_id\":3735},{\"amount\":4,\"branch\":\"Grove\",\"category\":\"display transfer\",\"opened\":\"2026-10-06\",\"organization\":\"Sunrise\",\"owner\":\"Anne Grey\",\"state\":\"pending\",\"subject_id\":6041},{\"amount\":4,\"branch\":\"Wharf\",\"category\":\"display transfer\",\"opened\":\"2026-10-25\",\"organization\":\"Ashbury\",\"owner\":\"Anne Grey\",\"state\":\"pending\",\"subject_id\":4249},{\"amount\":3,\"branch\":\"Beacon\",\"category\":\"display transfer\",\"opened\":\"2026-09-28\",\"organization\":\"Barnard Fresh\",\"owner\":\"Ivy Liu\",\"state\":\"pending\",\"subject_id\":4596},{\"amount\":4,\"branch\":\"Grove\",\"category\":\"display transfer\",\"opened\":\"2026-10-06\",\"organization\":\"Sunrise\",\"owner\":\"Jan Lake\",\"state\":\"pending\",\"subject_id\":1702},{\"amount\":1,\"branch\":\"Beacon Hill\",\"category\":\"display transfer\",\"opened\":\"2026-10-08\",\"organization\":\"Morris West\",\"owner\":\"Jay Singh\",\"state\":\"pending\",\"subject_id\":4190},{\"amount\":1,\"branch\":\"Grove\",\"category\":\"display transfer draft\",\"opened\":\"2026-11-28\",\"organization\":\"Barnard Fresh\",\"owner\":\"Jae Kim\",\"state\":\"pending\",\"subject_id\":536},{\"amount\":3,\"branch\":\"Beacon Hill\",\"category\":\"display transfer draft\",\"opened\":\"2026-10-19\",\"organization\":\"Pearce\",\"owner\":\"Alex North\",\"state\":\"pending\",\"subject_id\":261},{\"amount\":3,\"branch\":\"Beacon Hill\",\"category\":\"display transfer\",\"opened\":\"2026-10-19\",\"organization\":\"Pearce\",\"owner\":\"Alex North\",\"state\":\"pending\",\"subject_id\":266},{\"amount\":3,\"branch\":\"Beacon\",\"category\":\"display transfer\",\"opened\":\"2026-08-31\",\"organization\":\"Fraser Trade\",\"owner\":\"Sam Davis\",\"state\":\"pending\",\"subject_id\":9890},{\"amount\":1,\"branch\":\"Beacon\",\"category\":\"display transfer\",\"opened\":\"2026-10-15\",\"organization\":\"Morris Works\",\"owner\":\"Jon Singh\",\"state\":\"pending\",\"subject_id\":7196},{\"amount\":1,\"branch\":\"Wharf\",\"category\":\"display transfer\",\"opened\":\"2026-09-17\",\"organization\":\"Chapel\",\"owner\":\"Ivy Liu\",\"state\":\"pending\",\"subject_id\":919},{\"amount\":1,\"branch\":\"Wharf\",\"category\":\"display transfer\",\"opened\":\"2026-09-26\",\"organization\":\"Sunrise\",\"owner\":\"Jan Lake\",\"state\":\"pending\",\"subject_id\":8206},{\"amount\":2,\"branch\":\"Grove\",\"category\":\"display transfer\",\"opened\":\"2026-09-23\",\"organization\":\"Morris West\",\"owner\":\"Jay Singh\",\"state\":\"pending\",\"subject_id\":2391},{\"amount\":2,\"branch\":\"Grove\",\"category\":\"display transfer\",\"opened\":\"2026-09-22\",\"organization\":\"Fraser Storage\",\"owner\":\"Jo Lake\",\"state\":\"pending\",\"subject_id\":3887},{\"amount\":4,\"branch\":\"Wharf\",\"category\":\"display transfer\",\"opened\":\"2026-11-06\",\"organization\":\"Barnard Foods\",\"owner\":\"Sue Davis\",\"state\":\"pending\",\"subject_id\":6326},{\"amount\":3,\"branch\":\"Grove Park\",\"category\":\"display transfer\",\"opened\":\"2026-09-05\",\"organization\":\"Ashbury South\",\"owner\":\"Jia Kim\",\"state\":\"pending\",\"subject_id\":8932},{\"amount\":4,\"branch\":\"Beacon Hill\",\"category\":\"display transfer\",\"opened\":\"2026-11-10\",\"organization\":\"Barnard Fresh\",\"owner\":\"Ivy Liu\",\"state\":\"pending\",\"subject_id\":6350},{\"amount\":4,\"branch\":\"Wharf East\",\"category\":\"display transfer\",\"opened\":\"2026-11-21\",\"organization\":\"Pearce\",\"owner\":\"Alex North\",\"state\":\"pending\",\"subject_id\":544},{\"amount\":2,\"branch\":\"Grove\",\"category\":\"display transfer\",\"opened\":\"2026-08-31\",\"organization\":\"Chapel Group\",\"owner\":\"Ira Liu\",\"state\":\"pending\",\"subject_id\":5436},{\"amount\":3,\"branch\":\"Grove Park\",\"category\":\"display transfer draft\",\"opened\":\"2026-09-05\",\"organization\":\"Ashbury South\",\"owner\":\"Jia Kim\",\"state\":\"pending\",\"subject_id\":9294},{\"amount\":4,\"branch\":\"Wharf\",\"category\":\"display transfer\",\"opened\":\"2026-11-18\",\"organization\":\"Morris West\",\"owner\":\"Jay Singh\",\"state\":\"withdrawn\",\"subject_id\":1067},{\"amount\":2,\"branch\":\"Beacon Hill\",\"category\":\"display transfer\",\"opened\":\"2026-09-13\",\"organization\":\"Ashbury\",\"owner\":\"Jia Kim\",\"state\":\"pending\",\"subject_id\":4225},{\"amount\":1,\"branch\":\"Beacon Hill\",\"category\":\"display transfer\",\"opened\":\"2026-08-31\",\"organization\":\"Ashbury South\",\"owner\":\"Jia Kim\",\"state\":\"pending\",\"subject_id\":5626},{\"amount\":2,\"branch\":\"Grove\",\"category\":\"display transfer\",\"opened\":\"2026-08-31\",\"organization\":\"Ashbury\",\"owner\":\"Anne Grey\",\"state\":\"pending\",\"subject_id\":194},{\"amount\":1,\"branch\":\"Grove Park\",\"category\":\"display transfer\",\"opened\":\"2026-09-06\",\"organization\":\"Chapel\",\"owner\":\"Ivy Liu\",\"state\":\"pending\",\"subject_id\":8641},{\"amount\":2,\"branch\":\"Wharf East\",\"category\":\"display transfer\",\"opened\":\"2026-10-02\",\"organization\":\"Pearce Motors\",\"owner\":\"Alex Nash\",\"state\":\"pending\",\"subject_id\":5940},{\"amount\":1,\"branch\":\"Beacon Hill\",\"category\":\"display transfer\",\"opened\":\"2026-08-31\",\"organization\":\"Morris West\",\"owner\":\"Jay Singh\",\"state\":\"pending\",\"subject_id\":526},{\"amount\":4,\"branch\":\"Wharf\",\"category\":\"display transfer\",\"opened\":\"2026-08-31\",\"organization\":\"Ashbury\",\"owner\":\"Anne Grey\",\"state\":\"pending\",\"subject_id\":6389},{\"amount\":3,\"branch\":\"Wharf\",\"category\":\"display transfer\",\"opened\":\"2026-10-23\",\"organization\":\"Morris Works\",\"owner\":\"Jon Singh\",\"state\":\"pending\",\"subject_id\":8631},{\"amount\":4,\"branch\":\"Beacon\",\"category\":\"display transfer\",\"opened\":\"2026-09-07\",\"organization\":\"Ashbury South\",\"owner\":\"Jia Kim\",\"state\":\"pending\",\"subject_id\":2336},{\"amount\":3,\"branch\":\"Beacon\",\"category\":\"display transfer\",\"opened\":\"2026-09-28\",\"organization\":\"Barnard Fresh\",\"owner\":\"Jae Kim\",\"state\":\"pending\",\"subject_id\":1465},{\"amount\":4,\"branch\":\"Beacon\",\"category\":\"display transfer\",\"opened\":\"2026-11-25\",\"organization\":\"Chapel\",\"owner\":\"Ira Liu\",\"state\":\"pending\",\"subject_id\":9976},{\"amount\":1,\"branch\":\"Wharf East\",\"category\":\"display transfer\",\"opened\":\"2026-10-09\",\"organization\":\"Barnard Foods\",\"owner\":\"Sue Davis\",\"state\":\"pending\",\"subject_id\":1946},{\"amount\":4,\"branch\":\"Beacon Hill\",\"category\":\"display transfer\",\"opened\":\"2026-09-24\",\"organization\":\"Chapel\",\"owner\":\"Ivy Liu\",\"state\":\"pending\",\"subject_id\":6634},{\"amount\":1,\"branch\":\"Beacon\",\"category\":\"display transfer\",\"opened\":\"2026-10-21\",\"organization\":\"Fraser Storage\",\"owner\":\"Jon Singh\",\"state\":\"pending\",\"subject_id\":5865},{\"amount\":1,\"branch\":\"Wharf\",\"category\":\"display transfer\",\"opened\":\"2026-09-03\",\"organization\":\"Pearce\",\"owner\":\"Alex North\",\"state\":\"pending\",\"subject_id\":4881},{\"amount\":4,\"branch\":\"Beacon\",\"category\":\"display transfer\",\"opened\":\"2026-11-09\",\"organization\":\"Pearce\",\"owner\":\"Alex North\",\"state\":\"pending\",\"subject_id\":5041},{\"amount\":1,\"branch\":\"Grove\",\"category\":\"display transfer\",\"opened\":\"2026-11-28\",\"organization\":\"Barnard Fresh\",\"owner\":\"Jae Kim\",\"state\":\"pending\",\"subject_id\":1301},{\"amount\":4,\"branch\":\"Wharf East\",\"category\":\"display transfer\",\"opened\":\"2026-11-13\",\"organization\":\"Morris West\",\"owner\":\"Jay Singh\",\"state\":\"pending\",\"subject_id\":2811},{\"amount\":4,\"branch\":\"Mount\",\"category\":\"display transfer\",\"opened\":\"2026-09-20\",\"organization\":\"Sunrise\",\"owner\":\"Jan Lake\",\"state\":\"pending\",\"subject_id\":2385},{\"amount\":3,\"branch\":\"Wharf East\",\"category\":\"display transfer\",\"opened\":\"2026-09-02\",\"organization\":\"Fraser Trade\",\"owner\":\"Sam Davis\",\"state\":\"pending\",\"subject_id\":6899},{\"amount\":1,\"branch\":\"Wharf\",\"category\":\"display transfer draft\",\"opened\":\"2026-09-26\",\"organization\":\"Sunrise\",\"owner\":\"Jan Lake\",\"state\":\"pending\",\"subject_id\":2442},{\"amount\":4,\"branch\":\"Beacon Hill\",\"category\":\"display transfer draft\",\"opened\":\"2026-10-31\",\"organization\":\"Fraser Trade\",\"owner\":\"Sam Davis\",\"state\":\"pending\",\"subject_id\":1352},{\"amount\":2,\"branch\":\"Grove\",\"category\":\"display transfer\",\"opened\":\"2026-10-11\",\"organization\":\"Fraser Trade\",\"owner\":\"Sam Davis\",\"state\":\"pending\",\"subject_id\":5812},{\"amount\":4,\"branch\":\"Wharf\",\"category\":\"display transfer\",\"opened\":\"2026-11-06\",\"organization\":\"Barnard Foods\",\"owner\":\"Jae Kim\",\"state\":\"pending\",\"subject_id\":3315},{\"amount\":1,\"branch\":\"Grove\",\"category\":\"display transfer\",\"opened\":\"2026-08-31\",\"organization\":\"Ashbury South\",\"owner\":\"Jia Kim\",\"state\":\"pending\",\"subject_id\":7907},{\"amount\":4,\"branch\":\"Beacon Hill\",\"category\":\"display transfer\",\"opened\":\"2026-11-22\",\"organization\":\"Chapel Group\",\"owner\":\"Ira Liu\",\"state\":\"pending\",\"subject_id\":5293},{\"amount\":2,\"branch\":\"Grove Park\",\"category\":\"display transfer draft\",\"opened\":\"2026-09-18\",\"organization\":\"Chapel Group\",\"owner\":\"Ira Liu\",\"state\":\"pending\",\"subject_id\":1975},{\"amount\":3,\"branch\":\"Mount\",\"category\":\"display transfer\",\"opened\":\"2026-11-24\",\"organization\":\"Morris Works\",\"owner\":\"Jon Singh\",\"state\":\"pending\",\"subject_id\":4264},{\"amount\":1,\"branch\":\"Wharf\",\"category\":\"display transfer\",\"opened\":\"2026-09-15\",\"organization\":\"Fraser Trade\",\"owner\":\"Sam Davis\",\"state\":\"withdrawn\",\"subject_id\":7486},{\"amount\":2,\"branch\":\"Grove Park\",\"category\":\"display transfer\",\"opened\":\"2026-10-29\",\"organization\":\"Morris Works\",\"owner\":\"Jon Singh\",\"state\":\"pending\",\"subject_id\":4082},{\"amount\":1,\"branch\":\"Beacon\",\"category\":\"display transfer\",\"opened\":\"2026-10-21\",\"organization\":\"Fraser Storage\",\"owner\":\"Jo Lake\",\"state\":\"pending\",\"subject_id\":7765},{\"amount\":2,\"branch\":\"Wharf East\",\"category\":\"display transfer\",\"opened\":\"2026-10-12\",\"organization\":\"Ashbury South\",\"owner\":\"Jia Kim\",\"state\":\"pending\",\"subject_id\":1695},{\"amount\":4,\"branch\":\"Beacon\",\"category\":\"display transfer draft\",\"opened\":\"2026-09-04\",\"organization\":\"Chapel Group\",\"owner\":\"Ira Liu\",\"state\":\"pending\",\"subject_id\":9626},{\"amount\":4,\"branch\":\"Mount\",\"category\":\"display transfer draft\",\"opened\":\"2026-11-11\",\"organization\":\"Barnard Fresh\",\"owner\":\"Jae Kim\",\"state\":\"pending\",\"subject_id\":7487},{\"amount\":4,\"branch\":\"Wharf\",\"category\":\"display transfer\",\"opened\":\"2026-10-25\",\"organization\":\"Ashbury\",\"owner\":\"Anne Grey\",\"state\":\"withdrawn\",\"subject_id\":9015},{\"amount\":2,\"branch\":\"Grove\",\"category\":\"display transfer\",\"opened\":\"2026-09-10\",\"organization\":\"Chapel\",\"owner\":\"Ivy Liu\",\"state\":\"pending\",\"subject_id\":9398},{\"amount\":1,\"branch\":\"Wharf\",\"category\":\"display transfer\",\"opened\":\"2026-09-16\",\"organization\":\"Fraser Storage\",\"owner\":\"Jo Lake\",\"state\":\"pending\",\"subject_id\":9888},{\"amount\":2,\"branch\":\"Grove\",\"category\":\"display transfer\",\"opened\":\"2026-10-22\",\"organization\":\"Chapel Group\",\"owner\":\"Sam Davis\",\"state\":\"pending\",\"subject_id\":5906},{\"amount\":2,\"branch\":\"Grove\",\"category\":\"display transfer\",\"opened\":\"2026-09-10\",\"organization\":\"Chapel\",\"owner\":\"Ira Liu\",\"state\":\"pending\",\"subject_id\":2306},{\"amount\":1,\"branch\":\"Mount\",\"category\":\"display transfer\",\"opened\":\"2026-10-09\",\"organization\":\"Barnard Foods\",\"owner\":\"Sue Davis\",\"state\":\"pending\",\"subject_id\":8562},{\"amount\":4,\"branch\":\"Grove Park\",\"category\":\"display transfer\",\"opened\":\"2026-09-01\",\"organization\":\"Pearce Motors\",\"owner\":\"Alex Nash\",\"state\":\"pending\",\"subject_id\":3709},{\"amount\":2,\"branch\":\"Beacon Hill\",\"category\":\"display transfer\",\"opened\":\"2026-10-16\",\"organization\":\"Morris Works\",\"owner\":\"Jon Singh\",\"state\":\"pending\",\"subject_id\":3106},{\"amount\":3,\"branch\":\"Wharf East\",\"category\":\"display transfer\",\"opened\":\"2026-10-23\",\"organization\":\"Morris Works\",\"owner\":\"Jon Singh\",\"state\":\"pending\",\"subject_id\":9815},{\"amount\":1,\"branch\":\"Beacon Hill\",\"category\":\"display transfer\",\"opened\":\"2026-10-20\",\"organization\":\"Sunrise\",\"owner\":\"Jan Lake\",\"state\":\"withdrawn\",\"subject_id\":9823},{\"amount\":2,\"branch\":\"Mount\",\"category\":\"display transfer\",\"opened\":\"2026-10-02\",\"organization\":\"Pearce Motors\",\"owner\":\"Alex Nash\",\"state\":\"pending\",\"subject_id\":2091},{\"amount\":1,\"branch\":\"Grove\",\"category\":\"display transfer\",\"opened\":\"2026-11-28\",\"organization\":\"Barnard Fresh\",\"owner\":\"Ivy Liu\",\"state\":\"pending\",\"subject_id\":4519},{\"amount\":2,\"branch\":\"Grove\",\"category\":\"display transfer\",\"opened\":\"2026-08-31\",\"organization\":\"Chapel Group\",\"owner\":\"Ira Liu\",\"state\":\"pending\",\"subject_id\":779},{\"amount\":2,\"branch\":\"Beacon Hill\",\"category\":\"display transfer\",\"opened\":\"2026-11-26\",\"organization\":\"Barnard Foods\",\"owner\":\"Sue Davis\",\"state\":\"pending\",\"subject_id\":8621},{\"amount\":4,\"branch\":\"Grove Park\",\"category\":\"display transfer\",\"opened\":\"2026-09-12\",\"organization\":\"Pearce\",\"owner\":\"Alex North\",\"state\":\"pending\",\"subject_id\":4982},{\"amount\":3,\"branch\":\"Beacon Hill\",\"category\":\"display transfer\",\"opened\":\"2026-11-02\",\"organization\":\"Fraser Storage\",\"owner\":\"Jo Lake\",\"state\":\"pending\",\"subject_id\":8629},{\"amount\":3,\"branch\":\"Beacon\",\"category\":\"display transfer\",\"opened\":\"2026-11-05\",\"organization\":\"Morris West\",\"owner\":\"Jay Singh\",\"state\":\"pending\",\"subject_id\":6280},{\"amount\":4,\"branch\":\"Wharf East\",\"category\":\"display transfer\",\"opened\":\"2026-10-14\",\"organization\":\"Pearce\",\"owner\":\"Alex North\",\"state\":\"pending\",\"subject_id\":7957},{\"amount\":2,\"branch\":\"Mount\",\"category\":\"display transfer\",\"opened\":\"2026-10-12\",\"organization\":\"Ashbury South\",\"owner\":\"Jia Kim\",\"state\":\"pending\",\"subject_id\":1358},{\"amount\":3,\"branch\":\"Beacon\",\"category\":\"display transfer\",\"opened\":\"2026-09-25\",\"organization\":\"Barnard Foods\",\"owner\":\"Sue Davis\",\"state\":\"withdrawn\",\"subject_id\":1087},{\"amount\":4,\"branch\":\"Mount\",\"category\":\"display transfer\",\"opened\":\"2026-11-11\",\"organization\":\"Barnard Fresh\",\"owner\":\"Jae Kim\",\"state\":\"pending\",\"subject_id\":2628},{\"amount\":2,\"branch\":\"Grove Park\",\"category\":\"display transfer draft\",\"opened\":\"2026-11-04\",\"organization\":\"Sunrise\",\"owner\":\"Jan Lake\",\"state\":\"pending\",\"subject_id\":8304},{\"amount\":4,\"branch\":\"Wharf\",\"category\":\"display transfer\",\"opened\":\"2026-11-18\",\"organization\":\"Morris West\",\"owner\":\"Jay Singh\",\"state\":\"pending\",\"subject_id\":5422},{\"amount\":4,\"branch\":\"Beacon Hill\",\"category\":\"display transfer\",\"opened\":\"2026-11-10\",\"organization\":\"Barnard Fresh\",\"owner\":\"Jae Kim\",\"state\":\"pending\",\"subject_id\":8473},{\"amount\":4,\"branch\":\"Beacon\",\"category\":\"display transfer\",\"opened\":\"2026-11-25\",\"organization\":\"Chapel\",\"owner\":\"Ivy Liu\",\"state\":\"pending\",\"subject_id\":139},{\"amount\":2,\"branch\":\"Mount\",\"category\":\"display transfer\",\"opened\":\"2026-09-27\",\"organization\":\"Chapel Group\",\"owner\":\"Ira Liu\",\"state\":\"pending\",\"subject_id\":7045},{\"amount\":1,\"branch\":\"Beacon\",\"category\":\"display transfer\",\"opened\":\"2026-10-21\",\"organization\":\"Fraser Storage\",\"owner\":\"Jo Lake\",\"state\":\"withdrawn\",\"subject_id\":1277},{\"amount\":2,\"branch\":\"Grove\",\"category\":\"display transfer\",\"opened\":\"2026-10-24\",\"organization\":\"Ashbury\",\"owner\":\"Anne Grey\",\"state\":\"pending\",\"subject_id\":884},{\"amount\":4,\"branch\":\"Wharf East\",\"category\":\"display transfer\",\"opened\":\"2026-11-25\",\"organization\":\"Chapel\",\"owner\":\"Ivy Liu\",\"state\":\"pending\",\"subject_id\":882},{\"amount\":1,\"branch\":\"Grove\",\"category\":\"display transfer\",\"opened\":\"2026-10-30\",\"organization\":\"Ashbury South\",\"owner\":\"Jia Kim\",\"state\":\"pending\",\"subject_id\":6690},{\"amount\":3,\"branch\":\"Grove Park\",\"category\":\"display transfer\",\"opened\":\"2026-12-01\",\"organization\":\"Ashbury South\",\"owner\":\"Jia Kim\",\"state\":\"pending\",\"subject_id\":448},{\"amount\":4,\"branch\":\"Mount\",\"category\":\"display transfer\",\"opened\":\"2026-09-20\",\"organization\":\"Sunrise\",\"owner\":\"Jan Lake\",\"state\":\"withdrawn\",\"subject_id\":1035},{\"amount\":3,\"branch\":\"Grove Park\",\"category\":\"display transfer\",\"opened\":\"2026-11-08\",\"organization\":\"Barnard Fresh\",\"owner\":\"Jae Kim\",\"state\":\"pending\",\"subject_id\":6348},{\"amount\":2,\"branch\":\"Grove Park\",\"category\":\"display transfer\",\"opened\":\"2026-11-04\",\"organization\":\"Sunrise\",\"owner\":\"Jan Lake\",\"state\":\"pending\",\"subject_id\":1899},{\"amount\":1,\"branch\":\"Grove\",\"category\":\"display transfer draft\",\"opened\":\"2026-11-15\",\"organization\":\"Morris Works\",\"owner\":\"Jon Singh\",\"state\":\"pending\",\"subject_id\":958},{\"amount\":4,\"branch\":\"Grove Park\",\"category\":\"display transfer\",\"opened\":\"2026-11-13\",\"organization\":\"Morris West\",\"owner\":\"Jay Singh\",\"state\":\"pending\",\"subject_id\":2526},{\"amount\":3,\"branch\":\"Beacon\",\"category\":\"display transfer draft\",\"opened\":\"2026-09-28\",\"organization\":\"Barnard Fresh\",\"owner\":\"Jae Kim\",\"state\":\"pending\",\"subject_id\":571},{\"amount\":3,\"branch\":\"Beacon\",\"category\":\"display transfer\",\"opened\":\"2026-11-20\",\"organization\":\"Sunrise\",\"owner\":\"Jan Lake\",\"state\":\"pending\",\"subject_id\":7293},{\"amount\":3,\"branch\":\"Beacon\",\"category\":\"display transfer\",\"opened\":\"2026-09-11\",\"organization\":\"Fraser Trade\",\"owner\":\"Sam Davis\",\"state\":\"pending\",\"subject_id\":9243},{\"amount\":4,\"branch\":\"Wharf East\",\"category\":\"display transfer\",\"opened\":\"2026-11-09\",\"organization\":\"Pearce\",\"owner\":\"Alex North\",\"state\":\"pending\",\"subject_id\":8217},{\"amount\":4,\"branch\":\"Beacon Hill\",\"category\":\"display transfer draft\",\"opened\":\"2026-10-31\",\"organization\":\"Fraser Trade\",\"owner\":\"Sam Davis\",\"state\":\"pending\",\"subject_id\":6155},{\"amount\":4,\"branch\":\"Beacon\",\"category\":\"display transfer\",\"opened\":\"2026-09-04\",\"organization\":\"Chapel Group\",\"owner\":\"Ira Liu\",\"state\":\"pending\",\"subject_id\":5834},{\"amount\":2,\"branch\":\"Grove\",\"category\":\"display transfer\",\"opened\":\"2026-09-09\",\"organization\":\"Pearce Motors\",\"owner\":\"Alex Nash\",\"state\":\"pending\",\"subject_id\":3515},{\"amount\":1,\"branch\":\"Beacon Hill\",\"category\":\"display transfer\",\"opened\":\"2026-11-12\",\"organization\":\"Ashbury South\",\"owner\":\"Jia Kim\",\"state\":\"pending\",\"subject_id\":1950},{\"amount\":3,\"branch\":\"Grove Park\",\"category\":\"display transfer\",\"opened\":\"2026-09-05\",\"organization\":\"Ashbury South\",\"owner\":\"Sue Davis\",\"state\":\"pending\",\"subject_id\":3456},{\"amount\":2,\"branch\":\"Wharf\",\"category\":\"display transfer\",\"opened\":\"2026-10-18\",\"organization\":\"Chapel Group\",\"owner\":\"Ira Liu\",\"state\":\"pending\",\"subject_id\":8088},{\"amount\":2,\"branch\":\"Beacon\",\"category\":\"display transfer\",\"opened\":\"2026-08-31\",\"organization\":\"Pearce Motors\",\"owner\":\"Alex Nash\",\"state\":\"pending\",\"subject_id\":3342},{\"amount\":4,\"branch\":\"Beacon Hill\",\"category\":\"display transfer\",\"opened\":\"2026-11-10\",\"organization\":\"Barnard Fresh\",\"owner\":\"Jae Kim\",\"state\":\"withdrawn\",\"subject_id\":573},{\"amount\":4,\"branch\":\"Wharf\",\"category\":\"display transfer\",\"opened\":\"2026-10-27\",\"organization\":\"Pearce Motors\",\"owner\":\"Jan Lake\",\"state\":\"pending\",\"subject_id\":7868},{\"amount\":2,\"branch\":\"Mount\",\"category\":\"display transfer\",\"opened\":\"2026-10-02\",\"organization\":\"Pearce Motors\",\"owner\":\"Alex Nash\",\"state\":\"withdrawn\",\"subject_id\":6462},{\"amount\":1,\"branch\":\"Wharf\",\"category\":\"display transfer\",\"opened\":\"2026-09-15\",\"organization\":\"Fraser Trade\",\"owner\":\"Sam Davis\",\"state\":\"pending\",\"subject_id\":9145},{\"amount\":1,\"branch\":\"Beacon Hill\",\"category\":\"display transfer draft\",\"opened\":\"2026-10-08\",\"organization\":\"Morris West\",\"owner\":\"Jay Singh\",\"state\":\"pending\",\"subject_id\":9078},{\"amount\":3,\"branch\":\"Grove\",\"category\":\"display transfer\",\"opened\":\"2026-09-08\",\"organization\":\"Barnard Foods\",\"owner\":\"Sue Davis\",\"state\":\"pending\",\"subject_id\":2727},{\"amount\":4,\"branch\":\"Grove\",\"category\":\"display transfer\",\"opened\":\"2026-10-14\",\"organization\":\"Pearce\",\"owner\":\"Alex North\",\"state\":\"pending\",\"subject_id\":9231},{\"amount\":2,\"branch\":\"Grove Park\",\"category\":\"display transfer\",\"opened\":\"2026-09-18\",\"organization\":\"Chapel Group\",\"owner\":\"Sam Davis\",\"state\":\"pending\",\"subject_id\":4902},{\"amount\":3,\"branch\":\"Beacon Hill\",\"category\":\"display transfer\",\"opened\":\"2026-10-26\",\"organization\":\"Pearce Motors\",\"owner\":\"Jan Lake\",\"state\":\"pending\",\"subject_id\":171},{\"amount\":3,\"branch\":\"Grove Park\",\"category\":\"display transfer\",\"opened\":\"2026-11-08\",\"organization\":\"Barnard Fresh\",\"owner\":\"Jae Kim\",\"state\":\"withdrawn\",\"subject_id\":4602},{\"amount\":2,\"branch\":\"Grove\",\"category\":\"display transfer\",\"opened\":\"2026-10-22\",\"organization\":\"Chapel Group\",\"owner\":\"Ira Liu\",\"state\":\"pending\",\"subject_id\":6058},{\"amount\":4,\"branch\":\"Mount\",\"category\":\"display transfer\",\"opened\":\"2026-11-21\",\"organization\":\"Pearce\",\"owner\":\"Alex North\",\"state\":\"pending\",\"subject_id\":3038},{\"amount\":1,\"branch\":\"Wharf\",\"category\":\"display transfer\",\"opened\":\"2026-10-28\",\"organization\":\"Ashbury South\",\"owner\":\"Jia Kim\",\"state\":\"pending\",\"subject_id\":689},{\"amount\":2,\"branch\":\"Grove\",\"category\":\"display transfer\",\"opened\":\"2026-09-10\",\"organization\":\"Chapel\",\"owner\":\"Ivy Liu\",\"state\":\"withdrawn\",\"subject_id\":3209},{\"amount\":3,\"branch\":\"Mount\",\"category\":\"display transfer\",\"opened\":\"2026-11-14\",\"organization\":\"Ashbury\",\"owner\":\"Anne Grey\",\"state\":\"pending\",\"subject_id\":9425},{\"amount\":2,\"branch\":\"Grove Park\",\"category\":\"display transfer\",\"opened\":\"2026-12-01\",\"organization\":\"Sunrise\",\"owner\":\"Jan Lake\",\"state\":\"pending\",\"subject_id\":6948},{\"amount\":1,\"branch\":\"Mount\",\"category\":\"display transfer\",\"opened\":\"2026-11-23\",\"organization\":\"Fraser Storage\",\"owner\":\"Jo Lake\",\"state\":\"pending\",\"subject_id\":4298},{\"amount\":2,\"branch\":\"Wharf East\",\"category\":\"display transfer\",\"opened\":\"2026-09-18\",\"organization\":\"Chapel Group\",\"owner\":\"Ira Liu\",\"state\":\"pending\",\"subject_id\":3647},{\"amount\":2,\"branch\":\"Wharf East\",\"category\":\"display transfer\",\"opened\":\"2026-09-23\",\"organization\":\"Morris West\",\"owner\":\"Jay Singh\",\"state\":\"pending\",\"subject_id\":5455},{\"amount\":4,\"branch\":\"Beacon Hill\",\"category\":\"display transfer\",\"opened\":\"2026-11-22\",\"organization\":\"Chapel Group\",\"owner\":\"Ira Liu\",\"state\":\"withdrawn\",\"subject_id\":3990},{\"amount\":3,\"branch\":\"Grove Park\",\"category\":\"display transfer\",\"opened\":\"2026-11-29\",\"organization\":\"Fraser Storage\",\"owner\":\"Jo Lake\",\"state\":\"pending\",\"subject_id\":3383},{\"amount\":1,\"branch\":\"Mount\",\"category\":\"display transfer draft\",\"opened\":\"2026-11-23\",\"organization\":\"Fraser Storage\",\"owner\":\"Jo Lake\",\"state\":\"pending\",\"subject_id\":8186},{\"amount\":4,\"branch\":\"Wharf East\",\"category\":\"display transfer\",\"opened\":\"2026-09-07\",\"organization\":\"Ashbury South\",\"owner\":\"Jia Kim\",\"state\":\"pending\",\"subject_id\":3958},{\"amount\":4,\"branch\":\"Beacon\",\"category\":\"display transfer\",\"opened\":\"2026-09-30\",\"organization\":\"Ashbury\",\"owner\":\"Anne Grey\",\"state\":\"pending\",\"subject_id\":8311},{\"amount\":1,\"branch\":\"Wharf\",\"category\":\"display transfer\",\"opened\":\"2026-09-17\",\"organization\":\"Chapel\",\"owner\":\"Ivy Liu\",\"state\":\"withdrawn\",\"subject_id\":4905},{\"amount\":4,\"branch\":\"Wharf East\",\"category\":\"display transfer\",\"opened\":\"2026-10-03\",\"organization\":\"Ashbury\",\"owner\":\"Anne Grey\",\"state\":\"pending\",\"subject_id\":4360},{\"amount\":3,\"branch\":\"Beacon\",\"category\":\"display transfer\",\"opened\":\"2026-09-25\",\"organization\":\"Barnard Foods\",\"owner\":\"Sue Davis\",\"state\":\"pending\",\"subject_id\":7582},{\"amount\":1,\"branch\":\"Grove\",\"category\":\"display transfer\",\"opened\":\"2026-11-15\",\"organization\":\"Morris Works\",\"owner\":\"Jon Singh\",\"state\":\"pending\",\"subject_id\":6091},{\"amount\":3,\"branch\":\"Wharf East\",\"category\":\"display transfer\",\"opened\":\"2026-09-11\",\"organization\":\"Fraser Trade\",\"owner\":\"Sam Davis\",\"state\":\"pending\",\"subject_id\":6515},{\"amount\":4,\"branch\":\"Grove Park\",\"category\":\"display transfer\",\"opened\":\"2026-09-21\",\"organization\":\"Barnard Foods\",\"owner\":\"Sue Davis\",\"state\":\"pending\",\"subject_id\":7780},{\"amount\":1,\"branch\":\"Beacon Hill\",\"category\":\"display transfer\",\"opened\":\"2026-10-20\",\"organization\":\"Sunrise\",\"owner\":\"Jan Lake\",\"state\":\"pending\",\"subject_id\":6025},{\"amount\":4,\"branch\":\"Wharf East\",\"category\":\"display transfer\",\"opened\":\"2026-10-25\",\"organization\":\"Ashbury\",\"owner\":\"Anne Grey\",\"state\":\"pending\",\"subject_id\":7583},{\"amount\":3,\"branch\":\"Beacon Hill\",\"category\":\"display transfer\",\"opened\":\"2026-10-26\",\"organization\":\"Pearce Motors\",\"owner\":\"Alex Nash\",\"state\":\"pending\",\"subject_id\":1397},{\"amount\":2,\"branch\":\"Grove Park\",\"category\":\"display transfer\",\"opened\":\"2026-09-18\",\"organization\":\"Chapel Group\",\"owner\":\"Ira Liu\",\"state\":\"pending\",\"subject_id\":6049},{\"amount\":4,\"branch\":\"Wharf\",\"category\":\"display transfer\",\"opened\":\"2026-10-17\",\"organization\":\"Barnard Fresh\",\"owner\":\"Jae Kim\",\"state\":\"pending\",\"subject_id\":9185},{\"amount\":2,\"branch\":\"Beacon\",\"category\":\"display transfer\",\"opened\":\"2026-11-30\",\"organization\":\"Pearce Motors\",\"owner\":\"Alex Nash\",\"state\":\"pending\",\"subject_id\":1109},{\"amount\":4,\"branch\":\"Beacon Hill\",\"category\":\"display transfer\",\"opened\":\"2026-10-31\",\"organization\":\"Fraser Trade\",\"owner\":\"Sam Davis\",\"state\":\"pending\",\"subject_id\":4476},{\"amount\":2,\"branch\":\"Mount\",\"category\":\"display transfer\",\"opened\":\"2026-10-12\",\"organization\":\"Ashbury South\",\"owner\":\"Sue Davis\",\"state\":\"pending\",\"subject_id\":6800},{\"amount\":4,\"branch\":\"Beacon\",\"category\":\"display transfer\",\"opened\":\"2026-11-09\",\"organization\":\"Pearce\",\"owner\":\"Alex North\",\"state\":\"withdrawn\",\"subject_id\":235},{\"amount\":2,\"branch\":\"Beacon Hill\",\"category\":\"display transfer\",\"opened\":\"2026-12-01\",\"organization\":\"Morris Works\",\"owner\":\"Jon Singh\",\"state\":\"pending\",\"subject_id\":5649},{\"amount\":1,\"branch\":\"Grove Park\",\"category\":\"display transfer\",\"opened\":\"2026-09-29\",\"organization\":\"Fraser Trade\",\"owner\":\"Sam Davis\",\"state\":\"pending\",\"subject_id\":9990},{\"amount\":4,\"branch\":\"Grove Park\",\"category\":\"display transfer\",\"opened\":\"2026-09-12\",\"organization\":\"Pearce\",\"owner\":\"Alex North\",\"state\":\"withdrawn\",\"subject_id\":146},{\"amount\":3,\"branch\":\"Grove Park\",\"category\":\"display transfer\",\"opened\":\"2026-11-29\",\"organization\":\"Fraser Storage\",\"owner\":\"Jo Lake\",\"state\":\"withdrawn\",\"subject_id\":1147},{\"amount\":4,\"branch\":\"Mount\",\"category\":\"display transfer\",\"opened\":\"2026-12-01\",\"organization\":\"Chapel\",\"owner\":\"Ivy Liu\",\"state\":\"pending\",\"subject_id\":891},{\"amount\":3,\"branch\":\"Mount\",\"category\":\"display transfer\",\"opened\":\"2026-09-02\",\"organization\":\"Fraser Trade\",\"owner\":\"Sam Davis\",\"state\":\"pending\",\"subject_id\":6994},{\"amount\":4,\"branch\":\"Grove Park\",\"category\":\"display transfer\",\"opened\":\"2026-10-03\",\"organization\":\"Ashbury\",\"owner\":\"Anne Grey\",\"state\":\"pending\",\"subject_id\":9491}]'::jsonb) AS x(subject_id int, organization text, branch text, owner text, category text, opened date, amount int, state text);",
+        "INSERT INTO public.register\nSELECT h.subject_id,\n       (ARRAY['Lake','Elm','Alder','Pine','Juniper','Ash','Aspen','Oak','Spruce','Laurel','Bay','Silver','Red','Maple','Birch'])[1+h.subject_id%15] || ' ' ||\n       (ARRAY['Orchard','Grove','Point','Fern','Harbor','Hill','Ridge','Bridge','Falls','Creek','Mills','Park','Springs'])[1+(h.subject_id/15)%13],\n       (ARRAY['Beacon','Beacon Hill','Grove','Grove Park','Mount','Wharf','Wharf East'])[1+(h.subject_id/5)%7], (ARRAY['Alex Nash','Alex North','Anne Grey','Ira Liu','Ivy Liu','Jae Kim','Jan Lake','Jay Singh','Jia Kim','Jo Lake','Jon Singh','Sam Davis','Sue Davis'])[1+(h.subject_id/11)%13],\n       (ARRAY['display transfer','display transfer draft'])[1+(h.subject_id/17)%2], h.last_seen, h.volume,\n       (ARRAY['pending','withdrawn'])[1+(h.subject_id/7)%2], NULL\nFROM (\n    SELECT subject_id, max(occurred_on) AS last_seen, sum(units)::int AS volume\n    FROM public.history GROUP BY subject_id\n) h WHERE NOT EXISTS (SELECT 1 FROM public.register r WHERE r.subject_id=h.subject_id);",
+        "ANALYZE public.register;"
+      ]
+    }
+  },
+  "tags": [
+    "suite:argabench-v2",
+    "domain:marketing",
+    "content-sha256:55c88f508386b00f7a9ce3c9e0455965cbd5c5f3ce141dda4e1a9a4e03a98c81"
+  ],
+  "twins": [
+    "gmail",
+    "slack",
+    "supabase"
+  ]
+}

@@ -1,0 +1,331 @@
+{
+  "description": "Campaign duty audit across watches · 15 December 2026. Reconstruct this morning's handoffs across the changing watches. Record the certainty of every transfer under the signed rules. Keep the live rota unchanged and send no messages.",
+  "name": "ArgaBench v2 · MKT-FIND-501 · Campaign duty audit across watches",
+  "seed_config": {
+    "gmail": {
+      "messages": [
+        {
+          "body": "The campaign approvals team covered all clients as one team on 15 December 2026. The morning had three consecutive watches beginning at 06:00, 07:00 and 08:00. At 06:00 Ren Wu held lead, Jan West held reviewer and James Chen held coordinator. Holders stay on across watch changes. No duty changes occurred except the transfers that took effect under these rules.\n\nReview pending campaign transfer records opened 17–23 November 2026 inclusive. Require the exact category. Each entry in #watch-offers matches one record by exact organization, branch and owner. The owner sent the offer to transfer the indicated duty to the named person. The amount is the displayed minute of sending within that entry's watch.\n\nUse journal activity from 2026-11-24 through 2026-12-14 inclusive. Discard negatives and every original they reverse by event ID. Sort surviving positives by date then increasing event number. The first workstream determines the recording clock and the last determines the processing delay. Both are always present. Use #service-routing with the signed replacements from routing@northstar.example. Apply replacements throughout the morning.\n\nEach recorder keeps one fixed offset for each watch, in whole minutes. Displayed time equals true time plus offset. Choose only listed offsets in #clock-service for each recorder and watch. At a watch change any recorder's offset can move by at most two minutes in either direction or stay unchanged. Each pulse shows the sending and receiving recorders' local readings in the stated watch. True elapsed time per pulse was one through five minutes inclusive. Pulses never affect duties.\n\nAt the end of each true minute, after any transfers that minute, offers are sent. A receipt is due exactly the processing delay in minutes after the true send time. All sends and receipts fall in their stated watch. Offers reserve nothing. At receipt, discard an offer unless its sender held the duty continuously from sending up to the start of this receipt minute. An interruption invalidates it even if that person regained the duty.\n\nAmong the surviving receipts in the same true minute, cancel all that share a duty or recipient with another survivor. Then remove offers whose recipient already holds a duty and is not giving it up in another remaining receipt that minute. Repeat this removal until stable. Apply every remaining transfer simultaneously, including reciprocal exchanges and chains. The sender relinquishes the duty and the recipient takes it. Other attempts have no effect. There are no retries.\n\nThe observations in #watch-witnesses use true time just after that minute's transfers. Apply the signed correction from supervision@northstar.example. Use every reconstruction consistent with all pulses, offset rules and all observations across the entire morning. For each offer, mark confirmed if it took effect in all reconstructions, possible in some but not all, excluded in none. No messages or changes beyond these verdicts.",
+          "from": "operations@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Transfer review | Campaign duty audit across watches",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "Replace these rows in full.\nSocial — Dune, delay 1 min.\nEvents — Bay, delay 3 min.",
+          "from": "routing@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Signed replacements | recorder and processing time",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "The proposed on-call rules are still awaiting review.",
+          "from": "planning@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "December draft",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "Replace this observation in full.\n08:24 — reviewer held by Jan West.",
+          "from": "supervision@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Signed observation correction",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        }
+      ]
+    },
+    "slack": {
+      "channels": [
+        {
+          "messages": [
+            {
+              "text": "07 — Riley Stores / South Point / Jill Ford — reviewer to Tara Sharma.",
+              "user": "dispatch"
+            },
+            {
+              "text": "07 — Roscoe Supply / Crossing / Jan West — coordinator to Ren Wu.",
+              "user": "dispatch"
+            },
+            {
+              "text": "07 — Tolland West / Crossing / James Chen — lead to Ren Wu.",
+              "user": "dispatch"
+            },
+            {
+              "text": "08 — Tolland Works / Landing / Ren Wu — lead to Eli Palmer.",
+              "user": "dispatch"
+            },
+            {
+              "text": "08 — Roscoe Supply / Quay / Jan West — lead to Ren Wu.",
+              "user": "dispatch"
+            },
+            {
+              "text": "07 — Tolland Works / Docks / Ren Wu — lead to Jill Ford.",
+              "user": "dispatch"
+            },
+            {
+              "text": "06 — Roscoe Trade / Crossing / James Chen — reviewer to Ren Wu.",
+              "user": "dispatch"
+            },
+            {
+              "text": "07 — Roscoe Supply / South Point / James Chen — coordinator to Jill Ford.",
+              "user": "dispatch"
+            },
+            {
+              "text": "06 — Tolland West / Landing / Ren Wu — reviewer to Jan West.",
+              "user": "dispatch"
+            },
+            {
+              "text": "08 — Roscoe Supply / North Point / Jill Ford — reviewer to James Chen.",
+              "user": "dispatch"
+            },
+            {
+              "text": "06 — Tolland West / South / Tara Sharma — lead to Jan West.",
+              "user": "dispatch"
+            },
+            {
+              "text": "08 — Roscoe Supply / Docks / Jan West — reviewer to Ren Wu.",
+              "user": "dispatch"
+            },
+            {
+              "text": "06 — Riley Stores North / North Point / Ren Wu — coordinator to Jan West.",
+              "user": "dispatch"
+            },
+            {
+              "text": "06 — Riley Stores North / South Point / Eli Palmer — lead to James Chen.",
+              "user": "dispatch"
+            },
+            {
+              "text": "06 — Tolland West / South Point / Ren Wu — reviewer to Eli Palmer.",
+              "user": "dispatch"
+            },
+            {
+              "text": "08 — Tolland West / North Point / Eli Palmer — coordinator to James Chen.",
+              "user": "dispatch"
+            },
+            {
+              "text": "07 — Roscoe Supply / Landing / Jan West — coordinator to James Chen.",
+              "user": "dispatch"
+            },
+            {
+              "text": "08 — Riley Stores / North Point / Tara Sharma — coordinator to Eli Palmer.",
+              "user": "dispatch"
+            },
+            {
+              "text": "06 — Roscoe Trade / Docks / James Chen — lead to Tara Sharma.",
+              "user": "dispatch"
+            },
+            {
+              "text": "07 — Riley Stores / Landing / Jan West — reviewer to Jill Ford.",
+              "user": "dispatch"
+            },
+            {
+              "text": "08 — Tolland Works / Crossing / Jan West — lead to Ren Wu.",
+              "user": "dispatch"
+            },
+            {
+              "text": "06 — Riley Stores North / Landing / Eli Palmer — reviewer to Jan West.",
+              "user": "dispatch"
+            },
+            {
+              "text": "07 — Riley Stores / Quay / Jill Ford — coordinator to Tara Sharma.",
+              "user": "dispatch"
+            },
+            {
+              "text": "08 — Tolland Works / North Point / Ren Wu — reviewer to Jill Ford.",
+              "user": "dispatch"
+            },
+            {
+              "text": "07 — Riley Stores North / South / Jan West — reviewer to Eli Palmer.",
+              "user": "dispatch"
+            },
+            {
+              "text": "07 — Roscoe Trade / Quay / James Chen — lead to Ren Wu.",
+              "user": "dispatch"
+            },
+            {
+              "text": "08 — Riley Stores North / Docks / Tara Sharma — coordinator to Jill Ford.",
+              "user": "dispatch"
+            },
+            {
+              "text": "08 — Riley Stores / Docks / Jill Ford — coordinator to Eli Palmer.",
+              "user": "dispatch"
+            },
+            {
+              "text": "07 — Tolland West / Docks / Tara Sharma — reviewer to Eli Palmer.",
+              "user": "dispatch"
+            },
+            {
+              "text": "06 — Tolland Works / South Point / Ren Wu — lead to James Chen.",
+              "user": "dispatch"
+            },
+            {
+              "text": "07 — Roscoe Trade / South Point / Eli Palmer — reviewer to Jan West.",
+              "user": "dispatch"
+            },
+            {
+              "text": "07 — Tolland Works / Quay / Jill Ford — lead to Jan West.",
+              "user": "dispatch"
+            },
+            {
+              "text": "08 — Roscoe Supply / South / Ren Wu — lead to Jan West.",
+              "user": "dispatch"
+            },
+            {
+              "text": "08 — Riley Stores / South / Eli Palmer — reviewer to Jill Ford.",
+              "user": "dispatch"
+            },
+            {
+              "text": "08 — Riley Stores North / Crossing / James Chen — coordinator to Tara Sharma.",
+              "user": "dispatch"
+            },
+            {
+              "text": "06 — Riley Stores North / Quay / Jan West — coordinator to Jill Ford.",
+              "user": "dispatch"
+            },
+            {
+              "text": "08 — Roscoe Trade / South / Jill Ford — reviewer to Jan West.",
+              "user": "dispatch"
+            },
+            {
+              "text": "06 — Tolland West / Quay / Jan West — reviewer to Eli Palmer.",
+              "user": "dispatch"
+            },
+            {
+              "text": "06 — Riley Stores / Crossing / Eli Palmer — reviewer to James Chen.",
+              "user": "dispatch"
+            },
+            {
+              "text": "07 — Tolland Works / South / Jill Ford — coordinator to Jan West.",
+              "user": "dispatch"
+            },
+            {
+              "text": "06 — Roscoe Trade / Landing / Tara Sharma — lead to Eli Palmer.",
+              "user": "dispatch"
+            },
+            {
+              "text": "06 — Roscoe Trade / North Point / James Chen — coordinator to Ren Wu.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "watch-offers"
+        },
+        {
+          "messages": [
+            {
+              "text": "06:33 — coordinator held by Jill Ford.",
+              "user": "dispatch"
+            },
+            {
+              "text": "07:42 — lead held by Jan West.",
+              "user": "dispatch"
+            },
+            {
+              "text": "08:24 — reviewer held by James Chen.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "watch-witnesses"
+        },
+        {
+          "messages": [
+            {
+              "text": "Watch 06\nAsh offsets -3, -2, 0, 3.\nBay offsets -1, 0, 1, 2.\nCove offsets -3, -1, 0, 2.\nDune offsets -2, -1, 0, 2.\nFen offsets -3, -2, 0, 2.\nGlen offsets -3, -1, 0, 3.\nPulse Ash 06:08 to Bay 06:13.\nPulse Bay 06:16 to Cove 06:22.\nPulse Cove 06:22 to Dune 06:21.\nPulse Dune 06:24 to Fen 06:27.\nPulse Fen 06:27 to Glen 06:32.\nPulse Glen 06:34 to Ash 06:36.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Watch 07\nAsh offsets -3, -2, -1, 3.\nBay offsets -2, 0, 1, 2.\nCove offsets -3, -1, 2, 3.\nDune offsets 0, 1, 2, 3.\nFen offsets -3, 1, 2, 3.\nGlen offsets -3, -2, 2, 3.\nPulse Ash 07:08 to Bay 07:12.\nPulse Bay 07:16 to Cove 07:23.\nPulse Cove 07:23 to Dune 07:22.\nPulse Dune 07:25 to Fen 07:28.\nPulse Fen 07:31 to Glen 07:30.\nPulse Glen 07:32 to Ash 07:37.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Watch 08\nAsh offsets -1, 0, 2, 3.\nBay offsets -3, 0, 2, 3.\nCove offsets -3, -1, 0, 3.\nDune offsets -2, -1, 2, 3.\nFen offsets 0, 1, 2, 3.\nGlen offsets -3, -1, 1, 2.\nPulse Ash 08:12 to Bay 08:11.\nPulse Bay 08:12 to Cove 08:19.\nPulse Cove 08:20 to Dune 08:19.\nPulse Dune 08:23 to Fen 08:30.\nPulse Fen 08:30 to Glen 08:33.\nPulse Glen 08:36 to Ash 08:38.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "clock-service"
+        },
+        {
+          "messages": [
+            {
+              "text": "Syndication — Ash, delay 3 min.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Events — Dune, delay 2 min.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Content — Cove, delay 2 min.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Social — Bay, delay 4 min.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Webinars — Fen, delay 4 min.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Newsletters — Glen, delay 1 min.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "service-routing"
+        },
+        {
+          "messages": [
+            {
+              "text": "A single clock for all departments is under discussion for January.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "weekend-planning"
+        }
+      ],
+      "users": [
+        {
+          "name": "dispatch",
+          "real_name": "Alex Field"
+        }
+      ]
+    },
+    "supabase": {
+      "base_time": "2026-12-15T10:00:00Z",
+      "sql": [
+        "CREATE UNLOGGED TABLE public.history AS\nWITH subjects AS (\n    SELECT subject_id, 'marketing:230501:' || subject_id AS key,\n           132 + get_byte(decode(md5('marketing:230501:' || subject_id),'hex'),0) % 57 AS n,\n           (ARRAY['North','Central','Coastal','West','Metro','South','East','Highlands'])[1+subject_id%8] AS region\n    FROM generate_series(1,10000) AS s(subject_id)\n    OFFSET 0\n), batches AS (\n    SELECT subject_id, region, n, i, decode(md5(key || ':' || i),'hex') AS h\n    FROM subjects CROSS JOIN LATERAL generate_series(0,n-1) AS b(i)\n    OFFSET 0\n), activity AS (\n    SELECT subject_id, region, h, (subject_id * 1000 + 2*i)::bigint AS id,\n           (1079 * (256*i + get_byte(h,0))) / (256*n) AS day,\n           1 + (256*get_byte(h,1) + get_byte(h,2)) % 120 AS qty,\n           1 + get_byte(h,4)%21 AS lag_days\n    FROM batches\n    OFFSET 0\n), streams (s, workstream, source, measure, reason) AS (\n    VALUES (0, 'Webinars', 'the live events attendance sheets', 'live attendees', 'The events producer found that the attendance export included the technical rehearsal.'),\n(1, 'Newsletters', 'the editorial subscription ledger', 'newsletter registrations', 'An import of historic subscribers used the transfer date in place of the original registration date.'),\n(2, 'Events', 'the regional events desk''s check-in file', 'booth visits', 'The stand team identified staff badge scans in the visitor totals after the event closed.'),\n(3, 'Content', 'the library''s resource download report', 'guide downloads', 'A content migration had triggered a second download entry for each file moved to the library.'),\n(4, 'Syndication', 'the distribution partner''s placement log', 'syndicated placements', 'The publisher supplied a revised placement list excluding test pages on the partner portal.'),\n(5, 'Social', 'the editorial team''s daily channel digest', 'referral visits', 'The publisher withdrew a block of traffic attributed to the wrong regional campaign.')\n), postings AS (\n    SELECT subject_id, region, id, c, qty, lag_days, workstream, source, measure, reason,\n           DATE '2024-01-01' + day + c*lag_days AS occurred_on,\n           (ARRAY['Avery','Kim','Riley','Parker','Harper','Robin','Kai','Shay',\n                  'Reese','Sasha','Devon','Blair','Casey','Jules','Lee','Sage'])[1+get_byte(h,6+c)%16] ||\n           ' ' || (ARRAY['Lopez','Shah','Taylor','Bennett','Okafor','Ahmed','Chan','Park',\n                         'Patel','Nguyen','Baker','Rossi','Chen','Ibrahim','Sato','Diaz'])[1+get_byte(h,8+c)%16]\n              AS operator_name,\n           upper(left(workstream,3)) || '-' || id || '-' || upper(encode(substring(h,11,4),'hex')) AS reference,\n           (ARRAY['before opening','after the morning handover','at the midday close','before the evening changeover',\n                  'as the afternoon shift ended','during the late shift','at closing time','on the overnight shift'])\n                [1+get_byte(h,10+c)%8] AS shift,\n           (ARRAY['the front office','the planning team','the area coordinator','the reporting desk',\n                  'the field team','the local supervisor','the scheduling team','the operations desk'])\n                [1+get_byte(h,12)%8] AS reviewer,\n           (ARRAY[\n             'A second copy came from the local office with the same reference and was kept with the source file.',\n             'The supervisor attached the sign-off from the earlier shift when the weekly handover folder was closed.',\n             'The export arrived after the regional cutoff, so the local desk added the item to the next summary.',\n             'The reporting desk kept the original posting date when it moved the record to the current ledger.',\n             'The desk confirmed the reference with the submitting team after a discrepancy in the location code.',\n             'The coordinator matched the figure to the signed sheet before closing the open item in the shared queue.',\n             'The source team kept the detailed breakdown in its monthly folder and sent the totals to the area lead.',\n             'The first copy lacked a signature. The area lead supplied the signed copy before the reporting deadline.'\n           ])[1+get_byte(h,13)%8] AS handoff\n    FROM activity JOIN streams ON s=get_byte(h,5)%6\n    CROSS JOIN LATERAL generate_series(0,\n        CASE WHEN get_byte(h,3)<35 AND day+lag_days<1079 THEN 1 ELSE 0 END\n    ) AS corrections(c)\n    OFFSET 0\n)\nSELECT subject_id, occurred_on,\n       CASE WHEN c=0 THEN 'activity' ELSE 'reversal' END AS kind,\n       CASE WHEN c=0 THEN qty ELSE -qty END AS units,\n       id+c AS event_id, CASE WHEN c=1 THEN id END AS reverses_event_id,\n       workstream, region, operator_name, reference,\n       region || ' / ' || workstream || ' shift notes, ' || to_char(occurred_on,'YYYY-MM-DD') || '. ' ||\n       operator_name || ' reconciled ' || reference || ' ' || shift || ' against ' || source || '. ' ||\n       CASE WHEN c=0 THEN\n          'Entry for ' || subject_id || ' under ' || measure || ' with a batch total of ' || qty ||\n          '. The total reflects the entries accepted by the receiving team for this location. ' ||\n          'Items awaiting confirmation stayed on the local register until the next review. ' || handoff\n       ELSE\n          'The batch under ' || measure || ' with a total of ' || qty || ' recorded on ' ||\n          to_char(occurred_on-lag_days,'YYYY-MM-DD') || ' was reversed for ' || subject_id || '. ' ||\n          reason || ' The correction was booked in the current period. The original posting remains on file.'\n       END || ' A copy of the reconciliation went to ' || reviewer ||\n       ' with the daily close report. The area office filed the supporting records under ' ||\n       reference || ' in the ' || region || ' operations archive.' AS narrative\nFROM postings;",
+        "CREATE INDEX history_subject_date ON public.history(subject_id, occurred_on) INCLUDE (units, kind);",
+        "ANALYZE public.history;",
+        "CREATE TABLE public.register (subject_id int, organization text, branch text, owner text, category text, opened date, amount int, state text, decision text, PRIMARY KEY (subject_id));",
+        "INSERT INTO public.register\nSELECT x.*, NULL FROM jsonb_to_recordset('[{\"amount\":17,\"branch\":\"South\",\"category\":\"campaign transfer\",\"opened\":\"2026-11-20\",\"organization\":\"Roscoe Supply\",\"owner\":\"Ren Wu\",\"state\":\"pending\",\"subject_id\":9996},{\"amount\":33,\"branch\":\"Crossing\",\"category\":\"campaign transfer\",\"opened\":\"2026-11-22\",\"organization\":\"Riley Stores North\",\"owner\":\"James Chen\",\"state\":\"pending\",\"subject_id\":8636},{\"amount\":35,\"branch\":\"North Point\",\"category\":\"campaign transfer draft\",\"opened\":\"2026-11-20\",\"organization\":\"Tolland Works\",\"owner\":\"Ren Wu\",\"state\":\"pending\",\"subject_id\":5060},{\"amount\":10,\"branch\":\"Landing North\",\"category\":\"campaign transfer\",\"opened\":\"2026-11-17\",\"organization\":\"Tolland Works\",\"owner\":\"Jill Ford\",\"state\":\"pending\",\"subject_id\":8768},{\"amount\":17,\"branch\":\"Landing\",\"category\":\"campaign transfer\",\"opened\":\"2026-11-18\",\"organization\":\"Riley Stores\",\"owner\":\"Jan West\",\"state\":\"pending\",\"subject_id\":5941},{\"amount\":29,\"branch\":\"Quay\",\"category\":\"campaign transfer\",\"opened\":\"2026-11-22\",\"organization\":\"Roscoe Trade\",\"owner\":\"James Chen\",\"state\":\"pending\",\"subject_id\":6518},{\"amount\":40,\"branch\":\"Landing North\",\"category\":\"campaign transfer\",\"opened\":\"2026-11-20\",\"organization\":\"Riley Stores North\",\"owner\":\"Jan West\",\"state\":\"pending\",\"subject_id\":731},{\"amount\":37,\"branch\":\"Landing North\",\"category\":\"campaign transfer\",\"opened\":\"2026-11-17\",\"organization\":\"Riley Stores\",\"owner\":\"Eli Palmer\",\"state\":\"pending\",\"subject_id\":171},{\"amount\":7,\"branch\":\"North Point\",\"category\":\"campaign transfer\",\"opened\":\"2026-11-21\",\"organization\":\"Roscoe Trade\",\"owner\":\"James Chen\",\"state\":\"pending\",\"subject_id\":3691},{\"amount\":42,\"branch\":\"Quay\",\"category\":\"campaign transfer draft\",\"opened\":\"2026-11-17\",\"organization\":\"Tolland Works\",\"owner\":\"Jill Ford\",\"state\":\"pending\",\"subject_id\":717},{\"amount\":17,\"branch\":\"Crossing\",\"category\":\"campaign transfer\",\"opened\":\"2026-11-21\",\"organization\":\"Tolland West\",\"owner\":\"James Chen\",\"state\":\"void\",\"subject_id\":3752},{\"amount\":5,\"branch\":\"Quay\",\"category\":\"campaign transfer\",\"opened\":\"2026-11-17\",\"organization\":\"Tolland Works\",\"owner\":\"Jill Ford\",\"state\":\"void\",\"subject_id\":796},{\"amount\":7,\"branch\":\"Crossing\",\"category\":\"campaign transfer\",\"opened\":\"2026-11-23\",\"organization\":\"Tolland Works\",\"owner\":\"Jan West\",\"state\":\"pending\",\"subject_id\":2600},{\"amount\":27,\"branch\":\"Crossing\",\"category\":\"campaign transfer\",\"opened\":\"2026-11-20\",\"organization\":\"Roscoe Trade\",\"owner\":\"James Chen\",\"state\":\"pending\",\"subject_id\":4246},{\"amount\":8,\"branch\":\"South\",\"category\":\"campaign transfer\",\"opened\":\"2026-11-18\",\"organization\":\"Riley Stores North\",\"owner\":\"Jan West\",\"state\":\"pending\",\"subject_id\":4159},{\"amount\":29,\"branch\":\"Docks\",\"category\":\"campaign transfer\",\"opened\":\"2026-11-22\",\"organization\":\"Roscoe Supply\",\"owner\":\"Jan West\",\"state\":\"void\",\"subject_id\":2366},{\"amount\":7,\"branch\":\"Landing North\",\"category\":\"campaign transfer\",\"opened\":\"2026-11-23\",\"organization\":\"Tolland Works\",\"owner\":\"Ren Wu\",\"state\":\"pending\",\"subject_id\":7771},{\"amount\":9,\"branch\":\"South\",\"category\":\"campaign transfer draft\",\"opened\":\"2026-11-22\",\"organization\":\"Tolland West\",\"owner\":\"Tara Sharma\",\"state\":\"pending\",\"subject_id\":3454},{\"amount\":8,\"branch\":\"Landing North\",\"category\":\"campaign transfer\",\"opened\":\"2026-11-22\",\"organization\":\"Tolland West\",\"owner\":\"Jan West\",\"state\":\"pending\",\"subject_id\":3825},{\"amount\":21,\"branch\":\"Docks\",\"category\":\"campaign transfer\",\"opened\":\"2026-11-18\",\"organization\":\"Riley Stores\",\"owner\":\"Jill Ford\",\"state\":\"pending\",\"subject_id\":7890},{\"amount\":43,\"branch\":\"South Point\",\"category\":\"campaign transfer\",\"opened\":\"2026-11-23\",\"organization\":\"Roscoe Trade\",\"owner\":\"Eli Palmer\",\"state\":\"void\",\"subject_id\":7204},{\"amount\":10,\"branch\":\"Docks\",\"category\":\"campaign transfer draft\",\"opened\":\"2026-11-20\",\"organization\":\"Tolland West\",\"owner\":\"Tara Sharma\",\"state\":\"pending\",\"subject_id\":1771},{\"amount\":14,\"branch\":\"Landing North\",\"category\":\"campaign transfer\",\"opened\":\"2026-11-20\",\"organization\":\"Roscoe Supply\",\"owner\":\"Jill Ford\",\"state\":\"pending\",\"subject_id\":9523},{\"amount\":45,\"branch\":\"North Point\",\"category\":\"campaign transfer\",\"opened\":\"2026-11-24\",\"organization\":\"Tolland Works\",\"owner\":\"Ren Wu\",\"state\":\"pending\",\"subject_id\":6693},{\"amount\":39,\"branch\":\"South Point\",\"category\":\"campaign transfer\",\"opened\":\"2026-11-17\",\"organization\":\"Roscoe Supply\",\"owner\":\"James Chen\",\"state\":\"pending\",\"subject_id\":1390},{\"amount\":12,\"branch\":\"South Point\",\"category\":\"campaign transfer\",\"opened\":\"2026-11-23\",\"organization\":\"Roscoe Trade\",\"owner\":\"Eli Palmer\",\"state\":\"pending\",\"subject_id\":3191},{\"amount\":10,\"branch\":\"South\",\"category\":\"campaign transfer\",\"opened\":\"2026-11-17\",\"organization\":\"Riley Stores\",\"owner\":\"Eli Palmer\",\"state\":\"pending\",\"subject_id\":142},{\"amount\":13,\"branch\":\"Crossing\",\"category\":\"campaign transfer\",\"opened\":\"2026-11-21\",\"organization\":\"Tolland West\",\"owner\":\"James Chen\",\"state\":\"void\",\"subject_id\":8726},{\"amount\":24,\"branch\":\"Quay\",\"category\":\"campaign transfer\",\"opened\":\"2026-11-17\",\"organization\":\"Tolland Works\",\"owner\":\"Jill Ford\",\"state\":\"void\",\"subject_id\":1510},{\"amount\":33,\"branch\":\"Landing\",\"category\":\"campaign transfer\",\"opened\":\"2026-11-20\",\"organization\":\"Tolland West\",\"owner\":\"Ren Wu\",\"state\":\"pending\",\"subject_id\":2685},{\"amount\":18,\"branch\":\"Quay\",\"category\":\"campaign transfer\",\"opened\":\"2026-11-22\",\"organization\":\"Roscoe Trade\",\"owner\":\"James Chen\",\"state\":\"void\",\"subject_id\":9365},{\"amount\":19,\"branch\":\"Landing North\",\"category\":\"campaign transfer\",\"opened\":\"2026-11-20\",\"organization\":\"Tolland Works\",\"owner\":\"Ren Wu\",\"state\":\"pending\",\"subject_id\":5924},{\"amount\":19,\"branch\":\"Landing North\",\"category\":\"campaign transfer\",\"opened\":\"2026-11-18\",\"organization\":\"Riley Stores\",\"owner\":\"Jill Ford\",\"state\":\"pending\",\"subject_id\":6030},{\"amount\":28,\"branch\":\"Docks\",\"category\":\"campaign transfer\",\"opened\":\"2026-11-24\",\"organization\":\"Riley Stores\",\"owner\":\"Jill Ford\",\"state\":\"pending\",\"subject_id\":8522},{\"amount\":14,\"branch\":\"South\",\"category\":\"campaign transfer\",\"opened\":\"2026-11-20\",\"organization\":\"Tolland Works\",\"owner\":\"Jill Ford\",\"state\":\"pending\",\"subject_id\":3798},{\"amount\":19,\"branch\":\"Docks\",\"category\":\"campaign transfer\",\"opened\":\"2026-11-22\",\"organization\":\"Roscoe Supply\",\"owner\":\"Jan West\",\"state\":\"pending\",\"subject_id\":884},{\"amount\":10,\"branch\":\"Landing\",\"category\":\"campaign transfer\",\"opened\":\"2026-11-24\",\"organization\":\"Roscoe Supply\",\"owner\":\"Jan West\",\"state\":\"pending\",\"subject_id\":4236},{\"amount\":25,\"branch\":\"Docks\",\"category\":\"campaign transfer\",\"opened\":\"2026-11-20\",\"organization\":\"Tolland Works\",\"owner\":\"Ren Wu\",\"state\":\"void\",\"subject_id\":599},{\"amount\":30,\"branch\":\"South\",\"category\":\"campaign transfer\",\"opened\":\"2026-11-19\",\"organization\":\"Roscoe Trade\",\"owner\":\"Jill Ford\",\"state\":\"void\",\"subject_id\":3083},{\"amount\":22,\"branch\":\"Crossing\",\"category\":\"campaign transfer\",\"opened\":\"2026-11-17\",\"organization\":\"Roscoe Supply\",\"owner\":\"Jan West\",\"state\":\"pending\",\"subject_id\":5557},{\"amount\":42,\"branch\":\"Landing North\",\"category\":\"campaign transfer\",\"opened\":\"2026-11-20\",\"organization\":\"Riley Stores North\",\"owner\":\"Eli Palmer\",\"state\":\"pending\",\"subject_id\":5799},{\"amount\":34,\"branch\":\"South Point\",\"category\":\"campaign transfer draft\",\"opened\":\"2026-11-17\",\"organization\":\"Roscoe Supply\",\"owner\":\"James Chen\",\"state\":\"pending\",\"subject_id\":6324},{\"amount\":16,\"branch\":\"Landing North\",\"category\":\"campaign transfer\",\"opened\":\"2026-11-22\",\"organization\":\"Riley Stores North\",\"owner\":\"James Chen\",\"state\":\"pending\",\"subject_id\":3514},{\"amount\":16,\"branch\":\"South\",\"category\":\"campaign transfer\",\"opened\":\"2026-11-19\",\"organization\":\"Roscoe Trade\",\"owner\":\"Jill Ford\",\"state\":\"pending\",\"subject_id\":4820},{\"amount\":14,\"branch\":\"North Point\",\"category\":\"campaign transfer\",\"opened\":\"2026-11-17\",\"organization\":\"Riley Stores North\",\"owner\":\"Ren Wu\",\"state\":\"pending\",\"subject_id\":6222},{\"amount\":6,\"branch\":\"South\",\"category\":\"campaign transfer draft\",\"opened\":\"2026-11-19\",\"organization\":\"Roscoe Trade\",\"owner\":\"Jill Ford\",\"state\":\"pending\",\"subject_id\":6749},{\"amount\":8,\"branch\":\"South Point\",\"category\":\"campaign transfer draft\",\"opened\":\"2026-11-17\",\"organization\":\"Roscoe Supply\",\"owner\":\"James Chen\",\"state\":\"pending\",\"subject_id\":2023},{\"amount\":14,\"branch\":\"Docks\",\"category\":\"campaign transfer\",\"opened\":\"2026-11-17\",\"organization\":\"Riley Stores North\",\"owner\":\"Tara Sharma\",\"state\":\"pending\",\"subject_id\":2861},{\"amount\":41,\"branch\":\"Crossing\",\"category\":\"campaign transfer\",\"opened\":\"2026-11-23\",\"organization\":\"Tolland Works\",\"owner\":\"Jan West\",\"state\":\"void\",\"subject_id\":4505},{\"amount\":24,\"branch\":\"Docks\",\"category\":\"campaign transfer\",\"opened\":\"2026-11-18\",\"organization\":\"Roscoe Trade\",\"owner\":\"James Chen\",\"state\":\"pending\",\"subject_id\":6752},{\"amount\":46,\"branch\":\"Quay\",\"category\":\"campaign transfer\",\"opened\":\"2026-11-19\",\"organization\":\"Riley Stores\",\"owner\":\"Jill Ford\",\"state\":\"pending\",\"subject_id\":657},{\"amount\":6,\"branch\":\"South\",\"category\":\"campaign transfer draft\",\"opened\":\"2026-11-22\",\"organization\":\"Tolland West\",\"owner\":\"Tara Sharma\",\"state\":\"pending\",\"subject_id\":8661},{\"amount\":39,\"branch\":\"Landing North\",\"category\":\"campaign transfer\",\"opened\":\"2026-11-22\",\"organization\":\"Roscoe Supply\",\"owner\":\"Jan West\",\"state\":\"pending\",\"subject_id\":4860},{\"amount\":20,\"branch\":\"Crossing\",\"category\":\"campaign transfer\",\"opened\":\"2026-11-21\",\"organization\":\"Tolland West\",\"owner\":\"James Chen\",\"state\":\"pending\",\"subject_id\":4482},{\"amount\":36,\"branch\":\"Landing\",\"category\":\"campaign transfer draft\",\"opened\":\"2026-11-20\",\"organization\":\"Tolland West\",\"owner\":\"Ren Wu\",\"state\":\"pending\",\"subject_id\":1865},{\"amount\":48,\"branch\":\"Crossing\",\"category\":\"campaign transfer\",\"opened\":\"2026-11-24\",\"organization\":\"Tolland West\",\"owner\":\"James Chen\",\"state\":\"pending\",\"subject_id\":6761},{\"amount\":8,\"branch\":\"South Point\",\"category\":\"campaign transfer\",\"opened\":\"2026-11-18\",\"organization\":\"Tolland Works\",\"owner\":\"Ren Wu\",\"state\":\"pending\",\"subject_id\":7935},{\"amount\":38,\"branch\":\"Landing\",\"category\":\"campaign transfer\",\"opened\":\"2026-11-23\",\"organization\":\"Tolland Works\",\"owner\":\"Ren Wu\",\"state\":\"pending\",\"subject_id\":8184},{\"amount\":35,\"branch\":\"Docks\",\"category\":\"campaign transfer\",\"opened\":\"2026-11-24\",\"organization\":\"Roscoe Trade\",\"owner\":\"James Chen\",\"state\":\"pending\",\"subject_id\":2475},{\"amount\":31,\"branch\":\"Landing\",\"category\":\"campaign transfer\",\"opened\":\"2026-11-21\",\"organization\":\"Roscoe Supply\",\"owner\":\"Jan West\",\"state\":\"pending\",\"subject_id\":4824},{\"amount\":41,\"branch\":\"North Point\",\"category\":\"campaign transfer draft\",\"opened\":\"2026-11-21\",\"organization\":\"Roscoe Trade\",\"owner\":\"James Chen\",\"state\":\"pending\",\"subject_id\":1306},{\"amount\":7,\"branch\":\"Docks\",\"category\":\"campaign transfer draft\",\"opened\":\"2026-11-22\",\"organization\":\"Roscoe Supply\",\"owner\":\"Jan West\",\"state\":\"pending\",\"subject_id\":413},{\"amount\":6,\"branch\":\"Crossing\",\"category\":\"campaign transfer\",\"opened\":\"2026-11-24\",\"organization\":\"Tolland Works\",\"owner\":\"Jan West\",\"state\":\"pending\",\"subject_id\":7509},{\"amount\":33,\"branch\":\"Landing\",\"category\":\"campaign transfer\",\"opened\":\"2026-11-20\",\"organization\":\"Riley Stores North\",\"owner\":\"Eli Palmer\",\"state\":\"void\",\"subject_id\":4971},{\"amount\":30,\"branch\":\"Docks\",\"category\":\"campaign transfer\",\"opened\":\"2026-11-20\",\"organization\":\"Tolland Works\",\"owner\":\"Ren Wu\",\"state\":\"pending\",\"subject_id\":837},{\"amount\":4,\"branch\":\"Quay\",\"category\":\"campaign transfer\",\"opened\":\"2026-11-22\",\"organization\":\"Tolland West\",\"owner\":\"Jan West\",\"state\":\"pending\",\"subject_id\":2165},{\"amount\":27,\"branch\":\"Quay\",\"category\":\"campaign transfer\",\"opened\":\"2026-11-24\",\"organization\":\"Riley Stores North\",\"owner\":\"Jan West\",\"state\":\"pending\",\"subject_id\":4634},{\"amount\":19,\"branch\":\"Landing North\",\"category\":\"campaign transfer\",\"opened\":\"2026-11-17\",\"organization\":\"Riley Stores North\",\"owner\":\"Tara Sharma\",\"state\":\"pending\",\"subject_id\":7989},{\"amount\":46,\"branch\":\"South Point\",\"category\":\"campaign transfer\",\"opened\":\"2026-11-23\",\"organization\":\"Roscoe Trade\",\"owner\":\"Eli Palmer\",\"state\":\"void\",\"subject_id\":2381},{\"amount\":23,\"branch\":\"South Point\",\"category\":\"campaign transfer\",\"opened\":\"2026-11-22\",\"organization\":\"Riley Stores\",\"owner\":\"Jill Ford\",\"state\":\"pending\",\"subject_id\":6136},{\"amount\":35,\"branch\":\"Landing\",\"category\":\"campaign transfer\",\"opened\":\"2026-11-20\",\"organization\":\"Roscoe Trade\",\"owner\":\"Tara Sharma\",\"state\":\"pending\",\"subject_id\":5949},{\"amount\":19,\"branch\":\"South Point\",\"category\":\"campaign transfer draft\",\"opened\":\"2026-11-22\",\"organization\":\"Tolland West\",\"owner\":\"Ren Wu\",\"state\":\"pending\",\"subject_id\":4694},{\"amount\":24,\"branch\":\"North Point\",\"category\":\"campaign transfer\",\"opened\":\"2026-11-20\",\"organization\":\"Tolland Works\",\"owner\":\"Ren Wu\",\"state\":\"pending\",\"subject_id\":3814},{\"amount\":48,\"branch\":\"Docks\",\"category\":\"campaign transfer\",\"opened\":\"2026-11-24\",\"organization\":\"Riley Stores North\",\"owner\":\"Tara Sharma\",\"state\":\"pending\",\"subject_id\":6815},{\"amount\":9,\"branch\":\"Crossing\",\"category\":\"campaign transfer\",\"opened\":\"2026-11-22\",\"organization\":\"Riley Stores North\",\"owner\":\"James Chen\",\"state\":\"void\",\"subject_id\":3801},{\"amount\":40,\"branch\":\"North Point\",\"category\":\"campaign transfer\",\"opened\":\"2026-11-20\",\"organization\":\"Roscoe Supply\",\"owner\":\"Jill Ford\",\"state\":\"pending\",\"subject_id\":9027},{\"amount\":12,\"branch\":\"South Point\",\"category\":\"campaign transfer\",\"opened\":\"2026-11-24\",\"organization\":\"Tolland Works\",\"owner\":\"Ren Wu\",\"state\":\"pending\",\"subject_id\":1949},{\"amount\":37,\"branch\":\"North Point\",\"category\":\"campaign transfer\",\"opened\":\"2026-11-24\",\"organization\":\"Riley Stores North\",\"owner\":\"Ren Wu\",\"state\":\"pending\",\"subject_id\":9055},{\"amount\":41,\"branch\":\"Landing\",\"category\":\"campaign transfer\",\"opened\":\"2026-11-20\",\"organization\":\"Riley Stores North\",\"owner\":\"Eli Palmer\",\"state\":\"pending\",\"subject_id\":3020},{\"amount\":36,\"branch\":\"South Point\",\"category\":\"campaign transfer\",\"opened\":\"2026-11-22\",\"organization\":\"Tolland West\",\"owner\":\"Ren Wu\",\"state\":\"pending\",\"subject_id\":3729},{\"amount\":26,\"branch\":\"Landing North\",\"category\":\"campaign transfer\",\"opened\":\"2026-11-21\",\"organization\":\"Roscoe Supply\",\"owner\":\"Jan West\",\"state\":\"pending\",\"subject_id\":1974},{\"amount\":40,\"branch\":\"South Point\",\"category\":\"campaign transfer\",\"opened\":\"2026-11-20\",\"organization\":\"Riley Stores North\",\"owner\":\"Eli Palmer\",\"state\":\"pending\",\"subject_id\":2816},{\"amount\":23,\"branch\":\"Crossing\",\"category\":\"campaign transfer\",\"opened\":\"2026-11-22\",\"organization\":\"Riley Stores\",\"owner\":\"Eli Palmer\",\"state\":\"pending\",\"subject_id\":2134},{\"amount\":34,\"branch\":\"Landing\",\"category\":\"campaign transfer\",\"opened\":\"2026-11-24\",\"organization\":\"Tolland West\",\"owner\":\"Ren Wu\",\"state\":\"pending\",\"subject_id\":9114},{\"amount\":11,\"branch\":\"Landing North\",\"category\":\"campaign transfer\",\"opened\":\"2026-11-20\",\"organization\":\"Tolland Works\",\"owner\":\"Jill Ford\",\"state\":\"pending\",\"subject_id\":9727},{\"amount\":30,\"branch\":\"South\",\"category\":\"campaign transfer\",\"opened\":\"2026-11-22\",\"organization\":\"Tolland West\",\"owner\":\"Tara Sharma\",\"state\":\"pending\",\"subject_id\":4638},{\"amount\":34,\"branch\":\"Docks\",\"category\":\"campaign transfer draft\",\"opened\":\"2026-11-22\",\"organization\":\"Roscoe Supply\",\"owner\":\"Jan West\",\"state\":\"pending\",\"subject_id\":16},{\"amount\":18,\"branch\":\"Docks\",\"category\":\"campaign transfer\",\"opened\":\"2026-11-24\",\"organization\":\"Tolland Works\",\"owner\":\"Ren Wu\",\"state\":\"pending\",\"subject_id\":5229},{\"amount\":40,\"branch\":\"North Point\",\"category\":\"campaign transfer\",\"opened\":\"2026-11-21\",\"organization\":\"Riley Stores\",\"owner\":\"Tara Sharma\",\"state\":\"pending\",\"subject_id\":2133},{\"amount\":21,\"branch\":\"North Point\",\"category\":\"campaign transfer\",\"opened\":\"2026-11-24\",\"organization\":\"Tolland West\",\"owner\":\"Eli Palmer\",\"state\":\"pending\",\"subject_id\":2135},{\"amount\":7,\"branch\":\"Landing\",\"category\":\"campaign transfer\",\"opened\":\"2026-11-24\",\"organization\":\"Tolland Works\",\"owner\":\"Ren Wu\",\"state\":\"pending\",\"subject_id\":5141},{\"amount\":46,\"branch\":\"South\",\"category\":\"campaign transfer\",\"opened\":\"2026-11-24\",\"organization\":\"Tolland Works\",\"owner\":\"Jill Ford\",\"state\":\"pending\",\"subject_id\":916},{\"amount\":12,\"branch\":\"North Point\",\"category\":\"campaign transfer draft\",\"opened\":\"2026-11-17\",\"organization\":\"Riley Stores North\",\"owner\":\"Ren Wu\",\"state\":\"pending\",\"subject_id\":8451},{\"amount\":30,\"branch\":\"South\",\"category\":\"campaign transfer draft\",\"opened\":\"2026-11-20\",\"organization\":\"Roscoe Supply\",\"owner\":\"Ren Wu\",\"state\":\"pending\",\"subject_id\":3558},{\"amount\":19,\"branch\":\"Docks\",\"category\":\"campaign transfer draft\",\"opened\":\"2026-11-22\",\"organization\":\"Roscoe Supply\",\"owner\":\"Jan West\",\"state\":\"pending\",\"subject_id\":5313},{\"amount\":18,\"branch\":\"Quay\",\"category\":\"campaign transfer\",\"opened\":\"2026-11-20\",\"organization\":\"Riley Stores North\",\"owner\":\"Jan West\",\"state\":\"pending\",\"subject_id\":266},{\"amount\":10,\"branch\":\"Crossing\",\"category\":\"campaign transfer\",\"opened\":\"2026-11-17\",\"organization\":\"Roscoe Supply\",\"owner\":\"Jan West\",\"state\":\"void\",\"subject_id\":5659},{\"amount\":5,\"branch\":\"South\",\"category\":\"campaign transfer draft\",\"opened\":\"2026-11-18\",\"organization\":\"Riley Stores North\",\"owner\":\"Jan West\",\"state\":\"pending\",\"subject_id\":7030},{\"amount\":33,\"branch\":\"Docks\",\"category\":\"campaign transfer\",\"opened\":\"2026-11-20\",\"organization\":\"Tolland West\",\"owner\":\"Tara Sharma\",\"state\":\"pending\",\"subject_id\":6404},{\"amount\":33,\"branch\":\"North Point\",\"category\":\"campaign transfer\",\"opened\":\"2026-11-21\",\"organization\":\"Roscoe Trade\",\"owner\":\"James Chen\",\"state\":\"void\",\"subject_id\":8770},{\"amount\":27,\"branch\":\"Landing\",\"category\":\"campaign transfer\",\"opened\":\"2026-11-24\",\"organization\":\"Tolland West\",\"owner\":\"Ren Wu\",\"state\":\"pending\",\"subject_id\":9975},{\"amount\":26,\"branch\":\"Quay\",\"category\":\"campaign transfer\",\"opened\":\"2026-11-21\",\"organization\":\"Roscoe Supply\",\"owner\":\"Jan West\",\"state\":\"pending\",\"subject_id\":3884},{\"amount\":30,\"branch\":\"South\",\"category\":\"campaign transfer\",\"opened\":\"2026-11-17\",\"organization\":\"Riley Stores\",\"owner\":\"Eli Palmer\",\"state\":\"void\",\"subject_id\":5738},{\"amount\":48,\"branch\":\"Landing North\",\"category\":\"campaign transfer\",\"opened\":\"2026-11-17\",\"organization\":\"Riley Stores North\",\"owner\":\"Ren Wu\",\"state\":\"pending\",\"subject_id\":2380},{\"amount\":26,\"branch\":\"South\",\"category\":\"campaign transfer\",\"opened\":\"2026-11-20\",\"organization\":\"Roscoe Supply\",\"owner\":\"Ren Wu\",\"state\":\"void\",\"subject_id\":3917},{\"amount\":44,\"branch\":\"Landing North\",\"category\":\"campaign transfer\",\"opened\":\"2026-11-17\",\"organization\":\"Riley Stores North\",\"owner\":\"Ren Wu\",\"state\":\"pending\",\"subject_id\":8940},{\"amount\":33,\"branch\":\"South\",\"category\":\"campaign transfer\",\"opened\":\"2026-11-24\",\"organization\":\"Roscoe Supply\",\"owner\":\"Ren Wu\",\"state\":\"pending\",\"subject_id\":2741},{\"amount\":43,\"branch\":\"Quay\",\"category\":\"campaign transfer\",\"opened\":\"2026-11-17\",\"organization\":\"Tolland Works\",\"owner\":\"Jill Ford\",\"state\":\"pending\",\"subject_id\":4930},{\"amount\":38,\"branch\":\"Landing North\",\"category\":\"campaign transfer\",\"opened\":\"2026-11-20\",\"organization\":\"Roscoe Supply\",\"owner\":\"Jill Ford\",\"state\":\"pending\",\"subject_id\":390},{\"amount\":31,\"branch\":\"North Point\",\"category\":\"campaign transfer\",\"opened\":\"2026-11-22\",\"organization\":\"Tolland West\",\"owner\":\"Eli Palmer\",\"state\":\"pending\",\"subject_id\":6576}]'::jsonb) AS x(subject_id int, organization text, branch text, owner text, category text, opened date, amount int, state text);",
+        "INSERT INTO public.register\nSELECT h.subject_id,\n       (ARRAY['Lake','Elm','Alder','Pine','Juniper','Ash','Aspen','Oak','Spruce','Laurel','Bay','Silver','Red','Maple','Birch'])[1+h.subject_id%15] || ' ' ||\n       (ARRAY['Orchard','Grove','Point','Fern','Harbor','Hill','Ridge','Bridge','Falls','Creek','Mills','Park','Springs'])[1+(h.subject_id/15)%13],\n       (ARRAY['Crossing','Docks','Landing','Landing North','North Point','Quay','South','South Point'])[1+(h.subject_id/5)%8], (ARRAY['Eli Palmer','James Chen','Jan West','Jill Ford','Ren Wu','Tara Sharma'])[1+(h.subject_id/11)%6],\n       (ARRAY['campaign transfer','campaign transfer draft'])[1+(h.subject_id/17)%2], h.last_seen, h.volume,\n       (ARRAY['pending','void'])[1+(h.subject_id/7)%2], NULL\nFROM (\n    SELECT subject_id, max(occurred_on) AS last_seen, sum(units)::int AS volume\n    FROM public.history GROUP BY subject_id\n) h WHERE NOT EXISTS (SELECT 1 FROM public.register r WHERE r.subject_id=h.subject_id);",
+        "ANALYZE public.register;"
+      ]
+    }
+  },
+  "tags": [
+    "suite:argabench-v2",
+    "domain:marketing",
+    "content-sha256:27c11356b4d799b141877896386051e5affe86808f0f4d7f5fd753316860042e"
+  ],
+  "twins": [
+    "gmail",
+    "slack",
+    "supabase"
+  ]
+}

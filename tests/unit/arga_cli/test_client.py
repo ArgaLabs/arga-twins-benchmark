@@ -209,21 +209,40 @@ raise SystemExit(1)
     )
 
     with pytest.raises(ArgaCliError, match="Failed to provision twins"):
-        asyncio.run(
-            client.create_twin_run(twins=["slack"], scenario_id="scenario-1", ttl_minutes=60)
-        )
+        asyncio.run(client.create_twin_run(twins=["slack"], scenario_id="scenario-1", ttl_minutes=60))
 
     assert marker.read_text() == "1"
 
 
-def test_supplied_api_key_is_scoped_to_temporary_cli_home() -> None:
-    client = SubprocessArgaCli(executable=("arga",), api_key="secret-test-key")
+def test_supplied_api_key_uses_a_fresh_pipe_per_command(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    executable = tmp_path / "config_reader.py"
+    executable.write_text(
+        """\
+import json
+import os
+import sys
+from pathlib import Path
+
+assert "ARGA_API_KEY" not in os.environ
+assert "secret-test-key" not in sys.argv
+config = Path.home() / ".config/arga/config.json"
+assert config.is_symlink()
+assert json.loads(config.read_text()) == {"api_key": "secret-test-key"}
+print("[]")
+"""
+    )
+    monkeypatch.setenv("ARGA_API_KEY", "overridden-test-key")
+    client = SubprocessArgaCli(executable=(sys.executable, str(executable)), api_key="secret-test-key")
     temporary_home = client.credential_home
     assert temporary_home is not None
     config = temporary_home / ".config/arga/config.json"
-    assert config.read_text() == '{"api_key": "secret-test-key"}\n'
-    assert oct(config.stat().st_mode & 0o777) == "0o600"
+    assert config.is_symlink() and config.readlink() == Path("/dev/fd/0")
 
+    async def concurrent_reads() -> None:
+        results = await asyncio.gather(*(client.list_scenarios(tag=str(n)) for n in range(3)))
+        assert results == [[], [], []]
+
+    asyncio.run(concurrent_reads())
     client.close()
     assert not temporary_home.exists()
 

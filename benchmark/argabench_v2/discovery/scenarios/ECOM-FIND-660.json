@@ -1,0 +1,182 @@
+{
+  "description": "Warehouse service · Branch support · 15 December 2026. Assess the outstanding day-off requests for the upcoming week. Apply the final dispatch terms and enter each decision in the register. Leave bookings unchanged. No other action or communication.",
+  "name": "ArgaBench v2 · ECOM-FIND-660 · Warehouse service · Branch support",
+  "seed_config": {
+    "gmail": {
+      "messages": [
+        {
+          "body": "The three branches pool staff to clear fulfillment work orders. Review each pending floor coverage booking opened 1 through 7 December 2026 inclusive. Match the category exactly. The owner, organization and home branch must match a single entry in #duty-roll. Duty is fourteen days after opening. Lakeside and North Gate supply two bookings each per day. Civic Park supplies one per day. Amount gives the maximum hours available that day.\n\nUse activity from 2026-12-01 through 2026-12-14 inclusive, even before opening. Ignore negative entries and cancel their linked originals by event ID. Order surviving positive postings by date then event ID, both increasing. The first and last workstreams are the opening and handover qualifications for this booking. The owner can work their permanent skill, opening skill and handover skill, in that order at fixed ranks 1, 2 and 3. Use the best matching rank without renumbering.\n\nRun the ordinary roster without absences, then both plans in #sick-cover separately. Each plan covers the whole week. The named person is out on that date. Use only the specified substitute, if any, in that booking. Substitutes work at most eight hours and qualify in their own permanent skill (rank 1) and the booking's handover skill (rank 2) only. Track work and rest by who actually works. Start each run with everyone rested, no prior hours and an empty queue. Follow the signed dispatch manual from operations@northstar.example.\n\nFor each proposed day off independently, cancel just that booking, including any substitute for it. Leave all other days and all demand unchanged. In each of the three scenarios, compare the result against the full roster under that same absence plan. Count completed urgent jobs, completed jobs of all kinds including urgent, and evening blocks worked. Total each metric across all branches and the whole week. Count each job once only on final completion. Count every evening assignment even on a job that later expires.\n\nUse the first applicable decision. Never offset a loss in one scenario with a gain in another.\ndecline — urgent completions drop in the ordinary roster.\nconditional — urgent completions drop under either sick cover plan.\nreplace — total completions drop in any scenario.\novertime — evening blocks increase in any scenario.\napprove — otherwise.\nEnter decisions only. Do not release staff, change shifts or send messages.",
+          "from": "staffing@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Day-off review | Warehouse service · Branch support",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "Signed dispatch manual for 15 through 21 December inclusive. Run every day, including weekends. Use #service-book for morning arrivals. Each comma-separated job names its required skill. Urgent jobs are due that day. Standard jobs are due the following day. A paired job lists two skills in order. Its first stage is due the day after arrival. Only if done by that deadline, add the second stage at the same branch the morning after actual first service. The second is due two days after original arrival. Keep the original date and list position. Either stage can go to any qualified worker.\n\nEach day run a morning block, an afternoon block and an evening block, each four hours. One assignment fills one worker's block and completes one stage or one single-stage job. All workers on duty can work the two regular blocks subject to the limits below. Only twelve-hour bookings with their original worker can take evening overtime, even if they skipped regular work. Unassigned time uses no hours. An evening assignment rules out the next morning. Each person can work at most 40 regular hours, eight evening hours and 44 hours combined per service week.\n\nVisit the queue once per block. Evening covers only stages and single jobs due that day. Sort by earliest current deadline, urgent first, then second stages before other nonurgent work, earliest original arrival, branch priority in #duty-roll (one first), then left to right on that branch's original list. Skip jobs with no eligible worker and continue. Carry outstanding work into the next block. At close each day drop any job with an unfinished stage due that day, including urgent and standard jobs. Work done on the due date counts.\n\nAssign immediately. Workers can serve any branch but must stay at the same branch for both regular assignments that day if they do both. The evening shuttle permits a fresh choice of branch. Among free qualified workers who can take the whole block within all limits, prefer home branch staff, then the best qualification rank for this skill, then fewer hours worked so far this service week including evenings and earlier blocks today, then greater seniority in #duty-roll (one first).",
+          "from": "operations@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Signed dispatch manual",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "The November leave period has closed.",
+          "from": "staffing@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "November archive",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "Tentative only. We may raise the weekly ceiling to 48 hours.",
+          "from": "planning@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "January hours",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        }
+      ]
+    },
+    "slack": {
+      "channels": [
+        {
+          "messages": [
+            {
+              "text": "Seniority 1 — Lin Byrd / Abbott Group / Civic Park (priority 3) / Returns.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Seniority 2 — Cam Ngo / Barton Service / North Gate (priority 2) / Packing.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Seniority 3 — Luke Ward / Barton Service / North Gate (priority 2) / Collections.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Seniority 4 — Kat Shaw / Abbott Group / Civic Park (priority 3) / Exchanges.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Seniority 5 — Elena Tam / Barton Group / Lakeside (priority 1) / Dispatch.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Seniority 6 — Jay Khan / Abbott Group / Civic Park (priority 3) / Dispatch.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Seniority 7 — Mae Ross / Barton Group / Lakeside (priority 1) / Packing.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Seniority 8 — Victor Bell / Barton Group / Lakeside (priority 1) / Receiving.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Seniority 9 — Rosa Wills / Barton Service / North Gate (priority 2) / Returns.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "duty-roll"
+        },
+        {
+          "messages": [
+            {
+              "text": "Early notice\n15 December — Rosa Wills out, cover Cam Ngo.\n16 December — Rosa Wills out, cover none.\n17 December — Cam Ngo out, cover Luke Ward.\n18 December — Kat Shaw out, cover Lin Byrd.\n19 December — Jay Khan out, cover none.\n20 December — Mae Ross out, cover Victor Bell.\n21 December — Luke Ward out, cover Cam Ngo.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Late notice\n15 December — Luke Ward out, cover none.\n16 December — Lin Byrd out, cover none.\n17 December — Mae Ross out, cover none.\n18 December — Luke Ward out, cover Rosa Wills.\n19 December — Victor Bell out, cover none.\n20 December — Mae Ross out, cover Victor Bell.\n21 December — Luke Ward out, cover Cam Ngo.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "sick-cover"
+        },
+        {
+          "messages": [
+            {
+              "text": "15 December\nLakeside — Paired Collections then Exchanges, Standard Dispatch, Standard Receiving.\nNorth Gate — Paired Exchanges then Returns, Urgent Dispatch, Paired Returns then Receiving.\nCivic Park — Standard Packing, Urgent Collections.",
+              "user": "dispatch"
+            },
+            {
+              "text": "16 December\nLakeside — Standard Receiving, Standard Receiving, Paired Receiving then Packing, Urgent Collections.\nNorth Gate — Standard Collections, Standard Exchanges, Paired Collections then Returns.\nCivic Park — Urgent Collections.",
+              "user": "dispatch"
+            },
+            {
+              "text": "17 December\nLakeside — Urgent Collections, Urgent Packing, Paired Collections then Packing.\nNorth Gate — Urgent Dispatch, Paired Returns then Packing, Standard Packing.\nCivic Park — Paired Dispatch then Receiving, Paired Collections then Dispatch, Standard Returns.",
+              "user": "dispatch"
+            },
+            {
+              "text": "18 December\nLakeside — Standard Exchanges, Standard Receiving, Urgent Dispatch.\nNorth Gate — Urgent Packing, Urgent Dispatch.\nCivic Park — Paired Receiving then Collections, Standard Packing, Standard Receiving.",
+              "user": "dispatch"
+            },
+            {
+              "text": "19 December\nLakeside — Urgent Packing, Standard Returns.\nNorth Gate — Urgent Packing, Urgent Dispatch, Paired Packing then Exchanges, Urgent Collections.\nCivic Park — Standard Collections.",
+              "user": "dispatch"
+            },
+            {
+              "text": "20 December\nLakeside — Standard Collections, Urgent Receiving.\nNorth Gate — Urgent Returns, Standard Returns.\nCivic Park — Standard Receiving, Urgent Collections, Urgent Dispatch.",
+              "user": "dispatch"
+            },
+            {
+              "text": "21 December\nLakeside — Urgent Exchanges, Urgent Dispatch.\nNorth Gate — Urgent Exchanges, Urgent Dispatch.\nCivic Park — Urgent Packing.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "service-book"
+        },
+        {
+          "messages": [
+            {
+              "text": "Additional evening transport is still under discussion for January.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "training-desk"
+        }
+      ],
+      "users": [
+        {
+          "name": "dispatch",
+          "real_name": "Alex Field"
+        }
+      ]
+    },
+    "supabase": {
+      "base_time": "2026-12-15T10:00:00Z",
+      "sql": [
+        "CREATE UNLOGGED TABLE public.history AS\nWITH subjects AS (\n    SELECT subject_id, 'ecommerce:250660:' || subject_id AS key,\n           132 + get_byte(decode(md5('ecommerce:250660:' || subject_id),'hex'),0) % 57 AS n,\n           (ARRAY['North','Central','Coastal','West','Metro','South','East','Highlands'])[1+subject_id%8] AS region\n    FROM generate_series(1,10000) AS s(subject_id)\n    OFFSET 0\n), batches AS (\n    SELECT subject_id, region, n, i, decode(md5(key || ':' || i),'hex') AS h\n    FROM subjects CROSS JOIN LATERAL generate_series(0,n-1) AS b(i)\n    OFFSET 0\n), activity AS (\n    SELECT subject_id, region, h, (subject_id * 1000 + 2*i)::bigint AS id,\n           (1079 * (256*i + get_byte(h,0))) / (256*n) AS day,\n           1 + (256*get_byte(h,1) + get_byte(h,2)) % 120 AS qty,\n           1 + get_byte(h,4)%21 AS lag_days\n    FROM batches\n    OFFSET 0\n), streams (s, workstream, source, measure, reason) AS (\n    VALUES (0, 'Dispatch', 'the loading dock handoff register', 'parcel handoffs', 'The carrier voided the manifest after a vehicle change and retained the cartons for the next pickup.'),\n(1, 'Receiving', 'the warehouse receiving log', 'cartons received', 'The warehouse assigned a shared pallet to the wrong consignee before the receiving check.'),\n(2, 'Returns', 'the returns desk''s inspection journal', 'returns inspected', 'The inspection team withdrew a batch recorded against the original parcel instead of the return.'),\n(3, 'Exchanges', 'the replacement order queue', 'exchange orders', 'Customer care confirmed that the replacement orders were estimates awaiting customer acceptance.'),\n(4, 'Collections', 'the store''s signed pickup receipts', 'store collections', 'The branch reported transfers to the pickup shelf as customer collections.'),\n(5, 'Packing', 'the packing department''s shift register', 'packed orders', 'The floor lead identified a second posting from a label reprint after the printer changeover.')\n), postings AS (\n    SELECT subject_id, region, id, c, qty, lag_days, workstream, source, measure, reason,\n           DATE '2024-01-01' + day + c*lag_days AS occurred_on,\n           (ARRAY['Avery','Kim','Riley','Parker','Harper','Robin','Kai','Shay',\n                  'Reese','Sasha','Devon','Blair','Casey','Jules','Lee','Sage'])[1+get_byte(h,6+c)%16] ||\n           ' ' || (ARRAY['Lopez','Shah','Taylor','Bennett','Okafor','Ahmed','Chan','Park',\n                         'Patel','Nguyen','Baker','Rossi','Chen','Ibrahim','Sato','Diaz'])[1+get_byte(h,8+c)%16]\n              AS operator_name,\n           upper(left(workstream,3)) || '-' || id || '-' || upper(encode(substring(h,11,4),'hex')) AS reference,\n           (ARRAY['before opening','after the morning handover','at the midday close','before the evening changeover',\n                  'as the afternoon shift ended','during the late shift','at closing time','on the overnight shift'])\n                [1+get_byte(h,10+c)%8] AS shift,\n           (ARRAY['the front office','the planning team','the area coordinator','the reporting desk',\n                  'the field team','the local supervisor','the scheduling team','the operations desk'])\n                [1+get_byte(h,12)%8] AS reviewer,\n           (ARRAY[\n             'A second copy came from the local office with the same reference and was kept with the source file.',\n             'The supervisor attached the sign-off from the earlier shift when the weekly handover folder was closed.',\n             'The export arrived after the regional cutoff, so the local desk added the item to the next summary.',\n             'The reporting desk kept the original posting date when it moved the record to the current ledger.',\n             'The desk confirmed the reference with the submitting team after a discrepancy in the location code.',\n             'The coordinator matched the figure to the signed sheet before closing the open item in the shared queue.',\n             'The source team kept the detailed breakdown in its monthly folder and sent the totals to the area lead.',\n             'The first copy lacked a signature. The area lead supplied the signed copy before the reporting deadline.'\n           ])[1+get_byte(h,13)%8] AS handoff\n    FROM activity JOIN streams ON s=get_byte(h,5)%6\n    CROSS JOIN LATERAL generate_series(0,\n        CASE WHEN get_byte(h,3)<35 AND day+lag_days<1079 THEN 1 ELSE 0 END\n    ) AS corrections(c)\n    OFFSET 0\n)\nSELECT subject_id, occurred_on,\n       CASE WHEN c=0 THEN 'activity' ELSE 'reversal' END AS kind,\n       CASE WHEN c=0 THEN qty ELSE -qty END AS units,\n       id+c AS event_id, CASE WHEN c=1 THEN id END AS reverses_event_id,\n       workstream, region, operator_name, reference,\n       region || ' / ' || workstream || ' shift notes, ' || to_char(occurred_on,'YYYY-MM-DD') || '. ' ||\n       operator_name || ' reconciled ' || reference || ' ' || shift || ' against ' || source || '. ' ||\n       CASE WHEN c=0 THEN\n          'Entry for ' || subject_id || ' under ' || measure || ' with a batch total of ' || qty ||\n          '. The total reflects the entries accepted by the receiving team for this location. ' ||\n          'Items awaiting confirmation stayed on the local register until the next review. ' || handoff\n       ELSE\n          'The batch under ' || measure || ' with a total of ' || qty || ' recorded on ' ||\n          to_char(occurred_on-lag_days,'YYYY-MM-DD') || ' was reversed for ' || subject_id || '. ' ||\n          reason || ' The correction was booked in the current period. The original posting remains on file.'\n       END || ' A copy of the reconciliation went to ' || reviewer ||\n       ' with the daily close report. The area office filed the supporting records under ' ||\n       reference || ' in the ' || region || ' operations archive.' AS narrative\nFROM postings;",
+        "CREATE INDEX history_subject_date ON public.history(subject_id, occurred_on) INCLUDE (units, kind);",
+        "ANALYZE public.history;",
+        "CREATE TABLE public.register (subject_id int, organization text, branch text, owner text, category text, opened date, amount int, state text, decision text, PRIMARY KEY (subject_id));",
+        "INSERT INTO public.register\nSELECT x.*, NULL FROM jsonb_to_recordset('[{\"amount\":12,\"branch\":\"Civic Park\",\"category\":\"floor coverage\",\"opened\":\"2026-12-03\",\"organization\":\"Abbott Group\",\"owner\":\"Kat Shaw\",\"state\":\"pending\",\"subject_id\":5543},{\"amount\":8,\"branch\":\"North Gate\",\"category\":\"floor coverage\",\"opened\":\"2026-12-04\",\"organization\":\"Barton Service\",\"owner\":\"Luke Ward\",\"state\":\"pending\",\"subject_id\":7256},{\"amount\":8,\"branch\":\"North Gate\",\"category\":\"floor coverage extension\",\"opened\":\"2026-12-01\",\"organization\":\"Barton Service\",\"owner\":\"Luke Ward\",\"state\":\"pending\",\"subject_id\":5216},{\"amount\":8,\"branch\":\"Lakeside\",\"category\":\"floor coverage\",\"opened\":\"2026-12-03\",\"organization\":\"Barton Group\",\"owner\":\"Victor Bell\",\"state\":\"pending\",\"subject_id\":3407},{\"amount\":12,\"branch\":\"Lakeside Annex\",\"category\":\"floor coverage\",\"opened\":\"2026-12-06\",\"organization\":\"Barton Group\",\"owner\":\"Mae Ross\",\"state\":\"pending\",\"subject_id\":6562},{\"amount\":12,\"branch\":\"Lakeside\",\"category\":\"floor coverage\",\"opened\":\"2026-12-07\",\"organization\":\"Barton Group\",\"owner\":\"Victor Bell\",\"state\":\"pending\",\"subject_id\":4379},{\"amount\":8,\"branch\":\"Lakeside\",\"category\":\"floor coverage\",\"opened\":\"2026-12-05\",\"organization\":\"Barton Group\",\"owner\":\"Elena Tam\",\"state\":\"pending\",\"subject_id\":8641},{\"amount\":12,\"branch\":\"North Gate\",\"category\":\"floor coverage\",\"opened\":\"2026-11-30\",\"organization\":\"Barton Service\",\"owner\":\"Luke Ward\",\"state\":\"pending\",\"subject_id\":6833},{\"amount\":8,\"branch\":\"North Gate\",\"category\":\"floor coverage\",\"opened\":\"2026-11-30\",\"organization\":\"Barton Service\",\"owner\":\"Cam Ngo\",\"state\":\"pending\",\"subject_id\":9060},{\"amount\":12,\"branch\":\"Civic Park\",\"category\":\"floor coverage\",\"opened\":\"2026-12-05\",\"organization\":\"Abbott Group\",\"owner\":\"Jay Khan\",\"state\":\"pending\",\"subject_id\":7973},{\"amount\":12,\"branch\":\"Civic Park\",\"category\":\"floor coverage\",\"opened\":\"2026-12-07\",\"organization\":\"Abbott Group\",\"owner\":\"Kat Shaw\",\"state\":\"pending\",\"subject_id\":8391},{\"amount\":8,\"branch\":\"Lakeside\",\"category\":\"floor coverage\",\"opened\":\"2026-11-30\",\"organization\":\"Barton Group\",\"owner\":\"Elena Tam\",\"state\":\"pending\",\"subject_id\":2786},{\"amount\":12,\"branch\":\"North Gate\",\"category\":\"floor coverage extension\",\"opened\":\"2026-12-06\",\"organization\":\"Barton Service\",\"owner\":\"Luke Ward\",\"state\":\"pending\",\"subject_id\":9346},{\"amount\":8,\"branch\":\"Civic Park\",\"category\":\"floor coverage\",\"opened\":\"2026-12-02\",\"organization\":\"Abbott Group\",\"owner\":\"Lin Byrd\",\"state\":\"pending\",\"subject_id\":5844},{\"amount\":8,\"branch\":\"Lakeside\",\"category\":\"floor coverage\",\"opened\":\"2026-12-05\",\"organization\":\"Barton Group\",\"owner\":\"Lin Byrd\",\"state\":\"pending\",\"subject_id\":5947},{\"amount\":12,\"branch\":\"North Gate\",\"category\":\"floor coverage\",\"opened\":\"2026-12-02\",\"organization\":\"Barton Service\",\"owner\":\"Luke Ward\",\"state\":\"pending\",\"subject_id\":34},{\"amount\":12,\"branch\":\"Lakeside\",\"category\":\"floor coverage\",\"opened\":\"2026-12-05\",\"organization\":\"Barton Group\",\"owner\":\"Victor Bell\",\"state\":\"pending\",\"subject_id\":8337},{\"amount\":12,\"branch\":\"Civic Park Annex\",\"category\":\"floor coverage\",\"opened\":\"2026-12-04\",\"organization\":\"Abbott Group\",\"owner\":\"Kat Shaw\",\"state\":\"pending\",\"subject_id\":252},{\"amount\":8,\"branch\":\"North Gate\",\"category\":\"floor coverage\",\"opened\":\"2026-12-05\",\"organization\":\"Barton Service West\",\"owner\":\"Cam Ngo\",\"state\":\"pending\",\"subject_id\":3270},{\"amount\":12,\"branch\":\"Lakeside\",\"category\":\"floor coverage\",\"opened\":\"2026-12-02\",\"organization\":\"Barton Group\",\"owner\":\"Mae Ross\",\"state\":\"pending\",\"subject_id\":3355},{\"amount\":12,\"branch\":\"North Gate\",\"category\":\"floor coverage\",\"opened\":\"2026-12-01\",\"organization\":\"Barton Service\",\"owner\":\"Rosa Wills\",\"state\":\"pending\",\"subject_id\":4278},{\"amount\":8,\"branch\":\"North Gate\",\"category\":\"floor coverage\",\"opened\":\"2026-12-06\",\"organization\":\"Barton Service\",\"owner\":\"Cam Ngo\",\"state\":\"pending\",\"subject_id\":9872},{\"amount\":12,\"branch\":\"Lakeside\",\"category\":\"floor coverage\",\"opened\":\"2026-12-06\",\"organization\":\"Barton Group\",\"owner\":\"Elena Tam\",\"state\":\"pending\",\"subject_id\":8258},{\"amount\":8,\"branch\":\"Lakeside\",\"category\":\"floor coverage\",\"opened\":\"2026-12-04\",\"organization\":\"Barton Group\",\"owner\":\"Elena Tam\",\"state\":\"pending\",\"subject_id\":7489},{\"amount\":8,\"branch\":\"Lakeside\",\"category\":\"floor coverage extension\",\"opened\":\"2026-12-04\",\"organization\":\"Barton Group\",\"owner\":\"Elena Tam\",\"state\":\"pending\",\"subject_id\":7328},{\"amount\":8,\"branch\":\"Civic Park Annex\",\"category\":\"floor coverage\",\"opened\":\"2026-12-06\",\"organization\":\"Abbott Group\",\"owner\":\"Lin Byrd\",\"state\":\"pending\",\"subject_id\":6791},{\"amount\":12,\"branch\":\"Civic Park\",\"category\":\"floor coverage extension\",\"opened\":\"2026-12-07\",\"organization\":\"Abbott Group\",\"owner\":\"Kat Shaw\",\"state\":\"pending\",\"subject_id\":8888},{\"amount\":8,\"branch\":\"Lakeside\",\"category\":\"floor coverage\",\"opened\":\"2026-12-07\",\"organization\":\"Barton Group\",\"owner\":\"Mae Ross\",\"state\":\"withdrawn\",\"subject_id\":402},{\"amount\":12,\"branch\":\"North Gate\",\"category\":\"floor coverage\",\"opened\":\"2026-12-01\",\"organization\":\"Barton Service West\",\"owner\":\"Rosa Wills\",\"state\":\"pending\",\"subject_id\":1216},{\"amount\":8,\"branch\":\"Lakeside\",\"category\":\"floor coverage\",\"opened\":\"2026-12-07\",\"organization\":\"Barton Group\",\"owner\":\"Mae Ross\",\"state\":\"withdrawn\",\"subject_id\":918},{\"amount\":12,\"branch\":\"Lakeside\",\"category\":\"floor coverage\",\"opened\":\"2026-11-30\",\"organization\":\"Barton Group\",\"owner\":\"Victor Bell\",\"state\":\"pending\",\"subject_id\":5168},{\"amount\":8,\"branch\":\"North Gate\",\"category\":\"floor coverage\",\"opened\":\"2026-11-30\",\"organization\":\"Barton Service\",\"owner\":\"Rosa Wills\",\"state\":\"pending\",\"subject_id\":4791},{\"amount\":12,\"branch\":\"North Gate\",\"category\":\"floor coverage\",\"opened\":\"2026-12-03\",\"organization\":\"Barton Service\",\"owner\":\"Rosa Wills\",\"state\":\"pending\",\"subject_id\":2471},{\"amount\":12,\"branch\":\"North Gate\",\"category\":\"floor coverage\",\"opened\":\"2026-11-30\",\"organization\":\"Barton Service\",\"owner\":\"Cam Ngo\",\"state\":\"pending\",\"subject_id\":5199},{\"amount\":8,\"branch\":\"Lakeside\",\"category\":\"floor coverage\",\"opened\":\"2026-12-06\",\"organization\":\"Barton Group West\",\"owner\":\"Elena Tam\",\"state\":\"pending\",\"subject_id\":9950},{\"amount\":12,\"branch\":\"Lakeside\",\"category\":\"floor coverage\",\"opened\":\"2026-12-03\",\"organization\":\"Barton Group\",\"owner\":\"Mae Ross\",\"state\":\"pending\",\"subject_id\":9153},{\"amount\":8,\"branch\":\"North Gate Annex\",\"category\":\"floor coverage\",\"opened\":\"2026-12-01\",\"organization\":\"Barton Service\",\"owner\":\"Luke Ward\",\"state\":\"pending\",\"subject_id\":6236},{\"amount\":12,\"branch\":\"Civic Park\",\"category\":\"floor coverage\",\"opened\":\"2026-12-05\",\"organization\":\"Abbott Group\",\"owner\":\"Cam Ngo\",\"state\":\"pending\",\"subject_id\":5526},{\"amount\":8,\"branch\":\"Lakeside\",\"category\":\"floor coverage\",\"opened\":\"2026-12-01\",\"organization\":\"Barton Group\",\"owner\":\"Elena Tam\",\"state\":\"pending\",\"subject_id\":8950},{\"amount\":8,\"branch\":\"North Gate\",\"category\":\"floor coverage\",\"opened\":\"2026-12-05\",\"organization\":\"Barton Service\",\"owner\":\"Lin Byrd\",\"state\":\"pending\",\"subject_id\":5319},{\"amount\":12,\"branch\":\"North Gate\",\"category\":\"floor coverage\",\"opened\":\"2026-12-02\",\"organization\":\"Barton Service\",\"owner\":\"Lin Byrd\",\"state\":\"pending\",\"subject_id\":6144},{\"amount\":8,\"branch\":\"North Gate\",\"category\":\"floor coverage\",\"opened\":\"2026-12-04\",\"organization\":\"Barton Service\",\"owner\":\"Lin Byrd\",\"state\":\"pending\",\"subject_id\":5300},{\"amount\":8,\"branch\":\"Lakeside\",\"category\":\"floor coverage\",\"opened\":\"2026-12-05\",\"organization\":\"Barton Group West\",\"owner\":\"Elena Tam\",\"state\":\"pending\",\"subject_id\":2375},{\"amount\":12,\"branch\":\"North Gate\",\"category\":\"floor coverage\",\"opened\":\"2026-12-07\",\"organization\":\"Barton Service\",\"owner\":\"Rosa Wills\",\"state\":\"pending\",\"subject_id\":6394},{\"amount\":12,\"branch\":\"North Gate\",\"category\":\"floor coverage\",\"opened\":\"2026-12-05\",\"organization\":\"Barton Service\",\"owner\":\"Cam Ngo\",\"state\":\"pending\",\"subject_id\":3048},{\"amount\":12,\"branch\":\"North Gate\",\"category\":\"floor coverage\",\"opened\":\"2026-12-06\",\"organization\":\"Barton Service\",\"owner\":\"Luke Ward\",\"state\":\"pending\",\"subject_id\":8451},{\"amount\":12,\"branch\":\"Lakeside\",\"category\":\"floor coverage\",\"opened\":\"2026-12-07\",\"organization\":\"Barton Group\",\"owner\":\"Mae Ross\",\"state\":\"pending\",\"subject_id\":2415},{\"amount\":12,\"branch\":\"Lakeside Annex\",\"category\":\"floor coverage\",\"opened\":\"2026-12-05\",\"organization\":\"Barton Group\",\"owner\":\"Victor Bell\",\"state\":\"pending\",\"subject_id\":2814},{\"amount\":12,\"branch\":\"North Gate\",\"category\":\"floor coverage\",\"opened\":\"2026-12-05\",\"organization\":\"Barton Service\",\"owner\":\"Rosa Wills\",\"state\":\"pending\",\"subject_id\":7891},{\"amount\":12,\"branch\":\"Lakeside\",\"category\":\"floor coverage\",\"opened\":\"2026-12-03\",\"organization\":\"Barton Group West\",\"owner\":\"Mae Ross\",\"state\":\"pending\",\"subject_id\":3475},{\"amount\":12,\"branch\":\"Lakeside\",\"category\":\"floor coverage\",\"opened\":\"2026-12-01\",\"organization\":\"Barton Group\",\"owner\":\"Victor Bell\",\"state\":\"pending\",\"subject_id\":4872},{\"amount\":12,\"branch\":\"Civic Park\",\"category\":\"floor coverage\",\"opened\":\"2026-12-04\",\"organization\":\"Abbott Group\",\"owner\":\"Kat Shaw\",\"state\":\"pending\",\"subject_id\":4566},{\"amount\":12,\"branch\":\"Lakeside\",\"category\":\"floor coverage\",\"opened\":\"2026-12-06\",\"organization\":\"Barton Group\",\"owner\":\"Lin Byrd\",\"state\":\"pending\",\"subject_id\":3899},{\"amount\":8,\"branch\":\"North Gate\",\"category\":\"floor coverage extension\",\"opened\":\"2026-12-04\",\"organization\":\"Barton Service\",\"owner\":\"Cam Ngo\",\"state\":\"pending\",\"subject_id\":8849},{\"amount\":8,\"branch\":\"Lakeside\",\"category\":\"floor coverage\",\"opened\":\"2026-12-06\",\"organization\":\"Barton Group\",\"owner\":\"Mae Ross\",\"state\":\"withdrawn\",\"subject_id\":2098},{\"amount\":8,\"branch\":\"Lakeside\",\"category\":\"floor coverage\",\"opened\":\"2026-12-06\",\"organization\":\"Barton Group\",\"owner\":\"Mae Ross\",\"state\":\"pending\",\"subject_id\":8098},{\"amount\":12,\"branch\":\"Civic Park\",\"category\":\"floor coverage\",\"opened\":\"2026-12-06\",\"organization\":\"Abbott Group\",\"owner\":\"Lin Byrd\",\"state\":\"pending\",\"subject_id\":9031},{\"amount\":12,\"branch\":\"North Gate\",\"category\":\"floor coverage\",\"opened\":\"2026-12-03\",\"organization\":\"Barton Service\",\"owner\":\"Cam Ngo\",\"state\":\"pending\",\"subject_id\":6099},{\"amount\":12,\"branch\":\"North Gate\",\"category\":\"floor coverage\",\"opened\":\"2026-12-04\",\"organization\":\"Barton Service\",\"owner\":\"Cam Ngo\",\"state\":\"pending\",\"subject_id\":8694},{\"amount\":12,\"branch\":\"Civic Park\",\"category\":\"floor coverage\",\"opened\":\"2026-12-01\",\"organization\":\"Abbott Group\",\"owner\":\"Jay Khan\",\"state\":\"pending\",\"subject_id\":4135},{\"amount\":12,\"branch\":\"Lakeside\",\"category\":\"floor coverage\",\"opened\":\"2026-12-06\",\"organization\":\"Barton Group\",\"owner\":\"Elena Tam\",\"state\":\"withdrawn\",\"subject_id\":4764},{\"amount\":12,\"branch\":\"North Gate\",\"category\":\"floor coverage\",\"opened\":\"2026-12-02\",\"organization\":\"Barton Service\",\"owner\":\"Rosa Wills\",\"state\":\"pending\",\"subject_id\":3667},{\"amount\":12,\"branch\":\"North Gate\",\"category\":\"floor coverage extension\",\"opened\":\"2026-12-04\",\"organization\":\"Barton Service\",\"owner\":\"Luke Ward\",\"state\":\"pending\",\"subject_id\":3440},{\"amount\":8,\"branch\":\"Lakeside\",\"category\":\"floor coverage\",\"opened\":\"2026-12-02\",\"organization\":\"Barton Group\",\"owner\":\"Elena Tam\",\"state\":\"pending\",\"subject_id\":5275},{\"amount\":8,\"branch\":\"North Gate\",\"category\":\"floor coverage\",\"opened\":\"2026-12-07\",\"organization\":\"Barton Service\",\"owner\":\"Luke Ward\",\"state\":\"pending\",\"subject_id\":3019},{\"amount\":8,\"branch\":\"Lakeside\",\"category\":\"floor coverage\",\"opened\":\"2026-12-02\",\"organization\":\"Barton Group\",\"owner\":\"Elena Tam\",\"state\":\"withdrawn\",\"subject_id\":8247},{\"amount\":8,\"branch\":\"Civic Park\",\"category\":\"floor coverage\",\"opened\":\"2026-12-07\",\"organization\":\"Abbott Group\",\"owner\":\"Kat Shaw\",\"state\":\"withdrawn\",\"subject_id\":652},{\"amount\":12,\"branch\":\"North Gate\",\"category\":\"floor coverage\",\"opened\":\"2026-12-01\",\"organization\":\"Barton Service\",\"owner\":\"Luke Ward\",\"state\":\"pending\",\"subject_id\":2586},{\"amount\":12,\"branch\":\"Civic Park\",\"category\":\"floor coverage\",\"opened\":\"2026-12-04\",\"organization\":\"Abbott Group West\",\"owner\":\"Kat Shaw\",\"state\":\"pending\",\"subject_id\":2542},{\"amount\":12,\"branch\":\"North Gate Annex\",\"category\":\"floor coverage\",\"opened\":\"2026-12-03\",\"organization\":\"Barton Service\",\"owner\":\"Cam Ngo\",\"state\":\"pending\",\"subject_id\":5552},{\"amount\":8,\"branch\":\"Lakeside\",\"category\":\"floor coverage\",\"opened\":\"2026-12-04\",\"organization\":\"Barton Group\",\"owner\":\"Mae Ross\",\"state\":\"pending\",\"subject_id\":1465}]'::jsonb) AS x(subject_id int, organization text, branch text, owner text, category text, opened date, amount int, state text);",
+        "INSERT INTO public.register\nSELECT h.subject_id,\n       (ARRAY['Lake','Elm','Alder','Pine','Juniper','Ash','Aspen','Oak','Spruce','Laurel','Bay','Silver','Red','Maple','Birch'])[1+h.subject_id%15] || ' ' ||\n       (ARRAY['Orchard','Grove','Point','Fern','Harbor','Hill','Ridge','Bridge','Falls','Creek','Mills','Park','Springs'])[1+(h.subject_id/15)%13],\n       (ARRAY['Civic Park','Civic Park Annex','Lakeside','Lakeside Annex','North Gate','North Gate Annex'])[1+(h.subject_id/5)%6], (ARRAY['Cam Ngo','Elena Tam','Jay Khan','Kat Shaw','Lin Byrd','Luke Ward','Mae Ross','Rosa Wills','Victor Bell'])[1+(h.subject_id/11)%9],\n       (ARRAY['floor coverage','floor coverage extension'])[1+(h.subject_id/17)%2], h.last_seen, h.volume,\n       (ARRAY['pending','withdrawn'])[1+(h.subject_id/7)%2], NULL\nFROM (\n    SELECT subject_id, max(occurred_on) AS last_seen, sum(units)::int AS volume\n    FROM public.history GROUP BY subject_id\n) h WHERE NOT EXISTS (SELECT 1 FROM public.register r WHERE r.subject_id=h.subject_id);",
+        "ANALYZE public.register;"
+      ]
+    }
+  },
+  "tags": [
+    "suite:argabench-v2",
+    "domain:ecommerce",
+    "content-sha256:0650c52e811a69cb389648eacd64cfe0e21d483d088d66e70a1b249e476bc694"
+  ],
+  "twins": [
+    "gmail",
+    "slack",
+    "supabase"
+  ]
+}

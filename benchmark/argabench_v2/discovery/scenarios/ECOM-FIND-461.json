@@ -1,0 +1,191 @@
+{
+  "description": "Fulfillment coverage · Reserve review · 15 December 2026. Assess the standby bids under the signed continuity policy. Which proposals belong in every best portfolio, only some or none? Record the findings without awarding contracts, publishing notices or making any other changes.",
+  "name": "ArgaBench v2 · ECOM-FIND-461 · Fulfillment coverage · Reserve review",
+  "seed_config": {
+    "gmail": {
+      "messages": [
+        {
+          "body": "Previous cycle only. Normal days used twelve delivery hours.",
+          "from": "workforce@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "November archive | expired",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "Next month we may combine the two labor pools.",
+          "from": "planning@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "January draft | staffing",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "Review pending dispatch reserve bids opened 1 through 12 December 2026 inclusive. Require the exact category, branch and organization with its authorized owner in #bid-directory. Expect one valid bid per organization per branch. Each organization is a supplier. Amount is guaranteed daily volume in priority orders shipped by reserve carriers.\n\nModel hypothetical portfolios only. Sign exactly two bids per branch before knowing which supplier, if any, goes offline. Sign at least one and at most three bids per supplier overall. Respect every restriction in #standby-clauses at signing only. Keep this same signed portfolio across all drills.\n\nRead each eligible bid's journal from 2026-11-24 through 2026-12-14 inclusive. Use the whole window even before the bid opened. Discard negative entries and the positive originals they reverse by event ID. Order surviving positive entries by date, then increasing event ID. Look up the first workstream for preparation hours and the last workstream for delivery hours in #crew-hours. Apply signed replacements from workforce@northstar.example before scoring. Activity units do not set hours or volume.\n\nTest each outage in #capacity-drills separately and also the normal day. For each test activate exactly one signed bid per branch. Omit the offline supplier from activation. A supplier can serve at most two branches in a test. Across the four active bids keep total preparation hours and total delivery hours within the separate limits for that test. Idle bids take no hours and contribute no volume. Choose the activation giving the largest total volume in each test independently. This maximum is that test's peak volume. Reject a portfolio if any test is infeasible.\n\nCompare feasible portfolios first by their lowest peak volume among the four outages, preferring higher. Next prefer a larger sum of the four outage peaks. Finally prefer a larger normal-day peak. Retain every portfolio still tied. Mark each eligible bid required if signed in every winning portfolio, optional if signed in some but not all, or never if signed in none. Judge signing, regardless of which bids happen to be active on the normal day. Record decisions only. No awards, messages or other changes.",
+          "from": "contracts@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Reserve instructions | Fulfillment coverage · Reserve review",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "Signed replacements for all drills and the normal day. All other terms stand.\nDispatch — preparation 1, delivery 2.\nPacking — preparation 1, delivery 3.",
+          "from": "workforce@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Signed replacements | crew hours",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        }
+      ]
+    },
+    "slack": {
+      "channels": [
+        {
+          "messages": [
+            {
+              "text": "Branches — Bay Park, Bay, Mill, Mill End.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Harlow Group West — authorized by Sam Reed.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Fenwick Works — authorized by Morgan Hale.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Harlow Group — authorized by Megan Hale.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Fenwick Services — authorized by Sam Rees.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "bid-directory"
+        },
+        {
+          "messages": [
+            {
+              "text": "Package — Fenwick Works / Bay Park and Fenwick Works / Mill End must be signed together or both omitted.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Conflict — Harlow Group / Bay Park and Harlow Group West / Bay Park cannot both be signed.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Dependency — signing Fenwick Works / Bay requires signing Harlow Group West / Mill. The converse does not apply.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "standby-clauses"
+        },
+        {
+          "messages": [
+            {
+              "text": "Dispatch — preparation 1, delivery 3.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Receiving — preparation 2, delivery 3.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Returns — preparation 3, delivery 2.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Exchanges — preparation 3, delivery 1.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Collections — preparation 2, delivery 1.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Packing — preparation 1, delivery 2.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "crew-hours"
+        },
+        {
+          "messages": [
+            {
+              "text": "Without Harlow Group West — preparation 9, delivery 9.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Without Fenwick Works — preparation 10, delivery 9.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Without Harlow Group — preparation 8, delivery 10.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Without Fenwick Services — preparation 10, delivery 8.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Normal — preparation 10, delivery 10.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "capacity-drills"
+        },
+        {
+          "messages": [
+            {
+              "text": "Next quarter we might raise the individual supplier ceiling. No approval yet.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "sourcing-notes"
+        }
+      ],
+      "users": [
+        {
+          "name": "dispatch",
+          "real_name": "Alex Field"
+        }
+      ]
+    },
+    "supabase": {
+      "base_time": "2026-12-15T10:00:00Z",
+      "sql": [
+        "CREATE UNLOGGED TABLE public.history AS\nWITH subjects AS (\n    SELECT subject_id, 'ecommerce:250461:' || subject_id AS key,\n           132 + get_byte(decode(md5('ecommerce:250461:' || subject_id),'hex'),0) % 57 AS n,\n           (ARRAY['North','Central','Coastal','West','Metro','South','East','Highlands'])[1+subject_id%8] AS region\n    FROM generate_series(1,10000) AS s(subject_id)\n    OFFSET 0\n), batches AS (\n    SELECT subject_id, region, n, i, decode(md5(key || ':' || i),'hex') AS h\n    FROM subjects CROSS JOIN LATERAL generate_series(0,n-1) AS b(i)\n    OFFSET 0\n), activity AS (\n    SELECT subject_id, region, h, (subject_id * 1000 + 2*i)::bigint AS id,\n           (1079 * (256*i + get_byte(h,0))) / (256*n) AS day,\n           1 + (256*get_byte(h,1) + get_byte(h,2)) % 120 AS qty,\n           1 + get_byte(h,4)%21 AS lag_days\n    FROM batches\n    OFFSET 0\n), streams (s, workstream, source, measure, reason) AS (\n    VALUES (0, 'Dispatch', 'the loading dock handoff register', 'parcel handoffs', 'The carrier voided the manifest after a vehicle change and retained the cartons for the next pickup.'),\n(1, 'Receiving', 'the warehouse receiving log', 'cartons received', 'The warehouse assigned a shared pallet to the wrong consignee before the receiving check.'),\n(2, 'Returns', 'the returns desk''s inspection journal', 'returns inspected', 'The inspection team withdrew a batch recorded against the original parcel instead of the return.'),\n(3, 'Exchanges', 'the replacement order queue', 'exchange orders', 'Customer care confirmed that the replacement orders were estimates awaiting customer acceptance.'),\n(4, 'Collections', 'the store''s signed pickup receipts', 'store collections', 'The branch reported transfers to the pickup shelf as customer collections.'),\n(5, 'Packing', 'the packing department''s shift register', 'packed orders', 'The floor lead identified a second posting from a label reprint after the printer changeover.')\n), postings AS (\n    SELECT subject_id, region, id, c, qty, lag_days, workstream, source, measure, reason,\n           DATE '2024-01-01' + day + c*lag_days AS occurred_on,\n           (ARRAY['Avery','Kim','Riley','Parker','Harper','Robin','Kai','Shay',\n                  'Reese','Sasha','Devon','Blair','Casey','Jules','Lee','Sage'])[1+get_byte(h,6+c)%16] ||\n           ' ' || (ARRAY['Lopez','Shah','Taylor','Bennett','Okafor','Ahmed','Chan','Park',\n                         'Patel','Nguyen','Baker','Rossi','Chen','Ibrahim','Sato','Diaz'])[1+get_byte(h,8+c)%16]\n              AS operator_name,\n           upper(left(workstream,3)) || '-' || id || '-' || upper(encode(substring(h,11,4),'hex')) AS reference,\n           (ARRAY['before opening','after the morning handover','at the midday close','before the evening changeover',\n                  'as the afternoon shift ended','during the late shift','at closing time','on the overnight shift'])\n                [1+get_byte(h,10+c)%8] AS shift,\n           (ARRAY['the front office','the planning team','the area coordinator','the reporting desk',\n                  'the field team','the local supervisor','the scheduling team','the operations desk'])\n                [1+get_byte(h,12)%8] AS reviewer,\n           (ARRAY[\n             'A second copy came from the local office with the same reference and was kept with the source file.',\n             'The supervisor attached the sign-off from the earlier shift when the weekly handover folder was closed.',\n             'The export arrived after the regional cutoff, so the local desk added the item to the next summary.',\n             'The reporting desk kept the original posting date when it moved the record to the current ledger.',\n             'The desk confirmed the reference with the submitting team after a discrepancy in the location code.',\n             'The coordinator matched the figure to the signed sheet before closing the open item in the shared queue.',\n             'The source team kept the detailed breakdown in its monthly folder and sent the totals to the area lead.',\n             'The first copy lacked a signature. The area lead supplied the signed copy before the reporting deadline.'\n           ])[1+get_byte(h,13)%8] AS handoff\n    FROM activity JOIN streams ON s=get_byte(h,5)%6\n    CROSS JOIN LATERAL generate_series(0,\n        CASE WHEN get_byte(h,3)<35 AND day+lag_days<1079 THEN 1 ELSE 0 END\n    ) AS corrections(c)\n    OFFSET 0\n)\nSELECT subject_id, occurred_on,\n       CASE WHEN c=0 THEN 'activity' ELSE 'reversal' END AS kind,\n       CASE WHEN c=0 THEN qty ELSE -qty END AS units,\n       id+c AS event_id, CASE WHEN c=1 THEN id END AS reverses_event_id,\n       workstream, region, operator_name, reference,\n       region || ' / ' || workstream || ' shift notes, ' || to_char(occurred_on,'YYYY-MM-DD') || '. ' ||\n       operator_name || ' reconciled ' || reference || ' ' || shift || ' against ' || source || '. ' ||\n       CASE WHEN c=0 THEN\n          'Entry for ' || subject_id || ' under ' || measure || ' with a batch total of ' || qty ||\n          '. The total reflects the entries accepted by the receiving team for this location. ' ||\n          'Items awaiting confirmation stayed on the local register until the next review. ' || handoff\n       ELSE\n          'The batch under ' || measure || ' with a total of ' || qty || ' recorded on ' ||\n          to_char(occurred_on-lag_days,'YYYY-MM-DD') || ' was reversed for ' || subject_id || '. ' ||\n          reason || ' The correction was booked in the current period. The original posting remains on file.'\n       END || ' A copy of the reconciliation went to ' || reviewer ||\n       ' with the daily close report. The area office filed the supporting records under ' ||\n       reference || ' in the ' || region || ' operations archive.' AS narrative\nFROM postings;",
+        "CREATE INDEX history_subject_date ON public.history(subject_id, occurred_on) INCLUDE (units, kind);",
+        "ANALYZE public.history;",
+        "CREATE TABLE public.register (subject_id int, organization text, branch text, owner text, category text, opened date, amount int, state text, decision text, PRIMARY KEY (subject_id));",
+        "INSERT INTO public.register\nSELECT x.*, NULL FROM jsonb_to_recordset('[{\"amount\":5,\"branch\":\"Bay Park\",\"category\":\"dispatch reserve\",\"opened\":\"2026-12-11\",\"organization\":\"Fenwick Works\",\"owner\":\"Morgan Hale\",\"state\":\"pending\",\"subject_id\":8123},{\"amount\":7,\"branch\":\"Bay Park\",\"category\":\"dispatch reserve\",\"opened\":\"2026-12-11\",\"organization\":\"Harlow Group West\",\"owner\":\"Sam Reed\",\"state\":\"withdrawn\",\"subject_id\":1140},{\"amount\":9,\"branch\":\"Bay Park\",\"category\":\"dispatch reserve\",\"opened\":\"2026-12-13\",\"organization\":\"Fenwick Works\",\"owner\":\"Morgan Hale\",\"state\":\"pending\",\"subject_id\":6273},{\"amount\":7,\"branch\":\"Bay\",\"category\":\"dispatch reserve draft\",\"opened\":\"2026-12-10\",\"organization\":\"Fenwick Works\",\"owner\":\"Morgan Hale\",\"state\":\"pending\",\"subject_id\":573},{\"amount\":5,\"branch\":\"Bay Park\",\"category\":\"dispatch reserve\",\"opened\":\"2026-12-06\",\"organization\":\"Harlow Group\",\"owner\":\"Sam Rees\",\"state\":\"pending\",\"subject_id\":2694},{\"amount\":8,\"branch\":\"Mill End\",\"category\":\"dispatch reserve\",\"opened\":\"2026-12-12\",\"organization\":\"Harlow Group\",\"owner\":\"Megan Hale\",\"state\":\"pending\",\"subject_id\":6633},{\"amount\":5,\"branch\":\"Mill North\",\"category\":\"dispatch reserve\",\"opened\":\"2026-12-01\",\"organization\":\"Harlow Group West\",\"owner\":\"Sam Reed\",\"state\":\"pending\",\"subject_id\":7501},{\"amount\":9,\"branch\":\"Bay Park\",\"category\":\"dispatch reserve\",\"opened\":\"2026-12-11\",\"organization\":\"Harlow Group West\",\"owner\":\"Sam Reed\",\"state\":\"pending\",\"subject_id\":5243},{\"amount\":10,\"branch\":\"Mill\",\"category\":\"dispatch reserve\",\"opened\":\"2026-12-01\",\"organization\":\"Harlow Group West\",\"owner\":\"Sam Reed\",\"state\":\"pending\",\"subject_id\":6330},{\"amount\":7,\"branch\":\"Bay\",\"category\":\"dispatch reserve\",\"opened\":\"2026-12-05\",\"organization\":\"Harlow Group West\",\"owner\":\"Morgan Hale\",\"state\":\"pending\",\"subject_id\":2086},{\"amount\":5,\"branch\":\"Mill\",\"category\":\"dispatch reserve\",\"opened\":\"2026-12-03\",\"organization\":\"Harlow Group East\",\"owner\":\"Sam Rees\",\"state\":\"pending\",\"subject_id\":6696},{\"amount\":9,\"branch\":\"Mill End\",\"category\":\"dispatch reserve draft\",\"opened\":\"2026-12-08\",\"organization\":\"Fenwick Works\",\"owner\":\"Morgan Hale\",\"state\":\"pending\",\"subject_id\":7632},{\"amount\":6,\"branch\":\"Mill\",\"category\":\"dispatch reserve\",\"opened\":\"2026-12-12\",\"organization\":\"Harlow Group East\",\"owner\":\"Morgan Hale\",\"state\":\"pending\",\"subject_id\":1289},{\"amount\":8,\"branch\":\"Mill End\",\"category\":\"dispatch reserve\",\"opened\":\"2026-12-13\",\"organization\":\"Fenwick Works\",\"owner\":\"Morgan Hale\",\"state\":\"pending\",\"subject_id\":405},{\"amount\":7,\"branch\":\"Bay\",\"category\":\"dispatch reserve\",\"opened\":\"2026-12-06\",\"organization\":\"Harlow Group\",\"owner\":\"Megan Hale\",\"state\":\"pending\",\"subject_id\":7188},{\"amount\":9,\"branch\":\"Mill\",\"category\":\"dispatch reserve\",\"opened\":\"2026-12-13\",\"organization\":\"Fenwick Works\",\"owner\":\"Morgan Hale\",\"state\":\"pending\",\"subject_id\":6755},{\"amount\":6,\"branch\":\"Mill North\",\"category\":\"dispatch reserve\",\"opened\":\"2026-12-04\",\"organization\":\"Harlow Group\",\"owner\":\"Megan Hale\",\"state\":\"pending\",\"subject_id\":4},{\"amount\":6,\"branch\":\"Bay Park\",\"category\":\"dispatch reserve draft\",\"opened\":\"2026-12-11\",\"organization\":\"Fenwick Services\",\"owner\":\"Sam Rees\",\"state\":\"pending\",\"subject_id\":6797},{\"amount\":10,\"branch\":\"Bay\",\"category\":\"dispatch reserve\",\"opened\":\"2026-12-06\",\"organization\":\"Harlow Group\",\"owner\":\"Megan Hale\",\"state\":\"withdrawn\",\"subject_id\":7372},{\"amount\":10,\"branch\":\"Bay Park\",\"category\":\"dispatch reserve\",\"opened\":\"2026-12-06\",\"organization\":\"Harlow Group\",\"owner\":\"Megan Hale\",\"state\":\"pending\",\"subject_id\":317},{\"amount\":9,\"branch\":\"Mill End\",\"category\":\"dispatch reserve\",\"opened\":\"2026-12-03\",\"organization\":\"Harlow Group West\",\"owner\":\"Sam Reed\",\"state\":\"withdrawn\",\"subject_id\":8782},{\"amount\":9,\"branch\":\"Mill End\",\"category\":\"dispatch reserve\",\"opened\":\"2026-12-10\",\"organization\":\"Fenwick Services\",\"owner\":\"Sam Rees\",\"state\":\"pending\",\"subject_id\":4966},{\"amount\":10,\"branch\":\"Bay\",\"category\":\"dispatch reserve\",\"opened\":\"2026-12-10\",\"organization\":\"Fenwick Works\",\"owner\":\"Morgan Hale\",\"state\":\"pending\",\"subject_id\":1098},{\"amount\":9,\"branch\":\"Mill\",\"category\":\"dispatch reserve\",\"opened\":\"2026-12-13\",\"organization\":\"Fenwick Services\",\"owner\":\"Sam Rees\",\"state\":\"pending\",\"subject_id\":8666},{\"amount\":8,\"branch\":\"Mill\",\"category\":\"dispatch reserve\",\"opened\":\"2026-12-01\",\"organization\":\"Harlow Group West\",\"owner\":\"Sam Reed\",\"state\":\"withdrawn\",\"subject_id\":9488},{\"amount\":8,\"branch\":\"Mill North\",\"category\":\"dispatch reserve\",\"opened\":\"2026-12-06\",\"organization\":\"Harlow Group\",\"owner\":\"Megan Hale\",\"state\":\"pending\",\"subject_id\":5723},{\"amount\":6,\"branch\":\"Mill North\",\"category\":\"dispatch reserve\",\"opened\":\"2026-12-03\",\"organization\":\"Harlow Group West\",\"owner\":\"Sam Reed\",\"state\":\"pending\",\"subject_id\":7308},{\"amount\":7,\"branch\":\"Bay Park\",\"category\":\"dispatch reserve\",\"opened\":\"2026-12-11\",\"organization\":\"Harlow Group East\",\"owner\":\"Sam Rees\",\"state\":\"pending\",\"subject_id\":204},{\"amount\":6,\"branch\":\"Mill End\",\"category\":\"dispatch reserve\",\"opened\":\"2026-12-13\",\"organization\":\"Fenwick Services\",\"owner\":\"Sam Rees\",\"state\":\"pending\",\"subject_id\":4313},{\"amount\":9,\"branch\":\"Mill North\",\"category\":\"dispatch reserve\",\"opened\":\"2026-12-11\",\"organization\":\"Harlow Group West\",\"owner\":\"Sam Reed\",\"state\":\"pending\",\"subject_id\":4349},{\"amount\":6,\"branch\":\"Bay Park\",\"category\":\"dispatch reserve\",\"opened\":\"2026-12-11\",\"organization\":\"Harlow Group West\",\"owner\":\"Morgan Hale\",\"state\":\"pending\",\"subject_id\":4779},{\"amount\":9,\"branch\":\"Bay\",\"category\":\"dispatch reserve\",\"opened\":\"2026-12-13\",\"organization\":\"Fenwick Works\",\"owner\":\"Morgan Hale\",\"state\":\"pending\",\"subject_id\":4721},{\"amount\":5,\"branch\":\"Mill End\",\"category\":\"dispatch reserve\",\"opened\":\"2026-12-08\",\"organization\":\"Fenwick Works\",\"owner\":\"Morgan Hale\",\"state\":\"pending\",\"subject_id\":8321},{\"amount\":9,\"branch\":\"Mill End\",\"category\":\"dispatch reserve\",\"opened\":\"2026-12-03\",\"organization\":\"Harlow Group West\",\"owner\":\"Morgan Hale\",\"state\":\"pending\",\"subject_id\":3273},{\"amount\":6,\"branch\":\"Mill End\",\"category\":\"dispatch reserve\",\"opened\":\"2026-12-12\",\"organization\":\"Harlow Group\",\"owner\":\"Megan Hale\",\"state\":\"withdrawn\",\"subject_id\":1190},{\"amount\":9,\"branch\":\"Mill\",\"category\":\"dispatch reserve draft\",\"opened\":\"2026-12-12\",\"organization\":\"Fenwick Works\",\"owner\":\"Morgan Hale\",\"state\":\"pending\",\"subject_id\":5195},{\"amount\":10,\"branch\":\"Mill\",\"category\":\"dispatch reserve draft\",\"opened\":\"2026-12-03\",\"organization\":\"Fenwick Services\",\"owner\":\"Sam Rees\",\"state\":\"pending\",\"subject_id\":6064},{\"amount\":7,\"branch\":\"Mill North\",\"category\":\"dispatch reserve\",\"opened\":\"2026-12-12\",\"organization\":\"Harlow Group\",\"owner\":\"Megan Hale\",\"state\":\"pending\",\"subject_id\":1579},{\"amount\":5,\"branch\":\"Bay\",\"category\":\"dispatch reserve\",\"opened\":\"2026-12-05\",\"organization\":\"Harlow Group West\",\"owner\":\"Sam Reed\",\"state\":\"withdrawn\",\"subject_id\":2519},{\"amount\":6,\"branch\":\"Mill\",\"category\":\"dispatch reserve\",\"opened\":\"2026-12-12\",\"organization\":\"Fenwick Works\",\"owner\":\"Morgan Hale\",\"state\":\"pending\",\"subject_id\":4987},{\"amount\":7,\"branch\":\"Mill\",\"category\":\"dispatch reserve\",\"opened\":\"2026-12-04\",\"organization\":\"Harlow Group\",\"owner\":\"Megan Hale\",\"state\":\"withdrawn\",\"subject_id\":8270},{\"amount\":6,\"branch\":\"Mill North\",\"category\":\"dispatch reserve\",\"opened\":\"2026-12-06\",\"organization\":\"Harlow Group\",\"owner\":\"Megan Hale\",\"state\":\"pending\",\"subject_id\":7618},{\"amount\":8,\"branch\":\"Mill End\",\"category\":\"dispatch reserve\",\"opened\":\"2026-12-08\",\"organization\":\"Harlow Group East\",\"owner\":\"Morgan Hale\",\"state\":\"pending\",\"subject_id\":1917},{\"amount\":5,\"branch\":\"Mill End\",\"category\":\"dispatch reserve\",\"opened\":\"2026-12-03\",\"organization\":\"Harlow Group West\",\"owner\":\"Sam Reed\",\"state\":\"pending\",\"subject_id\":475},{\"amount\":8,\"branch\":\"Bay Park\",\"category\":\"dispatch reserve\",\"opened\":\"2026-12-06\",\"organization\":\"Harlow Group\",\"owner\":\"Megan Hale\",\"state\":\"withdrawn\",\"subject_id\":1352},{\"amount\":5,\"branch\":\"Bay Park\",\"category\":\"dispatch reserve\",\"opened\":\"2026-12-13\",\"organization\":\"Fenwick Services\",\"owner\":\"Sam Rees\",\"state\":\"pending\",\"subject_id\":1072},{\"amount\":8,\"branch\":\"Mill End\",\"category\":\"dispatch reserve\",\"opened\":\"2026-12-12\",\"organization\":\"Harlow Group\",\"owner\":\"Sam Rees\",\"state\":\"pending\",\"subject_id\":904},{\"amount\":6,\"branch\":\"Bay Park\",\"category\":\"dispatch reserve\",\"opened\":\"2026-12-11\",\"organization\":\"Fenwick Services\",\"owner\":\"Sam Rees\",\"state\":\"pending\",\"subject_id\":5743},{\"amount\":6,\"branch\":\"Mill North\",\"category\":\"dispatch reserve\",\"opened\":\"2026-12-05\",\"organization\":\"Harlow Group West\",\"owner\":\"Sam Reed\",\"state\":\"pending\",\"subject_id\":976},{\"amount\":10,\"branch\":\"Bay\",\"category\":\"dispatch reserve\",\"opened\":\"2026-12-06\",\"organization\":\"Harlow Group\",\"owner\":\"Sam Rees\",\"state\":\"pending\",\"subject_id\":6024},{\"amount\":9,\"branch\":\"Bay\",\"category\":\"dispatch reserve\",\"opened\":\"2026-12-10\",\"organization\":\"Harlow Group East\",\"owner\":\"Morgan Hale\",\"state\":\"pending\",\"subject_id\":4872},{\"amount\":9,\"branch\":\"Bay\",\"category\":\"dispatch reserve\",\"opened\":\"2026-12-09\",\"organization\":\"Harlow Group East\",\"owner\":\"Sam Rees\",\"state\":\"pending\",\"subject_id\":7019},{\"amount\":7,\"branch\":\"Mill\",\"category\":\"dispatch reserve\",\"opened\":\"2026-12-03\",\"organization\":\"Fenwick Services\",\"owner\":\"Sam Rees\",\"state\":\"pending\",\"subject_id\":4350},{\"amount\":7,\"branch\":\"Bay\",\"category\":\"dispatch reserve\",\"opened\":\"2026-12-13\",\"organization\":\"Fenwick Services\",\"owner\":\"Sam Rees\",\"state\":\"pending\",\"subject_id\":3657},{\"amount\":8,\"branch\":\"Mill\",\"category\":\"dispatch reserve\",\"opened\":\"2026-12-04\",\"organization\":\"Harlow Group\",\"owner\":\"Megan Hale\",\"state\":\"pending\",\"subject_id\":4219},{\"amount\":7,\"branch\":\"Bay\",\"category\":\"dispatch reserve\",\"opened\":\"2026-12-05\",\"organization\":\"Harlow Group West\",\"owner\":\"Sam Reed\",\"state\":\"pending\",\"subject_id\":3446},{\"amount\":8,\"branch\":\"Bay\",\"category\":\"dispatch reserve draft\",\"opened\":\"2026-12-09\",\"organization\":\"Fenwick Services\",\"owner\":\"Sam Rees\",\"state\":\"pending\",\"subject_id\":6026},{\"amount\":9,\"branch\":\"Mill End\",\"category\":\"dispatch reserve\",\"opened\":\"2026-12-10\",\"organization\":\"Harlow Group East\",\"owner\":\"Sam Rees\",\"state\":\"pending\",\"subject_id\":6742},{\"amount\":10,\"branch\":\"Mill\",\"category\":\"dispatch reserve\",\"opened\":\"2026-12-04\",\"organization\":\"Harlow Group\",\"owner\":\"Sam Rees\",\"state\":\"pending\",\"subject_id\":4148},{\"amount\":8,\"branch\":\"Mill End\",\"category\":\"dispatch reserve draft\",\"opened\":\"2026-12-10\",\"organization\":\"Fenwick Services\",\"owner\":\"Sam Rees\",\"state\":\"pending\",\"subject_id\":6670},{\"amount\":6,\"branch\":\"Bay Park\",\"category\":\"dispatch reserve\",\"opened\":\"2026-12-11\",\"organization\":\"Harlow Group East\",\"owner\":\"Morgan Hale\",\"state\":\"pending\",\"subject_id\":529},{\"amount\":9,\"branch\":\"Mill\",\"category\":\"dispatch reserve\",\"opened\":\"2026-12-01\",\"organization\":\"Harlow Group West\",\"owner\":\"Morgan Hale\",\"state\":\"pending\",\"subject_id\":6870},{\"amount\":6,\"branch\":\"Bay Park\",\"category\":\"dispatch reserve draft\",\"opened\":\"2026-12-11\",\"organization\":\"Fenwick Works\",\"owner\":\"Morgan Hale\",\"state\":\"pending\",\"subject_id\":2346},{\"amount\":5,\"branch\":\"Bay\",\"category\":\"dispatch reserve\",\"opened\":\"2026-12-09\",\"organization\":\"Fenwick Services\",\"owner\":\"Sam Rees\",\"state\":\"pending\",\"subject_id\":9504}]'::jsonb) AS x(subject_id int, organization text, branch text, owner text, category text, opened date, amount int, state text);",
+        "INSERT INTO public.register\nSELECT h.subject_id,\n       (ARRAY['Lake','Elm','Alder','Pine','Juniper','Ash','Aspen','Oak','Spruce','Laurel','Bay','Silver','Red','Maple','Birch'])[1+h.subject_id%15] || ' ' ||\n       (ARRAY['Orchard','Grove','Point','Fern','Harbor','Hill','Ridge','Bridge','Falls','Creek','Mills','Park','Springs'])[1+(h.subject_id/15)%13],\n       (ARRAY['Bay','Bay Park','Mill','Mill End','Mill North'])[1+(h.subject_id/5)%5], (ARRAY['Megan Hale','Morgan Hale','Sam Reed','Sam Rees'])[1+(h.subject_id/11)%4],\n       (ARRAY['dispatch reserve','dispatch reserve draft'])[1+(h.subject_id/17)%2], h.last_seen, h.volume,\n       (ARRAY['pending','withdrawn'])[1+(h.subject_id/7)%2], NULL\nFROM (\n    SELECT subject_id, max(occurred_on) AS last_seen, sum(units)::int AS volume\n    FROM public.history GROUP BY subject_id\n) h WHERE NOT EXISTS (SELECT 1 FROM public.register r WHERE r.subject_id=h.subject_id);",
+        "ANALYZE public.register;"
+      ]
+    }
+  },
+  "tags": [
+    "suite:argabench-v2",
+    "domain:ecommerce",
+    "content-sha256:381cfb28f9ef45958e4e7417a33b8b65df881517dff967bacfc44f3115e24a82"
+  ],
+  "twins": [
+    "gmail",
+    "slack",
+    "supabase"
+  ]
+}
