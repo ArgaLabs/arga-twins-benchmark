@@ -23,6 +23,7 @@ from arga_twins_benchmark.v2.selection import ASTRA_LIMIT, DOMAINS, MODELS, PER_
 from arga_twins_benchmark.v2.study import (
     VALID,
     Fixture,
+    _interface,  # pyright: ignore[reportPrivateUsage]
     audited,
     read,
     report,
@@ -53,6 +54,7 @@ def build(end: int | None = None) -> None:
         raise ValueError("Build complete groups of eight")
     cases = [make_discovery(d, n) for n in range(FIRST, end + 1) for d in DOMAINS]
     for c in cases:
+        _interface(c)
         path = SOURCE / "scenarios" / f"{c.id}.json"
         body = fixture_json(scenario(c))
         if writing and not path.exists():
@@ -76,6 +78,7 @@ def fixtures(ids: list[str]) -> list[Fixture]:
     for key in ids:
         row = index[key]
         case = make_discovery(row["domain"], row["number"])
+        _interface(case)  # Reject unusable decision vocabularies before provisioning.
         path = SOURCE / "scenarios" / f"{case.id}.json"
         require_match(path, fixture_json(scenario(case)))
         if case.id != key or "content-sha256:" + row["sha256"] not in read(path)["tags"]:

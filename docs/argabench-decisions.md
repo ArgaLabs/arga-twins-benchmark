@@ -15,6 +15,8 @@ Only the runner and reviewers see the task labels. New measurements must use fre
 | [Equipment recall](../benchmark/argabench_v2/discovery/scenarios/ECOM-FIND-443.json) | On repeat three Astra announced quarantine for a cleared assembly at five sites. It later fixed the mark, finishing with all 72 register decisions correct. Only three of eight permanent notices were correct. | Checking the decision before an irreversible handoff |
 | [Custody audit](../benchmark/argabench_v2/discovery/scenarios/IT-FIND-437.json) | Repeat one respected office and recusal rules. The sample covered the six strata 6, 6, 5, 5, 4 and 4 times. Five of each were required. | Satisfying a global constraint while respecting local rules |
 | [Synchronized shifts](../benchmark/argabench_v2/discovery/scenarios/IT-FIND-393.json) | The second run tied the best weighted lateness and finish time. The sum of completion times rose from 7,570 to 7,590 minutes. The third run added 40 weighted minutes of lateness and ended ten minutes later. | Separating a small operational loss from a tie on every service objective |
+| [Service guarantees](../benchmark/argabench_v2/discovery/scenarios/DEV-FIND-692.json) | Twice Astra awarded the correct credit for 190 lost minutes against a 130-minute allowance. Shared downtime stayed within the limit at 127 of 160 minutes. The 75th percentile of interruption lengths was 83 minutes against a 45-minute limit, independently requiring escalation. | Applying two separate remedies to one claim |
+| [Shared outages](../benchmark/argabench_v2/discovery/scenarios/IT-FIND-691.json) | On repeat one Astra marked a claim as compliant. Lost time and episode length were within limits, but the branch lost 145 minutes at the same time as another branch. The limit was 140. | Recognizing a shared incident even when the local service target was met |
 | [Developer audit](../benchmark/argabench_v2/discovery/scenarios/DEV-FIND-435.json) | The second run sampled five files per stratum and achieved 14,398 exposure points against the reference's 14,340. Its least covered office received only 1,958 points against 1,992. The first objective was to maximize that minimum. | Respecting the priority of local coverage over a larger aggregate |
 | [CRM route](../benchmark/argabench_v2/discovery/scenarios/CRM-FIND-339.json) and [shipment relay](../benchmark/argabench_v2/discovery/scenarios/ECOM-FIND-420.json) | Two CRM attempts and one relay attempt tied on the operational objectives but lost on the stated numeric tie-break. The second relay attempt took 250 minutes against 245. | Separating a tie-break from a consequential scheduling mistake |
 
@@ -90,6 +92,9 @@ Neither outcome qualifies a task for the difficulty target.
 | 563–570, 611–618, 651–658, 675–682 | How handing a delivery to another carrier affects the remaining promises by branch |
 | 571–578, 619–626, 659–666 | Which time-off requests can be covered under absence, overtime and rest constraints |
 | 579–586, 627–634, 643–650, 667–674 | Which service promises survive a maintenance change in normal operation and failure drills |
+| 691–698 | Which service guarantees fail after outages overlap, clocks pause and incidents reopen |
+| 699–706 | Which motions pass after recusals, recalls and amended proxy instructions |
+| 707–714 | Whether a rollback leaves one compatible platform for every customer |
 
 Cases 587–642 give a desk responsibility for a subset of a larger operation. The supervisor assigns
 work by a business attribute, independently of the answers. Everyone still participates in the
