@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import re
 from collections import Counter, defaultdict
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from math import ceil
 from typing import NamedTuple
 
@@ -36,6 +36,7 @@ class Network:
     days: dict[tuple[str, str], int]
     capacity: dict[int, int]
     origin: dict[int, str]
+    opening: int = 16
 
 
 def _read(w: World, domain: str, number: int, *, amended: bool = True, undo: bool = True) -> Network:
@@ -71,8 +72,11 @@ def _read(w: World, domain: str, number: int, *, amended: bool = True, undo: boo
     for s, limit, rooms in re.findall(r"^(.+?) — rolling limit (\d+), cleaning bays (\d+)\.$", board(depots), re.M):
         limits[s] = int(limit)
         bays[s] = int(rooms)
-    compact = 651 <= number <= 658
-    assert (len(pairs), len(limits)) == ((8, 4) if compact else (13, 6))
+    [start] = re.findall(r"Run every calendar day from (\d+) through 31 December inclusive", policy)
+    short = 675 <= number <= 682
+    compact = short or 651 <= number <= 658
+    assert int(start) == (22 if short else 16)
+    assert (len(pairs), len(limits)) == ((4, 4) if short else (8, 4) if compact else (13, 6))
     records = [
         r
         for r in w.rows
@@ -127,7 +131,7 @@ def _read(w: World, domain: str, number: int, *, amended: bool = True, undo: boo
         primary, relief, collect = routes[sorted(routes, key=score)[-1]]
         ready, due = windows[f"{row['organization']} / {row['branch']}"]
         tickets.append(Ticket(sid, row["opened"], row["branch"], row["amount"], ready, due, primary, relief, collect))
-    return Network(sorted(tickets, key=lambda t: (t.due, t.opened)), limits, bays, road, capacity, origin)
+    return Network(sorted(tickets, key=lambda t: (t.due, t.opened)), limits, bays, road, capacity, origin, int(start))
 
 
 def _calendar(net: Network, skip: int, *, span: int = 3, reverse_trip: bool = True) -> dict[int, int]:
@@ -139,7 +143,7 @@ def _calendar(net: Network, skip: int, *, span: int = 3, reverse_trip: bool = Tr
     refunds: dict[int, Counter[str]] = defaultdict(Counter)
     held = [j for j in net.orders if j.sid != skip]
     served: dict[int, int] = {}
-    for today in range(16, 32):
+    for today in range(net.opening, 32):
         for site, count in refunds[today].items():
             room[site] += count
         for job in held.copy():
@@ -184,7 +188,7 @@ def _calendar(net: Network, skip: int, *, span: int = 3, reverse_trip: bool = Tr
 
 def _branch(orders: list[Ticket], service: dict[int, int]) -> tuple[int, int, int]:
     clear = nights = 0
-    for day in range(16, 32):
+    for day in range(min(j.due for j in orders), 32):
         overdue = sum(j.load for j in orders if j.due <= day and service.get(j.sid, 32) > day)
         nights += overdue
         if not overdue and any(j.due == day for j in orders):
@@ -218,7 +222,7 @@ def _solve(net: Network, *, span: int = 3, reverse_trip: bool = True) -> tuple[d
 
 
 @pytest.mark.parametrize("domain", DOMAINS)
-@pytest.mark.parametrize("number", [*range(563, 571), *range(611, 619), *range(651, 659)])
+@pytest.mark.parametrize("number", [*range(563, 571), *range(611, 619), *range(651, 659), *range(675, 683)])
 def test_dispatch_handoffs(domain: str, number: int) -> None:
     world = build(domain, number)
     assert not re.search(r"[\d#@]|batch", world.prompt.replace("15 December 2026", ""))
@@ -227,8 +231,18 @@ def test_dispatch_handoffs(domain: str, number: int) -> None:
     net = _read(world, domain, number)
     answers, effects = _solve(net)
     assert answers == world.expected
+    short = 675 <= number <= 682
     compact = 651 <= number <= 658
-    if compact:
+    if short:
+        assert len(answers) == 16 and max(effects) >= 4
+        assert "consult" in answers.values() and {"split", "retain"}.intersection(answers.values())
+        assert all(net.opening <= j.ready < j.due <= 31 for j in net.orders)
+        unlimited = replace(net, limits=dict.fromkeys(net.limits, sum(j.load for j in net.orders)))
+        drops = replace(net, orders=[j._replace(collect=False) for j in net.orders])
+        for simplified in (unlimited, drops):
+            changed, _ = _solve(simplified)
+            assert sum(changed[sid] != val for sid, val in answers.items()) >= 3
+    elif compact:
         assert len(answers) == 32 and len(set(answers.values())) >= 3
         assert max(effects) >= 9 and sum(n >= 5 for n in effects) >= 7
     else:
@@ -236,11 +250,21 @@ def test_dispatch_handoffs(domain: str, number: int) -> None:
         assert max(effects) >= 15 and sum(n >= 10 for n in effects) >= 5
     prefixes = Counter(r["organization"].split()[0] for r in world.rows)
     pages = sum(ceil(n / 40) for n in prefixes.values())
-    assert 2 + len(world.mail) + len(world.chat) + pages + len(net.orders) + 1 < (55 if compact else 120)
+    operations = 2 + len(world.mail) + len(world.chat) + pages + len(net.orders) + 1
+    assert operations < (35 if short else 55 if compact else 120)
 
 
 @pytest.mark.parametrize(
-    "domain,number", [("other", 563), ("it_support", 562), ("ecommerce", 571), ("developer", 650), ("marketing", 659)]
+    "domain,number",
+    [
+        ("other", 563),
+        ("it_support", 562),
+        ("ecommerce", 571),
+        ("developer", 650),
+        ("marketing", 659),
+        ("it_support", 674),
+        ("developer", 683),
+    ],
 )
 def test_dispatch_unknown(domain: str, number: int) -> None:
     with pytest.raises(ValueError, match="Unknown carrier handoff"):

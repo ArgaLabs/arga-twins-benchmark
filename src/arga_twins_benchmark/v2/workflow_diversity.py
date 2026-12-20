@@ -152,6 +152,12 @@ def family(task: str) -> str:
             return "Fleet dispatch"
         if number <= 666:
             return "Overtime and absence cover"
+        if number <= 674:
+            return "Preventive maintenance"
+        if number <= 682:
+            return "Fleet dispatch"
+        if number <= 690:
+            return "Courier transfer disruptions"
     raise ValueError(f"Unclassified discovery workflow {task!r}")
 
 

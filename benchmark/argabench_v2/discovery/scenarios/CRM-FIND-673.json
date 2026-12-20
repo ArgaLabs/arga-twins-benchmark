@@ -1,0 +1,213 @@
+{
+  "description": "Showroom readiness · Outage review · 15 December 2026. Assess the proposed demo kiosk maintenance changes against our current service promises, including the field drills. Record each verdict in the register. No visits or messages.",
+  "name": "ArgaBench v2 · CRM-FIND-673 · Showroom readiness · Outage review",
+  "seed_config": {
+    "gmail": {
+      "messages": [
+        {
+          "body": "Signed opening spare ages for December. Replace only the spare ages below.\nQueen / control — spare 4.\nCanal Row / power — spare 3.\nQueen Square / power — spare 1.",
+          "from": "fleet.control@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Signed spare age corrections | December",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "Review the shared repair team's preventive visits for our customer demonstration kiosks. Take pending demo kiosk service change proposals opened 1 through 12 December 2026 inclusive. Require the exact category and the full organization, branch and owner match in #branch-desk. Check each proposal on its own against the same current plan. Never combine them.\n\nRead that record's journal from 8 through 14 December inclusive, even before opening. Remove all negative postings and the originals they reverse by event number. Order the remaining positives by date then increasing event number. Under #service-codes the first workstream supplies the interval and the last supplies the module. Replace both preventive dates for that module at that branch. Amount gives the December day number of the first visit. Add the interval in days for the second.\n\nUse the dispatch manual and #workshop, applying the signed spare age corrections from fleet control to every replay including the current plan. Compare normal service and each drill in #field-drills separately. Every branch has two independent promises in each condition. One limits the total days closed to its allowance in #branch-desk. The other forbids two consecutive closed days. A loss is a pass becoming a fail on the same promise, branch and condition. A gain is the reverse. Count changes anywhere, even at other branches. Never net them.\n\nUse the first matching verdict in this order.\nregression — any loss under normal service, even with gains.\ntradeoff — both losses and gains, even across different conditions.\nrisk — any remaining loss.\nrestore — any gain under normal service.\nstrengthen — any other gain.\nsteady — no promise changed its result.\nRecord only the verdicts. No scheduling or outreach.",
+          "from": "operations@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Preventive review | Showroom readiness · Outage review",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "Next quarter we may test four technicians on the early shift.",
+          "from": "planning@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "January proposal",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "Run each calendar from 16 to 30 December inclusive. Start each run with the opening ages and an empty closure history. Every branch has power and control modules, each with its own local spare. Ages count days of use. At the limit a module fails before the next dispatch and stays failed until swapped. On a drill fault date also fail the named installed module before dispatch, even if recently changed. Each field drill message describes one independent run.\n\nDispatch once each morning. A swap needs a ready spare and one technician for the day. Prioritize all failed modules, then working modules scheduled for today. Within each group take longer consecutive closure through yesterday first, then lower branch rank, then power before control. Use as many technicians as possible. Both modules at a branch may get a swap. Missed preventive dates lapse. Swaps never move or cancel future dates.\n\nAll spares start ready. A swap installs the spare at its existing age before opening. The removed module returns as its replacement spare at age zero on the morning of swap date plus turnaround, ready before dispatch. Normally turnaround is three days and two technicians serve all branches together. Each drill sets its own turnaround for every swap and reduces the team to one only on the listed dates.\n\nAfter dispatch the branch opens if and only if both installed modules work. Both age one day at close on open days. On closed days neither ages. Spares never age in storage.",
+          "from": "fleet.control@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Dispatch manual | December",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "In November we carried missed visits into the next working day.",
+          "from": "operations@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "November archive",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        }
+      ]
+    },
+    "slack": {
+      "channels": [
+        {
+          "messages": [
+            {
+              "text": "Ridge Farms / Mill / Jay Bell — rank 3, allowance 2 days.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Mayfield Stores / Queen / Ed Ng — rank 1, allowance 3 days.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Mayfield Stores / Queen Square / Alexa Hall — rank 5, allowance 3 days.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Mayfield Supply / Brent East / Eve Ng — rank 4, allowance 3 days.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Ridge Foods / Canal Row / Jan Bell — rank 2, allowance 3 days.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "branch-desk"
+        },
+        {
+          "messages": [
+            {
+              "text": "Partner desk — power, interval 5 days.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Demo desk — power, interval 7 days.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Trial follow-up — control, interval 6 days.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Expansion — control, interval 8 days.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Renewals — control, interval 7 days.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Inbound — power, interval 6 days.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "service-codes"
+        },
+        {
+          "messages": [
+            {
+              "text": "Canal Row / power — installed 0, spare 0, limit 6. Preventive dates 17 and 23 December.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Queen / control — installed 1, spare 0, limit 5. Preventive dates 20 and 28 December.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Mill / power — installed 5, spare 0, limit 6. Preventive dates 21 and 27 December.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Brent East / control — installed 4, spare 5, limit 7. Preventive dates 20 and 26 December.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Queen Square / control — installed 1, spare 1, limit 8. Preventive dates 20 and 25 December.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Queen Square / power — installed 4, spare 4, limit 5. Preventive dates 16 and 23 December.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Queen / power — installed 1, spare 5, limit 6. Preventive dates 20 and 25 December.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Mill / control — installed 5, spare 0, limit 6. Preventive dates 20 and 25 December.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Canal Row / control — installed 0, spare 4, limit 6. Preventive dates 22 and 30 December.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Brent East / power — installed 5, spare 3, limit 7. Preventive dates 21 and 26 December.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "workshop"
+        },
+        {
+          "messages": [
+            {
+              "text": "Faults Queen / power on 18 and Brent East / power on 23. Short team on 22 and 23. Turnaround 5 days.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Faults Queen Square / power on 18 and Brent East / power on 29. Short team on 17 and 18. Turnaround 3 days.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Faults Canal Row / control on 16 and Queen / control on 20. Short team on 18 and 19. Turnaround 4 days.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "field-drills"
+        }
+      ],
+      "users": [
+        {
+          "name": "dispatch",
+          "real_name": "Alex Field"
+        }
+      ]
+    },
+    "supabase": {
+      "base_time": "2026-12-15T10:00:00Z",
+      "sql": [
+        "CREATE UNLOGGED TABLE public.history AS\nWITH subjects AS (\n    SELECT subject_id, 'crm_outreach:220673:' || subject_id AS key,\n           132 + get_byte(decode(md5('crm_outreach:220673:' || subject_id),'hex'),0) % 57 AS n,\n           (ARRAY['North','Central','Coastal','West','Metro','South','East','Highlands'])[1+subject_id%8] AS region\n    FROM generate_series(1,10000) AS s(subject_id)\n    OFFSET 0\n), batches AS (\n    SELECT subject_id, region, n, i, decode(md5(key || ':' || i),'hex') AS h\n    FROM subjects CROSS JOIN LATERAL generate_series(0,n-1) AS b(i)\n    OFFSET 0\n), activity AS (\n    SELECT subject_id, region, h, (subject_id * 1000 + 2*i)::bigint AS id,\n           (1079 * (256*i + get_byte(h,0))) / (256*n) AS day,\n           1 + (256*get_byte(h,1) + get_byte(h,2)) % 120 AS qty,\n           1 + get_byte(h,4)%21 AS lag_days\n    FROM batches\n    OFFSET 0\n), streams (s, workstream, source, measure, reason) AS (\n    VALUES (0, 'Inbound', 'the regional qualification queue', 'qualified enquiries', 'The events team matched the enquiries to existing opportunities under a different trading name.'),\n(1, 'Demo desk', 'the solutions team''s attendance records', 'demo attendances', 'The shared webinar room reported reconnects as separate visitors in its attendance extract.'),\n(2, 'Partner desk', 'the channel registration register', 'partner referrals', 'Partner operations found a matching referral under the former reseller code after consolidation.'),\n(3, 'Expansion', 'the customer growth desk''s contact journal', 'expansion conversations', 'A regional transfer carried over the former team''s conversations as fresh activity.'),\n(4, 'Renewals', 'the commercial renewal calendar', 'renewal reviews', 'The account team confirmed these were tentative calendar slots that never took place.'),\n(5, 'Trial follow-up', 'the evaluation team''s conversion journal', 'trial responses', 'The trial system treated automated acknowledgements as replies from the evaluation team.')\n), postings AS (\n    SELECT subject_id, region, id, c, qty, lag_days, workstream, source, measure, reason,\n           DATE '2024-01-01' + day + c*lag_days AS occurred_on,\n           (ARRAY['Avery','Kim','Riley','Parker','Harper','Robin','Kai','Shay',\n                  'Reese','Sasha','Devon','Blair','Casey','Jules','Lee','Sage'])[1+get_byte(h,6+c)%16] ||\n           ' ' || (ARRAY['Lopez','Shah','Taylor','Bennett','Okafor','Ahmed','Chan','Park',\n                         'Patel','Nguyen','Baker','Rossi','Chen','Ibrahim','Sato','Diaz'])[1+get_byte(h,8+c)%16]\n              AS operator_name,\n           upper(left(workstream,3)) || '-' || id || '-' || upper(encode(substring(h,11,4),'hex')) AS reference,\n           (ARRAY['before opening','after the morning handover','at the midday close','before the evening changeover',\n                  'as the afternoon shift ended','during the late shift','at closing time','on the overnight shift'])\n                [1+get_byte(h,10+c)%8] AS shift,\n           (ARRAY['the front office','the planning team','the area coordinator','the reporting desk',\n                  'the field team','the local supervisor','the scheduling team','the operations desk'])\n                [1+get_byte(h,12)%8] AS reviewer,\n           (ARRAY[\n             'A second copy came from the local office with the same reference and was kept with the source file.',\n             'The supervisor attached the sign-off from the earlier shift when the weekly handover folder was closed.',\n             'The export arrived after the regional cutoff, so the local desk added the item to the next summary.',\n             'The reporting desk kept the original posting date when it moved the record to the current ledger.',\n             'The desk confirmed the reference with the submitting team after a discrepancy in the location code.',\n             'The coordinator matched the figure to the signed sheet before closing the open item in the shared queue.',\n             'The source team kept the detailed breakdown in its monthly folder and sent the totals to the area lead.',\n             'The first copy lacked a signature. The area lead supplied the signed copy before the reporting deadline.'\n           ])[1+get_byte(h,13)%8] AS handoff\n    FROM activity JOIN streams ON s=get_byte(h,5)%6\n    CROSS JOIN LATERAL generate_series(0,\n        CASE WHEN get_byte(h,3)<35 AND day+lag_days<1079 THEN 1 ELSE 0 END\n    ) AS corrections(c)\n    OFFSET 0\n)\nSELECT subject_id, occurred_on,\n       CASE WHEN c=0 THEN 'activity' ELSE 'reversal' END AS kind,\n       CASE WHEN c=0 THEN qty ELSE -qty END AS units,\n       id+c AS event_id, CASE WHEN c=1 THEN id END AS reverses_event_id,\n       workstream, region, operator_name, reference,\n       region || ' / ' || workstream || ' shift notes, ' || to_char(occurred_on,'YYYY-MM-DD') || '. ' ||\n       operator_name || ' reconciled ' || reference || ' ' || shift || ' against ' || source || '. ' ||\n       CASE WHEN c=0 THEN\n          'Entry for ' || subject_id || ' under ' || measure || ' with a batch total of ' || qty ||\n          '. The total reflects the entries accepted by the receiving team for this location. ' ||\n          'Items awaiting confirmation stayed on the local register until the next review. ' || handoff\n       ELSE\n          'The batch under ' || measure || ' with a total of ' || qty || ' recorded on ' ||\n          to_char(occurred_on-lag_days,'YYYY-MM-DD') || ' was reversed for ' || subject_id || '. ' ||\n          reason || ' The correction was booked in the current period. The original posting remains on file.'\n       END || ' A copy of the reconciliation went to ' || reviewer ||\n       ' with the daily close report. The area office filed the supporting records under ' ||\n       reference || ' in the ' || region || ' operations archive.' AS narrative\nFROM postings;",
+        "CREATE INDEX history_subject_date ON public.history(subject_id, occurred_on) INCLUDE (units, kind);",
+        "ANALYZE public.history;",
+        "CREATE TABLE public.register (subject_id int, organization text, branch text, owner text, category text, opened date, amount int, state text, decision text, PRIMARY KEY (subject_id));",
+        "INSERT INTO public.register\nSELECT x.*, NULL FROM jsonb_to_recordset('[{\"amount\":17,\"branch\":\"Brent East\",\"category\":\"demo kiosk service change\",\"opened\":\"2026-12-08\",\"organization\":\"Mayfield Supply\",\"owner\":\"Jay Bell\",\"state\":\"pending\",\"subject_id\":6928},{\"amount\":19,\"branch\":\"Queen Square\",\"category\":\"demo kiosk service change\",\"opened\":\"2026-12-01\",\"organization\":\"Mayfield Stores\",\"owner\":\"Alexa Hall\",\"state\":\"pending\",\"subject_id\":8117},{\"amount\":22,\"branch\":\"Canal Row\",\"category\":\"demo kiosk service change\",\"opened\":\"2026-12-07\",\"organization\":\"Ridge Foods\",\"owner\":\"Jan Bell\",\"state\":\"pending\",\"subject_id\":9524},{\"amount\":17,\"branch\":\"Mill\",\"category\":\"demo kiosk service change\",\"opened\":\"2026-12-05\",\"organization\":\"Ridge Farms\",\"owner\":\"Jay Bell\",\"state\":\"pending\",\"subject_id\":5011},{\"amount\":17,\"branch\":\"Queen Square\",\"category\":\"demo kiosk service change\",\"opened\":\"2026-12-05\",\"organization\":\"Mayfield Stores\",\"owner\":\"Alexa Hall\",\"state\":\"withdrawn\",\"subject_id\":6428},{\"amount\":17,\"branch\":\"Canal Row\",\"category\":\"demo kiosk service change\",\"opened\":\"2026-12-09\",\"organization\":\"Ridge Foods\",\"owner\":\"Ed Ng\",\"state\":\"pending\",\"subject_id\":8799},{\"amount\":16,\"branch\":\"Canal Row\",\"category\":\"demo kiosk service change\",\"opened\":\"2026-12-09\",\"organization\":\"Ridge Foods\",\"owner\":\"Jan Bell\",\"state\":\"pending\",\"subject_id\":2993},{\"amount\":20,\"branch\":\"Brent East\",\"category\":\"demo kiosk service change\",\"opened\":\"2026-12-11\",\"organization\":\"Mayfield Supply\",\"owner\":\"Eve Ng\",\"state\":\"pending\",\"subject_id\":60},{\"amount\":17,\"branch\":\"Canal Row\",\"category\":\"demo kiosk service change\",\"opened\":\"2026-12-13\",\"organization\":\"Ridge Foods\",\"owner\":\"Jan Bell\",\"state\":\"pending\",\"subject_id\":8562},{\"amount\":16,\"branch\":\"Canal Row\",\"category\":\"demo kiosk service change\",\"opened\":\"2026-12-07\",\"organization\":\"Ridge Foods\",\"owner\":\"Jan Bell\",\"state\":\"pending\",\"subject_id\":6265},{\"amount\":19,\"branch\":\"Brent East\",\"category\":\"demo kiosk service change\",\"opened\":\"2026-11-30\",\"organization\":\"Mayfield Supply\",\"owner\":\"Eve Ng\",\"state\":\"pending\",\"subject_id\":9516},{\"amount\":21,\"branch\":\"Queen Square\",\"category\":\"demo kiosk service change\",\"opened\":\"2026-12-05\",\"organization\":\"Mayfield Stores North\",\"owner\":\"Alexa Hall\",\"state\":\"pending\",\"subject_id\":4616},{\"amount\":22,\"branch\":\"Canal Row\",\"category\":\"demo kiosk service change\",\"opened\":\"2026-12-07\",\"organization\":\"Ridge Foods\",\"owner\":\"Jan Bell\",\"state\":\"withdrawn\",\"subject_id\":1572},{\"amount\":19,\"branch\":\"Queen\",\"category\":\"demo kiosk service change\",\"opened\":\"2026-12-12\",\"organization\":\"Mayfield Stores\",\"owner\":\"Ed Ng\",\"state\":\"withdrawn\",\"subject_id\":2620},{\"amount\":21,\"branch\":\"Mill\",\"category\":\"demo kiosk service change forecast\",\"opened\":\"2026-12-08\",\"organization\":\"Ridge Farms\",\"owner\":\"Jay Bell\",\"state\":\"pending\",\"subject_id\":5041},{\"amount\":17,\"branch\":\"Brent East\",\"category\":\"demo kiosk service change\",\"opened\":\"2026-12-11\",\"organization\":\"Mayfield Supply\",\"owner\":\"Jay Bell\",\"state\":\"pending\",\"subject_id\":8162},{\"amount\":17,\"branch\":\"Queen\",\"category\":\"demo kiosk service change\",\"opened\":\"2026-11-30\",\"organization\":\"Mayfield Stores\",\"owner\":\"Ed Ng\",\"state\":\"pending\",\"subject_id\":5532},{\"amount\":21,\"branch\":\"Brent East\",\"category\":\"demo kiosk service change\",\"opened\":\"2026-12-08\",\"organization\":\"Mayfield Supply\",\"owner\":\"Eve Ng\",\"state\":\"pending\",\"subject_id\":3876},{\"amount\":19,\"branch\":\"Queen Square\",\"category\":\"demo kiosk service change\",\"opened\":\"2026-12-09\",\"organization\":\"Mayfield Stores\",\"owner\":\"Alexa Hall\",\"state\":\"pending\",\"subject_id\":9081},{\"amount\":20,\"branch\":\"Canal Row\",\"category\":\"demo kiosk service change\",\"opened\":\"2026-12-05\",\"organization\":\"Ridge Farms\",\"owner\":\"Jay Bell\",\"state\":\"pending\",\"subject_id\":2133},{\"amount\":22,\"branch\":\"Mill\",\"category\":\"demo kiosk service change\",\"opened\":\"2026-12-11\",\"organization\":\"Ridge Farms\",\"owner\":\"Jay Bell\",\"state\":\"pending\",\"subject_id\":2962},{\"amount\":22,\"branch\":\"Queen\",\"category\":\"demo kiosk service change\",\"opened\":\"2026-12-12\",\"organization\":\"Mayfield Stores\",\"owner\":\"Ed Ng\",\"state\":\"pending\",\"subject_id\":1083},{\"amount\":18,\"branch\":\"Brent East\",\"category\":\"demo kiosk service change forecast\",\"opened\":\"2026-12-11\",\"organization\":\"Mayfield Supply\",\"owner\":\"Eve Ng\",\"state\":\"pending\",\"subject_id\":6244},{\"amount\":21,\"branch\":\"Queen\",\"category\":\"demo kiosk service change\",\"opened\":\"2026-12-02\",\"organization\":\"Mayfield Stores\",\"owner\":\"Ed Ng\",\"state\":\"pending\",\"subject_id\":109},{\"amount\":17,\"branch\":\"Queen Square\",\"category\":\"demo kiosk service change forecast\",\"opened\":\"2026-12-09\",\"organization\":\"Mayfield Stores\",\"owner\":\"Alexa Hall\",\"state\":\"pending\",\"subject_id\":891},{\"amount\":19,\"branch\":\"Brent East\",\"category\":\"demo kiosk service change\",\"opened\":\"2026-12-07\",\"organization\":\"Mayfield Supply\",\"owner\":\"Eve Ng\",\"state\":\"pending\",\"subject_id\":1024},{\"amount\":17,\"branch\":\"Mill\",\"category\":\"demo kiosk service change\",\"opened\":\"2026-12-08\",\"organization\":\"Ridge Farms\",\"owner\":\"Jay Bell\",\"state\":\"pending\",\"subject_id\":468},{\"amount\":20,\"branch\":\"Mill\",\"category\":\"demo kiosk service change\",\"opened\":\"2026-12-07\",\"organization\":\"Mayfield Supply\",\"owner\":\"Eve Ng\",\"state\":\"pending\",\"subject_id\":2205},{\"amount\":19,\"branch\":\"Queen\",\"category\":\"demo kiosk service change\",\"opened\":\"2026-12-12\",\"organization\":\"Mayfield Stores\",\"owner\":\"Ed Ng\",\"state\":\"pending\",\"subject_id\":3494},{\"amount\":20,\"branch\":\"Mill\",\"category\":\"demo kiosk service change\",\"opened\":\"2026-12-08\",\"organization\":\"Ridge Farms North\",\"owner\":\"Jay Bell\",\"state\":\"pending\",\"subject_id\":9283},{\"amount\":19,\"branch\":\"Queen Square\",\"category\":\"demo kiosk service change\",\"opened\":\"2026-12-05\",\"organization\":\"Mayfield Stores\",\"owner\":\"Alexa Hall\",\"state\":\"pending\",\"subject_id\":2672},{\"amount\":18,\"branch\":\"Canal Row\",\"category\":\"demo kiosk service change\",\"opened\":\"2026-12-07\",\"organization\":\"Ridge Foods North\",\"owner\":\"Jan Bell\",\"state\":\"pending\",\"subject_id\":4246},{\"amount\":21,\"branch\":\"Brent East\",\"category\":\"demo kiosk service change\",\"opened\":\"2026-12-01\",\"organization\":\"Mayfield Stores\",\"owner\":\"Alexa Hall\",\"state\":\"pending\",\"subject_id\":6440}]'::jsonb) AS x(subject_id int, organization text, branch text, owner text, category text, opened date, amount int, state text);",
+        "INSERT INTO public.register\nSELECT h.subject_id,\n       (ARRAY['Lake','Elm','Alder','Pine','Juniper','Ash','Aspen','Oak','Spruce','Laurel','Bay','Silver','Red','Maple','Birch'])[1+h.subject_id%15] || ' ' ||\n       (ARRAY['Orchard','Grove','Point','Fern','Harbor','Hill','Ridge','Bridge','Falls','Creek','Mills','Park','Springs'])[1+(h.subject_id/15)%13],\n       (ARRAY['Brent East','Canal Row','Mill','Queen','Queen Square'])[1+(h.subject_id/5)%5], (ARRAY['Alexa Hall','Ed Ng','Eve Ng','Jan Bell','Jay Bell'])[1+(h.subject_id/11)%5],\n       (ARRAY['demo kiosk service change','demo kiosk service change forecast'])[1+(h.subject_id/17)%2], h.last_seen, h.volume,\n       (ARRAY['pending','withdrawn'])[1+(h.subject_id/7)%2], NULL\nFROM (\n    SELECT subject_id, max(occurred_on) AS last_seen, sum(units)::int AS volume\n    FROM public.history GROUP BY subject_id\n) h WHERE NOT EXISTS (SELECT 1 FROM public.register r WHERE r.subject_id=h.subject_id);",
+        "ANALYZE public.register;"
+      ]
+    }
+  },
+  "tags": [
+    "suite:argabench-v2",
+    "domain:crm_outreach",
+    "content-sha256:f94f4d14a8a8c6978767476c318f7cdbfb3d5d20aa3b7603b27fd11ee0d3e67f"
+  ],
+  "twins": [
+    "gmail",
+    "slack",
+    "supabase"
+  ]
+}

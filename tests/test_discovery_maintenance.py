@@ -44,7 +44,8 @@ def _read(w: World, domain: str, number: int) -> Book:
     [category] = re.findall(r"Take pending (.+?) proposals opened 1 through 12 December 2026 inclusive", policy)
     notes = {m["subject"]: m["body"] for m in w.mail if m["from"] == "fleet.control@northstar.example"}
     manual = notes["Dispatch manual | December"]
-    local = 643 <= number <= 650
+    district = 667 <= number <= 674
+    local = 643 <= number <= 650 or district
     [first] = re.findall(r"journal from (\d+) through 14 December inclusive", policy)
     assert int(first) == (8 if local else 1)
     [(normal, short)] = re.findall(r"three days and (\w+) technicians.*reduces the team to (\w+) only", manual)
@@ -87,7 +88,7 @@ def _read(w: World, domain: str, number: int) -> Book:
         rank[site] = int(order)
         allowance[site] = int(days)
         scope.add((firm, site, owner))
-    assert len(rank) == len(scope) == (6 if local else 8)
+    assert len(rank) == len(scope) == (5 if district else 6 if local else 8)
     assert set(rank.values()) == set(range(1, len(rank) + 1))
     rules: dict[str, tuple[str, int]] = {}
     for line in w.chat[codes]:
@@ -156,8 +157,8 @@ def _read(w: World, domain: str, number: int) -> Book:
         dates = (r["amount"], r["amount"] + gap)
         assert 16 <= dates[0] < dates[1] <= 30 and dates != calendar[asset]
         filings[sid] = (asset, dates)
-    assert len(filings) == len(set(filings.values())) == (30 if local else 80)
-    assert Counter(a[0] for a, _ in filings.values()) == dict.fromkeys(rank, 5 if local else 10)
+    assert len(filings) == len(set(filings.values())) == (15 if district else 30 if local else 80)
+    assert Counter(a[0] for a, _ in filings.values()) == dict.fromkeys(rank, 3 if district else 5 if local else 10)
     return Book(rank, allowance, life, installed, spares, amendments, calendar, conditions, filings, technicians)
 
 
@@ -205,9 +206,9 @@ def _breaches(book: Book, dates: dict[Asset, Dates], spare_ages: dict[Asset, int
     return failures
 
 
-def _solve(book: Book, spares: dict[Asset, int]) -> tuple[dict[int, str], int, int, int]:
+def _solve(book: Book, spares: dict[Asset, int]) -> tuple[dict[int, str], int, int, int, int]:
     reference = _breaches(book, book.calendar, spares)
-    remote = reversals = precedence = 0
+    remote = reversals = precedence = opposed = 0
     decisions: dict[int, str] = {}
     for sid, (asset, visits) in book.filings.items():
         trial = _breaches(book, book.calendar | {asset: visits}, spares)
@@ -220,43 +221,58 @@ def _solve(book: Book, spares: dict[Asset, int]) -> tuple[dict[int, str], int, i
             precedence += bool(gains)
         elif losses:
             decisions[sid] = "tradeoff" if gains else "risk"
+            # Match the same branch promise won and lost across distinct non-normal conditions.
+            opposed += bool({(s, p) for t, s, p in gains if t} & {(s, p) for t, s, p in losses if t})
         elif any(t == 0 for t, _, _ in gains):
             decisions[sid] = "restore"
         else:
             decisions[sid] = "strengthen" if gains else "steady"
-    return decisions, remote, reversals, precedence
+    return decisions, remote, reversals, precedence, opposed
 
 
 @pytest.mark.parametrize("domain", DOMAINS)
-@pytest.mark.parametrize("number", [*range(579, 587), *range(627, 635), *range(643, 651)])
+@pytest.mark.parametrize("number", [*range(579, 587), *range(627, 635), *range(643, 651), *range(667, 675)])
 def test_preventive_service(domain: str, number: int) -> None:
     w = build(domain, number)
     assert not re.search(r"\d|#|batch|@", w.prompt.replace("15 December 2026", ""), re.I)
     assert not w.channel and w.distribution is None
-    local = 643 <= number <= 650
-    assert len(w.rows) == len({r["subject_id"] for r in w.rows}) == (78 if local else 176)
+    district = 667 <= number <= 674
+    local = 643 <= number <= 650 or district
+    assert len(w.rows) == len({r["subject_id"] for r in w.rows}) == (33 if district else 78 if local else 176)
     book = _read(w, domain, number)
-    answers, remote, reversals, precedence = _solve(book, book.spares | book.amendments)
+    answers, remote, reversals, precedence, opposed = _solve(book, book.spares | book.amendments)
     assert answers == w.expected
     counts = Counter(answers.values())
     assert set(counts) == set(w.choices) and precedence > 0
-    if local:
+    if district:
+        assert max(counts.values()) <= 8 and remote >= 4 and opposed >= 1
+        assert (1 + len(answers)) * len(book.conditions) == 64
+    elif local:
         assert max(counts.values()) <= 16 and remote >= 8 and reversals >= 2
         assert (1 + len(answers)) * len(book.conditions) == 124
     else:
         assert min(counts.values()) >= 2 and max(counts.values()) <= 42
         assert remote >= 25 and reversals >= 7
-    stale, _, _, _ = _solve(book, book.spares)
-    assert sum(stale[sid] != decision for sid, decision in answers.items()) >= (6 if local else 12)
+    stale, *_ = _solve(book, book.spares)
+    assert sum(stale[sid] != decision for sid, decision in answers.items()) >= (3 if district else 6 if local else 12)
     # Search by each listed firm so ordinary warehouse rows do not crowd the pages.
     firms = {line.split(" / ")[0] for line in w.chat["branch-desk"]}
     assert len(firms) == 4
     pages = sum(ceil(sum(firm in row["organization"] for row in w.rows) / 40) for firm in firms)
-    assert 2 + len(w.chat) + len(w.mail) + pages + len(answers) + 1 <= (48 if local else 100)
+    assert 2 + len(w.chat) + len(w.mail) + pages + len(answers) + 1 <= (31 if district else 48 if local else 100)
 
 
 @pytest.mark.parametrize(
-    "domain,number", [("marketing", 578), ("developer", 587), ("unknown", 579), ("marketing", 642), ("it_support", 651)]
+    "domain,number",
+    [
+        ("marketing", 578),
+        ("developer", 587),
+        ("unknown", 579),
+        ("marketing", 642),
+        ("it_support", 651),
+        ("ecommerce", 666),
+        ("it_support", 675),
+    ],
 )
 def test_invalid_maintenance_case(domain: str, number: int) -> None:
     with pytest.raises(ValueError, match="Unknown maintenance review"):

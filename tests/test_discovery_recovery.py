@@ -52,7 +52,12 @@ def _terms(text: str) -> dict[str, tuple[int, int]]:
 def _read(w: World, domain: str, number: int) -> tuple[dict[int, File], dict[int, File], list[Incident]]:
     title = w.prompt.split(" · 15 December 2026.")[0]
     [policy] = [m["body"] for m in w.mail if m["subject"] == "Recovery review | " + title]
-    [category] = re.findall(r"every queued (.+?) opened from 13 November through 14 December 2026", policy)
+    [(category, first_day)] = re.findall(
+        r"every queued (.+?) opened from (\d+) November through 14 December 2026", policy
+    )
+    compact = number >= 683
+    assert first_day == ("25" if compact else "13")
+    oldest = f"2026-11-{first_day}"
     [sender] = re.findall(r"signed replacements from (\S+) to", policy)
     [patch] = [m["body"] for m in w.mail if m["from"] == sender and m["subject"].startswith("Signed replacements")]
     [(start, end)] = re.findall(r"activity from (\S+) through (\S+) inclusive", policy)
@@ -86,7 +91,7 @@ def _read(w: World, domain: str, number: int) -> tuple[dict[int, File], dict[int
     for row in w.rows:
         if (row["organization"], row["branch"], row["owner"]) not in holders:
             continue
-        if (row["category"], row["state"]) != (category, "queued") or not "2026-11-13" <= row["opened"] <= "2026-12-14":
+        if (row["category"], row["state"]) != (category, "queued") or not oldest <= row["opened"] <= "2026-12-14":
             continue
         sid = row["subject_id"]
         activity = [e for e in journal(domain, seed, sid) if start <= e["occurred_on"] <= end]
@@ -105,7 +110,8 @@ def _read(w: World, domain: str, number: int) -> tuple[dict[int, File], dict[int
                 table[first["workstream"]][0],
                 table[last["workstream"]][1],
             )
-    assert len(w.rows) == 96 and len(confirmed) == len({p.opened for p in confirmed.values()}) == 32
+    expected = 20 if compact else 32
+    assert len(w.rows) == 3 * expected and len(confirmed) == len({p.opened for p in confirmed.values()}) == expected
     schedule: dict[Slot, Shuttle] = {}
     for message in w.chat[board]:
         header, *legs = message.splitlines()
@@ -115,7 +121,7 @@ def _read(w: World, domain: str, number: int) -> tuple[dict[int, File], dict[int
                 r"^(\d\d:\d\d) to (\w+), arrives (\d\d:\d\d), capacity (\d+)\.$", leg
             )
             schedule[site, _minute(depart)] = Shuttle(site, destination, _minute(arrive), int(capacity))
-    assert len(schedule) == 48
+    assert len(schedule) == (28 if compact else 48)
     fleet = {
         int(size): position
         for position, size in re.findall(r"Ready at (\w+) from 08:00 — van capacity (\d+)\.", "\n".join(w.chat[vans]))
@@ -192,6 +198,7 @@ def _verdicts(files: dict[int, File], drills: list[Incident], omit: str = "") ->
     baseline = [_run(files, d, omit) for d in drills]
     answers: dict[int, str] = {}
     largest = 0
+    other_firms = 0
     for sid in files:
         peers = {k: v for k, v in files.items() if k != sid}
         affected: set[int] = set()
@@ -207,14 +214,17 @@ def _verdicts(files: dict[int, File], drills: list[Incident], omit: str = "") ->
                 if old != new:
                     change.add("relief" if new > old else "risk")
         largest = max(largest, len(affected))
+        other_firms = max(other_firms, len({files[k].firm for k in affected} - {files[sid].firm}))
         answers[sid] = "mixed" if len(change) == 2 else next(iter(change), "stable")
     if not omit:
-        assert largest >= 10
+        assert largest >= (6 if len(files) == 20 else 10)
+        if len(files) == 20:
+            assert other_firms >= 2
     return answers
 
 
 @pytest.mark.parametrize("domain", DOMAINS)
-@pytest.mark.parametrize("number", [*range(491, 499), *range(635, 643)])
+@pytest.mark.parametrize("number", [*range(491, 499), *range(635, 643), *range(683, 691)])
 def test_mobile_recovery_drills_from_visible_evidence(domain: str, number: int) -> None:
     w = build(domain, number)
     active, stale, drills = _read(w, domain, number)
@@ -224,15 +234,21 @@ def test_mobile_recovery_drills_from_visible_evidence(domain: str, number: int) 
     assert set(w.choices) == set(actual.values()) == {"risk", "relief", "mixed", "stable"}
     assert min(Counter(actual.values()).values()) >= 2
     alternatives = _verdicts(stale, drills, "signed")
-    assert sum(actual[k] != v for k, v in alternatives.items()) >= 6
+    assert sum(actual[k] != v for k, v in alternatives.items()) >= (4 if number >= 683 else 6)
     unstaffed = _verdicts(active, drills, "vans")
-    assert sum(actual[k] != v for k, v in unstaffed.items()) >= 8
+    assert sum(actual[k] != v for k, v in unstaffed.items()) >= (5 if number >= 683 else 8)
     assert actual != _verdicts(active, drills, "reposition")
+    if number >= 683:
+        for drill in drills:
+            assert actual != _verdicts(active, [drill], "single")
     pages = sum(ceil(count / 40) for count in Counter(r["organization"].split()[0] for r in w.rows).values())
-    assert len(active) + len(w.mail) + len(w.chat) + pages + 3 < 160
+    assert len(active) + len(w.mail) + len(w.chat) + pages + 3 < (45 if number >= 683 else 160)
 
 
-@pytest.mark.parametrize(("domain", "number"), [("other", 491), ("developer", 490), ("marketing", 499)])
+@pytest.mark.parametrize(
+    ("domain", "number"),
+    [("other", 491), ("developer", 490), ("marketing", 499), ("it_support", 682), ("ecommerce", 691)],
+)
 def test_rejects_out_of_scope_recovery(domain: str, number: int) -> None:
     with pytest.raises(ValueError, match="Recovery cases"):
         build(domain, number)

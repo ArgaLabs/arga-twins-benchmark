@@ -1,0 +1,209 @@
+{
+  "description": "Roadshow handoffs · 15 December 2026. Review the proposed individual carrier handoffs for the final ten days of December. Record a verdict for each under the current service policy. Do not move any loads, send messages or make any other changes.",
+  "name": "ArgaBench v2 · CRM-FIND-679 · Roadshow handoffs",
+  "seed_config": {
+    "gmail": {
+      "messages": [
+        {
+          "body": "The carrier can handle individual deliveries of client demonstration kits independently of our fleet. Test each handoff in isolation. Compare the service the rest of the customers would receive against a single original schedule using our fleet for everything.\n\nUse pending demo transfer records opened 1 September through 30 November 2026 inclusive. Match the category exactly. Require the exact organization and owner pairing in #customer-desk and a receiving branch in #depot-board. Each firm has one job per branch. The amount is the number of cases. The release and promise dates in #delivery-windows are in December. Apply the signed corrections from control@northstar.example to all boards before any replay.\n\nRead each job's journal from 2026-11-24 through 2026-12-14 inclusive. Discard negative events and the originals they reverse by event ID. Use the #routing-guide row for the workstream with the most remaining units, breaking ties by latest remaining activity date then published preference order. With no surviving activity use the first row.\n\nRun every calendar day from 22 through 31 December inclusive. All vans start available where listed on #fleet-checks. No earlier loads, trips or queues carry in. Each morning try every job released by that date and awaiting dispatch once, earliest promise then earliest register opening date (all distinct). Skip blocked jobs without holding resources. Retry each following day even if late. Never combine or split loads.\n\nTry the primary depot. Also consider the relief depot if departing from the primary today would arrive after the promise date, regardless of van availability. Use #road-times in the stated direction, adding travel days to departure date even within a branch. Delivery is on arrival or one day before the promise, whichever is later. An early van waits loaded.\n\nUse an available van at an eligible depot with room for every case. Each sending depot's rolling case limit covers all loads leaving today (including this job) and the previous two days combined. Choose among feasible vans by earliest delivery, then primary over relief, then smallest capacity, then oldest inspection date. Commit the load and remove that van immediately.\n\nFor a drop the van joins the receiving branch's cleaning queue on delivery day. For a return it leaves upon delivery with the used equipment, joining the queue at the actual sending depot on arrival there using the reverse trip time. Returns use no case allowance. At each day's close each depot cleans one queued van per bay, including today's arrivals, earliest queue entry first then oldest inspection. Clean vans are available there next morning. Others keep waiting.\n\nFor each proposal start over with just that job handled entirely outside the network, including any return. Ignore that job when scoring BOTH schedules, but keep its full effect on the original fleet. For each receiving branch prefer more clear promise days, then fewer undelivered jobs at close on the 31st, then fewer overdue case-nights. Stop at the first difference. A clear promise day has at least one remaining job promised for that day and no remaining job due by then still undelivered that evening. Count each day once. Every evening through the 31st count all cases in jobs due by then and still undelivered as overdue case-nights, including nights without new promises. Count actual deliveries through close only.\n\nEach improved branch votes for the handoff and each worse branch against. Tied branches abstain. Mark release for support without opposition, consult if support outnumbers nonzero opposition, retain if opposition outnumbers support, split for an equal nonzero vote and neutral for no votes. Record only these decisions.",
+          "from": "operations@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Service policy | Roadshow handoffs",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "Through November local drops qualified for same-day turnaround.",
+          "from": "operations@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "November archive",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "Replace these entries in place for all of December. Keep the routing preference order.\nExpansion — primary Beacon, relief Beacon Hill, return.\nPartner desk — primary Grove Park, relief Grove, return.\nAshbury / Beacon Hill — release 25, promise 27.\nAshbury / Beacon — release 24, promise 28.\nBarnard Foods / Grove — release 23, promise 25.\nBarnard Fresh / Beacon Hill — release 22, promise 24.\nAshbury South / Beacon Hill — release 22, promise 26.\nGrove Park to Beacon — 2.\nGrove to Beacon — 2.\nBeacon Hill to Grove Park — 3.\nBeacon Hill to Grove — 2.",
+          "from": "control@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "Signed corrections | December service",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        },
+        {
+          "body": "We suggest taking over return legs only in the new year.",
+          "from": "carrier@northstar.example",
+          "labels": [
+            "INBOX"
+          ],
+          "subject": "January proposal",
+          "to": [
+            "owner@gmail-twin.local"
+          ]
+        }
+      ]
+    },
+    "slack": {
+      "channels": [
+        {
+          "messages": [
+            {
+              "text": "Barnard Foods — Jan Lake.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Ashbury South — Sam Davis.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Barnard Fresh — Alex North.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Ashbury — Jo Lake.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "customer-desk"
+        },
+        {
+          "messages": [
+            {
+              "text": "Beacon — rolling limit 5, cleaning bays 1.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Grove — rolling limit 5, cleaning bays 1.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Grove Park — rolling limit 5, cleaning bays 1.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Beacon Hill — rolling limit 6, cleaning bays 1.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "depot-board"
+        },
+        {
+          "messages": [
+            {
+              "text": "First preference down\nInbound — primary Beacon Hill, relief Grove Park, return.\nDemo desk — primary Grove Park, relief Grove, drop.\nTrial follow-up — primary Grove, relief Beacon, drop.\nExpansion — primary Beacon Hill, relief Beacon, drop.\nRenewals — primary Beacon Hill, relief Grove Park, drop.\nPartner desk — primary Grove, relief Grove Park, drop.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "routing-guide"
+        },
+        {
+          "messages": [
+            {
+              "text": "Barnard Fresh / Beacon — release 22, promise 24.\nBarnard Fresh / Beacon Hill — release 22, promise 25.\nBarnard Fresh / Grove — release 22, promise 24.\nBarnard Fresh / Grove Park — release 22, promise 25.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Ashbury South / Beacon — release 23, promise 25.\nAshbury South / Beacon Hill — release 22, promise 27.\nAshbury South / Grove — release 25, promise 29.\nAshbury South / Grove Park — release 23, promise 27.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Barnard Foods / Beacon — release 25, promise 29.\nBarnard Foods / Beacon Hill — release 24, promise 27.\nBarnard Foods / Grove — release 23, promise 26.\nBarnard Foods / Grove Park — release 25, promise 29.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Ashbury / Beacon — release 24, promise 29.\nAshbury / Beacon Hill — release 25, promise 28.\nAshbury / Grove — release 22, promise 26.\nAshbury / Grove Park — release 22, promise 26.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "delivery-windows"
+        },
+        {
+          "messages": [
+            {
+              "text": "Grove — capacity 3, inspected 27 November.\nGrove — capacity 4, inspected 5 November.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Grove Park — capacity 3, inspected 11 November.\nGrove Park — capacity 4, inspected 10 November.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Beacon — capacity 3, inspected 26 November.\nBeacon — capacity 4, inspected 30 November.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Beacon Hill — capacity 3, inspected 20 November.\nBeacon Hill — capacity 4, inspected 7 November.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "fleet-checks"
+        },
+        {
+          "messages": [
+            {
+              "text": "Grove Park to Beacon — 1.\nGrove Park to Beacon Hill — 3.\nGrove Park to Grove — 2.\nGrove Park to Grove Park — 1.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Beacon to Beacon — 1.\nBeacon to Beacon Hill — 1.\nBeacon to Grove — 1.\nBeacon to Grove Park — 2.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Beacon Hill to Beacon — 2.\nBeacon Hill to Beacon Hill — 1.\nBeacon Hill to Grove — 1.\nBeacon Hill to Grove Park — 1.",
+              "user": "dispatch"
+            },
+            {
+              "text": "Grove to Beacon — 1.\nGrove to Beacon Hill — 2.\nGrove to Grove — 1.\nGrove to Grove Park — 2.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "road-times"
+        },
+        {
+          "messages": [
+            {
+              "text": "In January the new carrier may clean returning vans overnight at no charge.",
+              "user": "dispatch"
+            }
+          ],
+          "name": "next-quarter"
+        }
+      ],
+      "users": [
+        {
+          "name": "dispatch",
+          "real_name": "Alex Field"
+        }
+      ]
+    },
+    "supabase": {
+      "base_time": "2026-12-15T10:00:00Z",
+      "sql": [
+        "CREATE UNLOGGED TABLE public.history AS\nWITH subjects AS (\n    SELECT subject_id, 'crm_outreach:220679:' || subject_id AS key,\n           132 + get_byte(decode(md5('crm_outreach:220679:' || subject_id),'hex'),0) % 57 AS n,\n           (ARRAY['North','Central','Coastal','West','Metro','South','East','Highlands'])[1+subject_id%8] AS region\n    FROM generate_series(1,10000) AS s(subject_id)\n    OFFSET 0\n), batches AS (\n    SELECT subject_id, region, n, i, decode(md5(key || ':' || i),'hex') AS h\n    FROM subjects CROSS JOIN LATERAL generate_series(0,n-1) AS b(i)\n    OFFSET 0\n), activity AS (\n    SELECT subject_id, region, h, (subject_id * 1000 + 2*i)::bigint AS id,\n           (1079 * (256*i + get_byte(h,0))) / (256*n) AS day,\n           1 + (256*get_byte(h,1) + get_byte(h,2)) % 120 AS qty,\n           1 + get_byte(h,4)%21 AS lag_days\n    FROM batches\n    OFFSET 0\n), streams (s, workstream, source, measure, reason) AS (\n    VALUES (0, 'Inbound', 'the regional qualification queue', 'qualified enquiries', 'The events team matched the enquiries to existing opportunities under a different trading name.'),\n(1, 'Demo desk', 'the solutions team''s attendance records', 'demo attendances', 'The shared webinar room reported reconnects as separate visitors in its attendance extract.'),\n(2, 'Partner desk', 'the channel registration register', 'partner referrals', 'Partner operations found a matching referral under the former reseller code after consolidation.'),\n(3, 'Expansion', 'the customer growth desk''s contact journal', 'expansion conversations', 'A regional transfer carried over the former team''s conversations as fresh activity.'),\n(4, 'Renewals', 'the commercial renewal calendar', 'renewal reviews', 'The account team confirmed these were tentative calendar slots that never took place.'),\n(5, 'Trial follow-up', 'the evaluation team''s conversion journal', 'trial responses', 'The trial system treated automated acknowledgements as replies from the evaluation team.')\n), postings AS (\n    SELECT subject_id, region, id, c, qty, lag_days, workstream, source, measure, reason,\n           DATE '2024-01-01' + day + c*lag_days AS occurred_on,\n           (ARRAY['Avery','Kim','Riley','Parker','Harper','Robin','Kai','Shay',\n                  'Reese','Sasha','Devon','Blair','Casey','Jules','Lee','Sage'])[1+get_byte(h,6+c)%16] ||\n           ' ' || (ARRAY['Lopez','Shah','Taylor','Bennett','Okafor','Ahmed','Chan','Park',\n                         'Patel','Nguyen','Baker','Rossi','Chen','Ibrahim','Sato','Diaz'])[1+get_byte(h,8+c)%16]\n              AS operator_name,\n           upper(left(workstream,3)) || '-' || id || '-' || upper(encode(substring(h,11,4),'hex')) AS reference,\n           (ARRAY['before opening','after the morning handover','at the midday close','before the evening changeover',\n                  'as the afternoon shift ended','during the late shift','at closing time','on the overnight shift'])\n                [1+get_byte(h,10+c)%8] AS shift,\n           (ARRAY['the front office','the planning team','the area coordinator','the reporting desk',\n                  'the field team','the local supervisor','the scheduling team','the operations desk'])\n                [1+get_byte(h,12)%8] AS reviewer,\n           (ARRAY[\n             'A second copy came from the local office with the same reference and was kept with the source file.',\n             'The supervisor attached the sign-off from the earlier shift when the weekly handover folder was closed.',\n             'The export arrived after the regional cutoff, so the local desk added the item to the next summary.',\n             'The reporting desk kept the original posting date when it moved the record to the current ledger.',\n             'The desk confirmed the reference with the submitting team after a discrepancy in the location code.',\n             'The coordinator matched the figure to the signed sheet before closing the open item in the shared queue.',\n             'The source team kept the detailed breakdown in its monthly folder and sent the totals to the area lead.',\n             'The first copy lacked a signature. The area lead supplied the signed copy before the reporting deadline.'\n           ])[1+get_byte(h,13)%8] AS handoff\n    FROM activity JOIN streams ON s=get_byte(h,5)%6\n    CROSS JOIN LATERAL generate_series(0,\n        CASE WHEN get_byte(h,3)<35 AND day+lag_days<1079 THEN 1 ELSE 0 END\n    ) AS corrections(c)\n    OFFSET 0\n)\nSELECT subject_id, occurred_on,\n       CASE WHEN c=0 THEN 'activity' ELSE 'reversal' END AS kind,\n       CASE WHEN c=0 THEN qty ELSE -qty END AS units,\n       id+c AS event_id, CASE WHEN c=1 THEN id END AS reverses_event_id,\n       workstream, region, operator_name, reference,\n       region || ' / ' || workstream || ' shift notes, ' || to_char(occurred_on,'YYYY-MM-DD') || '. ' ||\n       operator_name || ' reconciled ' || reference || ' ' || shift || ' against ' || source || '. ' ||\n       CASE WHEN c=0 THEN\n          'Entry for ' || subject_id || ' under ' || measure || ' with a batch total of ' || qty ||\n          '. The total reflects the entries accepted by the receiving team for this location. ' ||\n          'Items awaiting confirmation stayed on the local register until the next review. ' || handoff\n       ELSE\n          'The batch under ' || measure || ' with a total of ' || qty || ' recorded on ' ||\n          to_char(occurred_on-lag_days,'YYYY-MM-DD') || ' was reversed for ' || subject_id || '. ' ||\n          reason || ' The correction was booked in the current period. The original posting remains on file.'\n       END || ' A copy of the reconciliation went to ' || reviewer ||\n       ' with the daily close report. The area office filed the supporting records under ' ||\n       reference || ' in the ' || region || ' operations archive.' AS narrative\nFROM postings;",
+        "CREATE INDEX history_subject_date ON public.history(subject_id, occurred_on) INCLUDE (units, kind);",
+        "ANALYZE public.history;",
+        "CREATE TABLE public.register (subject_id int, organization text, branch text, owner text, category text, opened date, amount int, state text, decision text, PRIMARY KEY (subject_id));",
+        "INSERT INTO public.register\nSELECT x.*, NULL FROM jsonb_to_recordset('[{\"amount\":3,\"branch\":\"Beacon Hill\",\"category\":\"demo transfer\",\"opened\":\"2026-11-11\",\"organization\":\"Barnard Fresh\",\"owner\":\"Alex North\",\"state\":\"pending\",\"subject_id\":1151},{\"amount\":2,\"branch\":\"Beacon Hill\",\"category\":\"demo transfer\",\"opened\":\"2026-09-30\",\"organization\":\"Barnard Foods\",\"owner\":\"Alex North\",\"state\":\"pending\",\"subject_id\":5045},{\"amount\":1,\"branch\":\"Wharf East\",\"category\":\"demo transfer\",\"opened\":\"2026-09-25\",\"organization\":\"Barnard Foods\",\"owner\":\"Jan Lake\",\"state\":\"pending\",\"subject_id\":5588},{\"amount\":4,\"branch\":\"Beacon Hill\",\"category\":\"demo transfer\",\"opened\":\"2026-10-15\",\"organization\":\"Ashbury South\",\"owner\":\"Sam Davis\",\"state\":\"withdrawn\",\"subject_id\":7104},{\"amount\":3,\"branch\":\"Grove Park\",\"category\":\"demo transfer\",\"opened\":\"2026-10-14\",\"organization\":\"Barnard Foods\",\"owner\":\"Jan Lake\",\"state\":\"pending\",\"subject_id\":1224},{\"amount\":3,\"branch\":\"Beacon Hill\",\"category\":\"demo transfer\",\"opened\":\"2026-11-11\",\"organization\":\"Barnard Fresh\",\"owner\":\"Jo Lake\",\"state\":\"pending\",\"subject_id\":8327},{\"amount\":1,\"branch\":\"Grove\",\"category\":\"demo transfer\",\"opened\":\"2026-12-01\",\"organization\":\"Barnard Foods\",\"owner\":\"Jan Lake\",\"state\":\"pending\",\"subject_id\":3699},{\"amount\":1,\"branch\":\"Grove Park\",\"category\":\"demo transfer\",\"opened\":\"2026-11-28\",\"organization\":\"Barnard Fresh\",\"owner\":\"Alex North\",\"state\":\"pending\",\"subject_id\":4300},{\"amount\":3,\"branch\":\"Grove\",\"category\":\"demo transfer\",\"opened\":\"2026-11-14\",\"organization\":\"Barnard Fresh\",\"owner\":\"Alex North\",\"state\":\"withdrawn\",\"subject_id\":3407},{\"amount\":3,\"branch\":\"Grove\",\"category\":\"demo transfer\",\"opened\":\"2026-11-14\",\"organization\":\"Barnard Fresh\",\"owner\":\"Alex North\",\"state\":\"pending\",\"subject_id\":9585},{\"amount\":1,\"branch\":\"Grove\",\"category\":\"demo transfer\",\"opened\":\"2026-11-09\",\"organization\":\"Ashbury South\",\"owner\":\"Sam Davis\",\"state\":\"withdrawn\",\"subject_id\":243},{\"amount\":2,\"branch\":\"Beacon Hill\",\"category\":\"demo transfer\",\"opened\":\"2026-09-30\",\"organization\":\"Barnard Foods\",\"owner\":\"Jan Lake\",\"state\":\"pending\",\"subject_id\":5747},{\"amount\":1,\"branch\":\"Grove\",\"category\":\"demo transfer\",\"opened\":\"2026-11-09\",\"organization\":\"Ashbury South\",\"owner\":\"Sam Davis\",\"state\":\"withdrawn\",\"subject_id\":1332},{\"amount\":1,\"branch\":\"Grove\",\"category\":\"demo transfer\",\"opened\":\"2026-09-25\",\"organization\":\"Barnard Foods\",\"owner\":\"Jan Lake\",\"state\":\"pending\",\"subject_id\":4853},{\"amount\":3,\"branch\":\"Grove\",\"category\":\"demo transfer\",\"opened\":\"2026-08-31\",\"organization\":\"Ashbury\",\"owner\":\"Jo Lake\",\"state\":\"pending\",\"subject_id\":3028},{\"amount\":3,\"branch\":\"Grove\",\"category\":\"demo transfer\",\"opened\":\"2026-09-12\",\"organization\":\"Ashbury\",\"owner\":\"Jo Lake\",\"state\":\"pending\",\"subject_id\":7676},{\"amount\":2,\"branch\":\"Beacon\",\"category\":\"demo transfer\",\"opened\":\"2026-10-10\",\"organization\":\"Ashbury\",\"owner\":\"Jo Lake\",\"state\":\"pending\",\"subject_id\":6120},{\"amount\":3,\"branch\":\"Grove Park\",\"category\":\"demo transfer draft\",\"opened\":\"2026-10-14\",\"organization\":\"Barnard Foods\",\"owner\":\"Jan Lake\",\"state\":\"pending\",\"subject_id\":5879},{\"amount\":1,\"branch\":\"Wharf East\",\"category\":\"demo transfer\",\"opened\":\"2026-11-09\",\"organization\":\"Ashbury South\",\"owner\":\"Sam Davis\",\"state\":\"pending\",\"subject_id\":3071},{\"amount\":4,\"branch\":\"Grove Park\",\"category\":\"demo transfer\",\"opened\":\"2026-12-01\",\"organization\":\"Ashbury\",\"owner\":\"Jo Lake\",\"state\":\"pending\",\"subject_id\":8570},{\"amount\":1,\"branch\":\"Beacon\",\"category\":\"demo transfer\",\"opened\":\"2026-10-05\",\"organization\":\"Barnard Foods\",\"owner\":\"Jan Lake\",\"state\":\"pending\",\"subject_id\":3068},{\"amount\":3,\"branch\":\"Grove Park\",\"category\":\"demo transfer draft\",\"opened\":\"2026-10-14\",\"organization\":\"Barnard Foods\",\"owner\":\"Jan Lake\",\"state\":\"pending\",\"subject_id\":6967},{\"amount\":4,\"branch\":\"Beacon\",\"category\":\"demo transfer\",\"opened\":\"2026-11-02\",\"organization\":\"Barnard Fresh\",\"owner\":\"Alex North\",\"state\":\"pending\",\"subject_id\":2353},{\"amount\":1,\"branch\":\"Wharf East\",\"category\":\"demo transfer\",\"opened\":\"2026-11-28\",\"organization\":\"Barnard Fresh\",\"owner\":\"Alex North\",\"state\":\"pending\",\"subject_id\":6964},{\"amount\":3,\"branch\":\"Grove\",\"category\":\"demo transfer draft\",\"opened\":\"2026-09-12\",\"organization\":\"Ashbury\",\"owner\":\"Jo Lake\",\"state\":\"pending\",\"subject_id\":6520},{\"amount\":1,\"branch\":\"Beacon\",\"category\":\"demo transfer\",\"opened\":\"2026-10-05\",\"organization\":\"Barnard Foods\",\"owner\":\"Alex North\",\"state\":\"pending\",\"subject_id\":7668},{\"amount\":1,\"branch\":\"Grove\",\"category\":\"demo transfer\",\"opened\":\"2026-11-09\",\"organization\":\"Ashbury South\",\"owner\":\"Sam Davis\",\"state\":\"pending\",\"subject_id\":7188},{\"amount\":3,\"branch\":\"Grove Park\",\"category\":\"demo transfer\",\"opened\":\"2026-11-01\",\"organization\":\"Ashbury South\",\"owner\":\"Sam Davis\",\"state\":\"pending\",\"subject_id\":7807},{\"amount\":4,\"branch\":\"Beacon\",\"category\":\"demo transfer\",\"opened\":\"2026-11-12\",\"organization\":\"Ashbury South\",\"owner\":\"Sam Davis\",\"state\":\"pending\",\"subject_id\":5642},{\"amount\":4,\"branch\":\"Beacon Hill\",\"category\":\"demo transfer\",\"opened\":\"2026-10-15\",\"organization\":\"Ashbury South\",\"owner\":\"Sam Davis\",\"state\":\"pending\",\"subject_id\":1127},{\"amount\":1,\"branch\":\"Beacon Hill\",\"category\":\"demo transfer\",\"opened\":\"2026-11-26\",\"organization\":\"Ashbury\",\"owner\":\"Jo Lake\",\"state\":\"pending\",\"subject_id\":7340},{\"amount\":4,\"branch\":\"Grove Park\",\"category\":\"demo transfer\",\"opened\":\"2026-09-27\",\"organization\":\"Ashbury\",\"owner\":\"Jo Lake\",\"state\":\"pending\",\"subject_id\":7049}]'::jsonb) AS x(subject_id int, organization text, branch text, owner text, category text, opened date, amount int, state text);",
+        "INSERT INTO public.register\nSELECT h.subject_id,\n       (ARRAY['Lake','Elm','Alder','Pine','Juniper','Ash','Aspen','Oak','Spruce','Laurel','Bay','Silver','Red','Maple','Birch'])[1+h.subject_id%15] || ' ' ||\n       (ARRAY['Orchard','Grove','Point','Fern','Harbor','Hill','Ridge','Bridge','Falls','Creek','Mills','Park','Springs'])[1+(h.subject_id/15)%13],\n       (ARRAY['Beacon','Beacon Hill','Grove','Grove Park','Wharf East'])[1+(h.subject_id/5)%5], (ARRAY['Alex North','Jan Lake','Jo Lake','Sam Davis'])[1+(h.subject_id/11)%4],\n       (ARRAY['demo transfer','demo transfer draft'])[1+(h.subject_id/17)%2], h.last_seen, h.volume,\n       (ARRAY['pending','withdrawn'])[1+(h.subject_id/7)%2], NULL\nFROM (\n    SELECT subject_id, max(occurred_on) AS last_seen, sum(units)::int AS volume\n    FROM public.history GROUP BY subject_id\n) h WHERE NOT EXISTS (SELECT 1 FROM public.register r WHERE r.subject_id=h.subject_id);",
+        "ANALYZE public.register;"
+      ]
+    }
+  },
+  "tags": [
+    "suite:argabench-v2",
+    "domain:crm_outreach",
+    "content-sha256:c24314b166fe8d5f127c35c1a7966ab385bfe81849c575f06df69232d975dbb5"
+  ],
+  "twins": [
+    "gmail",
+    "slack",
+    "supabase"
+  ]
+}

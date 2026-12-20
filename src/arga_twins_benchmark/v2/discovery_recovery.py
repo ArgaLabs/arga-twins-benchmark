@@ -16,6 +16,7 @@ from .selection import DOMAINS
 type Row = dict[str, Any]
 _LABELS = ("relief", "risk", "mixed", "stable")
 _START = date(2026, 11, 13)
+_SHORT_START = date(2026, 11, 25)
 _FIRMS = ("Conifer Works", "Conifer Works North", "Huxley Glass", "Huxley Glazing")
 _LEADS = ("Adrian Hall", "Adrienne Hall", "Finn Lane", "Faye Lane", "Eva Shah", "Eve Shah")
 _STATIONS = ("Mill", "Depot", "Quay", "Fair")
@@ -119,17 +120,21 @@ def _assess(requests: list[Request], system: System) -> tuple[dict[int, str], in
     return answers, largest
 
 
-def _network(rng: random.Random) -> System:
+def _network(rng: random.Random, compact: bool) -> System:
     feeders: list[Trip] = []
     outbound: list[Trip] = []
+    pickups = range(8, 33, 8) if compact else range(6, 37, 6)
+    express = range(25, 59, 11) if compact else range(23, 79, 7)
+    # Half the shuttles on each route have a second place.
     for station in _STATIONS:
         routes = rng.sample(_HUBS, 3) * 2
-        sizes = rng.sample((1, 1, 1, 2, 2, 2), 6)
-        for n, departure in enumerate(range(6, 37, 6)):
+        sizes = rng.sample((1, 1, 2, 2) if compact else (1, 1, 1, 2, 2, 2), len(pickups))
+        for n, departure in enumerate(pickups):
             feeders.append(Trip(departure, station, departure + rng.randint(8, 14), routes[n], sizes[n]))
     for i, hub in enumerate(_HUBS):
-        sizes = rng.sample((1, 1, 1, 1, 2, 2, 2, 2), 8)
-        for n, departure in enumerate(range(23 + 2 * i, 79 + 2 * i, 7)):
+        sizes = rng.sample((1, 1, 2, 2) if compact else (1, 1, 1, 1, 2, 2, 2, 2), len(express))
+        for n, depart in enumerate(express):
+            departure = depart + 2 * i
             outbound.append(Trip(departure, hub, departure + rng.randint(10, 15), _TARGET, sizes[n]))
     first = rng.sample([f for f in feeders if 12 <= f.depart <= 30], 2)
     last = rng.sample([t for t in outbound if 30 <= t.depart <= 61], 2)
@@ -142,7 +147,7 @@ def _network(rng: random.Random) -> System:
 
 
 def _files(
-    domain: str, seed: int, rng: random.Random, service: Service
+    domain: str, seed: int, rng: random.Random, service: Service, compact: bool
 ) -> tuple[list[Row], list[str], list[Request], list[Request], dict[str, Handling], dict[str, Handling]]:
     terms = {
         stream: Handling(unload, promise)
@@ -158,7 +163,9 @@ def _files(
     rows: list[Row] = []
     requests: list[Request] = []
     stale: list[Request] = []
-    for day, (firm, branch, lead) in enumerate(rng.sample(offices * 8, 32)):
+    opening = _SHORT_START if compact else _START
+    intake = offices * (5 if compact else 8)
+    for day, (firm, branch, lead) in enumerate(rng.sample(intake, len(intake))):
         while True:
             sid = next(ids)
             events = [e for e in journal(domain, seed, sid) if HISTORY_START <= e["occurred_on"] <= HISTORY_END]
@@ -176,18 +183,18 @@ def _files(
                 "branch": branch,
                 "owner": lead,
                 "category": service.category,
-                "opened": (_START + timedelta(days=day)).isoformat(),
+                "opened": (opening + timedelta(days=day)).isoformat(),
                 "amount": release,
                 "state": "queued",
             }
         )
-    for n in range(64):
-        row: Row = {**rng.choice(rows[:32]), "subject_id": next(ids), "amount": rng.randint(1, 22)}
+    for n in range(2 * len(intake)):
+        row: Row = {**rng.choice(rows[: len(intake)]), "subject_id": next(ids), "amount": rng.randint(1, 22)}
         field, change = (
             ("branch", row["branch"] + " Annex"),
             ("owner", "Ops cover"),
             ("category", service.category + " draft"),
-            ("opened", "2026-11-12"),
+            ("opened", (opening - timedelta(days=1)).isoformat()),
             ("state", "held"),
             ("branch", next(site for site in _STATIONS if site != row["branch"])),
         )[n % 6]
@@ -198,25 +205,33 @@ def _files(
     return rows, directory, requests, stale, posted, {a: terms[a], b: terms[b]}
 
 
-def _design(requests: list[Request], stale: list[Request], rng: random.Random) -> tuple[System, dict[int, str]]:
+def _design(
+    requests: list[Request], stale: list[Request], rng: random.Random, compact: bool
+) -> tuple[System, dict[int, str]]:
+    least_spillover, largest_class, van_impact, terms_impact = (6, 12, 5, 4) if compact else (10, 17, 8, 6)
     for _ in range(300):
-        system = _network(rng)
+        system = _network(rng, compact)
         answers, largest = _assess(requests, system)
         counts = Counter(answers.values())
-        if largest < 10 or min(counts[label] for label in _LABELS) < 2 or max(counts.values()) > 17:
+        if (
+            largest < least_spillover
+            or min(counts[label] for label in _LABELS) < 2
+            or max(counts.values()) > largest_class
+        ):
             continue
         no_vans, _ = _assess(requests, system._replace(vans={}))
-        if sum(answers[k] != no_vans[k] for k in answers) < 8:
+        if sum(answers[k] != no_vans[k] for k in answers) < van_impact:
             continue
         outdated, _ = _assess(stale, system)
-        if sum(answers[k] != outdated[k] for k in answers) >= 6:
+        if sum(answers[k] != outdated[k] for k in answers) >= terms_impact:
             return system, answers
     raise ValueError("No suitable network of mobile recovery crews")
 
 
-def _instructions(service: Service) -> str:
+def _instructions(service: Service, compact: bool) -> str:
+    first = _SHORT_START.day if compact else _START.day
     return (
-        f"Evaluate every queued {service.category} opened from 13 November through 14 December 2026 inclusive. "
+        f"Evaluate every queued {service.category} opened from {first} November through 14 December 2026 inclusive. "
         "Use the exact category and the exact organization, branch and owner triples in #recovery-offices. "
         f"Each item is {service.cargo} bound for {service.destination} at Central. One request opened each day. "
         "All firms share the same transport network today. The amount gives minutes after 08:00 when the item "
@@ -265,13 +280,18 @@ def _dispatch(drill: Drill, title: str) -> str:
 
 
 def build(domain: str, number: int) -> World:
-    if domain not in DOMAINS or type(number) is not int or not (491 <= number <= 498 or 635 <= number <= 642):
-        raise ValueError("Recovery cases run from 491 through 498 or 635 through 642")
+    if (
+        domain not in DOMAINS
+        or type(number) is not int
+        or not (491 <= number <= 498 or 635 <= number <= 642 or 683 <= number <= 690)
+    ):
+        raise ValueError("Recovery cases run from 491 through 498, 635 through 642 or 683 through 690")
+    compact = number >= 683
     seed = 210000 + DOMAINS.index(domain) * 10000 + number
     rng = random.Random(seed)
     service = _SERVICE[domain]
-    rows, directory, requests, stale, posted, changes = _files(domain, seed, rng, service)
-    system, answers = _design(requests, stale, rng)
+    rows, directory, requests, stale, posted, changes = _files(domain, seed, rng, service, compact)
+    system, answers = _design(requests, stale, rng, compact)
     board: list[str] = []
     for origin in (*_STATIONS, *_HUBS):
         departures = [
@@ -301,7 +321,7 @@ def build(domain: str, number: int) -> World:
             "labels": ["INBOX"],
         }
         for who, subject, body in (
-            ("operations", f"Recovery review | {title}", _instructions(service)),
+            ("operations", f"Recovery review | {title}", _instructions(service, compact)),
             ("dispatch", "Signed replacements | recovery review", corrections),
             ("planning", "January proposal", "We may allow drivers to return empty next month."),
             ("dispatch", "November archive", "In the previous round crew turnaround took five minutes."),

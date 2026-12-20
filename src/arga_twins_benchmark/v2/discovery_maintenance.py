@@ -54,6 +54,7 @@ _REGIONAL = Review(
 _LOCAL = Review(
     branches=6, proposals_per_branch=5, drills=3, amendments=3, distractors=48, technicians=2, journal_start=8
 )
+_DISTRICT = _LOCAL._replace(branches=5, proposals_per_branch=3, distractors=18)
 
 
 class Module(NamedTuple):
@@ -128,26 +129,31 @@ def _outcome(normal_loss: int, normal_gain: int, losses: int, gains: int) -> str
     return "strengthen" if gains else "steady"
 
 
-def _audit(plan: Plan, changes: dict[int, Change]) -> tuple[dict[int, str], int, int, int]:
+def _audit(plan: Plan, changes: dict[int, Change]) -> tuple[dict[int, str], int, int, int, bool]:
     original = [_replay(plan, plan.calendar, d) for d in plan.trials]
     answers: dict[int, str] = {}
     away = reversals = precedence = 0
+    drill_tradeoff = False
     for sid, (part, visits) in changes.items():
         dates = plan.calendar.copy()
         dates[part] = visits
-        losses = gains = normal_loss = normal_gain = 0
+        losses = gains = normal_loss = normal_gain = drill_gains = 0
         for i, drill in enumerate(plan.trials):
             after = _replay(plan, dates, drill)
             losses |= after & ~original[i]
             gains |= original[i] & ~after
-            if not i:
+            if i:
+                drill_gains |= original[i] & ~after
+            else:
                 normal_loss, normal_gain = losses, gains
         answers[sid] = _outcome(normal_loss, normal_gain, losses, gains)
         # Changes can affect another branch or reverse the same guarantee in different conditions.
         away += bool((losses | gains) & ~(3 << (2 * (part // 2))))
         reversals += bool(losses & gains)
+        # With no normal loss, an overlapping drill gain reverses that exact promise in another drill.
+        drill_tradeoff |= answers[sid] == "tradeoff" and bool(losses & drill_gains)
         precedence += bool(normal_loss and gains)
-    return answers, away, reversals, precedence
+    return answers, away, reversals, precedence, drill_tradeoff
 
 
 def _plan(rng: random.Random, changes: dict[int, Change], review: Review) -> Plan:
@@ -195,13 +201,17 @@ def _proposals(
 
 
 def _draw(rng: random.Random, changes: dict[int, Change], review: Review) -> tuple[Plan, dict[int, str], list[Module]]:
-    if review == _LOCAL:
+    if review == _DISTRICT:
+        minimum, maximum, remote, reversals_needed, stale_changes = 1, 8, 4, 1, 3
+    elif review == _LOCAL:
         minimum, maximum, remote, reversals_needed, stale_changes = 1, 16, 8, 2, 6
     else:
         minimum, maximum, remote, reversals_needed, stale_changes = 2, 42, 25, 7, 12
-    for _ in range(300):
+    for _ in range(500 if review == _DISTRICT else 300):
         plan = _plan(rng, changes, review)
-        answers, away, reversals, precedence = _audit(plan, changes)
+        answers, away, reversals, precedence, tradeoff = _audit(plan, changes)
+        if review == _DISTRICT and not tradeoff:
+            continue
         counts = Counter(answers.values())
         if min(counts[m] for m in _MARKS) < minimum or max(counts.values()) > maximum:
             continue
@@ -212,7 +222,7 @@ def _draw(rng: random.Random, changes: dict[int, Change], review: Review) -> tup
         for i in rng.sample(range(len(plan.equipment)), review.amendments):
             m = published[i]
             published[i] = m._replace(spare=0 if m.spare >= m.limit // 2 else m.limit - 1)
-        stale, _, _, _ = _audit(plan._replace(equipment=published), changes)
+        stale, *_ = _audit(plan._replace(equipment=published), changes)
         if sum(stale[sid] != label for sid, label in answers.items()) >= stale_changes:
             return plan, answers, published
     raise ValueError("Insufficient calendar interactions")
@@ -314,10 +324,10 @@ def build(domain: str, number: int) -> World:
     if (
         domain not in DOMAINS
         or type(number) is not int
-        or not (579 <= number <= 586 or 627 <= number <= 634 or 643 <= number <= 650)
+        or not (579 <= number <= 586 or 627 <= number <= 634 or 643 <= number <= 650 or 667 <= number <= 674)
     ):
         raise ValueError("Unknown maintenance review")
-    review = _LOCAL if number >= 643 else _REGIONAL
+    review = _DISTRICT if number >= 667 else _LOCAL if number >= 643 else _REGIONAL
     seed = 210000 + 10000 * DOMAINS.index(domain) + number
     rng = random.Random(seed)
     ids = rng.sample(range(1, 10001), 240)

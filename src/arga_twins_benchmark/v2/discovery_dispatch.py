@@ -93,11 +93,26 @@ class Job(NamedTuple):
     route: Route
 
 
+class Schedule(NamedTuple):
+    clients: int
+    sites: int
+    opening: int
+    last_release: int
+    limits: tuple[int, int]
+    extra: int
+
+
+_FULL = Schedule(13, 6, _OPEN, 24, (8, 12), 80)
+_REGIONAL = Schedule(8, 4, _OPEN, 24, (5, 7), 35)
+_YEAR_END = Schedule(4, 4, 22, 25, (4, 6), 16)
+
+
 class Plan(NamedTuple):
     jobs: list[Job]
     depots: dict[str, Depot]
     travel: dict[Pair, int]
     fleet: list[Van]
+    opening: int = _OPEN
 
 
 def _stream(domain: str, seed: int, sid: int, streams: list[str]) -> str:
@@ -120,7 +135,7 @@ def _replay(plan: Plan, outside: int | None) -> dict[int, int]:
     returns: dict[int, list[tuple[Van, str]]] = defaultdict(list)
     wash: dict[str, list[tuple[int, Van]]] = defaultdict(list)
     loads: dict[int, Counter[str]] = defaultdict(Counter)
-    for day in range(_OPEN, _CLOSE + 1):
+    for day in range(plan.opening, _CLOSE + 1):
         for van, depot in returns[day]:
             wash[depot].append((day, van))
         for job in pending:
@@ -193,9 +208,10 @@ def _audit(plan: Plan) -> dict[int, str]:
 
 
 def _sample(
-    domain: str, seed: int, rng: random.Random, *, compact: bool = False
+    domain: str, seed: int, rng: random.Random, schedule: Schedule
 ) -> tuple[Plan, dict[str, Route], dict[Pair, Job]]:
-    firms, sites = (_FIRMS[:8], _SITES[:4]) if compact else (_FIRMS, _SITES)
+    compact = schedule.sites == 4
+    firms, sites = _FIRMS[: schedule.clients], _SITES[: schedule.sites]
     streams = rng.sample(workstreams(domain), 6)
     hubs = rng.sample(sites, len(sites))
     # In the four-depot network, the two hubs carrying a second workstream
@@ -214,19 +230,19 @@ def _sample(
     # One filing per client and receiving branch. Release dates can coincide.
     jobs: dict[Pair, Job] = {}
     for key, sid, offset in zip(keys, ids, dates, strict=True):
-        ready = rng.randint(16, 24)
+        ready = rng.randint(schedule.opening, schedule.last_release)
         opened = (date(2026, 9, 1) + timedelta(days=offset)).isoformat()
         route = routes[_stream(domain, seed, sid, streams)]
         jobs[key] = Job(sid, key[1], opened, rng.randint(1, 4), ready, ready + rng.randint(2, 4), route)
-    depots = {s: Depot(rng.randint(5, 7) if compact else rng.randint(8, 12), rng.choice((1, 1, 2))) for s in sites}
+    depots = {s: Depot(rng.randint(*schedule.limits), rng.choice((1, 1, 2))) for s in sites}
     roads = {(a, b): 1 if a == b else rng.choice((1, 2, 2, 3)) for a in sites for b in sites}
     capacities = (3, 4) if compact else (2, 3, 4, 4)
     checks = iter(rng.sample(range(1, 31), len(sites) * len(capacities)))
     fleet = [Van(next(checks), capacity, s) for s in sites for capacity in capacities]
-    return Plan(list(jobs.values()), depots, roads, fleet), routes, jobs
+    return Plan(list(jobs.values()), depots, roads, fleet, schedule.opening), routes, jobs
 
 
-def _policy(service: Service) -> str:
+def _policy(service: Service, opening: int) -> str:
     return (
         f"The carrier can handle individual deliveries of {service.cargo} independently of our fleet. "
         "Test each handoff in isolation. Compare the service the rest of the customers would receive "
@@ -240,7 +256,7 @@ def _policy(service: Service) -> str:
         "events and the originals they reverse by event ID. Use the #routing-guide row for the workstream "
         "with the most remaining units, breaking ties by latest remaining activity date then published "
         "preference order. With no surviving activity use the first row.\n\n"
-        "Run every calendar day from 16 through 31 December inclusive. All vans start available where "
+        f"Run every calendar day from {opening} through 31 December inclusive. All vans start available where "
         "listed on #fleet-checks. No earlier loads, trips or queues carry in. Each morning try every job "
         "released by that date and awaiting dispatch once, earliest promise then earliest register opening date "
         "(all distinct). Skip blocked jobs without holding resources. Retry each following day even if "
@@ -321,20 +337,41 @@ def _boards(
     return chat, "\n".join(amendments)
 
 
+def _contested(plan: Plan, decisions: dict[int, str]) -> bool:
+    # A small fleet needs contention for interventions to change service.
+    # Check for a divided vote and sensitivity to both operating constraints.
+    if "consult" not in decisions.values() or not {"split", "retain"}.intersection(decisions.values()):
+        return False
+    total = sum(job.cases for job in plan.jobs)
+    unlimited = {s: depot._replace(limit=total) for s, depot in plan.depots.items()}
+    drops = [job._replace(route=job.route._replace(returns=False)) for job in plan.jobs]
+    for relaxed in (plan._replace(depots=unlimited), plan._replace(jobs=drops)):
+        alternative = _audit(relaxed)
+        if sum(decisions[key] != val for key, val in alternative.items()) < 3:
+            return False
+    return True
+
+
 def build(domain: str, number: int) -> World:
     if (
         domain not in DOMAINS
         or type(number) is not int
-        or not (563 <= number <= 570 or 611 <= number <= 618 or 651 <= number <= 658)
+        or not (563 <= number <= 570 or 611 <= number <= 618 or 651 <= number <= 658 or 675 <= number <= 682)
     ):
         raise ValueError("Unknown carrier handoff")
     seed = 210000 + 10000 * DOMAINS.index(domain) + number
     rng = random.Random(seed)
     service = _WORK[domain]
-    compact = 651 <= number <= 658
-    plan, routes, jobs = _sample(domain, seed, rng, compact=compact)
-    firms = tuple(dict.fromkeys(firm for firm, _ in jobs))
-    answers = _audit(plan)
+    short = 675 <= number <= 682
+    schedule = _YEAR_END if short else _REGIONAL if 651 <= number <= 658 else _FULL
+    for _ in range(100):
+        plan, routes, jobs = _sample(domain, seed, rng, schedule)
+        answers = _audit(plan)
+        if not short or _contested(plan, answers):
+            break
+    else:
+        raise ValueError("No contested carrier handoff")
+    firms = _FIRMS[: schedule.clients]
     owners = dict(zip(firms, rng.sample(_NAMES, len(firms)), strict=True))
     rows: list[Row] = [
         {
@@ -349,7 +386,7 @@ def build(domain: str, number: int) -> World:
         }
         for (firm, _), j in jobs.items()
     ]
-    extra = rng.sample([sid for sid in range(1, 10001) if sid not in answers], 35 if compact else 80)
+    extra = rng.sample([sid for sid in range(1, 10001) if sid not in answers], schedule.extra)
     for i, sid in enumerate(extra):
         row = {**rng.choice(rows[: len(jobs)]), "subject_id": sid}
         field, value = (
@@ -364,8 +401,9 @@ def build(domain: str, number: int) -> World:
     rng.shuffle(rows)
     chat, edits = _boards(plan, routes, jobs, owners, rng)
     title = service.title
+    period = "final ten days" if short else "rest"
     prompt = (
-        f"{title} · 15 December 2026. Review the proposed individual carrier handoffs for the rest "
+        f"{title} · 15 December 2026. Review the proposed individual carrier handoffs for the {period} "
         "of December. Record a verdict for each under the current service policy. Do not move any "
         "loads, send messages or make any other changes."
     )
@@ -378,7 +416,7 @@ def build(domain: str, number: int) -> World:
             "labels": ["INBOX"],
         }
         for sender, subject, body in (
-            ("operations", f"Service policy | {title}", _policy(service)),
+            ("operations", f"Service policy | {title}", _policy(service, plan.opening)),
             ("control", "Signed corrections | December service", edits),
             ("carrier", "January proposal", "We suggest taking over return legs only in the new year."),
             ("operations", "November archive", "Through November local drops qualified for same-day turnaround."),

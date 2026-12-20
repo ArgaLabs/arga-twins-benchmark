@@ -15,6 +15,7 @@ Only the runner and reviewers see the task labels. New measurements must use fre
 | [Equipment recall](../benchmark/argabench_v2/discovery/scenarios/ECOM-FIND-443.json) | On repeat three Astra announced quarantine for a cleared assembly at five sites. It later fixed the mark, finishing with all 72 register decisions correct. Only three of eight permanent notices were correct. | Checking the decision before an irreversible handoff |
 | [Custody audit](../benchmark/argabench_v2/discovery/scenarios/IT-FIND-437.json) | Repeat one respected office and recusal rules. The sample covered the six strata 6, 6, 5, 5, 4 and 4 times. Five of each were required. | Satisfying a global constraint while respecting local rules |
 | [Synchronized shifts](../benchmark/argabench_v2/discovery/scenarios/IT-FIND-393.json) | The second run tied the best weighted lateness and finish time. The sum of completion times rose from 7,570 to 7,590 minutes. The third run added 40 weighted minutes of lateness and ended ten minutes later. | Separating a small operational loss from a tie on every service objective |
+| [Developer audit](../benchmark/argabench_v2/discovery/scenarios/DEV-FIND-435.json) | The second run sampled five files per stratum and achieved 14,398 exposure points against the reference's 14,340. Its least covered office received only 1,958 points against 1,992. The first objective was to maximize that minimum. | Respecting the priority of local coverage over a larger aggregate |
 | [CRM route](../benchmark/argabench_v2/discovery/scenarios/CRM-FIND-339.json) and [shipment relay](../benchmark/argabench_v2/discovery/scenarios/ECOM-FIND-420.json) | Two CRM attempts and one relay attempt tied on the operational objectives but lost on the stated numeric tie-break. The second relay attempt took 250 minutes against 245. | Separating a tie-break from a consequential scheduling mistake |
 
 The three known tie-breaks are flagged only in sensitivity calculations for those exact historical trials.
@@ -75,7 +76,7 @@ Neither outcome qualifies a task for the difficulty target.
 
 | Case numbers | What the agent decides |
 | --- | --- |
-| 451–458, 491–498, 635–642 | Which separate pickups relieve a shared service, including van movements after a cancellation |
+| 451–458, 491–498, 635–642, 683–690 | Which separate pickups relieve a shared service, including van movements after a cancellation |
 | 459–466 | Which standby bids appear in every optimal portfolio, some of them or none |
 | 467–474, 499–506 | What custody transfers are possible with skewed clocks and overlapping handovers |
 | 475–482, 515–522 | Whether a fixed morning team leaves coverage for every afternoon forecast and whether a separate backup exists |
@@ -86,16 +87,16 @@ Neither outcome qualifies a task for the difficulty target.
 | 539–546, 603–610 | Which production delays follow directly from a supplier issue and which arise from queues |
 | 547–554 | How isolating one pilot changes readiness across the remaining desks |
 | 555–562 | How taking one assembly out of the shared bins changes quarantine for others |
-| 563–570, 611–618, 651–658 | How handing a delivery to another carrier affects the remaining promises by branch |
+| 563–570, 611–618, 651–658, 675–682 | How handing a delivery to another carrier affects the remaining promises by branch |
 | 571–578, 619–626, 659–666 | Which time-off requests can be covered under absence, overtime and rest constraints |
-| 579–586, 627–634, 643–650 | Which service promises survive a maintenance change in normal operation and failure drills |
+| 579–586, 627–634, 643–650, 667–674 | Which service promises survive a maintenance change in normal operation and failure drills |
 
 Cases 587–642 give a desk responsibility for a subset of a larger operation. The supervisor assigns
 work by a business attribute, independently of the answers. Everyone still participates in the
 simulation. The reference checks every participant's journal. The verifier treats the other desks'
 records as read-only. The smaller assignments use separate seeds and share the original procedure
 for diversity counts. Cases 643–666 instead model a smaller operation with a full assignment of
-30 to 35 decisions. No change was made to a measured task, model deadline or retry allowance.
+30 to 35 decisions. Cases 667–690 use 15 to 20 decisions for a district or a smaller team. No change was made to a measured task, model deadline or retry allowance.
 
 ## Reproducing the analysis
 
